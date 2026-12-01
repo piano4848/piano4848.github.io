@@ -30,6 +30,13 @@
       justify-content: center;
       font-family: 'Noto Sans KR', sans-serif;
       color: var(--ink);
+      overflow: hidden;
+    }
+    .stage {
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      flex-shrink: 0;
     }
     .slide {
       width: 1280px;
@@ -206,6 +213,7 @@
   </style>
 </head>
 <body>
+  <div class="stage" id="stage">
   <div class="slide">
     <header class="topbar">
       <div class="tag">
@@ -248,5 +256,15 @@
       <div class="page-num"><span>03</span> / 12</div>
     </footer>
   </div>
+  </div>
+  <script>
+    function fitSlide() {
+      const stage = document.getElementById('stage');
+      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      stage.style.transform = `scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSlide);
+    fitSlide();
+  </script>
 </body>
 </html>
