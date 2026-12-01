@@ -83,17 +83,6 @@
     box-shadow:inset 0 0 0 1px rgba(255,255,255,.8);
     pointer-events:none;
   }
-  .tape{
-    position:absolute;left:50%;top:-9px;z-index:4;
-    width:104px;height:20px;transform:translateX(-50%) rotate(-1.5deg);
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.55) 0 9px, rgba(255,255,255,0) 9px 18px),
-      repeating-linear-gradient(0deg, #F7DFA8 0 9px, #FFF0CE 9px 18px);
-    opacity:.9;
-    box-shadow:0 1px 4px rgba(120,90,60,.12);
-    border-radius:2px;
-    pointer-events:none;
-  }
   .photo{
     position:relative;
     border-radius:14px;
@@ -163,7 +152,7 @@
   }
   .pin.on::before{
     animation:burst 1.1s ease-out infinite;
-    border-color:rgba(238,122,82,.65);
+    border-color:rgba(238,122,82,.6);
   }
   .pin.on::after{background:radial-gradient(circle,#FFFDF7 0%, #FFE2C9 60%, rgba(255,226,201,0) 70%);}
   .pin:active{transform:translate(-50%,-50%) scale(.94);}
@@ -175,8 +164,8 @@
     100%{transform:scale(1.55);opacity:0;}
   }
   @keyframes burst{
-    0%{transform:scale(.95);opacity:.85;}
-    100%{transform:scale(1.9);opacity:0;}
+    0%{transform:scale(1);opacity:.8;}
+    100%{transform:scale(2.1);opacity:0;}
   }
   @keyframes twinkle{
     0%,100%{opacity:.25;transform:scale(.7);}
@@ -359,7 +348,6 @@
   </header>
 
   <section class="board" aria-label="아로마 스크랩북 그림">
-    <div class="tape" aria-hidden="true"></div>
     <div class="photo" id="photo">
       <img id="sheet" src="scrapbook.jpg" alt="아로마 공방 테이블 사진과, 그 아래 여섯 가지 소품 스티커를 붙인 스크랩북 그림" width="1086" height="1448">
     </div>
@@ -548,6 +536,13 @@
 
     renderCard(it);
     updateMeter();
+
+    /* 직접 누른 경우에만 설명 카드가 화면에 보이도록 살짝 따라가 줍니다 */
+    if (byUser){
+      setTimeout(function(){
+        try{ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }catch(e){}
+      }, 60);
+    }
   }
 
   function updateMeter(){
