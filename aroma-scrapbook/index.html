@@ -149,7 +149,8 @@
     will-change:transform;
   }
   .ribbon:hover .ribbonTrack,
-  .ribbon:focus-within .ribbonTrack{animation-play-state:paused;}
+  .ribbon:focus-within .ribbonTrack,
+  .ribbon.paused .ribbonTrack{animation-play-state:paused;}
   @keyframes slide{
     from{transform:translate3d(0,0,0);}
     to{transform:translate3d(-50%,0,0);}
@@ -1029,6 +1030,18 @@
     while (el && el !== track && !(el.classList && el.classList.contains('chip'))) el = el.parentNode;
     if (el && el.classList && el.classList.contains('chip')) select(+el.dataset.i, true);
   });
+
+  /* 띠를 만지는 동안은 흐름을 잠시 멈춰, 손가락 아래 소품이 확실히 열리게 */
+  var ribbonEl = document.getElementById('ribbon');
+  var ribbonResume = null;
+  function holdRibbon(){
+    ribbonEl.classList.add('paused');
+    clearTimeout(ribbonResume);
+    ribbonResume = setTimeout(function(){ ribbonEl.classList.remove('paused'); }, 1800);
+  }
+  track.addEventListener('pointerdown', holdRibbon);
+  track.addEventListener('pointerup', holdRibbon);
+  track.addEventListener('focusin', holdRibbon);
 
   /* 하단 장식 띠 */
   (function(){
