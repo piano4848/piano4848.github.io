@@ -106,11 +106,10 @@
   }
   h1::after{
     content:"";display:block;width:76px;height:2px;margin:9px auto 0;border-radius:2px;
-    background:linear-gradient(90deg, rgba(227,185,107,0), var(--gold), rgba(227,185,107,0));
-    background-size:200% 100%;
-    animation:goldFlow 4.5s ease-in-out infinite;
+    background:linear-gradient(90deg, rgba(227,185,107,0), var(--gold) 50%, rgba(227,185,107,0));
+    animation:goldBreathe 4.2s ease-in-out infinite;
   }
-  @keyframes goldFlow{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+  @keyframes goldBreathe{0%,100%{opacity:.55;transform:scaleX(.86)}50%{opacity:1;transform:scaleX(1)}}
   .sub{
     margin:0;font-size:13.5px;line-height:1.65;color:var(--ink-soft);
   }
@@ -119,7 +118,7 @@
   .ribbonWrap{
     position:relative;
     width:100vw;
-    margin:4px 0 0 calc(50% - 50vw);
+    margin:8px 0 0 calc(50% - 50vw);
     overflow:hidden;
     padding:13px 0 9px;
     animation:fadeIn .9s ease .12s backwards;
@@ -567,19 +566,21 @@
   .tapeFoot{
     position:relative;margin-top:18px;
     width:100vw;margin-left:calc(50% - 50vw);
-    padding:7px 0;
+    padding:6px 0;
     overflow:hidden;
     border-top:1px dashed rgba(203,85,48,.16);
     border-bottom:1px dashed rgba(203,85,48,.16);
-    background:repeating-linear-gradient(115deg, rgba(255,255,255,.5) 0 9px, rgba(255,255,255,.16) 9px 18px), rgba(250,242,229,.75);
+    background:
+      repeating-linear-gradient(115deg, rgba(255,255,255,.55) 0 9px, rgba(255,255,255,.1) 9px 18px),
+      linear-gradient(180deg, rgba(246,232,211,.9), rgba(250,240,225,.9));
   }
   .tapeFootTrack{
     display:flex;width:max-content;
-    font-size:10px;letter-spacing:.1em;color:#B3A290;font-weight:700;
+    font-size:9.5px;letter-spacing:.08em;color:#B29C82;font-weight:700;
     animation:slideRev 70s linear infinite;
     white-space:nowrap;
   }
-  .tapeFootTrack span{padding-right:16px;}
+  .tapeFootTrack span{padding-right:18px;}
   @keyframes slideRev{from{transform:translate3d(-50%,0,0);}to{transform:translate3d(0,0,0);}}
 
   /* ── 토스트 · 꽃잎 ── */
@@ -1031,7 +1032,7 @@
 
   /* 하단 장식 띠 */
   (function(){
-    var words = ['🌿 아로마 공방', '분홍 장미', '유리 화병', '라벤더 오일', '5종 오일', '오색 태슬', '대나무 함', '향기 한 스푼'];
+    var words = ['✦ 분홍 장미', '✦ 유리 화병', '✦ 라벤더 오일', '✦ 5종 오일', '✦ 오색 태슬', '✦ 대나무 함', '✦ 아로마 공방', '✦ 향기 한 스푼'];
     var html = '';
     for (var i = 0; i < 16; i++){
       html += '<span>' + words[i % words.length] + '</span>';
