@@ -22,21 +22,22 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
       background: #1B1D20;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       font-family: 'Noto Sans KR', sans-serif;
       color: var(--ink);
       overflow: hidden;
     }
     .stage {
+      position: fixed;
+      left: 50%;
+      top: 50%;
       width: 1280px;
       height: 720px;
       transform-origin: center center;
-      flex-shrink: 0;
     }
     .slide {
       width: 1280px;
@@ -260,8 +261,10 @@
   <script>
     function fitSlide() {
       const stage = document.getElementById('stage');
-      const scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
-      stage.style.transform = `scale(${scale})`;
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const scale = Math.min(vw / 1280, vh / 720);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
     }
     window.addEventListener('resize', fitSlide);
     fitSlide();
