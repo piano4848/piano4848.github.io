@@ -11,7 +11,12 @@
 </style>
 </head>
 <body>
-  <div class="phone"><div class="lab">390 × 844</div><iframe src="/aroma-scrapbook/?v=2&m=390" width="390" height="844"></iframe></div>
-  <div class="phone"><div class="lab">360 × 760</div><iframe src="/aroma-scrapbook/?v=2&m=360" width="360" height="760"></iframe></div>
+  <div class="phone"><div class="lab">390 × 844</div><iframe id="f390" width="390" height="844"></iframe></div>
+  <div class="phone"><div class="lab">360 × 760</div><iframe id="f360" width="360" height="760"></iframe></div>
+<script>
+  var t = Date.now();
+  document.getElementById('f390').src = '/aroma-scrapbook/?v=2&m=390&t=' + t;
+  document.getElementById('f360').src = '/aroma-scrapbook/?v=2&m=360&t=' + t;
+</script>
 </body>
 </html>
