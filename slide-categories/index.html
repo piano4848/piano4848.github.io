@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>피클 활용 분야 한눈에 보기 · 6대 카테고리</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mint-bg: #DFF5EC;
+      --mint-grid: rgba(14, 107, 56, 0.08);
+      --paper: #FAF7F0;
+      --green: #0E6B38;
+      --green-dark: #113827;
+      --orange: #F05228;
+      --yellow: #FFE14D;
+      --ink: #1C2620;
+      --muted: #425249;
+      --peach: #FCEAE3;
+      --lime: #E8F5D4;
+      --butter: #FFF3D1;
+      --sky: #E3F2FD;
+      --mint-card: #DDF3EA;
+      --lilac: #F0ECFC;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: var(--mint-bg);
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .stage {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background-color: var(--mint-bg);
+      background-image:
+        linear-gradient(to right, var(--mint-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mint-grid) 1px, transparent 1px);
+      background-size: 26px 26px;
+      padding: 34px 48px 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .board {
+      width: 100%;
+      height: 100%;
+      background: var(--paper);
+      border-radius: 30px;
+      padding: 38px 46px 34px;
+      box-shadow: 0 12px 30px rgba(14, 107, 56, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pill-top {
+      position: absolute;
+      top: -16px;
+      left: 44px;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 7px 22px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(14, 107, 56, 0.22);
+    }
+
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .title {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
+    }
+    .title .hl {
+      background: linear-gradient(to top, var(--yellow) 38%, transparent 38%);
+      padding: 0 6px;
+      color: var(--orange);
+    }
+    .sub {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.4;
+    }
+
+    /* 3x2 grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 18px;
+      flex: 1;
+    }
+    .cat-card {
+      border-radius: 20px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+    .c1 { background: var(--peach); }
+    .c2 { background: var(--lime); }
+    .c3 { background: var(--butter); }
+    .c4 { background: var(--mint-card); }
+    .c5 { background: var(--sky); }
+    .c6 { background: var(--lilac); }
+
+    .cat-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.07);
+      flex-shrink: 0;
+    }
+    .cat-name {
+      font-size: 23px;
+      font-weight: 900;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
+    }
+    .cat-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .cat-items li {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+    .dot {
+      color: var(--orange);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .bottom-bar {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--green);
+      padding-top: 10px;
+      border-top: 1.5px solid rgba(14, 107, 56, 0.12);
+    }
+    .bottom-bar span.strong {
+      color: var(--orange);
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="slide">
+      <div class="board">
+        <div class="pill-top">피클 활용 분야 한눈에 보기</div>
+
+        <header class="head">
+          <h1 class="title">말 한마디로 맡기는 <span class="hl">6대 생활 심부름</span></h1>
+          <div class="sub">질문만 답하는 AI가 아니라<br />내 생활 전반을 움직여요</div>
+        </header>
+
+        <main class="grid">
+          <section class="cat-card c1">
+            <div>
+              <div class="cat-top">
+                <div class="icon-badge">📞</div>
+                <div class="cat-name">전화 대행</div>
+              </div>
+              <ul class="cat-items">
+                <li><span class="dot">•</span><span>병원·식당·공공기관 대신 전화</span></li>
+                <li><span class="dot">•</span><span>고객센터 환불·취소·모닝콜 수업</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cat-card c2">
+            <div>
+              <div class="cat-top">
+                <div class="icon-badge">🛒</div>
+                <div class="cat-name">쇼핑 · 최저가</div>
+              </div>
+              <ul class="cat-items">
+                <li><span class="dot">•</span><span>생필품 최저가 찾아 장바구니 담기</span></li>
+                <li><span class="dot">•</span><span>택배 배송 추적·특가 알림 받기</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cat-card c3">
+            <div>
+              <div class="cat-top">
+                <div class="icon-badge">🏛️</div>
+                <div class="cat-name">행정 · 생활비</div>
+              </div>
+              <ul class="cat-items">
+                <li><span class="dot">•</span><span>정부24·홈택스 서류·지원금 찾기</span></li>
+                <li><span class="dot">•</span><span>안 쓰는 구독·부가서비스 찾아 정리</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cat-card c4">
+            <div>
+              <div class="cat-top">
+                <div class="icon-badge">📅</div>
+                <div class="cat-name">일정 · 브리핑</div>
+              </div>
+              <ul class="cat-items">
+                <li><span class="dot">•</span><span>매일 아침 날씨·메일·일정 한눈 요약</span></li>
+                <li><span class="dot">•</span><span>안내문 읽고 캘린더에 자동 등록</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cat-card c5">
+            <div>
+              <div class="cat-top">
+                <div class="icon-badge">✈️</div>
+                <div class="cat-name">예약 · 신청</div>
+              </div>
+              <ul class="cat-items">
+                <li><span class="dot">•</span><span>KTX·항공권·공연 일정 조회</span></li>
+                <li><span class="dot">•</span><span>체험단·설문 여러 곳 한 번에 입력</span></li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="cat-card c6">
+            <div>
+              <div class="cat-top">
+                <div class="icon-badge">🎨</div>
+                <div class="cat-name">창작 · 콘텐츠</div>
+              </div>
+              <ul class="cat-items">
+                <li><span class="dot">•</span><span>블로그 글·유튜브 대본·카톡 공지</span></li>
+                <li><span class="dot">•</span><span>전시 포스터·전자책·나만의 웹앱</span></li>
+              </ul>
+            </div>
+          </section>
+        </main>
+
+        <footer class="bottom-bar">
+          <div>어제 한 말을 기억하고 이어서 일하는 내 전속 비서</div>
+          <div><span class="strong">전화 · 쇼핑 · 행정 · 일정 · 예약 · 창작</span> 까지 한 번에!</div>
+        </footer>
+      </div>
+    </div>
+  </div>
+  <script>
+    function fitSlide() {
+      const stage = document.getElementById('stage');
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const scale = Math.min(vw / 1280, vh / 720);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSlide);
+    fitSlide();
+  </script>
+</body>
+</html>
