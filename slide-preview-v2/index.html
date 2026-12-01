@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>비교 시안 2 · 민트 모눈 상세페이지 스타일</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --mint-bg: #DFF5EC;
+      --mint-grid: rgba(15, 118, 80, 0.08);
+      --paper: #FAF7F0;
+      --green: #0E6B38;
+      --green-dark: #0A4F29;
+      --orange: #F05228;
+      --yellow: #FFE14D;
+      --ink: #1C2620;
+      --peach: #FDEAE3;
+      --lime-soft: #E9F7D6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: #1B2320;
+      font-family: 'Noto Sans KR', sans-serif;
+      color: var(--ink);
+      overflow: hidden;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+    }
+    .stage {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      background-color: var(--mint-bg);
+      background-image:
+        linear-gradient(to right, var(--mint-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--mint-grid) 1px, transparent 1px);
+      background-size: 26px 26px;
+      padding: 34px 48px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-top {
+      display: inline-block;
+      background: var(--green);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 6px 20px;
+      border-radius: 999px;
+      box-shadow: 0 3px 0 rgba(10, 79, 41, 0.2);
+    }
+    .title {
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--green-dark);
+      letter-spacing: -0.02em;
+      text-shadow:
+        -3px -3px 0 #fff,
+         3px -3px 0 #fff,
+        -3px  3px 0 #fff,
+         3px  3px 0 #fff,
+         0px  5px 0 rgba(14, 107, 56, 0.14);
+    }
+    .title .hl {
+      color: var(--orange);
+      background: linear-gradient(to top, var(--yellow) 34%, transparent 34%);
+      padding: 0 6px;
+    }
+
+    /* Main content: 2 paper cards */
+    .cards {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: stretch;
+      margin-top: 8px;
+    }
+    .paper-card {
+      background: var(--paper);
+      border-radius: 26px;
+      padding: 26px 30px;
+      box-shadow: 0 10px 26px rgba(14, 107, 56, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      background: var(--green);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    .sub-lead {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.4;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .sub-lead .mark {
+      background: linear-gradient(to top, var(--yellow) 45%, transparent 45%);
+      padding: 0 4px;
+    }
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .review-box {
+      border-radius: 16px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .review-box.peach { background: var(--peach); }
+    .review-box.lime { background: var(--lime-soft); }
+    .num-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--orange);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .review-box.lime .num-dot {
+      background: var(--green);
+    }
+    .review-text {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--ink);
+    }
+    .review-text strong {
+      color: var(--orange);
+      font-weight: 900;
+    }
+    .review-box.lime .review-text strong {
+      color: var(--green-dark);
+    }
+
+    /* Right art card */
+    .art-card {
+      background: var(--paper);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(14, 107, 56, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .art-img-wrap {
+      width: 100%;
+      height: 390px;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #F6F1E7;
+    }
+    .art-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .art-caption {
+      margin-top: 12px;
+      background: #FFF6CC;
+      border: 1.5px dashed var(--orange);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 800;
+      padding: 6px 18px;
+      border-radius: 999px;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--green-dark);
+      padding: 0 6px;
+    }
+    .page-pill {
+      background: #fff;
+      padding: 5px 16px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .page-pill span { color: var(--orange); }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="slide">
+      <header class="header">
+        <div class="pill-top">12월 3일 무료 미니강의 · 피클의 최대 강점</div>
+        <h1 class="title">두뇌 AI에서 <span class="hl">손발 AI</span>로!</h1>
+      </header>
+
+      <main class="cards">
+        <section class="paper-card">
+          <div>
+            <div class="card-badge">✔ 직접 움직이는 내 전속 비서</div>
+            <p class="sub-lead">
+              어제를 기억하고, 나 대신<br />
+              <span class="mark">전화하고 · 입력하고 · 챙겨줍니다</span>
+            </p>
+          </div>
+
+          <div class="review-list">
+            <div class="review-box peach">
+              <div class="num-dot">1</div>
+              <div class="review-text">
+                포기했던 <strong>택배 발송취소</strong>, 피클이 직접 전화해 반환 입금까지 완료했어요!
+              </div>
+            </div>
+            <div class="review-box lime">
+              <div class="num-dot">2</div>
+              <div class="review-text">
+                녹음과 사진만으로 <strong>유튜브 쇼츠 · 블로그 · 지원서 초안</strong>까지 한 번에 끝냈어요!
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="art-card">
+          <div class="art-img-wrap">
+            <img src="../slide-preview/img1-preview.png" alt="두뇌 AI와 손발 AI 일러스트" />
+          </div>
+          <div class="art-caption">말만 하면 내 손발이 되어 움직이는 AI 비서</div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div>생각나름 · 중장년 눈높이 AI 실전 강의</div>
+        <div class="page-pill"><span>03</span> / 12</div>
+      </footer>
+    </div>
+  </div>
+  <script>
+    function fitSlide() {
+      const stage = document.getElementById('stage');
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const scale = Math.min(vw / 1280, vh / 720);
+      stage.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+    window.addEventListener('resize', fitSlide);
+    fitSlide();
+  </script>
+</body>
+</html>
