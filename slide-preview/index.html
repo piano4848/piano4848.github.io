@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1920, initial-scale=1.0">
+<title>생각나름 에디토리얼 슬라이드 예시</title>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 100vw;
+    height: 100vh;
+    background-color: #FAF7F2;
+    background-image:
+      linear-gradient(to right, rgba(27, 67, 50, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(27, 67, 50, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', sans-serif;
+    color: #22252A;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3.5vw 5vw 3vw 5vw;
+    overflow: hidden;
+  }
+
+  /* Top Editorial Header */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #22252A;
+    padding-bottom: 20px;
+  }
+  .brand-tag {
+    font-size: clamp(12px, 1.15vw, 20px);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #1B4332;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #F05D43;
+    display: inline-block;
+  }
+  .part-pill {
+    background: #F05D43;
+    color: #FFFFFF;
+    font-size: clamp(12px, 1.15vw, 20px);
+    font-weight: 700;
+    padding: 10px 26px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+  }
+
+  /* Main Split Grid */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 64px;
+    align-items: center;
+    flex: 1;
+    padding: 36px 0;
+  }
+
+  .left-col {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .eyebrow {
+    font-size: clamp(13px, 1.25vw, 22px);
+    font-weight: 700;
+    color: #F05D43;
+    letter-spacing: 0.02em;
+  }
+
+  .headline {
+    font-size: clamp(28px, 3.5vw, 62px);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.025em;
+    color: #1A1D21;
+  }
+  .headline .accent {
+    color: #F05D43;
+    box-shadow: inset 0 -18px 0 rgba(240, 93, 67, 0.16);
+    padding: 0 4px;
+  }
+
+  .sub-copy {
+    font-size: clamp(15px, 1.5vw, 27px);
+    font-weight: 500;
+    line-height: 1.55;
+    color: #495057;
+  }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 8px;
+  }
+  .stat-card {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(27, 67, 50, 0.14);
+    border-left: 8px solid #1B4332;
+    border-radius: 18px;
+    padding: 26px 30px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.04);
+  }
+  .stat-card.coral {
+    border-left-color: #F05D43;
+  }
+  .stat-label {
+    font-size: clamp(12px, 1.1vw, 19px);
+    font-weight: 600;
+    color: #5C646D;
+    margin-bottom: 10px;
+  }
+  .stat-num {
+    font-size: clamp(24px, 2.7vw, 48px);
+    font-weight: 900;
+    color: #1B4332;
+    letter-spacing: -0.02em;
+  }
+  .stat-card.coral .stat-num {
+    color: #F05D43;
+  }
+  .stat-desc {
+    font-size: clamp(12px, 1.05vw, 18px);
+    font-weight: 500;
+    color: #495057;
+    margin-top: 6px;
+  }
+
+  /* Right Evidence Frame */
+  .right-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .evidence-frame {
+    background: #FFFFFF;
+    border: 1.5px solid rgba(34, 37, 42, 0.14);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 18px 44px rgba(27, 67, 50, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .frame-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .frame-badge {
+    background: #EDF5F0;
+    color: #1B4332;
+    font-size: 18px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 8px;
+  }
+  .frame-date {
+    font-size: 18px;
+    font-weight: 600;
+    color: #6C757D;
+  }
+  .evidence-img-wrap {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid #E9ECEF;
+    background: #FFF;
+  }
+  .evidence-img-wrap img {
+    width: 100%;
+    height: auto;
+    max-height: 520px;
+    object-fit: contain;
+    display: block;
+  }
+  .frame-caption {
+    font-size: clamp(12px, 1.05vw, 18px);
+    font-weight: 600;
+    color: #22252A;
+    line-height: 1.45;
+  }
+
+  /* Footer */
+  .footer-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(34, 37, 42, 0.18);
+    padding-top: 18px;
+    font-size: clamp(12px, 1.05vw, 18px);
+    font-weight: 600;
+    color: #6C757D;
+  }
+  .page-num {
+    font-weight: 800;
+    color: #1B4332;
+    font-size: clamp(12px, 1.15vw, 20px);
+  }
+</style>
+</head>
+<body>
+  <div class="top-bar">
+    <div class="brand-tag">
+      <span class="brand-dot"></span>
+      <span>생각나름 · 12월 3일 무료 미니강의</span>
+    </div>
+    <div class="part-pill">1부 · 왜 지금 AI 비서인가</div>
+  </div>
+
+  <div class="main-grid">
+    <div class="left-col">
+      <div class="eyebrow">01 · 숫자로 보는 흐름</div>
+      <h1 class="headline">
+        묻고 답하는 AI에서,<br>
+        <span class="accent">대신 일하는 비서</span>로
+      </h1>
+      <p class="sub-copy">
+        이제는 어려운 프롬프트를 외우는 시대가 아니라,<br>
+        말 한마디로 실제 심부름을 맡기는 시대입니다.
+      </p>
+      <div class="stat-row">
+        <div class="stat-card coral">
+          <div class="stat-label">11월 일일 이용 건수</div>
+          <div class="stat-num">39배 ↑</div>
+          <div class="stat-desc">한 달 만에 사용량 급증</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">월간 활성 이용자</div>
+          <div class="stat-num">40만 명+</div>
+          <div class="stat-desc">주 평균 3.48일 생활 활용</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="evidence-frame">
+        <div class="frame-top">
+          <span class="frame-badge">언론 보도 팩트</span>
+          <span class="frame-date">파이낸셜뉴스 · 2026.11.27</span>
+        </div>
+        <div class="evidence-img-wrap">
+          <img src="./dau.png" alt="파이낸셜뉴스 DAU 표" />
+        </div>
+        <div class="frame-caption">
+          국내 주요 AI 비서 서비스의 일일 이용자 증가 추이
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bar">
+    <span>생각은 내가, 실행은 AI가 · 생각나름</span>
+    <span class="page-num">01 / 12</span>
+  </div>
+</body>
+</html>
