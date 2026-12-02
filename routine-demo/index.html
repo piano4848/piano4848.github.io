@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2번 체험 · 써먹는 AI 루틴 모바일 웹앱</title>
+<style>
+  :root {
+    --green-d: #123D2B;
+    --green: #1B5E3F;
+    --mint: #E8F5EE;
+    --mint-bg: #F4FAF6;
+    --coral: #E0533C;
+    --gold: #F59E0B;
+    --ink: #1F2A24;
+    --ink-sub: #5C6F64;
+    --line: #DDEAE2;
+    --card: #FFFFFF;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--mint-bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 16px 16px 80px;
+  }
+  .header {
+    text-align: center;
+    padding: 18px 12px 14px;
+    background: #FFFFFF;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    margin-bottom: 14px;
+    box-shadow: 0 4px 16px rgba(27, 94, 63, 0.05);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--green);
+    background: var(--mint);
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--green-d);
+    letter-spacing: -0.02em;
+  }
+  .sub {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ink-sub);
+  }
+  /* 탭 버튼 */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 12px 8px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--green);
+    color: #FFFFFF;
+    border-color: var(--green);
+    box-shadow: 0 4px 12px rgba(27, 94, 63, 0.25);
+  }
+  /* 미션 요약 박스 */
+  .mission-summary {
+    background: var(--mint);
+    border: 1px solid #CDE5D8;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    font-size: 13.5px;
+    color: var(--green-d);
+  }
+  .mission-summary strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  /* 주문서 카드 */
+  .order-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .card-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: #FFF7ED;
+    color: #C2410C;
+    border: 1px solid #FFEDD5;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .stamp-badge {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    border: 1px dashed #CBD5E1;
+    color: #94A3B8;
+    background: #F8FAFC;
+    cursor: pointer;
+  }
+  .stamp-badge.stamped {
+    border: 1px solid var(--coral);
+    color: var(--coral);
+    background: #FEE2E2;
+    transform: rotate(-3deg);
+  }
+  .card-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--ink);
+  }
+  .prompt-box {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #334155;
+    margin-bottom: 12px;
+    word-break: keep-all;
+  }
+  /* 액션 버튼 */
+  .btn-copy {
+    width: 100%;
+    padding: 12px;
+    background: var(--green);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(27, 94, 63, 0.2);
+  }
+  .btn-copy:active { transform: scale(0.98); }
+  /* 안심 팁 아코디언 */
+  .tip-box {
+    margin-top: 10px;
+    border-top: 1px dashed var(--line);
+    padding-top: 8px;
+  }
+  .tip-toggle {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--green);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tip-content {
+    display: none;
+    margin-top: 6px;
+    padding: 10px 12px;
+    background: var(--mint);
+    border-radius: 8px;
+    font-size: 12.5px;
+    color: var(--green-d);
+    line-height: 1.45;
+  }
+  .tip-content.open { display: block; }
+  /* 해결소 아코디언 */
+  .faq-item {
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 14px 16px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--ink);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .faq-a {
+    display: none;
+    padding: 12px 16px 14px;
+    background: #F8FAFC;
+    border-top: 1px solid #EEF2F6;
+    font-size: 13.5px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .faq-a.open { display: block; }
+  /* 토스트 알림 */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #111827;
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 13.5px;
+    font-weight: 700;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+    white-space: nowrap;
+    text-align: center;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <span class="badge">2번 체험 · 모바일 웹앱 PWA 스타일</span>
+    <h1>🌱 생각아트 AI 루틴</h1>
+    <p class="sub">수강생의 손가락 동선에 맞춘 원터치 실습 화면</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('mission', this)">📅 실습 1 : 돈·혜택</button>
+    <button class="tab-btn" onclick="switchTab('faq', this)">🆘 막힘 해결소</button>
+  </div>
+
+  <!-- 탭 1: 실습 미션 -->
+  <div id="tab-mission">
+    <div class="mission-summary">
+      <strong>🎯 실습 1 (12/7 월 오픈)</strong>
+      10개 주문서 중 딱 1개만 골라서 복사한 뒤 피클에 붙여넣어 보세요! 오늘 바로 수강료 본전 회수하기!
+    </div>
+
+    <!-- 카드 1 -->
+    <div class="order-card">
+      <div class="card-top">
+        <span class="card-badge">대표 실습 · 본전 회수</span>
+        <button class="stamp-badge" onclick="toggleStamp(this)">도장 찍기 ⚪</button>
+      </div>
+      <h3 class="card-title">1. 잠자는 카드 포인트 현금화 주문서</h3>
+      <div class="prompt-box" id="p1">내가 가지고 있는 신용카드·체크카드 포인트 전부 조회해서 내 통장으로 현금 입금 신청해 줘.</div>
+      <button class="btn-copy" onclick="copyPrompt('p1')">📋 주문서 복사하기</button>
+      
+      <div class="tip-box">
+        <div class="tip-toggle" onclick="toggleTip(this)">💡 비서가 비밀번호 누르라고 할 때 (클릭) ▾</div>
+        <div class="tip-content">
+          비서가 여신금융협회 화면을 띄우면 당황하지 마세요! 본인인증 번호만 톡 눌러주시면 비서가 입금까지 대신 끝냅니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- 카드 2 -->
+    <div class="order-card">
+      <div class="card-top">
+        <span class="card-badge">가벼운 선택 · 생활 혜택</span>
+        <button class="stamp-badge" onclick="toggleStamp(this)">도장 찍기 ⚪</button>
+      </div>
+      <h3 class="card-title">2. 우리 동네 숨은 정부 지원금 조회</h3>
+      <div class="prompt-box" id="p2">내가 사는 동네에서 40대 이상 가구가 놓치기 쉬운 생활 지원금이나 환급 혜택 3가지만 요약해 줘.</div>
+      <button class="btn-copy" onclick="copyPrompt('p2')">📋 주문서 복사하기</button>
+      
+      <div class="tip-box">
+        <div class="tip-toggle" onclick="toggleTip(this)">💡 한도 아끼는 꿀팁 (클릭) ▾</div>
+        <div class="tip-content">
+          동네 이름을 미리 적어주면 비서가 되묻지 않아서 소중한 피클 한도를 절반이나 아낄 수 있습니다.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 탭 2: 해결소 -->
+  <div id="tab-faq" style="display:none;">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">❓ 비서가 갑자기 브라우저 창을 띄웠어요! <span>▾</span></div>
+      <div class="faq-a">안전한 정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 비서가 몰래 훔쳐보지 못하게 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다. 인증 후 [완료]만 누르시면 됩니다.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">❓ 오늘 한도가 얼마나 남았는지 어떻게 보나요? <span>▾</span></div>
+      <div class="faq-a">피클 앱 왼쪽 위 메뉴(줄 세 개)를 누르시면 상단에 [오늘의 사용량] 게이지가 보입니다. 매일 새벽 4시에 100%로 가득 찹니다.</div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  function switchTab(tab, el) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-mission').style.display = (tab === 'mission' ? 'block' : 'none');
+    document.getElementById('tab-faq').style.display = (tab === 'faq' ? 'block' : 'none');
+  }
+
+  function copyPrompt(id) {
+    const text = document.getElementById(id).innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('✅ 복사 완료! 피클 앱을 열고 [붙여넣기] 하세요');
+    }).catch(() => {
+      showToast('✅ 복사 완료! (피클에 붙여넣으세요)');
+    });
+  }
+
+  function toggleStamp(btn) {
+    btn.classList.toggle('stamped');
+    if (btn.classList.contains('stamped')) {
+      btn.innerText = '완료 도장 쾅! 💮';
+      showToast('🎉 오늘 미션 하나 완료! 참 잘하셨어요');
+    } else {
+      btn.innerText = '도장 찍기 ⚪';
+    }
+  }
+
+  function toggleTip(el) {
+    const content = el.nextElementSibling;
+    content.classList.toggle('open');
+  }
+
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    ans.classList.toggle('open');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 2500);
+  }
+</script>
+</body>
+</html>
