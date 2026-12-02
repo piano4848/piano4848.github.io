@@ -99,15 +99,62 @@
 
   .wrap { max-width: 480px; margin: 0 auto; padding: 16px 14px 90px; }
 
-  /* 히어로 카드 (기존 누워서 일하는 그림) */
+  /* 압축된 입체 그라데이션 메인 간판 카드 */
   .hero-card {
-    background: var(--paper);
+    background: linear-gradient(145deg, #FFFFFF 0%, #F0FBF5 55%, #EAF6EF 100%);
     border: 1.5px solid var(--mint-line);
     border-radius: var(--radius);
-    padding: 20px 16px 16px;
+    padding: 12px 14px 12px;
     text-align: center;
-    box-shadow: 0 12px 28px -16px rgba(12,59,41,0.22);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.95) inset, 0 10px 24px -10px rgba(12,59,41,0.22);
     margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px;
+    border-radius: 20px;
+    background: #FFFFFF;
+    border: 1px solid var(--mint-line);
+    box-shadow: 0 2px 6px rgba(12,59,41,0.06);
+  }
+  .brand-saenggak-art {
+    font-family: var(--font-bithumb);
+    color: var(--green-d);
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .hero-card h1 {
+    margin: 0 0 10px;
+    font-family: var(--font-bithumb);
+    font-size: 1.22rem;
+    color: var(--green-d);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .hero-img-wrap {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--mint-line);
+    box-shadow: 0 4px 12px rgba(12,59,41,0.08);
+    max-height: 125px;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    height: 125px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
   }
   .pill-tag {
     display: inline-flex; align-items: center; gap: 6px;
@@ -392,14 +439,15 @@
 </div>
 
 <div class="wrap">
-  <!-- 히어로 카드 -->
+  <!-- 압축된 입체 그라데이션 메인 간판 카드 -->
   <div class="hero-card">
-    <div class="pill-tag">
-      <span>생각아트</span>
-      <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>
+    <div class="hero-header-row">
+      <div class="brand-badge">
+        <span class="brand-saenggak-art">생각아트</span>
+        <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>
+      </div>
     </div>
-    <h1>12월 써먹는 AI 루틴<br><span class="highlight-underline">원터치 심부름 주문서</span></h1>
-    <p class="hero-desc">초록색 버튼 한 번이면 복사됩니다.<br>피클에 붙여넣기만 하면 내 비서가 자동으로 자라요!</p>
+    <h1>12월 써먹는 AI 루틴 심부름 주문서</h1>
     <div class="hero-img-wrap">
       <img src="https://piano4848.github.io/mini-1203/hero.jpg" alt="편안하게 누워서 AI 비서들에게 일을 맡기는 모습">
     </div>
