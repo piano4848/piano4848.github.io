@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>생각아트 | 써먹는 AI 루틴 (비서 키우기 시연 앱)</title>
+<title>생각아트 | 써먹는 AI 루틴 (12월 실전 앱)</title>
 <style>
   @font-face {
     font-family: 'BithumbGothicOriginal';
@@ -45,15 +45,6 @@
     background-size: 24px 24px;
     overflow-x: hidden;
   }
-  body.shaking {
-    animation: screenShake 0.25s cubic-bezier(.36,.07,.19,.97) both;
-  }
-  @keyframes screenShake {
-    10%, 90% { transform: translate3d(-1px, 0, 0); }
-    20%, 80% { transform: translate3d(2px, 1px, 0); }
-    30%, 50%, 70% { transform: translate3d(-2px, -1px, 0); }
-    40%, 60% { transform: translate3d(2px, 0, 0); }
-  }
 
   /* 마키 전광판 */
   .marquee-bar {
@@ -63,7 +54,7 @@
     overflow: hidden;
     white-space: nowrap;
     font-family: var(--font-bithumb);
-    font-size: 0.86rem;
+    font-size: 0.85rem;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -76,7 +67,7 @@
     100% { transform: translateX(-50%); }
   }
 
-  /* 상단 바 */
+  /* 상단 네비 바 */
   .top-bar {
     display: flex; align-items: center; justify-content: space-between;
     padding: 10px 18px;
@@ -88,14 +79,15 @@
   .top-brand {
     display: flex; align-items: center; gap: 8px;
     font-family: var(--font-bithumb);
-    font-size: 1.05rem; color: var(--green-d);
+    font-size: 1.02rem; color: var(--green-d);
   }
-  .brand-icon {
-    width: 28px; height: 28px;
-    background: var(--green-d); color: #fff;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.95rem;
+  .brand-thumb {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--mint);
+    border: 1px solid var(--mint-line);
+    object-fit: contain;
+    padding: 2px;
   }
   .btn-bigfont {
     background: #FFFFFF; border: 1.5px solid var(--mint-line);
@@ -106,129 +98,121 @@
 
   .wrap { max-width: 480px; margin: 0 auto; padding: 16px 14px 90px; }
 
-  /* 비서 진화 스테이지 카드 (핵심 시연 공간) */
-  .evo-stage-card {
+  /* 히어로 카드 (기존 누워서 일하는 그림) */
+  .hero-card {
     background: var(--paper);
-    border: 2px solid var(--mint-line);
+    border: 1.5px solid var(--mint-line);
     border-radius: var(--radius);
-    padding: 20px 16px 18px;
+    padding: 20px 16px 16px;
     text-align: center;
-    box-shadow: 0 14px 32px -14px rgba(12,59,41,0.22);
-    margin-bottom: 16px;
-    position: relative;
-    overflow: hidden;
+    box-shadow: 0 12px 28px -16px rgba(12,59,41,0.22);
+    margin-bottom: 14px;
   }
   .pill-tag {
     display: inline-flex; align-items: center; gap: 6px;
     padding: 4px 12px; border-radius: 20px;
     border: 1px solid #F5C9BC; background: #FFF9F7;
     color: var(--coral); font-family: var(--font-bithumb);
-    font-size: 0.8rem; margin-bottom: 8px;
+    font-size: 0.78rem; margin-bottom: 8px;
   }
-  .evo-title {
-    margin: 0 0 4px;
+  h1 {
+    margin: 0 0 6px;
     font-family: var(--font-bithumb);
-    font-size: 1.45rem;
+    font-size: 1.48rem;
     color: var(--green-d);
+    line-height: 1.25;
   }
-  .evo-subtitle {
-    margin: 0 0 12px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--coral);
-    min-height: 22px;
+  .highlight-underline {
+    background: linear-gradient(transparent 60%, #FDE08D 60%);
+    padding: 0 4px;
   }
+  .hero-desc {
+    font-size: 0.88rem; color: var(--ink-2);
+    margin: 0 0 14px; word-break: keep-all;
+  }
+  .hero-img-wrap {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--mint-line);
+  }
+  .hero-img-wrap img { width: 100%; display: block; height: auto; }
 
-  /* 캐릭터 무대 */
-  .character-arena {
-    width: 100%;
-    height: 210px;
-    background: radial-gradient(circle at center, #FFF9EC 0%, #EAF7F0 70%, #DFF2E7 100%);
-    border-radius: 18px;
+  /* 아담하고 고급스러운 '내 3D 비서 성장 위젯' (한쪽에 컴팩트하게 배치) */
+  .companion-widget {
+    background: var(--paper);
     border: 1.5px solid var(--mint-line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 20px -10px rgba(12,59,41,0.14);
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 14px;
+    transition: all 0.3s;
+  }
+  .companion-widget.max-evo {
+    background: linear-gradient(135deg, #FFFDF5 0%, #FFF3CD 100%);
+    border-color: #F6B62B;
+  }
+  .avatar-box {
     position: relative;
-    margin-bottom: 14px;
+    width: 64px; height: 64px;
+    flex-shrink: 0;
+    background: radial-gradient(circle, #FFF8E7 0%, #E4F6EC 100%);
+    border-radius: 18px;
+    border: 1.5px solid var(--mint-line);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .avatar-box.pop { transform: scale(1.18) rotate(-4deg); }
+  .avatar-img {
+    width: 52px; height: 52px;
+    object-fit: contain;
+    filter: drop-shadow(0 3px 6px rgba(0,0,0,0.12));
+  }
+  .avatar-badge {
+    position: absolute;
+    bottom: -5px; right: -5px;
+    width: 26px; height: 26px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--mint-line);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+  }
+  .companion-info { flex: 1; min-width: 0; }
+  .comp-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 4px;
+  }
+  .comp-lv {
+    font-family: var(--font-bithumb);
+    font-size: 0.95rem;
+    color: var(--green-d);
+  }
+  .comp-step {
+    font-family: var(--font-bithumb);
+    font-size: 0.8rem;
+    color: var(--coral);
+  }
+  .comp-msg {
+    font-size: 0.8rem;
+    color: var(--ink-2);
+    margin: 0 0 8px;
+    white-space: nowrap;
     overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .character-arena.max-level {
-    background: radial-gradient(circle at center, #FFF5D6 0%, #FFE082 50%, #F6B62B 100%);
-    border-color: #E29B17;
-  }
-  .char-svg {
-    width: 190px;
-    height: 190px;
-    overflow: visible;
-    animation: floatIdle 2.8s ease-in-out infinite;
-  }
-  @keyframes floatIdle {
-    0%, 100% { transform: translateY(0px); }
-    50% { transform: translateY(-6px); }
-  }
-  /* 파츠 등장 애니메이션 */
-  .evo-part {
-    opacity: 0;
-    transform-origin: center;
-    transform: scale(0.4);
-    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-    pointer-events: none;
-  }
-  .evo-part.show {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  /* 진행 게이지 바 */
   .gauge-wrap {
-    width: 100%; height: 10px;
+    width: 100%; height: 8px;
     background: #E8F4EC; border-radius: 10px;
-    overflow: hidden; margin-bottom: 14px;
+    overflow: hidden;
   }
   .gauge-fill {
     height: 100%; width: 0%;
     background: linear-gradient(90deg, #22A36F 0%, #F6B62B 60%, #E2543A 100%);
     border-radius: 10px;
     transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-
-  /* 6단계 시연용 버튼 그리드 */
-  .stage-btn-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  .stage-btn {
-    padding: 10px 6px;
-    border-radius: 14px;
-    border: 1.5px solid var(--mint-line);
-    background: #FFFFFF;
-    color: var(--green-d);
-    font-family: var(--font-bithumb);
-    font-size: 0.78rem;
-    cursor: pointer;
-    box-shadow: 0 3px 0 var(--mint-line);
-    transition: all 0.15s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-  }
-  .stage-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mint-line); }
-  .stage-btn.unlocked {
-    background: var(--coral-l);
-    border-color: var(--coral);
-    color: var(--coral);
-    box-shadow: 0 3px 0 #F5C9BC;
-  }
-  .stage-btn-emoji { font-size: 1.15rem; }
-  .btn-reset {
-    background: none; border: none;
-    color: var(--ink-2); font-size: 0.78rem;
-    text-decoration: underline; cursor: pointer;
-    margin-top: 4px;
   }
 
   /* 탭 버튼 */
@@ -249,20 +233,33 @@
   .order-card {
     background: var(--paper); border: 1.5px solid var(--mint-line);
     border-radius: var(--radius); padding: 18px 16px;
-    margin-bottom: 16px; box-shadow: 0 4px 16px rgba(12,59,41,0.06);
+    margin-bottom: 14px; box-shadow: 0 4px 16px rgba(12,59,41,0.05);
+    transition: border-color 0.2s;
+  }
+  .order-card.completed {
+    border-color: #F5C9BC;
+    background: #FFFCFB;
+  }
+  .card-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 8px;
   }
   .card-badge {
-    font-family: var(--font-bithumb); font-size: 0.75rem;
+    font-family: var(--font-bithumb); font-size: 0.74rem;
     background: var(--yellow-l); color: #855200;
     border: 1px solid #F2DCA6; padding: 3px 10px;
-    border-radius: 20px; display: inline-block; margin-bottom: 8px;
+    border-radius: 20px;
   }
-  .card-title { margin: 0 0 10px; font-family: var(--font-bithumb); font-size: 1.1rem; color: var(--green-d); }
+  .evo-reward-tag {
+    font-size: 0.75rem; font-weight: 700;
+    color: var(--green);
+  }
+  .card-title { margin: 0 0 10px; font-family: var(--font-bithumb); font-size: 1.08rem; color: var(--green-d); }
   .prompt-box {
     background: var(--mint-bg); border: 1.5px solid var(--mint-line);
-    border-radius: 14px; padding: 14px;
-    font-size: 0.92rem; font-weight: 600; color: var(--ink);
-    margin-bottom: 14px; word-break: keep-all;
+    border-radius: 14px; padding: 13px;
+    font-size: 0.9rem; font-weight: 600; color: var(--ink);
+    margin-bottom: 13px; word-break: keep-all;
   }
 
   /* 3D 푸시 버튼 */
@@ -278,18 +275,18 @@
   }
   .push-btn-front {
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    position: relative; padding: 13px 12px; border-radius: 14px;
-    font-family: var(--font-bithumb); font-size: 0.95rem;
+    position: relative; padding: 12px 10px; border-radius: 14px;
+    font-family: var(--font-bithumb); font-size: 0.92rem;
     color: #FFFFFF; background: linear-gradient(180deg, #22A36F 0%, #157A53 100%);
     transform: translateY(-2px); transition: transform 0.15s;
   }
   .push-btn-wrap:active .push-btn-front { transform: translateY(2px); }
 
   .btn-stamp-action {
-    flex: 1.2; padding: 13px 8px; background: #FFFFFF;
+    flex: 1.25; padding: 12px 8px; background: #FFFFFF;
     color: var(--coral); border: 2px solid #F5C9BC;
     border-radius: 14px; font-family: var(--font-bithumb);
-    font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 0 #F5C9BC;
+    font-size: 0.88rem; cursor: pointer; box-shadow: 0 4px 0 #F5C9BC;
   }
   .btn-stamp-action.stamped {
     background: var(--coral); color: #FFFFFF;
@@ -297,16 +294,16 @@
   }
 
   /* 팁 & 해결소 */
-  .tip-box { margin-top: 12px; border-top: 1px dashed var(--mint-line); padding-top: 10px; }
+  .tip-box { margin-top: 12px; border-top: 1px dashed var(--mint-line); padding-top: 9px; }
   .tip-toggle {
-    font-family: var(--font-bithumb); font-size: 0.85rem;
+    font-family: var(--font-bithumb); font-size: 0.83rem;
     color: var(--green); cursor: pointer;
     display: flex; justify-content: space-between;
   }
   .tip-content {
-    display: none; margin-top: 8px; padding: 12px;
+    display: none; margin-top: 8px; padding: 11px;
     background: var(--mint); border-radius: 12px;
-    font-size: 0.85rem; color: var(--green-d);
+    font-size: 0.84rem; color: var(--green-d);
   }
   .tip-content.open { display: block; }
 
@@ -351,156 +348,156 @@
 <!-- 마키 전광판 -->
 <div class="marquee-bar">
   <div class="marquee-track">
-    ✨ 미션 하나씩 깰 때마다 내 AI 비서가 진화합니다! &nbsp;●&nbsp; 손➡️발➡️헤드셋➡️노트북➡️모자➡️슈퍼비서 완성! &nbsp;●&nbsp;
-    ✨ 미션 하나씩 깰 때마다 내 AI 비서가 진화합니다! &nbsp;●&nbsp; 손➡️발➡️헤드셋➡️노트북➡️모자➡️슈퍼비서 완성! &nbsp;●&nbsp;
+    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;●&nbsp; 실습 완료할 때마다 내 3D 비서가 쑥쑥 성장해요! &nbsp;●&nbsp;
+    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;●&nbsp; 실습 완료할 때마다 내 3D 비서가 쑥쑥 성장해요! &nbsp;●&nbsp;
   </div>
 </div>
 
 <!-- 상단 바 -->
 <div class="top-bar">
   <div class="top-brand">
-    <div class="brand-icon">🐣</div>
-    <span>내 AI 비서 키우기</span>
+    <img src="https://piano4848.github.io/partner-dex-1203/assets/chars/s_think.png" class="brand-thumb" alt="생각이">
+    <span>AI 루틴 실습 앱</span>
   </div>
   <button class="btn-bigfont" onclick="toggleBigFont(this)">🔍 큰 글씨</button>
 </div>
 
 <div class="wrap">
-
-  <!-- 6단계 내 AI 비서 진화 무대 -->
-  <div class="evo-stage-card">
-    <div class="pill-tag">● 생각아트 12월 멤버십 시연용</div>
-    <h1 class="evo-title">내 손안의 AI 비서 키우기</h1>
-    <div class="evo-subtitle" id="evoStatusText">0단계 : 아직 손발이 없는 아기 비서예요!</div>
-
-    <!-- SVG 캐릭터 무대 -->
-    <div class="character-arena" id="arena">
-      <svg class="char-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-        <!-- 6단계: 히어로 망토 (뒤쪽 레이어) -->
-        <g id="part-6-cape" class="evo-part">
-          <path d="M55 110 Q30 170 40 195 Q110 180 180 195 Q190 170 165 110 Z" fill="#E2543A" stroke="#B43822" stroke-width="3"/>
-        </g>
-
-        <!-- 2단계: 발 (아래 레이어) -->
-        <g id="part-2" class="evo-part">
-          <ellipse cx="82" cy="176" rx="16" ry="11" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
-          <ellipse cx="138" cy="176" rx="16" ry="11" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
-          <path d="M72 178 Q82 183 92 178" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-          <path d="M128 178 Q138 183 148 178" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- 1단계: 손 (양팔) -->
-        <g id="part-1" class="evo-part">
-          <path d="M56 125 Q30 115 36 96 Q45 92 52 108 Z" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
-          <path d="M164 125 Q190 115 184 96 Q175 92 168 108 Z" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
-        </g>
-
-        <!-- 0단계: 기본 귀여운 비서 몸통 (항상 표시) -->
-        <g id="part-0">
-          <!-- 몸통 -->
-          <rect x="55" y="65" width="110" height="105" rx="52" fill="#FF9838" stroke="#D9620B" stroke-width="3.5"/>
-          <!-- 배 하이라이트 -->
-          <ellipse cx="110" cy="135" rx="34" ry="24" fill="#FFB86C" opacity="0.5"/>
-          <!-- 왼쪽 눈 -->
-          <circle cx="88" cy="108" r="8" fill="#1E2923"/>
-          <circle cx="85" cy="105" r="2.8" fill="#FFFFFF"/>
-          <!-- 오른쪽 눈 -->
-          <circle cx="132" cy="108" r="8" fill="#1E2923"/>
-          <circle cx="129" cy="105" r="2.8" fill="#FFFFFF"/>
-          <!-- 볼터치 -->
-          <ellipse cx="74" cy="118" rx="7" ry="4" fill="#FF5A5F" opacity="0.55"/>
-          <ellipse cx="146" cy="118" rx="7" ry="4" fill="#FF5A5F" opacity="0.55"/>
-          <!-- 미소 -->
-          <path d="M100 120 Q110 130 120 120" stroke="#1E2923" stroke-width="3.2" fill="none" stroke-linecap="round"/>
-        </g>
-
-        <!-- 3단계: 프로 상담원 헤드셋 -->
-        <g id="part-3" class="evo-part">
-          <path d="M52 105 Q52 52 110 52 Q168 52 168 105" fill="none" stroke="#157A53" stroke-width="6" stroke-linecap="round"/>
-          <rect x="42" y="92" width="16" height="28" rx="8" fill="#157A53" stroke="#0C3B29" stroke-width="2.5"/>
-          <rect x="162" y="92" width="16" height="28" rx="8" fill="#157A53" stroke="#0C3B29" stroke-width="2.5"/>
-          <path d="M50 116 Q65 134 92 132" fill="none" stroke="#0C3B29" stroke-width="3" stroke-linecap="round"/>
-          <circle cx="94" cy="132" r="4.5" fill="#1E2923"/>
-        </g>
-
-        <!-- 4단계: 스마트 노트북 -->
-        <g id="part-4" class="evo-part">
-          <rect x="74" y="136" width="72" height="44" rx="6" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
-          <rect x="80" y="142" width="60" height="32" rx="3" fill="#FFFFFF"/>
-          <circle cx="110" cy="158" r="6" fill="#22A36F" opacity="0.8"/>
-          <path d="M66 180 L154 180 L160 186 L60 186 Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
-        </g>
-
-        <!-- 5단계: 멋진 신사 모자 -->
-        <g id="part-5" class="evo-part">
-          <ellipse cx="110" cy="64" rx="44" ry="8" fill="#1E2923"/>
-          <path d="M82 64 L88 32 Q110 26 132 32 L138 64 Z" fill="#1E2923"/>
-          <rect x="85" y="54" width="50" height="6" fill="#157A53"/>
-        </g>
-
-        <!-- 6단계: 황금 왕관 -->
-        <g id="part-6-crown" class="evo-part">
-          <path d="M88 32 L92 12 L103 24 L110 8 L117 24 L128 12 L132 32 Z" fill="#F6B62B" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
-          <circle cx="110" cy="24" r="3" fill="#E2543A"/>
-        </g>
-      </svg>
+  <!-- 히어로 카드 -->
+  <div class="hero-card">
+    <div class="pill-tag">● 생각아트 × 생각나름</div>
+    <h1>12월 써먹는 AI 루틴<br><span class="highlight-underline">원터치 심부름 주문서</span></h1>
+    <p class="hero-desc">초록색 버튼 한 번이면 복사됩니다.<br>피클에 붙여넣기만 하면 내 비서가 자동으로 자라요!</p>
+    <div class="hero-img-wrap">
+      <img src="https://piano4848.github.io/mini-1203/hero.jpg" alt="편안하게 누워서 AI 비서들에게 일을 맡기는 모습">
     </div>
+  </div>
 
-    <!-- 진화 게이지 바 -->
-    <div class="gauge-wrap">
-      <div class="gauge-fill" id="gaugeBar"></div>
+  <!-- 한쪽에 아담하게 자리 잡은 3D 내 비서 자동 성장 위젯 -->
+  <div class="companion-widget" id="companionWidget">
+    <div class="avatar-box" id="avatarBox">
+      <img src="https://piano4848.github.io/partner-dex-1203/assets/chars/s_think.png" class="avatar-img" alt="내 3D 피클 비서">
+      <div class="avatar-badge" id="avatarBadge">🐣</div>
     </div>
-
-    <!-- 시연용 단계 버튼 (1~6단계 터치 즉시 확인) -->
-    <div class="stage-btn-grid">
-      <button class="stage-btn" id="btn-s1" onclick="toggleStage(1)">
-        <span class="stage-btn-emoji">💪</span>1. 손 달기
-      </button>
-      <button class="stage-btn" id="btn-s2" onclick="toggleStage(2)">
-        <span class="stage-btn-emoji">🏃</span>2. 발 달기
-      </button>
-      <button class="stage-btn" id="btn-s3" onclick="toggleStage(3)">
-        <span class="stage-btn-emoji">🎧</span>3. 헤드셋
-      </button>
-      <button class="stage-btn" id="btn-s4" onclick="toggleStage(4)">
-        <span class="stage-btn-emoji">💻</span>4. 노트북
-      </button>
-      <button class="stage-btn" id="btn-s5" onclick="toggleStage(5)">
-        <span class="stage-btn-emoji">🎩</span>5. 모자
-      </button>
-      <button class="stage-btn" id="btn-s6" onclick="toggleStage(6)">
-        <span class="stage-btn-emoji">👑</span>6. 슈퍼완성
-      </button>
+    <div class="companion-info">
+      <div class="comp-top">
+        <span class="comp-lv" id="compLv">Lv.0 아기 비서</span>
+        <span class="comp-step" id="compStep">0 / 6 성장</span>
+      </div>
+      <p class="comp-msg" id="compMsg">실습을 완료하면 비서가 자동으로 자라요!</p>
+      <div class="gauge-wrap">
+        <div class="gauge-fill" id="gaugeBar"></div>
+      </div>
     </div>
-    <button class="btn-reset" onclick="resetStages()">🔄 0단계 아기 비서로 초기화</button>
   </div>
 
   <!-- 탭 버튼 -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('mission', this)">📅 실습 1 주문서 예시</button>
+    <button class="tab-btn active" onclick="switchTab('mission', this)">📅 미션 1~6 체험</button>
     <button class="tab-btn" onclick="switchTab('faq', this)">🆘 막힘 해결소</button>
   </div>
 
-  <!-- 탭 1: 주문서 카드 -->
+  <!-- 탭 1: 실습 미션 1~6 -->
   <div id="tab-mission">
-    <div class="order-card">
-      <div class="card-badge">🔥 실습 1 · 손 달아주기 미션</div>
-      <h3 class="card-title">1. 잠자는 카드 포인트 현금화 주문서</h3>
+    <!-- 실습 1 -->
+    <div class="order-card" id="card-1">
+      <div class="card-top">
+        <span class="card-badge">실습 1 · 돈·혜택</span>
+        <span class="evo-reward-tag">완료 시 💪 손 성장</span>
+      </div>
+      <h3 class="card-title">1. 잠자는 카드 포인트 현금화</h3>
       <div class="prompt-box" id="p1">내가 가지고 있는 신용카드·체크카드 포인트 전부 조회해서 내 통장으로 현금 입금 신청해 줘.</div>
       <div class="btn-row">
         <button class="push-btn-wrap" onclick="copyPrompt('p1')">
           <span class="push-btn-shadow"></span>
           <span class="push-btn-front">📋 주문서 복사하기</span>
         </button>
-        <button class="btn-stamp-action" onclick="toggleStage(1); this.classList.toggle('stamped')">💮 해봤어요</button>
+        <button class="btn-stamp-action" onclick="toggleMission(1, this)">💮 해봤어요</button>
       </div>
-      <div class="tip-box">
-        <div class="tip-toggle" onclick="toggleTip(this)">
-          <span>💡 비서가 비밀번호 누르라고 할 때 (클릭)</span><span>▾</span>
-        </div>
-        <div class="tip-content">
-          비서가 여신금융협회 화면을 띄우면 당황하지 마세요! 본인인증 번호만 톡 눌러주시면 비서가 입금까지 대신 끝냅니다.
-        </div>
+    </div>
+
+    <!-- 실습 2 -->
+    <div class="order-card" id="card-2">
+      <div class="card-top">
+        <span class="card-badge">실습 2 · 사고팔기</span>
+        <span class="evo-reward-tag">완료 시 🏃 발 성장</span>
+      </div>
+      <h3 class="card-title">2. 사진 1장으로 중고나라 글쓰기</h3>
+      <div class="prompt-box" id="p2">이 물건 사진 보고 중고나라 판매 제목, 설명, 적정 시세까지 다 써서 올려줘.</div>
+      <div class="btn-row">
+        <button class="push-btn-wrap" onclick="copyPrompt('p2')">
+          <span class="push-btn-shadow"></span>
+          <span class="push-btn-front">📋 주문서 복사하기</span>
+        </button>
+        <button class="btn-stamp-action" onclick="toggleMission(2, this)">💮 해봤어요</button>
+      </div>
+    </div>
+
+    <!-- 실습 3 -->
+    <div class="order-card" id="card-3">
+      <div class="card-top">
+        <span class="card-badge">실습 3 · 대리 전화</span>
+        <span class="evo-reward-tag">완료 시 🎧 헤드셋</span>
+      </div>
+      <h3 class="card-title">3. 병원·식당 대신 전화해 주기</h3>
+      <div class="prompt-box" id="p3">수완더건강한365의원에 전화해서 오늘 일요일 오후 진료랑 X-ray 촬영 되는지 물어봐 줘.</div>
+      <div class="btn-row">
+        <button class="push-btn-wrap" onclick="copyPrompt('p3')">
+          <span class="push-btn-shadow"></span>
+          <span class="push-btn-front">📋 주문서 복사하기</span>
+        </button>
+        <button class="btn-stamp-action" onclick="toggleMission(3, this)">💮 해봤어요</button>
+      </div>
+    </div>
+
+    <!-- 실습 4 -->
+    <div class="order-card" id="card-4">
+      <div class="card-top">
+        <span class="card-badge">실습 4 · 자동화</span>
+        <span class="evo-reward-tag">완료 시 💻 노트북</span>
+      </div>
+      <h3 class="card-title">4. 매일 아침 동네 소식 자동 배달</h3>
+      <div class="prompt-box" id="p4">매일 아침 8시에 우리 동네 무료 전시랑 새로운 생활 혜택만 추려서 알림 보내줘.</div>
+      <div class="btn-row">
+        <button class="push-btn-wrap" onclick="copyPrompt('p4')">
+          <span class="push-btn-shadow"></span>
+          <span class="push-btn-front">📋 주문서 복사하기</span>
+        </button>
+        <button class="btn-stamp-action" onclick="toggleMission(4, this)">💮 해봤어요</button>
+      </div>
+    </div>
+
+    <!-- 실습 5 -->
+    <div class="order-card" id="card-5">
+      <div class="card-top">
+        <span class="card-badge">실습 5 · 디지털 청소</span>
+        <span class="evo-reward-tag">완료 시 🎩 모자 장착</span>
+      </div>
+      <h3 class="card-title">5. 묵은 스팸 메일·용량 대청소</h3>
+      <div class="prompt-box" id="p5">내 지메일에서 광고·프로모션 메일만 싹 골라내서 한 번에 정리해 줘.</div>
+      <div class="btn-row">
+        <button class="push-btn-wrap" onclick="copyPrompt('p5')">
+          <span class="push-btn-shadow"></span>
+          <span class="push-btn-front">📋 주문서 복사하기</span>
+        </button>
+        <button class="btn-stamp-action" onclick="toggleMission(5, this)">💮 해봤어요</button>
+      </div>
+    </div>
+
+    <!-- 실습 6 -->
+    <div class="order-card" id="card-6">
+      <div class="card-top">
+        <span class="card-badge">실습 6 · 완주</span>
+        <span class="evo-reward-tag">완료 시 👑 슈퍼 비서</span>
+      </div>
+      <h3 class="card-title">6. 챗GPT × 피클 결합 블로그 글쓰기</h3>
+      <div class="prompt-box" id="p6">오늘 내가 겪은 일화 3줄로 블로그 글 초안 잡아서 임시저장해 줘.</div>
+      <div class="btn-row">
+        <button class="push-btn-wrap" onclick="copyPrompt('p6')">
+          <span class="push-btn-shadow"></span>
+          <span class="push-btn-front">📋 주문서 복사하기</span>
+        </button>
+        <button class="btn-stamp-action" onclick="toggleMission(6, this)">💮 해봤어요</button>
       </div>
     </div>
   </div>
@@ -509,7 +506,7 @@
   <div id="tab-faq" style="display:none;">
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요! <span>▾</span></div>
-      <div class="faq-a">정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다.</div>
+      <div class="faq-a">정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 비서가 몰래 훔쳐보지 못하도록 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">❓ 오늘 한도가 얼마나 남았는지 어떻게 보나요? <span>▾</span></div>
@@ -521,62 +518,57 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const unlocked = new Set();
-  const statusMessages = {
-    0: '0단계 : 아직 손발이 없는 아기 비서예요!',
-    1: '1단계 : 💪 튼튼한 손이 생겼어요! (돈·혜택 잡기)',
-    2: '2단계 : 🏃 날쌘 발이 생겼어요! (중고·쇼핑 발품)',
-    3: '3단계 : 🎧 프로 헤드셋 장착! (대리 전화·소통)',
-    4: '4단계 : 💻 스마트 노트북 장착! (자동화 루틴)',
-    5: '5단계 : 🎩 멋진 신사 모자 장착! (디지털 대청소)',
-    6: '👑 슈퍼 비서 완전체 달성! (망토+왕관 완성!)'
-  };
+  const completedMissions = new Set();
+  const levels = [
+    { badge: '🐣', title: 'Lv.0 아기 비서', msg: '실습을 완료하면 비서가 자동으로 자라요!' },
+    { badge: '💪', title: 'Lv.1 튼튼 손 비서', msg: '손이 생겼어요! 이제 돈·혜택을 척척 잡아요.' },
+    { badge: '🏃', title: 'Lv.2 날쌘 발 비서', msg: '발이 달렸어요! 중고·쇼핑 발품을 팔아요.' },
+    { badge: '🎧', title: 'Lv.3 프로 상담 비서', msg: '헤드셋 장착! 대신 전화도 척척 해줍니다.' },
+    { badge: '💻', title: 'Lv.4 자동화 비서', msg: '노트북 장착! 자는 사이에도 일합니다.' },
+    { badge: '🎩', title: 'Lv.5 깔끔 신사 비서', msg: '모자 장착! 메일·용량 정리까지 완벽해요.' },
+    { badge: '👑', title: 'Lv.6 슈퍼 전속 비서', msg: '완전체 달성! 세상에 하나뿐인 내 AI 비서!' }
+  ];
 
   function toggleBigFont(btn) {
     document.documentElement.classList.toggle('big-font');
     btn.classList.toggle('active');
   }
 
-  function toggleStage(stageNum) {
-    if (unlocked.has(stageNum)) {
-      unlocked.delete(stageNum);
+  function toggleMission(num, btn) {
+    const card = document.getElementById('card-' + num);
+    if (completedMissions.has(num)) {
+      completedMissions.delete(num);
+      btn.classList.remove('stamped');
+      btn.innerText = '💮 해봤어요';
+      card.classList.remove('completed');
     } else {
-      unlocked.add(stageNum);
-      document.body.classList.add('shaking');
-      setTimeout(() => document.body.classList.remove('shaking'), 260);
-      showToast(`🎉 ${stageNum}단계 아이템 장착 완료!`);
+      completedMissions.add(num);
+      btn.classList.add('stamped');
+      btn.innerText = '완료 도장 쾅!';
+      card.classList.add('completed');
     }
-    updateCharacter();
-  }
 
-  function resetStages() {
-    unlocked.clear();
-    updateCharacter();
-    showToast('🐣 0단계 아기 비서로 돌아왔어요');
-  }
+    const count = completedMissions.size;
+    const lvInfo = levels[count];
 
-  function updateCharacter() {
-    for (let i = 1; i <= 6; i++) {
-      const btn = document.getElementById('btn-s' + i);
-      const isOn = unlocked.has(i);
-      btn.classList.toggle('unlocked', isOn);
+    const avatarBox = document.getElementById('avatarBox');
+    avatarBox.classList.add('pop');
+    setTimeout(() => avatarBox.classList.remove('pop'), 350);
 
-      if (i === 6) {
-        document.getElementById('part-6-cape').classList.toggle('show', isOn);
-        document.getElementById('part-6-crown').classList.toggle('show', isOn);
+    document.getElementById('avatarBadge').innerText = lvInfo.badge;
+    document.getElementById('compLv').innerText = lvInfo.title;
+    document.getElementById('compStep').innerText = `${count} / 6 성장`;
+    document.getElementById('compMsg').innerText = lvInfo.msg;
+    document.getElementById('gaugeBar').style.width = ((count / 6) * 100) + '%';
+    document.getElementById('companionWidget').classList.toggle('max-evo', count === 6);
+
+    if (completedMissions.has(num)) {
+      if (count === 6) {
+        launchConfetti();
+        showToast('👑 축하합니다! 슈퍼 전속 비서 완전체 달성!');
       } else {
-        document.getElementById('part-' + i).classList.toggle('show', isOn);
+        showToast(`${lvInfo.badge} 비서가 ${lvInfo.title}로 성장했어요!`);
       }
-    }
-
-    const maxStage = unlocked.size === 0 ? 0 : Math.max(...unlocked);
-    document.getElementById('evoStatusText').innerText = statusMessages[maxStage];
-    document.getElementById('gaugeBar').style.width = ((unlocked.size / 6) * 100) + '%';
-    document.getElementById('arena').classList.toggle('max-level', unlocked.size === 6);
-
-    if (unlocked.size === 6) {
-      launchConfetti();
-      setTimeout(() => showToast('👑 축하합니다! 슈퍼 전속 비서 완성!'), 300);
     }
   }
 
@@ -596,7 +588,6 @@
     });
   }
 
-  function toggleTip(el) { el.nextElementSibling.classList.toggle('open'); }
   function toggleFaq(el) { el.nextElementSibling.classList.toggle('open'); }
 
   function showToast(msg) {
@@ -611,7 +602,7 @@
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const colors = ['#E2543A', '#157A53', '#F6B62B', '#22A36F', '#FF8A65', '#3B82F6'];
+    const colors = ['#E2543A', '#157A53', '#F6B62B', '#22A36F', '#FF8A65'];
     const particles = Array.from({length: 80}, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height - canvas.height,
