@@ -1299,20 +1299,53 @@
       <button class="copy-btn" type="button" data-key="link50" data-done="복사 완료! 가족·친구에게 붙여넣어 보내세요.">링크 복사하기</button>
     </div>
 
-    <div class="box info" style="margin-top:16px; border: 2px solid var(--mint-line); background: var(--mint-2); border-radius: 12px; padding: 16px;">
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
-        <h3 style="margin:0; font-size:1.05rem; color:var(--green-d);">📱 피클 앱 설치 핵심 4단계</h3>
-        <button type="button" class="pill" style="background:var(--green); color:#fff; font-size:0.8rem; font-weight:800; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);" onclick="openInstallModal()">📊 PPT 가이드 보기</button>
+    <div style="margin-top:16px; background:#fff; border:2px solid var(--green); border-radius:16px; padding:16px; box-shadow:0 4px 14px rgba(12,59,41,0.06);">
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:14px; padding-bottom:10px; border-bottom:1.5px solid var(--line);">
+        <div>
+          <h3 style="margin:0; font-size:1.08rem; color:var(--green-d); font-weight:900;">📱 피클 설치 4단계 순서</h3>
+          <p style="margin:2px 0 0 0; font-size:0.78rem; color:var(--ink-2);">위에서부터 1번씩 차례대로 따라 하세요</p>
+        </div>
+        <button type="button" class="pill" style="background:var(--green); color:#fff; font-size:0.82rem; font-weight:900; border:none; padding:7px 12px; border-radius:10px; cursor:pointer; box-shadow:0 3px 0 var(--green-d);" onclick="openInstallModal()">📊 PPT 가이드 보기</button>
       </div>
-      <ol class="steps" style="margin:0; padding-left:20px;">
-        <li><strong>초대 링크 누르기</strong> (위의 초록색 링크 버튼 클릭)</li>
-        <li><strong>피클 앱 설치하기</strong> (스토어로 이동 후 설치)</li>
-        <li><strong>편한 방법으로 시작하기</strong> (카카오·구글·전화번호 중 선택)</li>
-        <li><strong>알림·권한 허용하기</strong> (허용해야 비서 전화와 일정 알림이 옵니다)</li>
-      </ol>
+
+      <!-- 4단계 독립 카드 박스 -->
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <div style="display:flex; align-items:flex-start; gap:12px; background:var(--mint-2); border:1.5px solid var(--mint-line); border-radius:12px; padding:12px;">
+          <span style="background:var(--green); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; flex-shrink:0;">1</span>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:var(--green-d); margin-bottom:2px;">초대 링크 누르기</strong>
+            <span style="font-size:0.82rem; color:var(--ink-2); line-height:1.4;">위 초록색 [초대 링크 열기]를 눌러 피클 화면으로 이동합니다.</span>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:12px; background:var(--mint-2); border:1.5px solid var(--mint-line); border-radius:12px; padding:12px;">
+          <span style="background:var(--green); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; flex-shrink:0;">2</span>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:var(--green-d); margin-bottom:2px;">피클 앱 설치하기</strong>
+            <span style="font-size:0.82rem; color:var(--ink-2); line-height:1.4;">스마트폰 스토어(구글 플레이 또는 앱스토어)로 이동해 무료로 설치합니다.</span>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:12px; background:var(--mint-2); border:1.5px solid var(--mint-line); border-radius:12px; padding:12px;">
+          <span style="background:var(--green); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; flex-shrink:0;">3</span>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:var(--green-d); margin-bottom:2px;">편한 방법으로 시작하기</strong>
+            <span style="font-size:0.82rem; color:var(--ink-2); line-height:1.4;">앱을 켜고 카카오톡·구글·전화번호 중 가장 편한 것을 골라 로그인합니다.</span>
+          </div>
+        </div>
+
+        <div style="display:flex; align-items:flex-start; gap:12px; background:var(--mint-2); border:1.5px solid var(--mint-line); border-radius:12px; padding:12px;">
+          <span style="background:var(--green); color:#fff; width:26px; height:26px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem; font-weight:900; flex-shrink:0;">4</span>
+          <div>
+            <strong style="display:block; font-size:0.95rem; color:var(--green-d); margin-bottom:2px;">알림 &amp; 마이크 권한 허용하기</strong>
+            <span style="font-size:0.82rem; color:var(--ink-2); line-height:1.4;">허용을 눌러야 비서가 전화로 예약 결과를 알려주고 음성 대화가 가능해집니다.</span>
+          </div>
+        </div>
+      </div>
+
       <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); display:flex; align-items:center; justify-content:space-between;">
-        <span style="font-size:0.84rem; color:var(--ink-2);">화면이 헷갈리시나요?</span>
-        <a href="javascript:void(0)" onclick="openInstallModal()" style="font-size:0.85rem; font-weight:800; color:var(--green); text-decoration:underline;">PPT 3단계 가이드북(5장) 열기 ↗</a>
+        <span style="font-size:0.82rem; color:var(--ink-2);">실제 스마트폰 화면이 궁금하세요?</span>
+        <a href="javascript:void(0)" onclick="openInstallModal()" style="font-size:0.85rem; font-weight:900; color:var(--green); text-decoration:underline;">PPT 5장 가이드 열기 ↗</a>
       </div>
     </div>
 
@@ -2129,7 +2162,8 @@
     var img = document.getElementById('installSlideImg');
     var page = document.getElementById('installSlidePage');
     if (img) img.src = 'install-imgs/slide_' + num + '.jpg';
-    if (page) page.textContent = currentInstallSlide + ' / ' + totalInstallSlides + ' 장';
+    var stepLabels = [' (01~03단계)', ' (04~06단계)', ' (07~09단계)', ' (10~12단계)', ' (13~15단계)'];
+    if (page) page.textContent = currentInstallSlide + ' / ' + totalInstallSlides + ' 장' + (stepLabels[currentInstallSlide - 1] || '');
     var bp = document.getElementById('btnPrevSlide');
     var bn = document.getElementById('btnNextSlide');
     var op = document.getElementById('overlayPrev');
@@ -2236,11 +2270,17 @@
 
     <!-- 모달 본문 (슬라이더) -->
     <div style="padding:14px; overflow-y:auto; flex:1; -webkit-overflow-scrolling:touch;">
-      <!-- 네비게이션 버튼 -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; background:var(--mint-2); border:1px solid var(--mint-line); padding:8px 12px; border-radius:12px;">
-        <button type="button" id="btnPrevSlide" onclick="prevInstallSlide()" style="background:#fff; color:var(--green-d); border:1.5px solid var(--mint-line); border-radius:8px; padding:8px 14px; font-weight:800; font-size:0.86rem; cursor:pointer; opacity:0.45;">◀ 이전 장</button>
-        <span id="installSlidePage" style="font-size:0.95rem; font-weight:900; color:var(--green-d); background:#fff; padding:4px 12px; border-radius:20px; border:1px solid var(--mint-line);">1 / 5 장</span>
-        <button type="button" id="btnNextSlide" onclick="nextInstallSlide()" style="background:var(--green); color:#fff; border:none; border-radius:8px; padding:8px 16px; font-weight:800; font-size:0.86rem; cursor:pointer; box-shadow:0 3px 0 var(--green-d);">다음 장 ▶</button>
+      <!-- 모바일 최적화 네비게이션 바 -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+        <button type="button" id="btnPrevSlide" onclick="prevInstallSlide()" style="background:#fff; color:var(--green-d); border:2px solid var(--mint-line); border-radius:10px; padding:10px 0; font-weight:900; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px; opacity:0.4;">
+          <span>◀</span> 이전 장
+        </button>
+        <button type="button" id="btnNextSlide" onclick="nextInstallSlide()" style="background:var(--green); color:#fff; border:none; border-radius:10px; padding:10px 0; font-weight:900; font-size:0.95rem; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:4px; box-shadow:0 3px 0 var(--green-d);">
+          다음 장 <span>▶</span>
+        </button>
+      </div>
+      <div style="text-align:center; margin-bottom:8px;">
+        <span id="installSlidePage" style="display:inline-block; font-size:0.88rem; font-weight:900; color:var(--green-d); background:var(--mint); padding:3px 14px; border-radius:20px; border:1px solid var(--mint-line);">1 / 5 장 (01~03단계)</span>
       </div>
 
       <!-- 슬라이드 이미지 영역 (좌우 화살표 오버레이 + 터치 스와이프) -->
