@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>★[공식] 생각아트 써먹는 AI 루틴 12월 스마트 자료실★</title>
 <style>
   @font-face {
@@ -14,100 +14,140 @@
   }
   :root {
     --bg: #FFFFFF;
-    --text: #2D3732;
-    --text-sub: #607268;
+    --text: #1E2923;
+    --text-sub: #52635A;
     --line: #E2ECE6;
     --mint-callout: #F0F8F4;
     --mint-border: #C1E1D1;
     --green-d: #0C3B29;
     --green: #157A53;
+    --green-b: #22A36F;
     --coral: #E2543A;
     --yellow: #F6B62B;
+    --font-bithumb: 'BithumbGothicOriginal', -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
     --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-main);
-    line-height: 1.65;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
-  /* 상단 브랜드 세트 커버 (히어로 일러스트 합성) */
-  .cover-wrap {
+  /* 2026 트렌드: 오로라 앰비언트 라이브 전광판 띠 */
+  .live-ticker {
+    background: linear-gradient(90deg, #0C3B29 0%, #157A53 50%, #0C3B29 100%);
+    color: #FFFFFF;
+    padding: 10px 16px;
+    font-family: var(--font-bithumb);
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(12,59,41,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .ticker-badge {
+    background: #E2543A;
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    animation: pulse 1.8s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.75; transform: scale(0.96); }
+  }
+  .ticker-countdown {
+    font-size: 0.85rem;
+    letter-spacing: 0.02em;
+    color: #FFE082;
+  }
+
+  /* 상단 와이드 히어로 커버 (어색한 잘림 100% 해결) */
+  .hero-cover-wrap {
     width: 100%;
-    height: 240px;
+    height: 220px;
     position: relative;
+    background: #0C3B29;
     overflow: hidden;
-    background: linear-gradient(135deg, #0C3B29 0%, #157A53 60%, #1E9465 100%);
   }
-  .cover-bg-img {
-    position: absolute;
-    right: 5%;
-    top: 50%;
-    transform: translateY(-50%);
-    height: 210px;
-    width: auto;
-    border-radius: 18px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    border: 2px solid rgba(255,255,255,0.25);
-    opacity: 0.95;
+  .hero-bg-cover {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
     display: block;
+    opacity: 0.88;
+    filter: brightness(0.95);
   }
-  .cover-overlay {
+  .hero-gradient-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, rgba(12,59,41,0.92) 0%, rgba(12,59,41,0.7) 50%, rgba(12,59,41,0.2) 100%);
-  }
-  .cover-badge-text {
-    position: absolute;
-    left: 40px;
-    bottom: 24px;
-    color: #FFFFFF;
-    font-family: 'BithumbGothicOriginal', var(--font-main);
-    font-size: 1.1rem;
-    letter-spacing: 0.05em;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    background: linear-gradient(180deg, rgba(12,59,41,0.2) 0%, rgba(12,59,41,0.5) 60%, rgba(12,59,41,0.85) 100%);
   }
 
   .container {
-    max-width: 920px;
+    max-width: 900px;
     margin: 0 auto;
-    padding: 0 40px 100px;
+    padding: 0 24px 100px;
     position: relative;
   }
+
+  /* 아이콘: 겹침 없는 완벽한 플로팅 */
   .brand-stamp-icon {
-    width: 74px;
-    height: 74px;
+    width: 78px;
+    height: 78px;
     background: #FFFFFF;
-    border-radius: 20px;
+    border-radius: 22px;
     border: 2px solid var(--mint-border);
-    margin-top: -37px;
+    margin-top: -39px;
     margin-bottom: 16px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 38px;
-    box-shadow: 0 6px 20px rgba(12,59,41,0.12);
+    font-size: 40px;
+    box-shadow: 0 8px 24px rgba(12,59,41,0.14);
+    position: relative;
+    z-index: 10;
+  }
+
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .tag {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
-    font-weight: 800;
+    font-family: var(--font-bithumb);
+    font-size: 0.82rem;
+    font-weight: 700;
     padding: 4px 12px;
     border-radius: 20px;
     background: #EAF7F0;
     color: var(--green);
     border: 1px solid var(--mint-border);
-    margin-bottom: 10px;
   }
+  .tag-live {
+    background: #FFF1EE;
+    color: var(--coral);
+    border-color: #F8C8BD;
+  }
+
   h1 {
-    font-family: 'BithumbGothicOriginal', var(--font-main);
-    font-size: 34px;
+    font-family: var(--font-bithumb);
+    font-size: 1.85rem;
     font-weight: 700;
     margin: 0 0 10px;
     color: var(--green-d);
@@ -115,30 +155,30 @@
     line-height: 1.25;
   }
   .meta-desc {
-    font-size: 15px;
+    font-size: 0.95rem;
     color: var(--text-sub);
     margin-bottom: 24px;
   }
 
-  /* 노션 시그니처 콜아웃 */
+  /* 콜아웃 박스 (노션 스타일) */
   .callout {
     display: flex;
-    gap: 16px;
+    gap: 14px;
     background: var(--mint-callout);
     border: 1.5px solid var(--mint-border);
-    border-radius: 12px;
-    padding: 18px 22px;
-    margin-bottom: 28px;
-    font-size: 15px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 30px;
+    font-size: 0.92rem;
     color: var(--green-d);
-    box-shadow: 0 2px 8px rgba(21,122,83,0.04);
+    box-shadow: 0 3px 10px rgba(21,122,83,0.05);
   }
-  .callout-icon { font-size: 24px; line-height: 1.3; }
+  .callout-icon { font-size: 24px; line-height: 1.2; }
 
   /* 섹션 헤딩 (빗썸 고딕) */
   h2 {
-    font-family: 'BithumbGothicOriginal', var(--font-main);
-    font-size: 22px;
+    font-family: var(--font-bithumb);
+    font-size: 1.28rem;
     font-weight: 700;
     margin: 40px 0 16px;
     padding-bottom: 8px;
@@ -149,16 +189,16 @@
     gap: 8px;
   }
 
-  /* 인터랙티브 카드 그리드 */
+  /* 인터랙티브 3D 카드 그리드 */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 16px;
     margin-top: 14px;
   }
   .notion-card {
     border: 1.5px solid var(--line);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 20px 18px;
     background: #FFFFFF;
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -167,60 +207,71 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    position: relative;
+    overflow: hidden;
+  }
+  .notion-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--green-b), var(--yellow));
+    opacity: 0;
+    transition: opacity 0.2s;
   }
   .notion-card:hover {
     border-color: var(--green);
-    box-shadow: 0 8px 24px rgba(21,122,83,0.12);
+    box-shadow: 0 10px 28px rgba(21,122,83,0.12);
     transform: translateY(-3px);
   }
+  .notion-card:hover::after { opacity: 1; }
   .card-top-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .card-icon {
     font-size: 28px;
-    width: 44px; height: 44px;
+    width: 48px; height: 48px;
     background: #F4FAF6;
-    border-radius: 10px;
+    border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
   }
   .card-h {
-    font-family: 'BithumbGothicOriginal', var(--font-main);
-    font-size: 17px;
+    font-family: var(--font-bithumb);
+    font-size: 1.05rem;
     font-weight: 700;
     color: var(--green-d);
     margin: 0;
   }
   .card-p {
-    font-size: 13.5px;
+    font-size: 0.86rem;
     color: var(--text-sub);
     margin: 0;
     line-height: 1.45;
   }
 
-  /* 토글 아코디언 */
+  /* 부드러운 아코디언 토글 */
   details {
     margin-bottom: 12px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
     background: #FFFFFF;
     overflow: hidden;
     transition: all 0.2s;
   }
   details[open] {
     border-color: var(--mint-border);
-    box-shadow: 0 4px 14px rgba(21,122,83,0.05);
+    box-shadow: 0 6px 18px rgba(21,122,83,0.06);
   }
   summary {
-    font-family: 'BithumbGothicOriginal', var(--font-main);
-    font-size: 16.5px;
+    font-family: var(--font-bithumb);
+    font-size: 1rem;
     font-weight: 700;
     cursor: pointer;
     user-select: none;
-    padding: 14px 18px;
+    padding: 15px 18px;
     color: #1A382B;
     background: #FAFCFB;
     display: flex;
@@ -230,7 +281,7 @@
   summary:hover { color: var(--green); background: #F0F8F3; }
   .details-content {
     padding: 16px 20px;
-    font-size: 14.5px;
+    font-size: 0.92rem;
     color: #3B4B42;
     line-height: 1.7;
     background: #FFFFFF;
@@ -238,27 +289,40 @@
   }
 
   @media (max-width: 640px) {
-    .container { padding: 0 18px 60px; }
-    h1 { font-size: 26px; }
-    .cover-wrap { height: 180px; }
-    .cover-bg-img { height: 140px; right: -20px; opacity: 0.75; }
-    .cover-badge-text { left: 20px; bottom: 16px; font-size: 0.95rem; }
+    .container { padding: 0 16px 60px; }
+    h1 { font-size: 1.45rem; }
+    .hero-cover-wrap { height: 160px; }
     .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<!-- 상단 히어로 일러스트 세트 커버 -->
-<div class="cover-wrap">
-  <div class="cover-overlay"></div>
-  <img src="https://piano4848.github.io/mini-1203/hero.jpg" class="cover-bg-img" alt="AI 비서와 편안하게 일하는 생각아트 일러스트">
-  <div class="cover-badge-text">생각아트 × 생각나름 · 12월 공식 스마트 자료실</div>
+<!-- 실시간 D-Day 타이머 전광판 -->
+<div class="live-ticker">
+  <div style="display: flex; align-items: center; gap: 8px;">
+    <span class="ticker-badge">D-3</span>
+    <span>1차 라이브까지</span>
+  </div>
+  <div class="ticker-countdown" id="liveCountdown">⏳ 남은 시간 계산 중...</div>
+</div>
+
+<!-- 상단 시그니처 와이드 파노라마 커버 -->
+<div class="hero-cover-wrap">
+  <img src="https://piano4848.github.io/mini-1203/hero.jpg" class="hero-bg-cover" alt="생각아트 시그니처 AI 비서 일러스트">
+  <div class="hero-gradient-overlay"></div>
 </div>
 
 <div class="container">
+  <!-- 새싹 아이콘 -->
   <div class="brand-stamp-icon">🌱</div>
-  <span class="tag">● 12월 멤버십 & 한 달 실전반 공식 허브</span>
+
+  <!-- 배지 행 -->
+  <div class="tag-row">
+    <span class="tag">생각아트 × 생각나름</span>
+    <span class="tag tag-live">● 12월 멤버십 공식 스마트 자료실</span>
+  </div>
+
   <h1>★[공식] 써먹는 AI 루틴 12월 스마트 자료실★</h1>
   <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
 
@@ -272,7 +336,7 @@
 
   <h2>🗺️ 핵심 바로가기 4대 공간</h2>
   <div class="grid">
-    <a href="https://piano4848.github.io/routine-demo/?v=3" class="notion-card" target="_blank">
+    <a href="https://piano4848.github.io/routine-demo/?v=4" class="notion-card" target="_blank">
       <div class="card-top-row">
         <div class="card-icon">📱</div>
         <h3 class="card-h">모바일 심부름 주문서 앱</h3>
@@ -355,5 +419,25 @@
     </div>
   </details>
 </div>
+
+<script>
+  // 12/5(토) 21:00 라이브 실시간 카운트다운 타이머
+  function updateCountdown() {
+    const target = new Date(2026, 11, 5, 21, 0, 0); // 2026-12-05 21:00
+    const now = new Date();
+    const diff = target - now;
+    if (diff <= 0) {
+      document.getElementById('liveCountdown').innerText = '🎉 라이브 시작 중!';
+      return;
+    }
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const mins = Math.floor((diff / (1000 * 60)) % 60);
+    const secs = Math.floor((diff / 1000) % 60);
+    document.getElementById('liveCountdown').innerText = `${days}일 ${hours}시간 ${mins}분 ${secs}초 남음`;
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+</script>
 </body>
 </html>
