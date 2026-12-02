@@ -3,186 +3,301 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>★[공식] 써먹는 AI 루틴 12월 스마트 자료실★</title>
+<title>★[공식] 생각아트 써먹는 AI 루틴 12월 스마트 자료실★</title>
 <style>
+  @font-face {
+    font-family: 'BithumbGothicOriginal';
+    src: url('https://cdn.jsdelivr.net/gh/fontbee/font@main/Bithumb/BithumbGothicOriginal.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
   :root {
     --bg: #FFFFFF;
-    --text: #37352F;
-    --text-sub: #787774;
-    --line: #E9E9E7;
-    --callout-bg: #F1F1EF;
-    --mint-callout: #EDF6F1;
-    --mint-border: #C8E5D5;
-    --green: #1B5E3F;
-    --font: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --text: #2D3732;
+    --text-sub: #607268;
+    --line: #E2ECE6;
+    --mint-callout: #F0F8F4;
+    --mint-border: #C1E1D1;
+    --green-d: #0C3B29;
+    --green: #157A53;
+    --coral: #E2543A;
+    --yellow: #F6B62B;
+    --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; padding: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font);
-    line-height: 1.6;
+    font-family: var(--font-main);
+    line-height: 1.65;
     -webkit-font-smoothing: antialiased;
   }
-  /* 상단 커버 & 헤더 */
-  .cover {
-    height: 180px;
-    background: linear-gradient(135deg, #0C3B29 0%, #1B5E3F 50%, #2E7D52 100%);
+
+  /* 상단 브랜드 세트 커버 (히어로 일러스트 합성) */
+  .cover-wrap {
     width: 100%;
+    height: 240px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0C3B29 0%, #157A53 60%, #1E9465 100%);
   }
+  .cover-bg-img {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 210px;
+    width: auto;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 2px solid rgba(255,255,255,0.25);
+    opacity: 0.95;
+    display: block;
+  }
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(12,59,41,0.92) 0%, rgba(12,59,41,0.7) 50%, rgba(12,59,41,0.2) 100%);
+  }
+  .cover-badge-text {
+    position: absolute;
+    left: 40px;
+    bottom: 24px;
+    color: #FFFFFF;
+    font-family: 'BithumbGothicOriginal', var(--font-main);
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  }
+
   .container {
-    max-width: 900px;
+    max-width: 920px;
     margin: 0 auto;
     padding: 0 40px 100px;
     position: relative;
   }
-  .icon-wrap {
-    font-size: 72px;
-    line-height: 1;
-    margin-top: -46px;
+  .brand-stamp-icon {
+    width: 74px;
+    height: 74px;
+    background: #FFFFFF;
+    border-radius: 20px;
+    border: 2px solid var(--mint-border);
+    margin-top: -37px;
     margin-bottom: 16px;
-    display: inline-block;
-    filter: drop-shadow(0 4px 10px rgba(0,0,0,0.1));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    box-shadow: 0 6px 20px rgba(12,59,41,0.12);
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #EAF7F0;
+    color: var(--green);
+    border: 1px solid var(--mint-border);
+    margin-bottom: 10px;
   }
   h1 {
+    font-family: 'BithumbGothicOriginal', var(--font-main);
     font-size: 34px;
-    font-weight: 800;
+    font-weight: 700;
     margin: 0 0 10px;
-    color: #12332A;
-    letter-spacing: -0.02em;
+    color: var(--green-d);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
   }
   .meta-desc {
     font-size: 15px;
     color: var(--text-sub);
     margin-bottom: 24px;
   }
-  /* 콜아웃 박스 (노션 시그니처) */
+
+  /* 노션 시그니처 콜아웃 */
   .callout {
     display: flex;
-    gap: 14px;
+    gap: 16px;
     background: var(--mint-callout);
-    border: 1px solid var(--mint-border);
-    border-radius: 8px;
-    padding: 16px 20px;
-    margin-bottom: 24px;
-    font-size: 14.5px;
-    color: #12332A;
+    border: 1.5px solid var(--mint-border);
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    font-size: 15px;
+    color: var(--green-d);
+    box-shadow: 0 2px 8px rgba(21,122,83,0.04);
   }
-  .callout-icon { font-size: 20px; line-height: 1.4; }
-  /* 섹션 헤딩 */
+  .callout-icon { font-size: 24px; line-height: 1.3; }
+
+  /* 섹션 헤딩 (빗썸 고딕) */
   h2 {
+    font-family: 'BithumbGothicOriginal', var(--font-main);
     font-size: 22px;
     font-weight: 700;
-    margin: 36px 0 14px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--line);
-    color: #1A1A1A;
+    margin: 40px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--line);
+    color: var(--green-d);
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  /* 토글 목록 (노션 시그니처) */
-  details {
-    margin-bottom: 10px;
-    border-radius: 6px;
-    padding: 4px 8px;
-  }
-  details[open] { background: #FAFAFA; }
-  summary {
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    user-select: none;
-    padding: 6px 0;
-    color: #2F2F2F;
-  }
-  summary:hover { color: var(--green); }
-  .details-content {
-    padding: 10px 14px 14px 24px;
-    font-size: 14.5px;
-    color: #4A4A4A;
-    line-height: 1.65;
-  }
-  /* 카드 링크 박스 */
+
+  /* 인터랙티브 카드 그리드 */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 16px;
     margin-top: 14px;
   }
   .notion-card {
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 18px;
     background: #FFFFFF;
-    transition: all 0.2s;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     text-decoration: none;
     color: inherit;
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.03);
   }
   .notion-card:hover {
-    border-color: #BEE3CD;
-    box-shadow: 0 4px 14px rgba(27, 94, 63, 0.08);
-    transform: translateY(-2px);
+    border-color: var(--green);
+    box-shadow: 0 8px 24px rgba(21,122,83,0.12);
+    transform: translateY(-3px);
   }
-  .card-icon { font-size: 26px; margin-bottom: 6px; }
-  .card-h { font-size: 16px; font-weight: 700; color: #12332A; margin-bottom: 4px; }
-  .card-p { font-size: 13px; color: var(--text-sub); margin: 0; line-height: 1.4; }
-  /* 배지 */
-  .tag {
-    display: inline-block;
-    font-size: 11px;
+  .card-top-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .card-icon {
+    font-size: 28px;
+    width: 44px; height: 44px;
+    background: #F4FAF6;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-h {
+    font-family: 'BithumbGothicOriginal', var(--font-main);
+    font-size: 17px;
     font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 4px;
-    background: #E5F4ED;
-    color: #1B5E3F;
-    margin-bottom: 6px;
+    color: var(--green-d);
+    margin: 0;
   }
+  .card-p {
+    font-size: 13.5px;
+    color: var(--text-sub);
+    margin: 0;
+    line-height: 1.45;
+  }
+
+  /* 토글 아코디언 */
+  details {
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #FFFFFF;
+    overflow: hidden;
+    transition: all 0.2s;
+  }
+  details[open] {
+    border-color: var(--mint-border);
+    box-shadow: 0 4px 14px rgba(21,122,83,0.05);
+  }
+  summary {
+    font-family: 'BithumbGothicOriginal', var(--font-main);
+    font-size: 16.5px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+    padding: 14px 18px;
+    color: #1A382B;
+    background: #FAFCFB;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  summary:hover { color: var(--green); background: #F0F8F3; }
+  .details-content {
+    padding: 16px 20px;
+    font-size: 14.5px;
+    color: #3B4B42;
+    line-height: 1.7;
+    background: #FFFFFF;
+    border-top: 1px solid var(--line);
+  }
+
   @media (max-width: 640px) {
-    .container { padding: 0 20px 60px; }
+    .container { padding: 0 18px 60px; }
     h1 { font-size: 26px; }
+    .cover-wrap { height: 180px; }
+    .cover-bg-img { height: 140px; right: -20px; opacity: 0.75; }
+    .cover-badge-text { left: 20px; bottom: 16px; font-size: 0.95rem; }
     .grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<div class="cover"></div>
+
+<!-- 상단 히어로 일러스트 세트 커버 -->
+<div class="cover-wrap">
+  <div class="cover-overlay"></div>
+  <img src="https://piano4848.github.io/mini-1203/hero.jpg" class="cover-bg-img" alt="AI 비서와 편안하게 일하는 생각아트 일러스트">
+  <div class="cover-badge-text">생각아트 × 생각나름 · 12월 공식 스마트 자료실</div>
+</div>
+
 <div class="container">
-  <div class="icon-wrap">🌱</div>
-  <span class="tag">생각아트 12월 멤버십 & 한 달 실전반</span>
+  <div class="brand-stamp-icon">🌱</div>
+  <span class="tag">● 12월 멤버십 & 한 달 실전반 공식 허브</span>
   <h1>★[공식] 써먹는 AI 루틴 12월 스마트 자료실★</h1>
-  <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 미션 6회 완주 가이드</p>
+  <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
 
   <div class="callout">
     <div class="callout-icon">💡</div>
     <div>
       <strong>스마트 자료실 업그레이드 안내</strong><br>
-      이번 12월 과정부터는 스마트폰과 PC 큰 화면 어디서나 글씨가 시원하게 보이도록 스마트 웹 자료실로 업그레이드되었습니다. <strong>별도 로그인이나 앱 설치 없이</strong> 편하게 즐겨찾기해 두시고 이용하세요!
+      이번 12월 과정부터는 스마트폰과 PC 큰 화면 어디서나 글씨가 시원하게 보이도록 스마트 웹 자료실로 업그레이드되었습니다. <strong>별도 로그인이나 앱 설치 없이</strong> 즐겨찾기해 두시고 편하게 이용하세요!
     </div>
   </div>
 
   <h2>🗺️ 핵심 바로가기 4대 공간</h2>
   <div class="grid">
-    <a href="https://piano4848.github.io/routine-demo/?v=1" class="notion-card" target="_blank">
-      <div class="card-icon">📱</div>
-      <div class="card-h">모바일 심부름 주문서 앱</div>
-      <p class="card-p">폰 바탕화면에 두고 매일 원터치로 복사해서 피클에 시키는 실습 앱</p>
+    <a href="https://piano4848.github.io/routine-demo/?v=3" class="notion-card" target="_blank">
+      <div class="card-top-row">
+        <div class="card-icon">📱</div>
+        <h3 class="card-h">모바일 심부름 주문서 앱</h3>
+      </div>
+      <p class="card-p">폰 바탕화면에 두고 매일 원터치로 복사해서 피클에 시키는 실습 앱 (도장판 포함)</p>
     </a>
     <a href="https://piano4848.github.io/december-flow/" class="notion-card" target="_blank">
-      <div class="card-icon">🧭</div>
-      <div class="card-h">12월 8회차 전체 흐름도</div>
+      <div class="card-top-row">
+        <div class="card-icon">🧭</div>
+        <h3 class="card-h">12월 8회차 전체 흐름도</h3>
+      </div>
       <p class="card-p">도해로 한눈에 보는 12월 라이브와 월·목 미션 로드맵</p>
     </a>
     <a href="https://curious-500.com/v2/membership/joined/110/library/999" class="notion-card" target="_blank">
-      <div class="card-icon">🎬</div>
-      <div class="card-h">라이브 & 미니강의 녹화본</div>
-      <p class="card-p">놓친 수업도 언제든 다시 볼 수 있는 큐리어스 전용 영상관</p>
+      <div class="card-top-row">
+        <div class="card-icon">🎬</div>
+        <h3 class="card-h">라이브 & 미니강의 영상관</h3>
+      </div>
+      <p class="card-p">놓친 수업도 언제든 다시 볼 수 있는 큐리어스 전용 다시보기 영상관</p>
     </a>
     <a href="https://piano4848.github.io/partner-dex-1203/" class="notion-card" target="_blank">
-      <div class="card-icon">🎮</div>
-      <div class="card-h">AI 비서 카드 복습 게임</div>
+      <div class="card-top-row">
+        <div class="card-icon">🎮</div>
+        <h3 class="card-h">AI 비서 카드 복습 게임</h3>
+      </div>
       <p class="card-p">재미있게 터치하며 핵심 원리와 주의점을 익히는 짝 맞추기 게임</p>
     </a>
   </div>
@@ -191,50 +306,50 @@
   <details open>
     <summary>🎬 1차 라이브 : 12월 5일(토) 밤 9시 [입장 준비]</summary>
     <div class="details-content">
-      - <strong>주제</strong>: 내 폰 안에 AI 비서 들이기, 심부름 주문서 고르는 법, 꼭 지킬 보안 8가지 세팅<br>
-      - <strong>준비물</strong>: 스마트폰, 피클 앱 설치, 편안한 마음<br>
-      - 줌 입장 링크는 당일 저녁 8시 단톡방에 공지됩니다.
+      • <strong>주제</strong>: 내 폰 안에 AI 비서 들이기, 심부름 주문서 고르는 법, 꼭 지킬 보안 8가지 세팅<br>
+      • <strong>준비물</strong>: 스마트폰, 피클 앱 설치, 편안한 마음<br>
+      • 줌 입장 링크는 당일 저녁 8시 단톡방에 공지됩니다.
     </div>
   </details>
 
   <details>
     <summary>🎬 2차 라이브 : 12월 19일(토) 밤 9시 [중간 점검 & 심화]</summary>
     <div class="details-content">
-      - <strong>주제</strong>: 3분 클라우드 응급처방(네이버 MYBOX & 메일 정리), 챗GPT 결합 고수 비법<br>
-      - 수강생분들의 중간 질문과 막힌 곳을 라이브 화면으로 함께 풀어드립니다.
+      • <strong>주제</strong>: 3분 클라우드 응급처방(네이버 MYBOX & 메일 정리), 챗GPT 결합 고수 비법<br>
+      • 수강생분들의 중간 질문과 막힌 곳을 라이브 화면으로 함께 풀어드립니다.
     </div>
   </details>
 
   <details>
     <summary>📍 월·목 실전 미션 6회 안내 (12/7 ~ 12/24)</summary>
     <div class="details-content">
-      월요일과 목요일마다 10개씩 주문서가 열립니다. 10개를 다 하실 필요 없이 <strong>딱 1개만 골라서 피클에 시키면 미션 성공!</strong><br>
-      - 실습 1 (12/7 월): 잠자는 내 돈과 생활 혜택 찾기<br>
-      - 실습 2 (12/10 목): 사진 한 장으로 똑똑하게 사고팔기<br>
-      - 실습 3 (12/14 월): 대리 전화 & 비서 간 대화로 시간 벌기<br>
-      - 실습 4 (12/17 목): 나만의 맞춤 자동화 루틴 만들기<br>
-      - 실습 5 (12/21 월): 묵은 디지털 대청소 (네이버·구글 다이어트)<br>
-      - 실습 6 (12/24 목): 챗GPT × 피클 결합 글쓰기
+      월요일과 목요일마다 10개씩 주문서가 열립니다. 10개를 다 하실 필요 없이 <strong>딱 1개만 골라서 피클에 시키면 미션 성공!</strong><br><br>
+      • <strong>실습 1 (12/7 월)</strong>: 잠자는 내 돈과 생활 혜택 찾기 (수강료 본전 회수)<br>
+      • <strong>실습 2 (12/10 목)</strong>: 사진 한 장으로 똑똑하게 사고팔기<br>
+      • <strong>실습 3 (12/14 월)</strong>: 대리 전화 & 비서 간 대화로 시간 벌기<br>
+      • <strong>실습 4 (12/17 목)</strong>: 나만의 맞춤 자동화 루틴 만들기<br>
+      • <strong>실습 5 (12/21 월)</strong>: 묵은 디지털 대청소 (네이버 MYBOX & 구글 다이어트)<br>
+      • <strong>실습 6 (12/24 목)</strong>: 챗GPT × 피클 결합 글쓰기
     </div>
   </details>
 
   <h2>🆘 막힘 해결소 Q&A</h2>
   <details>
-    <summary>❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요! (클릭 ▾)</summary>
+    <summary>❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요!</summary>
     <div class="details-content">
       정상 동작입니다! 금융 비밀번호나 카드 결제, 본인인증 번호는 비서가 훔쳐보지 못하도록 사용자가 직접 입력하도록 넘겨주는 철저한 보안 장치입니다. 직접 입력 후 [완료]만 누르시면 비서가 일을 이어갑니다.
     </div>
   </details>
 
   <details>
-    <summary>❓ 사용량 한도가 얼마나 남았는지 어떻게 확인하나요? (클릭 ▾)</summary>
+    <summary>❓ 사용량 한도가 얼마나 남았는지 어떻게 확인하나요?</summary>
     <div class="details-content">
       피클 앱 왼쪽 위 [줄 세 개] 메뉴를 누르시면 상단에 [오늘의 사용량] 게이지가 보입니다. 매일 새벽 4시에 100%로 리셋됩니다.
     </div>
   </details>
 
   <details>
-    <summary>❓ 폰에서 심부름 주문서가 복사가 안 될 땐 어떻게 하나요? (클릭 ▾)</summary>
+    <summary>❓ 폰에서 심부름 주문서가 복사가 안 될 땐 어떻게 하나요?</summary>
     <div class="details-content">
       [주문서 복사하기] 버튼을 누르시면 클립보드에 자동으로 복사됩니다. 피클 채팅창 입력칸을 1초간 꾹 길게 누르신 뒤 [붙여넣기]를 선택하시면 됩니다.
     </div>
