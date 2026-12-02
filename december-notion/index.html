@@ -13,12 +13,13 @@
     font-display: swap;
   }
   :root {
-    --bg: #FFFFFF;
-    --text: #1E2923;
+    --bg: #F8FBF9;
+    --surface: #FFFFFF;
+    --surface-sub: #F0F8F4;
+    --text: #1A2620;
     --text-sub: #52635A;
-    --line: #E2ECE6;
-    --mint-callout: #F0F8F4;
-    --mint-border: #C1E1D1;
+    --line: #E0ECE5;
+    --mint-border: #BEE0CE;
     --green-d: #0C3B29;
     --green: #157A53;
     --green-b: #22A36F;
@@ -27,6 +28,21 @@
     --font-bithumb: 'BithumbGothicOriginal', -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
     --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
   }
+  /* 밤모드 (딥 에메랄드 다크) */
+  html.dark-mode {
+    --bg: #0D1913;
+    --surface: #14241C;
+    --surface-sub: #1A2E24;
+    --text: #EBF5EF;
+    --text-sub: #9BB8A8;
+    --line: #233B2F;
+    --mint-border: #2C4D3D;
+    --green-d: #A3E4C1;
+    --green: #38C186;
+  }
+  html { font-size: 16px; transition: font-size 0.2s, background-color 0.3s; scroll-behavior: smooth; }
+  html.big-font { font-size: 19.5px; }
+
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; padding: 0;
@@ -36,46 +52,53 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    transition: background-color 0.3s, color 0.3s;
   }
 
-  /* 2026 트렌드: 오로라 앰비언트 라이브 전광판 띠 */
+  /* 1. 상단 스크롤 리딩 프로그레스 바 */
+  .reading-progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3.5px;
+    width: 0%;
+    background: linear-gradient(90deg, #22A36F, #F6B62B, #E2543A);
+    z-index: 1000;
+    transition: width 0.1s ease-out;
+  }
+
+  /* 실시간 D-Day 타이머 전광판 */
   .live-ticker {
     background: linear-gradient(90deg, #0C3B29 0%, #157A53 50%, #0C3B29 100%);
     color: #FFFFFF;
     padding: 10px 16px;
     font-family: var(--font-bithumb);
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    box-shadow: 0 4px 14px rgba(12,59,41,0.2);
+    box-shadow: 0 4px 16px rgba(12,59,41,0.22);
     position: sticky;
     top: 0;
     z-index: 100;
   }
   .ticker-badge {
-    background: #E2543A;
+    background: var(--coral);
     color: #FFFFFF;
     padding: 2px 8px;
     border-radius: 6px;
-    font-size: 0.75rem;
-    font-weight: 800;
+    font-size: 0.74rem;
     animation: pulse 1.8s infinite;
   }
   @keyframes pulse {
     0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.75; transform: scale(0.96); }
+    50% { opacity: 0.78; transform: scale(0.95); }
   }
-  .ticker-countdown {
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
-    color: #FFE082;
-  }
+  .ticker-countdown { font-size: 0.85rem; color: #FFE082; }
 
-  /* 상단 와이드 히어로 커버 (어색한 잘림 100% 해결) */
+  /* 상단 시그니처 파노라마 커버 */
   .hero-cover-wrap {
     width: 100%;
-    height: 220px;
+    height: 230px;
     position: relative;
     background: #0C3B29;
     overflow: hidden;
@@ -86,110 +109,147 @@
     object-fit: cover;
     object-position: center 35%;
     display: block;
-    opacity: 0.88;
-    filter: brightness(0.95);
+    transition: transform 0.6s ease;
   }
+  .hero-cover-wrap:hover .hero-bg-cover { transform: scale(1.03); }
   .hero-gradient-overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(12,59,41,0.2) 0%, rgba(12,59,41,0.5) 60%, rgba(12,59,41,0.85) 100%);
+    background: linear-gradient(180deg, rgba(12,59,41,0.1) 0%, rgba(12,59,41,0.4) 60%, rgba(12,59,41,0.85) 100%);
   }
 
   .container {
     max-width: 900px;
     margin: 0 auto;
-    padding: 0 24px 100px;
+    padding: 0 22px 120px;
     position: relative;
   }
 
-  /* 아이콘: 겹침 없는 완벽한 플로팅 */
   .brand-stamp-icon {
-    width: 78px;
-    height: 78px;
-    background: #FFFFFF;
+    width: 78px; height: 78px;
+    background: var(--surface);
     border-radius: 22px;
     border: 2px solid var(--mint-border);
     margin-top: -39px;
     margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 40px;
-    box-shadow: 0 8px 24px rgba(12,59,41,0.14);
-    position: relative;
-    z-index: 10;
+    box-shadow: 0 8px 24px rgba(12,59,41,0.16);
+    position: relative; z-index: 10;
   }
 
-  .tag-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
+    display: inline-flex; align-items: center; gap: 6px;
     font-family: var(--font-bithumb);
-    font-size: 0.82rem;
-    font-weight: 700;
+    font-size: 0.8rem;
     padding: 4px 12px;
     border-radius: 20px;
-    background: #EAF7F0;
+    background: var(--surface-sub);
     color: var(--green);
     border: 1px solid var(--mint-border);
   }
-  .tag-live {
-    background: #FFF1EE;
-    color: var(--coral);
-    border-color: #F8C8BD;
-  }
+  .tag-live { background: rgba(226,84,58,0.12); color: var(--coral); border-color: rgba(226,84,58,0.3); }
 
   h1 {
     font-family: var(--font-bithumb);
-    font-size: 1.85rem;
-    font-weight: 700;
-    margin: 0 0 10px;
+    font-size: 1.8rem;
+    margin: 0 0 8px;
     color: var(--green-d);
-    letter-spacing: -0.01em;
     line-height: 1.25;
   }
-  .meta-desc {
-    font-size: 0.95rem;
-    color: var(--text-sub);
+  .meta-desc { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 22px; }
+
+  /* 2. 기발한 기능: 실시간 스마트 검색 & 원터치 태그 칩 */
+  .search-hub {
+    background: var(--surface);
+    border: 2px solid var(--mint-border);
+    border-radius: 18px;
+    padding: 16px;
     margin-bottom: 24px;
+    box-shadow: 0 8px 26px rgba(12,59,41,0.06);
+  }
+  .search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search-icon { position: absolute; left: 14px; font-size: 1.1rem; }
+  .search-input {
+    width: 100%;
+    padding: 13px 40px 13px 42px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 0.95rem;
+    font-family: var(--font-main);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--green); }
+  .search-clear {
+    position: absolute; right: 12px;
+    background: var(--line); color: var(--text);
+    border: none; border-radius: 50%;
+    width: 24px; height: 24px;
+    cursor: pointer; display: none;
+    font-size: 0.8rem; font-weight: bold;
+  }
+  .chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .chip {
+    background: var(--surface-sub);
+    border: 1px solid var(--mint-border);
+    color: var(--green-d);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover, .chip.active {
+    background: var(--green);
+    color: #FFFFFF;
+    border-color: var(--green);
+  }
+  .search-empty {
+    display: none;
+    text-align: center;
+    padding: 24px;
+    color: var(--text-sub);
+    font-size: 0.92rem;
   }
 
-  /* 콜아웃 박스 (노션 스타일) */
+  /* 콜아웃 */
   .callout {
-    display: flex;
-    gap: 14px;
-    background: var(--mint-callout);
+    display: flex; gap: 14px;
+    background: var(--surface-sub);
     border: 1.5px solid var(--mint-border);
     border-radius: 14px;
     padding: 16px 20px;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
     font-size: 0.92rem;
     color: var(--green-d);
-    box-shadow: 0 3px 10px rgba(21,122,83,0.05);
   }
   .callout-icon { font-size: 24px; line-height: 1.2; }
 
-  /* 섹션 헤딩 (빗썸 고딕) */
   h2 {
     font-family: var(--font-bithumb);
-    font-size: 1.28rem;
-    font-weight: 700;
-    margin: 40px 0 16px;
+    font-size: 1.26rem;
+    margin: 36px 0 16px;
     padding-bottom: 8px;
     border-bottom: 1.5px solid var(--line);
     color: var(--green-d);
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
   }
 
-  /* 인터랙티브 3D 카드 그리드 */
+  /* 3. 애플/Linear 스타일 스포트라이트 광택 카드 */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -198,66 +258,68 @@
   }
   .notion-card {
     border: 1.5px solid var(--line);
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 20px 18px;
-    background: #FFFFFF;
-    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    background: var(--surface);
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s, border-color 0.25s;
     text-decoration: none;
     color: inherit;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.03);
     position: relative;
     overflow: hidden;
   }
-  .notion-card::after {
-    content: '';
+  /* 스포트라이트 시머 효과 */
+  .notion-card::before {
+    content: "";
     position: absolute;
-    top: 0; left: 0; width: 100%; height: 4px;
-    background: linear-gradient(90deg, var(--green-b), var(--yellow));
-    opacity: 0;
-    transition: opacity 0.2s;
+    top: 0; left: -100%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+    pointer-events: none;
   }
+  .notion-card:hover::before { left: 150%; }
   .notion-card:hover {
     border-color: var(--green);
-    box-shadow: 0 10px 28px rgba(21,122,83,0.12);
-    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(21,122,83,0.12);
+    transform: translateY(-4px);
   }
-  .notion-card:hover::after { opacity: 1; }
-  .card-top-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 10px;
-  }
+  .card-top-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .card-icon {
-    font-size: 28px;
-    width: 48px; height: 48px;
-    background: #F4FAF6;
+    font-size: 28px; width: 48px; height: 48px;
+    background: var(--surface-sub);
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
   }
-  .card-h {
-    font-family: var(--font-bithumb);
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--green-d);
-    margin: 0;
-  }
-  .card-p {
-    font-size: 0.86rem;
-    color: var(--text-sub);
-    margin: 0;
-    line-height: 1.45;
-  }
+  .card-h { font-family: var(--font-bithumb); font-size: 1.05rem; color: var(--green-d); margin: 0; }
+  .card-p { font-size: 0.86rem; color: var(--text-sub); margin: 0; line-height: 1.45; }
 
-  /* 부드러운 아코디언 토글 */
+  /* 4. 캘린더 1초 등록 버튼 & 체크 저장 기능 */
+  .cal-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 8px 14px;
+    background: var(--green);
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 10px;
+    font-family: var(--font-bithumb);
+    font-size: 0.82rem;
+    box-shadow: 0 3px 8px rgba(21,122,83,0.25);
+    transition: transform 0.15s;
+  }
+  .cal-btn:active { transform: scale(0.96); }
+
+  /* 아코디언 토글 & 스크롤 등장 모션 */
   details {
     margin-bottom: 12px;
     border-radius: 14px;
     border: 1.5px solid var(--line);
-    background: #FFFFFF;
+    background: var(--surface);
     overflow: hidden;
     transition: all 0.2s;
   }
@@ -268,35 +330,78 @@
   summary {
     font-family: var(--font-bithumb);
     font-size: 1rem;
-    font-weight: 700;
     cursor: pointer;
     user-select: none;
     padding: 15px 18px;
-    color: #1A382B;
-    background: #FAFCFB;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    color: var(--green-d);
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: space-between;
   }
-  summary:hover { color: var(--green); background: #F0F8F3; }
+  summary:hover { color: var(--green); background: var(--surface-sub); }
   .details-content {
     padding: 16px 20px;
     font-size: 0.92rem;
-    color: #3B4B42;
+    color: var(--text-sub);
     line-height: 1.7;
-    background: #FFFFFF;
+    background: var(--surface);
     border-top: 1px solid var(--line);
   }
 
+  /* 스크롤 등장 애니메이션 */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 5. 우측 하단 고급 플로팅 독 (큰글씨 · 밤모드 · 맨위로) */
+  .floating-dock {
+    position: fixed;
+    bottom: 20px;
+    right: 16px;
+    background: rgba(12, 59, 41, 0.92);
+    backdrop-filter: blur(12px);
+    padding: 8px;
+    border-radius: 40px;
+    display: flex;
+    gap: 6px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
+    border: 1px solid rgba(255,255,255,0.18);
+    z-index: 999;
+  }
+  .dock-btn {
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    border: none;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-family: var(--font-bithumb);
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .dock-btn:hover, .dock-btn.active {
+    background: var(--yellow);
+    color: #0C3B29;
+  }
+
   @media (max-width: 640px) {
-    .container { padding: 0 16px 60px; }
+    .container { padding: 0 16px 110px; }
     h1 { font-size: 1.45rem; }
-    .hero-cover-wrap { height: 160px; }
+    .hero-cover-wrap { height: 165px; }
     .grid { grid-template-columns: 1fr; }
+    .floating-dock { right: 50%; transform: translateX(50%); width: max-content; }
   }
 </style>
 </head>
 <body>
+
+<div class="reading-progress" id="progressBar"></div>
 
 <!-- 실시간 D-Day 타이머 전광판 -->
 <div class="live-ticker">
@@ -304,7 +409,7 @@
     <span class="ticker-badge">D-3</span>
     <span>1차 라이브까지</span>
   </div>
-  <div class="ticker-countdown" id="liveCountdown">⏳ 남은 시간 계산 중...</div>
+  <div class="ticker-countdown" id="liveCountdown">⏳ 계산 중...</div>
 </div>
 
 <!-- 상단 시그니처 와이드 파노라마 커버 -->
@@ -314,10 +419,8 @@
 </div>
 
 <div class="container">
-  <!-- 새싹 아이콘 -->
   <div class="brand-stamp-icon">🌱</div>
 
-  <!-- 배지 행 -->
   <div class="tag-row">
     <span class="tag">생각아트 × 생각나름</span>
     <span class="tag tag-live">● 12월 멤버십 공식 스마트 자료실</span>
@@ -326,118 +429,224 @@
   <h1>★[공식] 써먹는 AI 루틴 12월 스마트 자료실★</h1>
   <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
 
-  <div class="callout">
+  <!-- 기발한 기능 1: 실시간 원터치 키워드 검색 허브 -->
+  <div class="search-hub reveal visible">
+    <div class="search-input-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="궁금한 단어를 쳐보세요! (예: 비밀번호, 줌, 한도)" oninput="filterItems()">
+      <button class="search-clear" id="clearBtn" onclick="clearSearch()">✕</button>
+    </div>
+    <div class="chip-row">
+      <button class="chip" onclick="quickSearch('1차 라이브', this)">#1차라이브</button>
+      <button class="chip" onclick="quickSearch('비밀번호', this)">#비밀번호보안</button>
+      <button class="chip" onclick="quickSearch('한도', this)">#한도확인</button>
+      <button class="chip" onclick="quickSearch('복사', this)">#복사안될때</button>
+      <button class="chip" onclick="quickSearch('실습', this)">#6대실습일정</button>
+    </div>
+  </div>
+
+  <div class="callout reveal">
     <div class="callout-icon">💡</div>
     <div>
       <strong>스마트 자료실 업그레이드 안내</strong><br>
-      이번 12월 과정부터는 스마트폰과 PC 큰 화면 어디서나 글씨가 시원하게 보이도록 스마트 웹 자료실로 업그레이드되었습니다. <strong>별도 로그인이나 앱 설치 없이</strong> 즐겨찾기해 두시고 편하게 이용하세요!
+      이번 12월 과정부터는 스마트폰과 PC 어디서나 잘 보이도록 업그레이드되었습니다. 아래 <strong>[밤모드 / 큰글씨]</strong> 버튼과 <strong>[🔍 검색창]</strong>을 마음껏 눌러보세요!
     </div>
   </div>
 
-  <h2>🗺️ 핵심 바로가기 4대 공간</h2>
-  <div class="grid">
-    <a href="https://piano4848.github.io/routine-demo/?v=4" class="notion-card" target="_blank">
-      <div class="card-top-row">
-        <div class="card-icon">📱</div>
-        <h3 class="card-h">모바일 심부름 주문서 앱</h3>
-      </div>
-      <p class="card-p">폰 바탕화면에 두고 매일 원터치로 복사해서 피클에 시키는 실습 앱 (도장판 포함)</p>
-    </a>
-    <a href="https://piano4848.github.io/december-flow/" class="notion-card" target="_blank">
-      <div class="card-top-row">
-        <div class="card-icon">🧭</div>
-        <h3 class="card-h">12월 8회차 전체 흐름도</h3>
-      </div>
-      <p class="card-p">도해로 한눈에 보는 12월 라이브와 월·목 미션 로드맵</p>
-    </a>
-    <a href="https://curious-500.com/v2/membership/joined/110/library/999" class="notion-card" target="_blank">
-      <div class="card-top-row">
-        <div class="card-icon">🎬</div>
-        <h3 class="card-h">라이브 & 미니강의 영상관</h3>
-      </div>
-      <p class="card-p">놓친 수업도 언제든 다시 볼 수 있는 큐리어스 전용 다시보기 영상관</p>
-    </a>
-    <a href="https://piano4848.github.io/partner-dex-1203/" class="notion-card" target="_blank">
-      <div class="card-top-row">
-        <div class="card-icon">🎮</div>
-        <h3 class="card-h">AI 비서 카드 복습 게임</h3>
-      </div>
-      <p class="card-p">재미있게 터치하며 핵심 원리와 주의점을 익히는 짝 맞추기 게임</p>
-    </a>
+  <div class="search-section">
+    <h2 class="reveal">🗺️ 핵심 바로가기 4대 공간</h2>
+    <div class="grid reveal">
+      <a href="https://piano4848.github.io/routine-demo/?v=4" class="notion-card searchable" data-keys="모바일 심부름 주문서 앱 복사 도장" target="_blank">
+        <div class="card-top-row">
+          <div class="card-icon">📱</div>
+          <h3 class="card-h">모바일 심부름 주문서 앱</h3>
+        </div>
+        <p class="card-p">폰 바탕화면에 두고 매일 원터치로 복사해서 피클에 시키는 실습 앱 (도장판 포함)</p>
+      </a>
+      <a href="https://piano4848.github.io/december-flow/" class="notion-card searchable" data-keys="12월 8회차 전체 흐름도 로드맵 일정" target="_blank">
+        <div class="card-top-row">
+          <div class="card-icon">🧭</div>
+          <h3 class="card-h">12월 8회차 전체 흐름도</h3>
+        </div>
+        <p class="card-p">도해로 한눈에 보는 12월 라이브와 월·목 미션 로드맵</p>
+      </a>
+      <a href="https://curious-500.com/v2/membership/joined/110/library/999" class="notion-card searchable" data-keys="라이브 미니강의 녹화본 영상 다시보기" target="_blank">
+        <div class="card-top-row">
+          <div class="card-icon">🎬</div>
+          <h3 class="card-h">라이브 & 미니강의 영상관</h3>
+        </div>
+        <p class="card-p">놓친 수업도 언제든 다시 볼 수 있는 큐리어스 전용 다시보기 영상관</p>
+      </a>
+      <a href="https://piano4848.github.io/partner-dex-1203/" class="notion-card searchable" data-keys="AI 비서 카드 복습 게임 짝맞추기" target="_blank">
+        <div class="card-top-row">
+          <div class="card-icon">🎮</div>
+          <h3 class="card-h">AI 비서 카드 복습 게임</h3>
+        </div>
+        <p class="card-p">재미있게 터치하며 핵심 원리와 주의점을 익히는 짝 맞추기 게임</p>
+      </a>
+    </div>
   </div>
 
-  <h2>📅 라이브 일정 & 미션 안내</h2>
-  <details open>
-    <summary>🎬 1차 라이브 : 12월 5일(토) 밤 9시 [입장 준비]</summary>
-    <div class="details-content">
-      • <strong>주제</strong>: 내 폰 안에 AI 비서 들이기, 심부름 주문서 고르는 법, 꼭 지킬 보안 8가지 세팅<br>
-      • <strong>준비물</strong>: 스마트폰, 피클 앱 설치, 편안한 마음<br>
-      • 줌 입장 링크는 당일 저녁 8시 단톡방에 공지됩니다.
-    </div>
-  </details>
+  <div class="search-section">
+    <h2 class="reveal">📅 라이브 일정 & 1초 캘린더 등록</h2>
+    <details class="searchable reveal" data-keys="1차 라이브 12월 5일 토요일 밤 9시 줌 링크 보안" open>
+      <summary>🎬 1차 라이브 : 12월 5일(토) 밤 9시 [입장 준비]</summary>
+      <div class="details-content">
+        • <strong>주제</strong>: 내 폰 안에 AI 비서 들이기, 심부름 주문서 고르는 법, 꼭 지킬 보안 8가지 세팅<br>
+        • <strong>준비물</strong>: 스마트폰, 피클 앱 설치, 편안한 마음<br>
+        • 줌 입장 링크는 당일 저녁 8시 단톡방에 공지됩니다.<br>
+        <!-- 기발한 기능 2: 내 구글 캘린더에 1초 만에 쏙 넣기 -->
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5B%EC%83%9D%EA%B0%81%EC%95%84%ED%8A%B8%5D+12%EC%9B%94+%EB%A9%A4%EB%B2%84%EC%8B%AD+1%EC%B0%A8+%EB%9D%BC%EC%9D%B4%EB%B8%8C&dates=20261205T120000Z/20261205T133000Z&details=%EC%A4%8C+%EC%9E%85%EC%9E%A5+%EB%A7%81%ED%81%AC%EB%8A%94+%EB%8B%B9%EC%9D%BC+%EC%A0%80%EB%85%81+8%EC%8B%9C+%EB%8B%A8%ED%86%A1%EB%B0%A9+%EA%B3%B5%EC%A7%80" target="_blank" class="cal-btn">📅 내 구글 캘린더에 1초 만에 일정 넣기</a>
+      </div>
+    </details>
 
-  <details>
-    <summary>🎬 2차 라이브 : 12월 19일(토) 밤 9시 [중간 점검 & 심화]</summary>
-    <div class="details-content">
-      • <strong>주제</strong>: 3분 클라우드 응급처방(네이버 MYBOX & 메일 정리), 챗GPT 결합 고수 비법<br>
-      • 수강생분들의 중간 질문과 막힌 곳을 라이브 화면으로 함께 풀어드립니다.
-    </div>
-  </details>
+    <details class="searchable reveal" data-keys="2차 라이브 12월 19일 토요일 밤 9시 네이버 마이박스 클라우드">
+      <summary>🎬 2차 라이브 : 12월 19일(토) 밤 9시 [중간 점검 & 심화]</summary>
+      <div class="details-content">
+        • <strong>주제</strong>: 3분 클라우드 응급처방(네이버 MYBOX & 메일 정리), 챗GPT 결합 고수 비법<br>
+        • 수강생분들의 중간 질문과 막힌 곳을 라이브 화면으로 함께 풀어드립니다.<br>
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5B%EC%83%9D%EA%B0%81%EC%95%84%ED%8A%B8%5D+12%EC%9B%94+%EB%A9%A4%EB%B2%84%EC%8B%AD+2%EC%B0%A8+%EB%9D%BC%EC%9D%B4%EB%B8%8C&dates=20261219T120000Z/20261219T133000Z&details=3%EB%B6%84+%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C+%EC%9D%91%EA%B8%89%EC%B2%98%EB%B0%A9+%EB%B0%8F+%EA%B3%A0%EC%88%98+%EB%B9%84%EB%B2%95" target="_blank" class="cal-btn">📅 내 구글 캘린더에 1초 만에 일정 넣기</a>
+      </div>
+    </details>
 
-  <details>
-    <summary>📍 월·목 실전 미션 6회 안내 (12/7 ~ 12/24)</summary>
-    <div class="details-content">
-      월요일과 목요일마다 10개씩 주문서가 열립니다. 10개를 다 하실 필요 없이 <strong>딱 1개만 골라서 피클에 시키면 미션 성공!</strong><br><br>
-      • <strong>실습 1 (12/7 월)</strong>: 잠자는 내 돈과 생활 혜택 찾기 (수강료 본전 회수)<br>
-      • <strong>실습 2 (12/10 목)</strong>: 사진 한 장으로 똑똑하게 사고팔기<br>
-      • <strong>실습 3 (12/14 월)</strong>: 대리 전화 & 비서 간 대화로 시간 벌기<br>
-      • <strong>실습 4 (12/17 목)</strong>: 나만의 맞춤 자동화 루틴 만들기<br>
-      • <strong>실습 5 (12/21 월)</strong>: 묵은 디지털 대청소 (네이버 MYBOX & 구글 다이어트)<br>
-      • <strong>실습 6 (12/24 목)</strong>: 챗GPT × 피클 결합 글쓰기
-    </div>
-  </details>
+    <details class="searchable reveal" data-keys="월 목 실전 미션 6회 실습 일정 12/7 12/10 12/14 12/17 12/21 12/24">
+      <summary>📍 월·목 실전 미션 6회 전체 일정표 (12/7 ~ 12/24)</summary>
+      <div class="details-content">
+        월요일과 목요일마다 10개씩 주문서가 열립니다. 10개를 다 하실 필요 없이 <strong>딱 1개만 골라서 피클에 시키면 미션 성공!</strong><br><br>
+        • <strong>실습 1 (12/7 월)</strong>: 잠자는 내 돈과 생활 혜택 찾기 (수강료 본전 회수)<br>
+        • <strong>실습 2 (12/10 목)</strong>: 사진 한 장으로 똑똑하게 사고팔기<br>
+        • <strong>실습 3 (12/14 월)</strong>: 대리 전화 & 비서 간 대화로 시간 벌기<br>
+        • <strong>실습 4 (12/17 목)</strong>: 나만의 맞춤 자동화 루틴 만들기<br>
+        • <strong>실습 5 (12/21 월)</strong>: 묵은 디지털 대청소 (네이버 MYBOX & 구글 다이어트)<br>
+        • <strong>실습 6 (12/24 목)</strong>: 챗GPT × 피클 결합 글쓰기
+      </div>
+    </details>
+  </div>
 
-  <h2>🆘 막힘 해결소 Q&A</h2>
-  <details>
-    <summary>❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요!</summary>
-    <div class="details-content">
-      정상 동작입니다! 금융 비밀번호나 카드 결제, 본인인증 번호는 비서가 훔쳐보지 못하도록 사용자가 직접 입력하도록 넘겨주는 철저한 보안 장치입니다. 직접 입력 후 [완료]만 누르시면 비서가 일을 이어갑니다.
-    </div>
-  </details>
+  <div class="search-section">
+    <h2 class="reveal">🆘 막힘 해결소 Q&A</h2>
+    <details class="searchable reveal" data-keys="비서 브라우저 창 비밀번호 보안 본인인증">
+      <summary>❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요!</summary>
+      <div class="details-content">
+        정상 동작입니다! 금융 비밀번호나 카드 결제, 본인인증 번호는 비서가 훔쳐보지 못하도록 사용자가 직접 입력하도록 넘겨주는 철저한 보안 장치입니다. 직접 입력 후 [완료]만 누르시면 비서가 일을 이어갑니다.
+      </div>
+    </details>
 
-  <details>
-    <summary>❓ 사용량 한도가 얼마나 남았는지 어떻게 확인하나요?</summary>
-    <div class="details-content">
-      피클 앱 왼쪽 위 [줄 세 개] 메뉴를 누르시면 상단에 [오늘의 사용량] 게이지가 보입니다. 매일 새벽 4시에 100%로 리셋됩니다.
-    </div>
-  </details>
+    <details class="searchable reveal" data-keys="사용량 한도 얼마나 남았는지 새벽 4시 초기화">
+      <summary>❓ 사용량 한도가 얼마나 남았는지 어떻게 확인하나요?</summary>
+      <div class="details-content">
+        피클 앱 왼쪽 위 [줄 세 개] 메뉴를 누르시면 상단에 [오늘의 사용량] 게이지가 보입니다. 매일 새벽 4시에 100%로 리셋됩니다.
+      </div>
+    </details>
 
-  <details>
-    <summary>❓ 폰에서 심부름 주문서가 복사가 안 될 땐 어떻게 하나요?</summary>
-    <div class="details-content">
-      [주문서 복사하기] 버튼을 누르시면 클립보드에 자동으로 복사됩니다. 피클 채팅창 입력칸을 1초간 꾹 길게 누르신 뒤 [붙여넣기]를 선택하시면 됩니다.
-    </div>
-  </details>
+    <details class="searchable reveal" data-keys="폰 심부름 주문서 복사 안될때 붙여넣기">
+      <summary>❓ 폰에서 심부름 주문서가 복사가 안 될 땐 어떻게 하나요?</summary>
+      <div class="details-content">
+        [주문서 복사하기] 버튼을 누르시면 클립보드에 자동으로 복사됩니다. 피클 채팅창 입력칸을 1초간 꾹 길게 누르신 뒤 [붙여넣기]를 선택하시면 됩니다.
+      </div>
+    </details>
+  </div>
+
+  <div class="search-empty" id="searchEmpty">
+    😅 찾으시는 내용이 없어요. 위의 `#해시태그` 버튼을 눌러보세요!
+  </div>
+</div>
+
+<!-- 기발한 기능 3: 중장년 맞춤 3단 플로팅 툴바 -->
+<div class="floating-dock">
+  <button class="dock-btn" id="btnBigFont" onclick="toggleBigFont(this)">🔍 큰 글씨</button>
+  <button class="dock-btn" id="btnDarkMode" onclick="toggleDarkMode(this)">🌙 밤모드</button>
+  <button class="dock-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆️ 맨위로</button>
 </div>
 
 <script>
-  // 12/5(토) 21:00 라이브 실시간 카운트다운 타이머
+  // 1. 실시간 D-Day 카운트다운
   function updateCountdown() {
-    const target = new Date(2026, 11, 5, 21, 0, 0); // 2026-12-05 21:00
+    const target = new Date(2026, 11, 5, 21, 0, 0);
     const now = new Date();
     const diff = target - now;
     if (diff <= 0) {
-      document.getElementById('liveCountdown').innerText = '🎉 라이브 시작 중!';
+      document.getElementById('liveCountdown').innerText = '🎉 라이브 진행 중!';
       return;
     }
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-    document.getElementById('liveCountdown').innerText = `${days}일 ${hours}시간 ${mins}분 ${secs}초 남음`;
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById('liveCountdown').innerText = `${d}일 ${h}시간 ${m}분 ${s}초 남음`;
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
+
+  // 2. 상단 스크롤 리딩 프로그레스 바
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    document.getElementById('progressBar').style.width = progress + '%';
+  });
+
+  // 3. 스크롤 스르륵 등장 (IntersectionObserver)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // 4. 실시간 키워드 필터링 & 자동 열림
+  function filterItems() {
+    const query = document.getElementById('searchInput').value.trim().toLowerCase();
+    document.getElementById('clearBtn').style.display = query ? 'block' : 'none';
+    
+    const items = document.querySelectorAll('.searchable');
+    let matchCount = 0;
+
+    items.forEach(item => {
+      const text = (item.innerText + ' ' + (item.getAttribute('data-keys') || '')).toLowerCase();
+      if (!query || text.includes(query)) {
+        item.style.display = '';
+        if (query && item.tagName === 'DETAILS') item.open = true;
+        matchCount++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+
+    document.getElementById('searchEmpty').style.display = matchCount === 0 ? 'block' : 'none';
+  }
+
+  function quickSearch(keyword, chipEl) {
+    const input = document.getElementById('searchInput');
+    const isSame = chipEl.classList.contains('active');
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    
+    if (isSame) {
+      input.value = '';
+    } else {
+      chipEl.classList.add('active');
+      input.value = keyword;
+    }
+    filterItems();
+  }
+
+  function clearSearch() {
+    document.getElementById('searchInput').value = '';
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    filterItems();
+  }
+
+  // 5. 플로팅 독 컨트롤 (큰 글씨 & 눈 편한 밤모드)
+  function toggleBigFont(btn) {
+    document.documentElement.classList.toggle('big-font');
+    btn.classList.toggle('active');
+  }
+  function toggleDarkMode(btn) {
+    document.documentElement.classList.toggle('dark-mode');
+    btn.classList.toggle('active');
+  }
 </script>
 </body>
 </html>
