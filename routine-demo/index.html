@@ -3,65 +3,245 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>2번 체험 · 써먹는 AI 루틴 모바일 웹앱</title>
+<title>생각아트 | 써먹는 AI 루틴 (12월 실전 앱)</title>
 <style>
   :root {
-    --green-d: #123D2B;
-    --green: #1B5E3F;
-    --mint: #E8F5EE;
-    --mint-bg: #F4FAF6;
-    --coral: #E0533C;
-    --gold: #F59E0B;
-    --ink: #1F2A24;
-    --ink-sub: #5C6F64;
-    --line: #DDEAE2;
-    --card: #FFFFFF;
-    --radius: 18px;
+    --ink: #12332A;
+    --ink-2: #3E5C51;
+    --ink-3: #6E8C7E;
+    --green-d: #0C3B29;
+    --green: #157A53;
+    --green-b: #28A16C;
+    --mint: #E4F6EC;
+    --mint-bg: #F2FBF6;
+    --mint-line: #BEE3CD;
+    --coral: #E2543A;
+    --coral-l: #FDECE7;
+    --yellow: #F6B62B;
+    --yellow-l: #FFF6E0;
+    --paper: #FFFFFF;
+    --radius: 22px;
+    --shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 14px 28px -18px rgba(12,59,41,0.35), 0 3px 8px -2px rgba(12,59,41,0.08);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; transition: font-size 0.2s; }
+  html.big-font { font-size: 19px; }
   body {
     margin: 0; padding: 0;
-    background: var(--mint-bg);
     color: var(--ink);
     font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     line-height: 1.5;
+    background-color: var(--mint-bg);
+    background-image: 
+      linear-gradient(to right, rgba(21,122,83,0.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(21,122,83,0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+    overflow-x: hidden;
   }
+
+  /* 움직이는 상단 띠 (마키 배너) */
+  .marquee-bar {
+    background: linear-gradient(90deg, #0C3B29, #157A53, #0C3B29);
+    color: #FFFFFF;
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 2px 10px rgba(12,59,41,0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .marquee-track {
+    display: inline-block;
+    animation: marquee 18s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* 상단 스티키 컨트롤 바 */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--mint-line);
+    position: sticky;
+    top: 34px;
+    z-index: 99;
+  }
+  .top-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: 0.95rem;
+    color: var(--green-d);
+  }
+  .brand-icon {
+    width: 28px; height: 28px;
+    background: var(--green-d);
+    color: #fff;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(12,59,41,0.3);
+  }
+  .btn-bigfont {
+    background: #FFFFFF;
+    border: 1.5px solid var(--mint-line);
+    color: var(--green-d);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  .btn-bigfont.active {
+    background: var(--yellow-l);
+    border-color: var(--yellow);
+    color: #7A5312;
+  }
+
   .wrap {
     max-width: 480px;
     margin: 0 auto;
-    padding: 16px 16px 80px;
+    padding: 16px 14px 90px;
   }
-  .header {
-    text-align: center;
-    padding: 18px 12px 14px;
-    background: #FFFFFF;
+
+  /* 히어로 카드 */
+  .hero-card {
+    background: var(--paper);
+    border: 1.5px solid var(--mint-line);
     border-radius: var(--radius);
-    border: 1px solid var(--line);
-    margin-bottom: 14px;
-    box-shadow: 0 4px 16px rgba(27, 94, 63, 0.05);
+    padding: 22px 18px 18px;
+    text-align: center;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
   }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--green);
-    background: var(--mint);
-    padding: 3px 10px;
+  .pill-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px;
     border-radius: 20px;
-    margin-bottom: 6px;
+    border: 1px solid #F5C9BC;
+    background: #FFF9F7;
+    color: var(--coral);
+    font-size: 0.78rem;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+  .pill-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--coral);
   }
   h1 {
-    margin: 0 0 4px;
-    font-size: 20px;
-    font-weight: 800;
+    margin: 0 0 8px;
+    font-size: 1.45rem;
+    font-weight: 900;
     color: var(--green-d);
+    line-height: 1.3;
     letter-spacing: -0.02em;
   }
-  .sub {
-    margin: 0;
-    font-size: 13px;
-    color: var(--ink-sub);
+  .highlight-underline {
+    background: linear-gradient(transparent 60%, #FDE08D 60%);
+    padding: 0 3px;
   }
+  .hero-desc {
+    font-size: 0.9rem;
+    color: var(--ink-2);
+    margin: 0 0 14px;
+    word-break: keep-all;
+  }
+  .hero-img-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--mint-line);
+    box-shadow: 0 6px 16px rgba(12,59,41,0.08);
+    margin-bottom: 14px;
+  }
+  .hero-img-wrap img {
+    width: 100%;
+    display: block;
+    height: auto;
+  }
+
+  /* 도장판 카드 */
+  .stamp-board {
+    background: var(--paper);
+    border: 1.5px solid var(--mint-line);
+    border-radius: var(--radius);
+    padding: 16px 16px 18px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+  .board-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 12px;
+  }
+  .board-sub {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--coral);
+    letter-spacing: 0.05em;
+  }
+  .board-title {
+    font-size: 1.05rem;
+    font-weight: 900;
+    color: var(--green-d);
+    margin: 0;
+  }
+  .board-count {
+    font-size: 1.15rem;
+    font-weight: 900;
+    color: var(--green);
+  }
+  .stamp-slots {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+  }
+  .slot {
+    flex: 1;
+    aspect-ratio: 1;
+    max-width: 72px;
+    border-radius: 50%;
+    border: 2px dashed #BEE3CD;
+    background: var(--mint-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    transition: all 0.3s;
+  }
+  .slot.done {
+    border: 2.5px solid var(--coral);
+    background: var(--coral-l);
+    color: var(--coral);
+    transform: scale(1.06) rotate(-6deg);
+    box-shadow: 0 4px 12px rgba(226,84,58,0.25);
+    animation: stampPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  @keyframes stampPop {
+    0% { transform: scale(1.6) rotate(12deg); opacity: 0.4; }
+    100% { transform: scale(1.06) rotate(-6deg); opacity: 1; }
+  }
+  .slot-emoji { font-size: 1.25rem; margin-bottom: 2px; }
+
   /* 탭 버튼 */
   .tabs {
     display: flex;
@@ -71,150 +251,152 @@
   .tab-btn {
     flex: 1;
     padding: 12px 8px;
-    border: 1px solid var(--line);
+    border: 1.5px solid var(--mint-line);
     background: #FFFFFF;
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--ink-sub);
+    border-radius: 16px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--ink-2);
     cursor: pointer;
     transition: all 0.2s;
+    box-shadow: 0 3px 0 var(--mint-line);
   }
   .tab-btn.active {
     background: var(--green);
     color: #FFFFFF;
-    border-color: var(--green);
-    box-shadow: 0 4px 12px rgba(27, 94, 63, 0.25);
+    border-color: var(--green-d);
+    box-shadow: 0 3px 0 var(--green-d);
+    transform: translateY(-1px);
   }
-  /* 미션 요약 박스 */
-  .mission-summary {
-    background: var(--mint);
-    border: 1px solid #CDE5D8;
-    border-radius: 14px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-    font-size: 13.5px;
-    color: var(--green-d);
-  }
-  .mission-summary strong {
-    display: block;
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
+
   /* 주문서 카드 */
   .order-card {
-    background: var(--card);
-    border: 1px solid var(--line);
+    background: var(--paper);
+    border: 1.5px solid var(--mint-line);
     border-radius: var(--radius);
     padding: 18px 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .order-card.completed {
+    border-color: #F5C9BC;
+    background: #FFFCFB;
   }
   .card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .card-badge {
-    font-size: 11px;
-    font-weight: 700;
-    background: #FFF7ED;
-    color: #C2410C;
-    border: 1px solid #FFEDD5;
-    padding: 2px 8px;
-    border-radius: 6px;
-  }
-  .stamp-badge {
-    font-size: 12px;
+    font-size: 0.72rem;
     font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 6px;
-    border: 1px dashed #CBD5E1;
-    color: #94A3B8;
-    background: #F8FAFC;
-    cursor: pointer;
-  }
-  .stamp-badge.stamped {
-    border: 1px solid var(--coral);
-    color: var(--coral);
-    background: #FEE2E2;
-    transform: rotate(-3deg);
+    background: var(--yellow-l);
+    color: #855200;
+    border: 1px solid #F2DCA6;
+    padding: 3px 10px;
+    border-radius: 20px;
   }
   .card-title {
     margin: 0 0 10px;
-    font-size: 16px;
-    font-weight: 800;
-    color: var(--ink);
+    font-size: 1.08rem;
+    font-weight: 900;
+    color: var(--green-d);
   }
   .prompt-box {
-    background: #F8FAFC;
-    border: 1px solid #E2E8F0;
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 14px;
-    line-height: 1.5;
-    color: #334155;
+    background: var(--mint-bg);
+    border: 1.5px solid var(--mint-line);
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--ink);
     margin-bottom: 12px;
     word-break: keep-all;
   }
-  /* 액션 버튼 */
+  .btn-row {
+    display: flex;
+    gap: 8px;
+  }
   .btn-copy {
-    width: 100%;
-    padding: 12px;
-    background: var(--green);
+    flex: 2;
+    padding: 13px 10px;
+    background: linear-gradient(180deg, #1E9465 0%, #157A53 100%);
     color: #FFFFFF;
     border: none;
-    border-radius: 12px;
-    font-size: 15px;
+    border-radius: 14px;
+    font-size: 0.92rem;
     font-weight: 800;
     cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    box-shadow: 0 4px 10px rgba(27, 94, 63, 0.2);
+    box-shadow: 0 4px 0 #0C3B29;
+    transition: transform 0.1s;
   }
-  .btn-copy:active { transform: scale(0.98); }
-  /* 안심 팁 아코디언 */
+  .btn-copy:active { transform: translateY(3px); box-shadow: 0 1px 0 #0C3B29; }
+
+  .btn-stamp {
+    flex: 1.2;
+    padding: 13px 8px;
+    background: #FFFFFF;
+    color: var(--coral);
+    border: 2px solid #F5C9BC;
+    border-radius: 14px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #F5C9BC;
+    transition: all 0.15s;
+  }
+  .btn-stamp:active { transform: translateY(3px); box-shadow: 0 1px 0 #F5C9BC; }
+  .btn-stamp.stamped {
+    background: var(--coral);
+    color: #FFFFFF;
+    border-color: #B43822;
+    box-shadow: 0 4px 0 #B43822;
+  }
+
+  /* 팁 토글 */
   .tip-box {
-    margin-top: 10px;
-    border-top: 1px dashed var(--line);
-    padding-top: 8px;
+    margin-top: 12px;
+    border-top: 1px dashed var(--mint-line);
+    padding-top: 10px;
   }
   .tip-toggle {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 0.84rem;
+    font-weight: 800;
     color: var(--green);
     cursor: pointer;
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    gap: 4px;
   }
   .tip-content {
     display: none;
-    margin-top: 6px;
-    padding: 10px 12px;
+    margin-top: 8px;
+    padding: 12px;
     background: var(--mint);
-    border-radius: 8px;
-    font-size: 12.5px;
+    border-radius: 12px;
+    font-size: 0.84rem;
     color: var(--green-d);
-    line-height: 1.45;
+    line-height: 1.5;
   }
   .tip-content.open { display: block; }
+
   /* 해결소 아코디언 */
   .faq-item {
-    background: #FFFFFF;
-    border: 1px solid var(--line);
-    border-radius: 14px;
+    background: var(--paper);
+    border: 1.5px solid var(--mint-line);
+    border-radius: 16px;
     margin-bottom: 10px;
     overflow: hidden;
+    box-shadow: 0 4px 10px rgba(12,59,41,0.04);
   }
   .faq-q {
-    padding: 14px 16px;
-    font-size: 14.5px;
+    padding: 15px 16px;
+    font-size: 0.95rem;
     font-weight: 800;
-    color: var(--ink);
+    color: var(--green-d);
     cursor: pointer;
     display: flex;
     justify-content: space-between;
@@ -222,44 +404,99 @@
   }
   .faq-a {
     display: none;
-    padding: 12px 16px 14px;
-    background: #F8FAFC;
-    border-top: 1px solid #EEF2F6;
-    font-size: 13.5px;
-    color: #334155;
-    line-height: 1.55;
+    padding: 14px 16px;
+    background: var(--mint-bg);
+    border-top: 1px solid var(--mint-line);
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    line-height: 1.6;
   }
   .faq-a.open { display: block; }
+
   /* 토스트 알림 */
   .toast {
     position: fixed;
     bottom: 24px;
     left: 50%;
-    transform: translateX(-50%) translateY(100px);
-    background: #111827;
+    transform: translateX(-50%) translateY(120px);
+    background: var(--green-d);
     color: #FFFFFF;
-    padding: 12px 20px;
+    padding: 13px 20px;
     border-radius: 30px;
-    font-size: 13.5px;
-    font-weight: 700;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    font-size: 0.88rem;
+    font-weight: 800;
+    box-shadow: 0 10px 25px rgba(12,59,41,0.4);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     z-index: 999;
     white-space: nowrap;
-    text-align: center;
     pointer-events: none;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* 폭죽 캔버스 */
+  #confetti {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1000;
+  }
 </style>
 </head>
 <body>
+
+<canvas id="confetti"></canvas>
+
+<!-- 움직이는 상단 띠 -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;•&nbsp; 내 손안의 AI 비서 심부름 주문서 &nbsp;•&nbsp; 매일 1개씩 도장 쾅! &nbsp;•&nbsp;
+    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;•&nbsp; 내 손안의 AI 비서 심부름 주문서 &nbsp;•&nbsp; 매일 1개씩 도장 쾅! &nbsp;•&nbsp;
+  </div>
+</div>
+
+<!-- 스티키 상단 바 -->
+<div class="top-bar">
+  <div class="top-brand">
+    <div class="brand-icon">🌱</div>
+    <span>AI 루틴 실습 앱</span>
+  </div>
+  <button class="btn-bigfont" onclick="toggleBigFont(this)">🔍 큰 글씨</button>
+</div>
+
 <div class="wrap">
-  <div class="header">
-    <span class="badge">2번 체험 · 모바일 웹앱 PWA 스타일</span>
-    <h1>🌱 생각아트 AI 루틴</h1>
-    <p class="sub">수강생의 손가락 동선에 맞춘 원터치 실습 화면</p>
+  <!-- 히어로 카드 -->
+  <div class="hero-card">
+    <div class="pill-tag"><span class="pill-dot"></span> 생각아트 × 생각나름</div>
+    <h1>12월 써먹는 AI 루틴<br><span class="highlight-underline">원터치 심부름 주문서</span></h1>
+    <p class="hero-desc">초록색 버튼 한 번이면 복사됩니다.<br>피클 채팅창에 붙여넣기만 해보세요!</p>
+    <div class="hero-img-wrap">
+      <img src="https://piano4848.github.io/mini-1203/hero.jpg" alt="편안하게 누워서 AI 비서들에게 일을 맡기는 모습">
+    </div>
   </div>
 
+  <!-- 오늘의 도장판 -->
+  <div class="stamp-board">
+    <div class="board-head">
+      <div>
+        <div class="board-sub">TODAY'S STAMP</div>
+        <h2 class="board-title">오늘의 실습 도장판</h2>
+      </div>
+      <div class="board-count"><span id="stampCount">0</span> / 2</div>
+    </div>
+    <div class="stamp-slots">
+      <div class="slot" id="slot-1">
+        <span class="slot-emoji">💳</span>
+        <span>돈찾기</span>
+      </div>
+      <div class="slot" id="slot-2">
+        <span class="slot-emoji">🎁</span>
+        <span>지원금</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 탭 버튼 -->
   <div class="tabs">
     <button class="tab-btn active" onclick="switchTab('mission', this)">📅 실습 1 : 돈·혜택</button>
     <button class="tab-btn" onclick="switchTab('faq', this)">🆘 막힘 해결소</button>
@@ -267,23 +504,21 @@
 
   <!-- 탭 1: 실습 미션 -->
   <div id="tab-mission">
-    <div class="mission-summary">
-      <strong>🎯 실습 1 (12/7 월 오픈)</strong>
-      10개 주문서 중 딱 1개만 골라서 복사한 뒤 피클에 붙여넣어 보세요! 오늘 바로 수강료 본전 회수하기!
-    </div>
-
     <!-- 카드 1 -->
-    <div class="order-card">
+    <div class="order-card" id="card-1">
       <div class="card-top">
-        <span class="card-badge">대표 실습 · 본전 회수</span>
-        <button class="stamp-badge" onclick="toggleStamp(this)">도장 찍기 ⚪</button>
+        <span class="card-badge">🔥 대표 실습 · 본전 회수</span>
       </div>
       <h3 class="card-title">1. 잠자는 카드 포인트 현금화 주문서</h3>
       <div class="prompt-box" id="p1">내가 가지고 있는 신용카드·체크카드 포인트 전부 조회해서 내 통장으로 현금 입금 신청해 줘.</div>
-      <button class="btn-copy" onclick="copyPrompt('p1')">📋 주문서 복사하기</button>
-      
+      <div class="btn-row">
+        <button class="btn-copy" onclick="copyPrompt('p1')">📋 주문서 복사하기</button>
+        <button class="btn-stamp" onclick="toggleStamp(1, this)">💮 해봤어요</button>
+      </div>
       <div class="tip-box">
-        <div class="tip-toggle" onclick="toggleTip(this)">💡 비서가 비밀번호 누르라고 할 때 (클릭) ▾</div>
+        <div class="tip-toggle" onclick="toggleTip(this)">
+          <span>💡 비서가 비밀번호 누르라고 할 때 (클릭)</span><span>▾</span>
+        </div>
         <div class="tip-content">
           비서가 여신금융협회 화면을 띄우면 당황하지 마세요! 본인인증 번호만 톡 눌러주시면 비서가 입금까지 대신 끝냅니다.
         </div>
@@ -291,17 +526,20 @@
     </div>
 
     <!-- 카드 2 -->
-    <div class="order-card">
+    <div class="order-card" id="card-2">
       <div class="card-top">
-        <span class="card-badge">가벼운 선택 · 생활 혜택</span>
-        <button class="stamp-badge" onclick="toggleStamp(this)">도장 찍기 ⚪</button>
+        <span class="card-badge">🌿 가벼운 선택 · 생활 혜택</span>
       </div>
       <h3 class="card-title">2. 우리 동네 숨은 정부 지원금 조회</h3>
       <div class="prompt-box" id="p2">내가 사는 동네에서 40대 이상 가구가 놓치기 쉬운 생활 지원금이나 환급 혜택 3가지만 요약해 줘.</div>
-      <button class="btn-copy" onclick="copyPrompt('p2')">📋 주문서 복사하기</button>
-      
+      <div class="btn-row">
+        <button class="btn-copy" onclick="copyPrompt('p2')">📋 주문서 복사하기</button>
+        <button class="btn-stamp" onclick="toggleStamp(2, this)">💮 해봤어요</button>
+      </div>
       <div class="tip-box">
-        <div class="tip-toggle" onclick="toggleTip(this)">💡 한도 아끼는 꿀팁 (클릭) ▾</div>
+        <div class="tip-toggle" onclick="toggleTip(this)">
+          <span>💡 한도 아끼는 꿀팁 (클릭)</span><span>▾</span>
+        </div>
         <div class="tip-content">
           동네 이름을 미리 적어주면 비서가 되묻지 않아서 소중한 피클 한도를 절반이나 아낄 수 있습니다.
         </div>
@@ -312,8 +550,8 @@
   <!-- 탭 2: 해결소 -->
   <div id="tab-faq" style="display:none;">
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">❓ 비서가 갑자기 브라우저 창을 띄웠어요! <span>▾</span></div>
-      <div class="faq-a">안전한 정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 비서가 몰래 훔쳐보지 못하게 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다. 인증 후 [완료]만 누르시면 됩니다.</div>
+      <div class="faq-q" onclick="toggleFaq(this)">❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요! <span>▾</span></div>
+      <div class="faq-a">안전한 정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 비서가 몰래 훔쳐보지 못하도록 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다. 인증 후 [완료]만 누르시면 됩니다.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">❓ 오늘 한도가 얼마나 남았는지 어떻게 보나요? <span>▾</span></div>
@@ -325,6 +563,14 @@
 <div class="toast" id="toast"></div>
 
 <script>
+  const stampedSet = new Set();
+
+  function toggleBigFont(btn) {
+    document.documentElement.classList.toggle('big-font');
+    btn.classList.toggle('active');
+    showToast(document.documentElement.classList.contains('big-font') ? '🔍 큰 글씨로 키웠어요!' : '원래 글씨 크기로 돌아왔어요');
+  }
+
   function switchTab(tab, el) {
     document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
     el.classList.add('active');
@@ -335,30 +581,42 @@
   function copyPrompt(id) {
     const text = document.getElementById(id).innerText;
     navigator.clipboard.writeText(text).then(() => {
-      showToast('✅ 복사 완료! 피클 앱을 열고 [붙여넣기] 하세요');
+      showToast('✅ 복사 완료! 피클 채팅창에 붙여넣기 하세요');
     }).catch(() => {
       showToast('✅ 복사 완료! (피클에 붙여넣으세요)');
     });
   }
 
-  function toggleStamp(btn) {
-    btn.classList.toggle('stamped');
-    if (btn.classList.contains('stamped')) {
-      btn.innerText = '완료 도장 쾅! 💮';
-      showToast('🎉 오늘 미션 하나 완료! 참 잘하셨어요');
+  function toggleStamp(num, btn) {
+    const card = document.getElementById('card-' + num);
+    const slot = document.getElementById('slot-' + num);
+    if (stampedSet.has(num)) {
+      stampedSet.delete(num);
+      btn.classList.remove('stamped');
+      btn.innerText = '💮 해봤어요';
+      card.classList.remove('completed');
+      slot.classList.remove('done');
     } else {
-      btn.innerText = '도장 찍기 ⚪';
+      stampedSet.add(num);
+      btn.classList.add('stamped');
+      btn.innerText = '완료 도장 쾅!';
+      card.classList.add('completed');
+      slot.classList.add('done');
+      showToast('🎉 도장 쾅! 참 잘하셨어요!');
+      if (stampedSet.size === 2) {
+        launchConfetti();
+        setTimeout(() => showToast('🎊 오늘 미션 올클리어! 최고예요!'), 400);
+      }
     }
+    document.getElementById('stampCount').innerText = stampedSet.size;
   }
 
   function toggleTip(el) {
-    const content = el.nextElementSibling;
-    content.classList.toggle('open');
+    el.nextElementSibling.classList.toggle('open');
   }
 
   function toggleFaq(el) {
-    const ans = el.nextElementSibling;
-    ans.classList.toggle('open');
+    el.nextElementSibling.classList.toggle('open');
   }
 
   function showToast(msg) {
@@ -366,6 +624,38 @@
     toast.innerText = msg;
     toast.classList.add('show');
     setTimeout(() => { toast.classList.remove('show'); }, 2500);
+  }
+
+  /* 가벼운 꽃가루 효과 */
+  function launchConfetti() {
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#E2543A', '#157A53', '#F6B62B', '#28A16C', '#FF8A65'];
+    const particles = Array.from({length: 60}, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      d: Math.random() * 6 + 2,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 10 - 5
+    }));
+    let frame = 0;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.fillStyle = p.color;
+        ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+        p.y += p.d;
+        p.x += Math.sin(frame / 10 + p.tilt) * 1.5;
+      });
+      frame++;
+      if (frame < 90) requestAnimationFrame(draw);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    draw();
   }
 </script>
 </body>
