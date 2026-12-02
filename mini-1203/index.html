@@ -566,7 +566,7 @@
     gap:5px;
     padding:4px 11px;
     border-radius:999px;
-    background:linear-gradient(180deg,var(--accent),var(--accent-d));
+    background:linear-gradient(180deg,var(--green),var(--accent-d));
     color:#fff;
     font-size:.74rem;
     font-weight:900;
@@ -1299,10 +1299,10 @@
       <button class="copy-btn" type="button" data-key="link50" data-done="복사 완료! 가족·친구에게 붙여넣어 보내세요.">링크 복사하기</button>
     </div>
 
-    <div class="box info" style="margin-top:16px; border: 2px solid var(--mint-border); background: var(--surface-sub); border-radius: 12px; padding: 16px;">
+    <div class="box info" style="margin-top:16px; border: 2px solid var(--mint-line); background: var(--mint-2); border-radius: 12px; padding: 16px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
         <h3 style="margin:0; font-size:1.05rem; color:var(--green-d);">📱 피클 앱 설치 핵심 4단계</h3>
-        <button type="button" class="pill" style="background:var(--accent); color:#fff; font-size:0.8rem; font-weight:800; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);" onclick="openInstallModal()">📊 PPT 가이드 보기</button>
+        <button type="button" class="pill" style="background:var(--green); color:#fff; font-size:0.8rem; font-weight:800; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);" onclick="openInstallModal()">📊 PPT 가이드 보기</button>
       </div>
       <ol class="steps" style="margin:0; padding-left:20px;">
         <li><strong>초대 링크 누르기</strong> (위의 초록색 링크 버튼 클릭)</li>
@@ -1310,9 +1310,9 @@
         <li><strong>편한 방법으로 시작하기</strong> (카카오·구글·전화번호 중 선택)</li>
         <li><strong>알림·권한 허용하기</strong> (허용해야 비서 전화와 일정 알림이 옵니다)</li>
       </ol>
-      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between;">
-        <span style="font-size:0.84rem; color:var(--text-sub);">화면이 헷갈리시나요?</span>
-        <a href="javascript:void(0)" onclick="openInstallModal()" style="font-size:0.85rem; font-weight:800; color:var(--accent); text-decoration:underline;">PPT 3단계 가이드북(5장) 열기 ↗</a>
+      <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); display:flex; align-items:center; justify-content:space-between;">
+        <span style="font-size:0.84rem; color:var(--ink-2);">화면이 헷갈리시나요?</span>
+        <a href="javascript:void(0)" onclick="openInstallModal()" style="font-size:0.85rem; font-weight:800; color:var(--green); text-decoration:underline;">PPT 3단계 가이드북(5장) 열기 ↗</a>
       </div>
     </div>
 
@@ -1398,28 +1398,28 @@
       <button class="check-btn" type="button" data-check="prac1" data-off="✅ 해봤어요 · 혜택 찾았어요" data-on="✓ 해봤어요! 다시 누르면 취소" aria-pressed="false"><span class="cb-tx">✅ 해봤어요 · 혜택 찾았어요</span></button>
     </div>
 
-    <div class="order" style="margin-top:18px; border:2px solid var(--accent); background:linear-gradient(180deg, #fff 0%, #fffbf8 100%);">
+    <div class="order" style="margin-top:18px; border:2px solid var(--green); background:linear-gradient(180deg, #fff 0%, #fffbf8 100%);">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
-        <span style="background:var(--accent); color:#fff; font-size:0.78rem; font-weight:800; padding:3px 8px; border-radius:6px;">🌙 오늘 밤 3분 숙제</span>
-        <span style="font-size:0.8rem; color:var(--text-sub); font-weight:700;">확인까지만 시켜보기</span>
+        <span style="background:var(--green); color:#fff; font-size:0.78rem; font-weight:800; padding:3px 8px; border-radius:6px;">🌙 오늘 밤 3분 숙제</span>
+        <span style="font-size:0.8rem; color:var(--ink-2); font-weight:700;">확인까지만 시켜보기</span>
       </div>
       <p class="name" style="margin-bottom:4px;">미루던 일 하나 골라 “확인까지만” 시켜보세요</p>
       <p class="desc" style="margin-bottom:12px;">직접 적으면 아래 주문서가 실시간으로 완성됩니다. 예약·결제·해지 없이 <b>오직 확인과 준비물만</b> 알아봅니다.</p>
 
-      <div style="background:var(--surface-sub); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:12px;">
+      <div style="background:var(--mint-2); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px;">
         <label style="display:block; font-size:0.85rem; font-weight:800; color:var(--green-d); margin-bottom:4px;" for="hwTask">1. 내가 미루던 일</label>
-        <input id="hwTask" type="text" placeholder="예: 동네 치과 스케일링 예약, 안 쓰는 통신 부가서비스" style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.92rem; margin-bottom:10px;" oninput="updateHwQuote()" />
+        <input id="hwTask" type="text" placeholder="예: 동네 치과 스케일링 예약, 안 쓰는 통신 부가서비스" style="width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:0.92rem; margin-bottom:10px;" oninput="updateHwQuote()" />
 
         <label style="display:block; font-size:0.85rem; font-weight:800; color:var(--green-d); margin-bottom:4px;" for="hwCheck">2. 먼저 확인할 내용</label>
-        <input id="hwCheck" type="text" placeholder="예: 야간 진료 요일이랑 비용, 현재 매달 얼마 나가고 있는지" style="width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-size:0.92rem;" oninput="updateHwQuote()" />
+        <input id="hwCheck" type="text" placeholder="예: 야간 진료 요일이랑 비용, 현재 매달 얼마 나가고 있는지" style="width:100%; padding:9px 12px; border:1px solid var(--line); border-radius:8px; font-size:0.92rem;" oninput="updateHwQuote()" />
       </div>
 
       <div style="margin-bottom:10px;">
-        <span style="font-size:0.78rem; font-weight:800; color:var(--text-sub); display:block; margin-bottom:6px;">💡 터치하면 자동으로 채워지는 예시 3선:</span>
+        <span style="font-size:0.78rem; font-weight:800; color:var(--ink-2); display:block; margin-bottom:6px;">💡 터치하면 자동으로 채워지는 예시 3선:</span>
         <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" class="pill" style="background:#fff; border:1px solid var(--border); font-size:0.8rem; padding:4px 8px; cursor:pointer;" onclick="setHwPreset('동네 병원 진료 문의', '오늘 저녁 야간 진료 여부랑 신분증 외 준비물')">🏥 병원 문의</button>
-          <button type="button" class="pill" style="background:#fff; border:1px solid var(--border); font-size:0.8rem; padding:4px 8px; cursor:pointer;" onclick="setHwPreset('통신사 유료 부가서비스', '매달 나가는 요금이랑 해지 전 위약금 여부')">📱 부가서비스</button>
-          <button type="button" class="pill" style="background:#fff; border:1px solid var(--border); font-size:0.8rem; padding:4px 8px; cursor:pointer;" onclick="setHwPreset('집안 묵은 대형폐기물 버리기', '우리 동네 스티커 비용이랑 배출 요일')">🛋️ 대형폐기물</button>
+          <button type="button" class="pill" style="background:#fff; border:1px solid var(--line); font-size:0.8rem; padding:4px 8px; cursor:pointer;" onclick="setHwPreset('동네 병원 진료 문의', '오늘 저녁 야간 진료 여부랑 신분증 외 준비물')">🏥 병원 문의</button>
+          <button type="button" class="pill" style="background:#fff; border:1px solid var(--line); font-size:0.8rem; padding:4px 8px; cursor:pointer;" onclick="setHwPreset('통신사 유료 부가서비스', '매달 나가는 요금이랑 해지 전 위약금 여부')">📱 부가서비스</button>
+          <button type="button" class="pill" style="background:#fff; border:1px solid var(--line); font-size:0.8rem; padding:4px 8px; cursor:pointer;" onclick="setHwPreset('집안 묵은 대형폐기물 버리기', '우리 동네 스티커 비용이랑 배출 요일')">🛋️ 대형폐기물</button>
         </div>
       </div>
 
@@ -1461,7 +1461,7 @@
       <div class="box warn" style="margin-bottom:0;">
         <b>올바른 한도 절약 예시 (한 가지 주제 완성형):</b><br />
         “우리 동네 무료 혜택 3가지 찾고, 그중에 마감 제일 빠른 것 하나 골라서 내 구글 캘린더에 마감일 알림까지 한 번에 등록해 줘.”<br />
-        <span style="color:var(--text-sub); font-size:0.84rem; display:block; margin-top:4px;">👉 질문하고 답 기다렸다 또 알림 등록해 달라고 하면 2번 닳을 한도가 1번으로 끝납니다.</span>
+        <span style="color:var(--ink-2); font-size:0.84rem; display:block; margin-top:4px;">👉 질문하고 답 기다렸다 또 알림 등록해 달라고 하면 2번 닳을 한도가 1번으로 끝납니다.</span>
       </div>
       <button class="check-btn" type="button" data-check="sec2" data-off="✅ 해봤어요 · 한도 확인" data-on="✓ 해봤어요! 다시 누르면 취소" aria-pressed="false"><span class="cb-tx">✅ 해봤어요 · 한도 확인</span></button>
     </div>
@@ -2130,13 +2130,34 @@
     var page = document.getElementById('installSlidePage');
     if (img) img.src = 'install-imgs/slide_' + num + '.jpg';
     if (page) page.textContent = currentInstallSlide + ' / ' + totalInstallSlides + ' 장';
+    var bp = document.getElementById('btnPrevSlide');
+    var bn = document.getElementById('btnNextSlide');
+    var op = document.getElementById('overlayPrev');
+    var on = document.getElementById('overlayNext');
+    if (bp) bp.style.opacity = (currentInstallSlide === 1) ? '0.4' : '1';
+    if (bn) bn.style.opacity = (currentInstallSlide === totalInstallSlides) ? '0.4' : '1';
+    if (op) op.style.display = (currentInstallSlide === 1) ? 'none' : 'flex';
+    if (on) on.style.display = (currentInstallSlide === totalInstallSlides) ? 'none' : 'flex';
     for (var i = 1; i <= 5; i++) {
       var th = document.getElementById('thumb' + i);
       if (th) {
-        th.style.border = (i === currentInstallSlide) ? '2px solid var(--accent)' : '1px solid var(--border)';
+        th.style.border = (i === currentInstallSlide) ? '2.5px solid var(--green)' : '1px solid var(--line)';
       }
     }
   };
+
+  (function() {
+    var sx = 0;
+    var wrap = document.getElementById('installSlideWrap');
+    if (wrap) {
+      wrap.addEventListener('touchstart', function(e) { sx = e.changedTouches[0].clientX; }, { passive: true });
+      wrap.addEventListener('touchend', function(e) {
+        var dx = e.changedTouches[0].clientX - sx;
+        if (dx < -40) window.nextInstallSlide();
+        else if (dx > 40) window.prevInstallSlide();
+      }, { passive: true });
+    }
+  })();
 
   window.prevInstallSlide = function() {
     if (currentInstallSlide > 1) {
@@ -2205,55 +2226,58 @@
 <div id="installModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:9999; backdrop-filter:blur(3px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
   <div style="background:#fff; width:100%; max-width:680px; max-height:92vh; border-radius:18px; box-shadow:0 20px 40px rgba(0,0,0,0.35); display:flex; flex-direction:column; overflow:hidden;">
     <!-- 모달 헤더 -->
-    <div style="padding:14px 18px; background:var(--surface-sub); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+    <div style="padding:14px 18px; background:var(--mint-2); border-bottom:1px solid var(--line); display:flex; align-items:center; justify-content:space-between;">
       <div>
         <h3 style="margin:0; font-size:1.08rem; color:var(--green-d); font-weight:800;">📊 피클 설치·가입 PPT 가이드</h3>
-        <p style="margin:2px 0 0 0; font-size:0.78rem; color:var(--text-sub);">한눈에 3단계씩 쏙 들어오는 공식 5장 슬라이드</p>
+        <p style="margin:2px 0 0 0; font-size:0.78rem; color:var(--ink-2);">한눈에 3단계씩 쏙 들어오는 공식 5장 슬라이드</p>
       </div>
-      <button type="button" onclick="closeInstallModal()" style="background:none; border:none; font-size:1.6rem; color:var(--text-sub); cursor:pointer; line-height:1;">&times;</button>
+      <button type="button" onclick="closeInstallModal()" style="background:none; border:none; font-size:1.6rem; color:var(--ink-2); cursor:pointer; line-height:1;">&times;</button>
     </div>
 
     <!-- 모달 본문 (슬라이더) -->
     <div style="padding:14px; overflow-y:auto; flex:1; -webkit-overflow-scrolling:touch;">
       <!-- 네비게이션 버튼 -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; background:var(--surface-sub); padding:8px 12px; border-radius:10px;">
-        <button type="button" onclick="prevInstallSlide()" style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 14px; font-weight:800; font-size:0.85rem; cursor:pointer;">◀ 이전 장</button>
-        <span id="installSlidePage" style="font-size:0.92rem; font-weight:800; color:var(--green-d);">1 / 5 장</span>
-        <button type="button" onclick="nextInstallSlide()" style="background:var(--accent); color:#fff; border:none; border-radius:6px; padding:6px 14px; font-weight:800; font-size:0.85rem; cursor:pointer;">다음 장 ▶</button>
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; background:var(--mint-2); border:1px solid var(--mint-line); padding:8px 12px; border-radius:12px;">
+        <button type="button" id="btnPrevSlide" onclick="prevInstallSlide()" style="background:#fff; color:var(--green-d); border:1.5px solid var(--mint-line); border-radius:8px; padding:8px 14px; font-weight:800; font-size:0.86rem; cursor:pointer; opacity:0.45;">◀ 이전 장</button>
+        <span id="installSlidePage" style="font-size:0.95rem; font-weight:900; color:var(--green-d); background:#fff; padding:4px 12px; border-radius:20px; border:1px solid var(--mint-line);">1 / 5 장</span>
+        <button type="button" id="btnNextSlide" onclick="nextInstallSlide()" style="background:var(--green); color:#fff; border:none; border-radius:8px; padding:8px 16px; font-weight:800; font-size:0.86rem; cursor:pointer; box-shadow:0 3px 0 var(--green-d);">다음 장 ▶</button>
       </div>
 
-      <!-- 슬라이드 이미지 영역 -->
-      <div style="text-align:center; background:#111; border-radius:10px; overflow:hidden; border:1px solid var(--border); box-shadow:inset 0 0 10px rgba(0,0,0,0.5);">
+      <!-- 슬라이드 이미지 영역 (좌우 화살표 오버레이 + 터치 스와이프) -->
+      <div id="installSlideWrap" style="position:relative; text-align:center; background:#111; border-radius:12px; overflow:hidden; border:1.5px solid var(--mint-line); touch-action:pan-y;">
         <img id="installSlideImg" src="install-imgs/slide_01.jpg" alt="피클 설치 PPT 가이드" style="width:100%; height:auto; display:block; vertical-align:middle;" />
+        <button type="button" id="overlayPrev" onclick="prevInstallSlide()" aria-label="이전 장" style="position:absolute; left:8px; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:none; background:rgba(12,59,41,0.72); color:#fff; font-size:1.3rem; font-weight:900; cursor:pointer; display:none; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.3);">‹</button>
+        <button type="button" id="overlayNext" onclick="nextInstallSlide()" aria-label="다음 장" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); width:38px; height:38px; border-radius:50%; border:none; background:rgba(21,122,83,0.9); color:#fff; font-size:1.3rem; font-weight:900; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.3);">›</button>
       </div>
+      <p style="margin:6px 0 0 0; text-align:center; font-size:0.75rem; color:var(--ink-2);">👆 사진 양옆 화살표나 [다음 장 ▶]을 누르거나 옆으로 밀어 넘기세요</p>
 
       <!-- 썸네일 5장 가로 바 -->
       <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:10px;">
-        <div onclick="jumpToInstallSlide(1)" style="cursor:pointer; border:2px solid var(--accent); border-radius:6px; overflow:hidden; background:#fff;" id="thumb1">
+        <div onclick="jumpToInstallSlide(1)" style="cursor:pointer; border:2px solid var(--green); border-radius:6px; overflow:hidden; background:#fff;" id="thumb1">
           <img src="install-imgs/slide_01.jpg" style="width:100%; display:block;" />
-          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">1장</span>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--ink-2); display:block; padding:1px; text-align:center;">1장</span>
         </div>
-        <div onclick="jumpToInstallSlide(2)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb2">
+        <div onclick="jumpToInstallSlide(2)" style="cursor:pointer; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff;" id="thumb2">
           <img src="install-imgs/slide_02.jpg" style="width:100%; display:block;" />
-          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">2장</span>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--ink-2); display:block; padding:1px; text-align:center;">2장</span>
         </div>
-        <div onclick="jumpToInstallSlide(3)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb3">
+        <div onclick="jumpToInstallSlide(3)" style="cursor:pointer; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff;" id="thumb3">
           <img src="install-imgs/slide_03.jpg" style="width:100%; display:block;" />
-          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">3장</span>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--ink-2); display:block; padding:1px; text-align:center;">3장</span>
         </div>
-        <div onclick="jumpToInstallSlide(4)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb4">
+        <div onclick="jumpToInstallSlide(4)" style="cursor:pointer; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff;" id="thumb4">
           <img src="install-imgs/slide_04.jpg" style="width:100%; display:block;" />
-          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">4장</span>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--ink-2); display:block; padding:1px; text-align:center;">4장</span>
         </div>
-        <div onclick="jumpToInstallSlide(5)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb5">
+        <div onclick="jumpToInstallSlide(5)" style="cursor:pointer; border:1px solid var(--line); border-radius:6px; overflow:hidden; background:#fff;" id="thumb5">
           <img src="install-imgs/slide_05.jpg" style="width:100%; display:block;" />
-          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">5장</span>
+          <span style="font-size:0.72rem; font-weight:700; color:var(--ink-2); display:block; padding:1px; text-align:center;">5장</span>
         </div>
       </div>
     </div>
 
     <!-- 모달 푸터 -->
-    <div style="padding:10px 16px; background:var(--surface-sub); border-top:1px solid var(--border); text-align:center;">
+    <div style="padding:10px 16px; background:var(--mint-2); border-top:1px solid var(--line); text-align:center;">
       <button type="button" onclick="closeInstallModal()" style="width:100%; background:var(--green-d); color:#fff; border:none; padding:10px 0; border-radius:10px; font-size:0.92rem; font-weight:800; cursor:pointer;">가이드 닫고 실습 계속하기</button>
     </div>
   </div>
