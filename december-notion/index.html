@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>★[공식] 생각아트 써먹는 AI 루틴 12월 스마트 자료실★</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
   @font-face {
     font-family: 'BithumbGothicOriginal';
@@ -150,6 +151,28 @@
     border: 1px solid var(--mint-border);
   }
   .tag-live { background: rgba(226,84,58,0.12); color: var(--coral); border-color: rgba(226,84,58,0.3); }
+  /* 시그니처 로고: with (필기체) + 생각나름 (정자) */
+  .brand-with-logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    line-height: 1;
+  }
+  .logo-with {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--coral);
+    letter-spacing: 0.01em;
+  }
+  .logo-saenggak {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    font-size: 0.98em;
+    font-weight: 800;
+    font-style: normal;
+    color: var(--green-d);
+    letter-spacing: -0.02em;
+  }
 
   h1 {
     font-family: var(--font-bithumb);
@@ -422,7 +445,10 @@
   <div class="brand-stamp-icon">🌱</div>
 
   <div class="tag-row">
-    <span class="tag">생각아트 × 생각나름</span>
+    <span class="tag">
+      <span>생각아트</span>
+      <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>
+    </span>
     <span class="tag tag-live">● 12월 멤버십 공식 스마트 자료실</span>
   </div>
 
