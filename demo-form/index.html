@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>[시연용] 선물 이벤트 참여 신청서 | 생각아트</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #157A53;
+    --green-d: #0C3B29;
+    --mint: #F0F9F4;
+    --mint-line: #CFE8DA;
+    --coral: #E2543A;
+    --ink: #1F2D27;
+    --ink-2: #4A6056;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 24px 16px 60px;
+    background: #F4F9F6;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .form-card {
+    max-width: 480px;
+    margin: 0 auto;
+    background: #FFFFFF;
+    border: 1.5px solid var(--mint-line);
+    border-radius: 22px;
+    padding: 24px 20px;
+    box-shadow: 0 12px 30px -12px rgba(12,59,41,0.16);
+  }
+  .brand-row {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed var(--mint-line);
+  }
+  .brand-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 0.85rem; font-weight: 700; color: var(--green-d);
+  }
+  .logo-with {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.3em; font-weight: 700; color: var(--coral);
+  }
+  .demo-tag {
+    background: #FEF3C7; color: #92400E;
+    padding: 3px 10px; border-radius: 20px;
+    font-size: 0.74rem; font-weight: 700;
+  }
+  h1 {
+    margin: 0 0 6px; font-size: 1.32rem; color: var(--green-d);
+  }
+  .subtitle {
+    margin: 0 0 20px; font-size: 0.88rem; color: var(--ink-2);
+  }
+  .field { margin-bottom: 16px; }
+  label.field-label {
+    display: block; font-size: 0.9rem; font-weight: 700;
+    color: var(--green-d); margin-bottom: 6px;
+  }
+  input[type="text"], input[type="tel"], textarea {
+    width: 100%; padding: 12px 14px;
+    border: 1.5px solid var(--mint-line);
+    border-radius: 12px; font-size: 0.95rem;
+    font-family: inherit; outline: none;
+    background: #FAFDFB;
+  }
+  input:focus, textarea:focus {
+    border-color: var(--green); background: #FFFFFF;
+  }
+  .radio-group {
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .radio-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 12px; border: 1.5px solid var(--mint-line);
+    border-radius: 10px; cursor: pointer; font-size: 0.92rem;
+    background: #FAFDFB;
+  }
+  .agree-box {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 12px; background: var(--mint);
+    border-radius: 12px; font-size: 0.85rem; color: var(--green-d);
+    margin-bottom: 20px; cursor: pointer;
+  }
+  .btn-submit {
+    width: 100%; padding: 15px;
+    background: var(--green); color: #FFFFFF;
+    border: none; border-radius: 14px;
+    font-size: 1.02rem; font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 var(--green-d);
+  }
+  .btn-submit:active { transform: translateY(2px); }
+  .done-box {
+    display: none; text-align: center; padding: 30px 10px;
+  }
+  .done-box h2 { color: var(--green-d); margin-bottom: 8px; }
+</style>
+</head>
+<body>
+  <div class="form-card" id="formCard">
+    <div class="brand-row">
+      <div class="brand-badge">
+        <span>생각아트</span>
+        <span class="logo-with">with</span>
+        <span>생각나름</span>
+      </div>
+      <span class="demo-tag">강의 시연용 테스트 폼</span>
+    </div>
+
+    <h1>🎁 AI 루틴 특강 선물 신청서</h1>
+    <p class="subtitle">강의 시연을 위한 연습용 신청서입니다. 실제로 개인정보가 외부로 저장되지 않습니다.</p>
+
+    <form id="demoForm" onsubmit="handleSubmit(event)">
+      <div class="field">
+        <label class="field-label" for="userName">1. 성함</label>
+        <input type="text" id="userName" name="userName" placeholder="예: 홍길동">
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="userPhone">2. 연락처 (모르시면 비워두세요)</label>
+        <input type="tel" id="userPhone" name="userPhone" placeholder="예: 010-1234-5678">
+      </div>
+
+      <div class="field">
+        <label class="field-label">3. 가장 배우고 싶은 주제</label>
+        <div class="radio-group">
+          <label class="radio-item">
+            <input type="radio" name="topic" value="돈·혜택 챙기기"> 💰 숨은 돈과 혜택 챙기기
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="topic" value="생활 심부름·대리 전화"> 📞 생활 심부름 및 대리 전화
+          </label>
+          <label class="radio-item">
+            <input type="radio" name="topic" value="나만의 그림 작업실"> 🎨 나만의 그림 작업실
+          </label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label" for="userNote">4. AI 비서에게 시켜보고 싶은 일 한 줄</label>
+        <textarea id="userNote" name="userNote" rows="2" placeholder="예: 매일 아침 동네 무료 전시 알려주기"></textarea>
+      </div>
+
+      <label class="agree-box">
+        <input type="checkbox" id="agreeCheck" name="agreeCheck">
+        <span>[필수] 시연용 테스트 안내 확인 및 입력 내용 점검에 동의합니다.</span>
+      </label>
+
+      <button type="submit" class="btn-submit" id="submitBtn">🎁 신청서 제출하기</button>
+    </form>
+
+    <div class="done-box" id="doneBox">
+      <h2>✅ 시연용 제출 완료!</h2>
+      <p>실제 서비스에서는 방금 전 [제출 직전 멈춤] 화면에서 사용자님이 확인 후 누르셨을 때만 이렇게 완료됩니다.</p>
+    </div>
+  </div>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('demoForm').style.display = 'none';
+      document.getElementById('doneBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
