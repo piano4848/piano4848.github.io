@@ -1,6 +1,6 @@
 {
-  "name": "12/3 실습 가이드",
-  "short_name": "12/3 실습",
+  "name": "실습 가이드",
+  "short_name": "실습 가이드",
   "start_url": "/mini-1203/",
   "display": "standalone",
   "background_color": "#0B533C",
