@@ -1,0 +1,16 @@
+{
+  "name": "12/3 실습 가이드",
+  "short_name": "12/3 실습",
+  "start_url": "/mini-1203/",
+  "display": "standalone",
+  "background_color": "#0B533C",
+  "theme_color": "#0B533C",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

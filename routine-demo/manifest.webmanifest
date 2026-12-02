@@ -1,0 +1,16 @@
+{
+  "name": "피클 심부름 주문서",
+  "short_name": "피클 주문서",
+  "start_url": "/routine-demo/",
+  "display": "standalone",
+  "background_color": "#E54D2E",
+  "theme_color": "#E54D2E",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

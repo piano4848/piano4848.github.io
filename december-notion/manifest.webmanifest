@@ -1,0 +1,16 @@
+{
+  "name": "12월 멤버십 자료실",
+  "short_name": "12월 자료실",
+  "start_url": "/december-notion/",
+  "display": "standalone",
+  "background_color": "#124438",
+  "theme_color": "#124438",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
