@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>생각아트 | 써먹는 AI 루틴 (12월 실전 앱)</title>
+<title>생각아트 | 써먹는 AI 루틴 (비서 키우기 시연 앱)</title>
 <style>
   @font-face {
     font-family: 'BithumbGothicOriginal';
@@ -55,7 +55,7 @@
     40%, 60% { transform: translate3d(2px, 0, 0); }
   }
 
-  /* 세련된 마키 전광판 (양끝 페이드 효과) */
+  /* 마키 전광판 */
   .marquee-bar {
     background: linear-gradient(90deg, #0C3B29 0%, #157A53 50%, #0C3B29 100%);
     color: #FFFFFF;
@@ -64,434 +64,283 @@
     white-space: nowrap;
     font-family: var(--font-bithumb);
     font-size: 0.86rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    box-shadow: 0 4px 14px rgba(12,59,41,0.25);
     position: sticky;
     top: 0;
     z-index: 100;
     mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
-  .marquee-track {
-    display: inline-block;
-    animation: marquee 20s linear infinite;
-  }
+  .marquee-track { display: inline-block; animation: marquee 20s linear infinite; }
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
 
-  /* 상단 네비 바 */
+  /* 상단 바 */
   .top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between;
     padding: 10px 18px;
     background: rgba(255,255,255,0.94);
     backdrop-filter: blur(10px);
     border-bottom: 1.5px solid var(--mint-line);
-    position: sticky;
-    top: 36px;
-    z-index: 99;
+    position: sticky; top: 36px; z-index: 99;
   }
   .top-brand {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
     font-family: var(--font-bithumb);
-    font-weight: 700;
-    font-size: 1.05rem;
-    color: var(--green-d);
+    font-size: 1.05rem; color: var(--green-d);
   }
   .brand-icon {
     width: 28px; height: 28px;
-    background: var(--green-d);
-    color: #fff;
+    background: var(--green-d); color: #fff;
     border-radius: 8px;
     display: flex; align-items: center; justify-content: center;
     font-size: 0.95rem;
-    box-shadow: 0 2px 6px rgba(12,59,41,0.3);
   }
   .btn-bigfont {
-    background: #FFFFFF;
-    border: 1.5px solid var(--mint-line);
-    color: var(--green-d);
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-family: var(--font-bithumb);
-    font-size: 0.8rem;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.06);
-    transition: all 0.2s;
+    background: #FFFFFF; border: 1.5px solid var(--mint-line);
+    color: var(--green-d); padding: 5px 12px; border-radius: 20px;
+    font-family: var(--font-bithumb); font-size: 0.8rem; cursor: pointer;
   }
-  .btn-bigfont.active {
-    background: var(--yellow-l);
-    border-color: var(--yellow);
-    color: #7A5312;
-  }
+  .btn-bigfont.active { background: var(--yellow-l); border-color: var(--yellow); color: #7A5312; }
 
-  .wrap {
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 16px 14px 90px;
-  }
+  .wrap { max-width: 480px; margin: 0 auto; padding: 16px 14px 90px; }
 
-  /* 히어로 카드 */
-  .hero-card {
+  /* 비서 진화 스테이지 카드 (핵심 시연 공간) */
+  .evo-stage-card {
     background: var(--paper);
-    border: 1.5px solid var(--mint-line);
+    border: 2px solid var(--mint-line);
     border-radius: var(--radius);
-    padding: 22px 18px 18px;
+    padding: 20px 16px 18px;
     text-align: center;
-    box-shadow: 0 1px 0 rgba(255,255,255,0.9) inset, 0 16px 32px -18px rgba(12,59,41,0.25);
-    margin-bottom: 16px;
-  }
-  .pill-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 4px 12px;
-    border-radius: 20px;
-    border: 1px solid #F5C9BC;
-    background: #FFF9F7;
-    color: var(--coral);
-    font-family: var(--font-bithumb);
-    font-size: 0.82rem;
-    margin-bottom: 10px;
-  }
-  .pill-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
-  h1 {
-    margin: 0 0 8px;
-    font-family: var(--font-bithumb);
-    font-size: 1.55rem;
-    font-weight: 700;
-    color: var(--green-d);
-    line-height: 1.25;
-    letter-spacing: -0.01em;
-  }
-  .highlight-underline {
-    background: linear-gradient(transparent 60%, #FDE08D 60%);
-    padding: 0 4px;
-  }
-  .hero-desc {
-    font-size: 0.92rem;
-    color: var(--ink-2);
-    margin: 0 0 14px;
-    word-break: keep-all;
-  }
-  .hero-img-wrap {
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1.5px solid var(--mint-line);
-    box-shadow: 0 8px 20px rgba(12,59,41,0.1);
-  }
-  .hero-img-wrap img {
-    width: 100%;
-    display: block;
-    height: auto;
-  }
-
-  /* 도장판 & 게이지 바 (토스/듀오링고 스타일) */
-  .stamp-board {
-    background: var(--paper);
-    border: 1.5px solid var(--mint-line);
-    border-radius: var(--radius);
-    padding: 18px 18px 20px;
-    box-shadow: 0 8px 24px -12px rgba(12,59,41,0.18);
-    margin-bottom: 16px;
-  }
-  .board-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 12px;
-  }
-  .board-title {
-    font-family: var(--font-bithumb);
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--green-d);
-    margin: 0;
-  }
-  .board-count {
-    font-family: var(--font-bithumb);
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--green);
-  }
-
-  /* 게이지 바 */
-  .gauge-wrap {
-    width: 100%;
-    height: 10px;
-    background: #E8F4EC;
-    border-radius: 10px;
-    overflow: hidden;
+    box-shadow: 0 14px 32px -14px rgba(12,59,41,0.22);
     margin-bottom: 16px;
     position: relative;
+    overflow: hidden;
   }
-  .gauge-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #22A36F 0%, #F6B62B 100%);
-    border-radius: 10px;
-    transition: width 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-    box-shadow: 0 0 10px rgba(34,163,111,0.5);
+  .pill-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 12px; border-radius: 20px;
+    border: 1px solid #F5C9BC; background: #FFF9F7;
+    color: var(--coral); font-family: var(--font-bithumb);
+    font-size: 0.8rem; margin-bottom: 8px;
+  }
+  .evo-title {
+    margin: 0 0 4px;
+    font-family: var(--font-bithumb);
+    font-size: 1.45rem;
+    color: var(--green-d);
+  }
+  .evo-subtitle {
+    margin: 0 0 12px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--coral);
+    min-height: 22px;
   }
 
-  .stamp-slots {
+  /* 캐릭터 무대 */
+  .character-arena {
+    width: 100%;
+    height: 210px;
+    background: radial-gradient(circle at center, #FFF9EC 0%, #EAF7F0 70%, #DFF2E7 100%);
+    border-radius: 18px;
+    border: 1.5px solid var(--mint-line);
     display: flex;
-    justify-content: space-around;
-    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin-bottom: 14px;
+    overflow: hidden;
   }
-  .slot {
-    flex: 1;
-    aspect-ratio: 1;
-    max-width: 82px;
-    border-radius: 50%;
-    border: 2px dashed #BEE3CD;
-    background: var(--mint-bg);
+  .character-arena.max-level {
+    background: radial-gradient(circle at center, #FFF5D6 0%, #FFE082 50%, #F6B62B 100%);
+    border-color: #E29B17;
+  }
+  .char-svg {
+    width: 190px;
+    height: 190px;
+    overflow: visible;
+    animation: floatIdle 2.8s ease-in-out infinite;
+  }
+  @keyframes floatIdle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-6px); }
+  }
+  /* 파츠 등장 애니메이션 */
+  .evo-part {
+    opacity: 0;
+    transform-origin: center;
+    transform: scale(0.4);
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    pointer-events: none;
+  }
+  .evo-part.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* 진행 게이지 바 */
+  .gauge-wrap {
+    width: 100%; height: 10px;
+    background: #E8F4EC; border-radius: 10px;
+    overflow: hidden; margin-bottom: 14px;
+  }
+  .gauge-fill {
+    height: 100%; width: 0%;
+    background: linear-gradient(90deg, #22A36F 0%, #F6B62B 60%, #E2543A 100%);
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* 6단계 시연용 버튼 그리드 */
+  .stage-btn-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .stage-btn {
+    padding: 10px 6px;
+    border-radius: 14px;
+    border: 1.5px solid var(--mint-line);
+    background: #FFFFFF;
+    color: var(--green-d);
+    font-family: var(--font-bithumb);
+    font-size: 0.78rem;
+    cursor: pointer;
+    box-shadow: 0 3px 0 var(--mint-line);
+    transition: all 0.15s;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    font-family: var(--font-bithumb);
-    font-size: 0.8rem;
-    color: var(--ink-2);
-    transition: all 0.3s;
-    position: relative;
+    gap: 2px;
   }
-  .slot.done {
-    border: 2.5px solid var(--coral);
+  .stage-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--mint-line); }
+  .stage-btn.unlocked {
     background: var(--coral-l);
+    border-color: var(--coral);
     color: var(--coral);
-    transform: scale(1.06) rotate(-6deg);
-    box-shadow: 0 6px 16px rgba(226,84,58,0.3);
-    animation: stampSlam 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 3px 0 #F5C9BC;
   }
-  @keyframes stampSlam {
-    0% { transform: scale(2.6) rotate(-24deg); opacity: 0; filter: blur(3px); }
-    55% { transform: scale(0.92) rotate(-5deg); opacity: 1; filter: blur(0); }
-    78% { transform: scale(1.1) rotate(-8deg); }
-    100% { transform: scale(1.06) rotate(-6deg); }
+  .stage-btn-emoji { font-size: 1.15rem; }
+  .btn-reset {
+    background: none; border: none;
+    color: var(--ink-2); font-size: 0.78rem;
+    text-decoration: underline; cursor: pointer;
+    margin-top: 4px;
   }
-  .slot-emoji { font-size: 1.4rem; margin-bottom: 2px; }
 
   /* 탭 버튼 */
-  .tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
   .tab-btn {
-    flex: 1;
-    padding: 12px 8px;
-    border: 1.5px solid var(--mint-line);
-    background: #FFFFFF;
-    border-radius: 16px;
-    font-family: var(--font-bithumb);
-    font-size: 0.95rem;
-    color: var(--ink-2);
-    cursor: pointer;
-    transition: all 0.2s;
+    flex: 1; padding: 12px 8px;
+    border: 1.5px solid var(--mint-line); background: #FFFFFF;
+    border-radius: 16px; font-family: var(--font-bithumb);
+    font-size: 0.92rem; color: var(--ink-2); cursor: pointer;
     box-shadow: 0 3px 0 var(--mint-line);
   }
   .tab-btn.active {
-    background: var(--green);
-    color: #FFFFFF;
-    border-color: var(--green-d);
-    box-shadow: 0 3px 0 var(--green-d);
-    transform: translateY(-2px);
+    background: var(--green); color: #FFFFFF;
+    border-color: var(--green-d); box-shadow: 0 3px 0 var(--green-d);
   }
 
   /* 주문서 카드 */
   .order-card {
-    background: var(--paper);
-    border: 1.5px solid var(--mint-line);
-    border-radius: var(--radius);
-    padding: 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: 0 4px 16px rgba(12,59,41,0.06);
-    transition: border-color 0.3s, background 0.3s;
-  }
-  .order-card.completed {
-    border-color: #F5C9BC;
-    background: #FFFCFB;
+    background: var(--paper); border: 1.5px solid var(--mint-line);
+    border-radius: var(--radius); padding: 18px 16px;
+    margin-bottom: 16px; box-shadow: 0 4px 16px rgba(12,59,41,0.06);
   }
   .card-badge {
-    font-family: var(--font-bithumb);
-    font-size: 0.76rem;
-    background: var(--yellow-l);
-    color: #855200;
-    border: 1px solid #F2DCA6;
-    padding: 3px 10px;
-    border-radius: 20px;
-    display: inline-block;
-    margin-bottom: 8px;
+    font-family: var(--font-bithumb); font-size: 0.75rem;
+    background: var(--yellow-l); color: #855200;
+    border: 1px solid #F2DCA6; padding: 3px 10px;
+    border-radius: 20px; display: inline-block; margin-bottom: 8px;
   }
-  .card-title {
-    margin: 0 0 10px;
-    font-family: var(--font-bithumb);
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: var(--green-d);
-  }
+  .card-title { margin: 0 0 10px; font-family: var(--font-bithumb); font-size: 1.1rem; color: var(--green-d); }
   .prompt-box {
-    background: var(--mint-bg);
-    border: 1.5px solid var(--mint-line);
-    border-radius: 14px;
-    padding: 14px;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 14px;
-    word-break: keep-all;
+    background: var(--mint-bg); border: 1.5px solid var(--mint-line);
+    border-radius: 14px; padding: 14px;
+    font-size: 0.92rem; font-weight: 600; color: var(--ink);
+    margin-bottom: 14px; word-break: keep-all;
   }
 
-  /* 3D 푸시 버튼 (토스/듀오링고 스타일 실물 손맛) */
-  .btn-row {
-    display: flex;
-    gap: 10px;
-  }
+  /* 3D 푸시 버튼 */
+  .btn-row { display: flex; gap: 10px; }
   .push-btn-wrap {
-    flex: 2;
-    position: relative;
-    background: transparent;
-    padding: 0;
-    border: none;
-    cursor: pointer;
-    user-select: none;
+    flex: 2; position: relative; background: transparent;
+    padding: 0; border: none; cursor: pointer; user-select: none;
   }
   .push-btn-shadow {
-    position: absolute;
-    top: 0; left: 0; width: 100%; height: 100%;
-    border-radius: 14px;
-    background: #0C3B29;
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    border-radius: 14px; background: #0C3B29;
     transform: translateY(4px);
-    transition: transform 0.2s cubic-bezier(.3, .7, .4, 1);
   }
   .push-btn-front {
     display: flex; align-items: center; justify-content: center; gap: 6px;
-    position: relative;
-    padding: 13px 12px;
-    border-radius: 14px;
-    font-family: var(--font-bithumb);
-    font-size: 0.96rem;
-    font-weight: 700;
-    color: #FFFFFF;
-    background: linear-gradient(180deg, #22A36F 0%, #157A53 100%);
-    transform: translateY(-2px);
-    transition: transform 0.2s cubic-bezier(.3, .7, .4, 1);
+    position: relative; padding: 13px 12px; border-radius: 14px;
+    font-family: var(--font-bithumb); font-size: 0.95rem;
+    color: #FFFFFF; background: linear-gradient(180deg, #22A36F 0%, #157A53 100%);
+    transform: translateY(-2px); transition: transform 0.15s;
   }
-  .push-btn-wrap:active .push-btn-front {
-    transform: translateY(2px);
-  }
+  .push-btn-wrap:active .push-btn-front { transform: translateY(2px); }
 
   .btn-stamp-action {
-    flex: 1.2;
-    padding: 13px 8px;
-    background: #FFFFFF;
-    color: var(--coral);
-    border: 2px solid #F5C9BC;
-    border-radius: 14px;
-    font-family: var(--font-bithumb);
-    font-size: 0.92rem;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #F5C9BC;
-    transition: all 0.15s;
+    flex: 1.2; padding: 13px 8px; background: #FFFFFF;
+    color: var(--coral); border: 2px solid #F5C9BC;
+    border-radius: 14px; font-family: var(--font-bithumb);
+    font-size: 0.9rem; cursor: pointer; box-shadow: 0 4px 0 #F5C9BC;
   }
-  .btn-stamp-action:active { transform: translateY(3px); box-shadow: 0 1px 0 #F5C9BC; }
   .btn-stamp-action.stamped {
-    background: var(--coral);
-    color: #FFFFFF;
-    border-color: #B43822;
-    box-shadow: 0 4px 0 #B43822;
+    background: var(--coral); color: #FFFFFF;
+    border-color: #B43822; box-shadow: 0 4px 0 #B43822;
   }
 
-  /* 팁 토글 */
-  .tip-box {
-    margin-top: 14px;
-    border-top: 1px dashed var(--mint-line);
-    padding-top: 10px;
-  }
+  /* 팁 & 해결소 */
+  .tip-box { margin-top: 12px; border-top: 1px dashed var(--mint-line); padding-top: 10px; }
   .tip-toggle {
-    font-family: var(--font-bithumb);
-    font-size: 0.86rem;
-    color: var(--green);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    font-family: var(--font-bithumb); font-size: 0.85rem;
+    color: var(--green); cursor: pointer;
+    display: flex; justify-content: space-between;
   }
   .tip-content {
-    display: none;
-    margin-top: 8px;
-    padding: 12px 14px;
-    background: var(--mint);
-    border-radius: 12px;
-    font-size: 0.85rem;
-    color: var(--green-d);
-    line-height: 1.5;
+    display: none; margin-top: 8px; padding: 12px;
+    background: var(--mint); border-radius: 12px;
+    font-size: 0.85rem; color: var(--green-d);
   }
   .tip-content.open { display: block; }
 
-  /* 해결소 */
   .faq-item {
-    background: var(--paper);
-    border: 1.5px solid var(--mint-line);
-    border-radius: 16px;
-    margin-bottom: 10px;
-    overflow: hidden;
+    background: var(--paper); border: 1.5px solid var(--mint-line);
+    border-radius: 16px; margin-bottom: 10px; overflow: hidden;
   }
   .faq-q {
-    padding: 15px 18px;
-    font-family: var(--font-bithumb);
-    font-size: 0.98rem;
-    color: var(--green-d);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    padding: 15px 16px; font-family: var(--font-bithumb);
+    font-size: 0.95rem; color: var(--green-d); cursor: pointer;
+    display: flex; justify-content: space-between;
   }
   .faq-a {
-    display: none;
-    padding: 14px 18px;
-    background: var(--mint-bg);
-    border-top: 1px solid var(--mint-line);
-    font-size: 0.9rem;
-    color: var(--ink-2);
-    line-height: 1.6;
+    display: none; padding: 14px 16px; background: var(--mint-bg);
+    border-top: 1px solid var(--mint-line); font-size: 0.88rem; color: var(--ink-2);
   }
   .faq-a.open { display: block; }
 
-  /* 토스트 */
   .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
+    position: fixed; bottom: 24px; left: 50%;
     transform: translateX(-50%) translateY(120px);
-    background: var(--green-d);
-    color: #FFFFFF;
-    padding: 13px 22px;
-    border-radius: 30px;
-    font-family: var(--font-bithumb);
-    font-size: 0.9rem;
+    background: var(--green-d); color: #FFFFFF;
+    padding: 13px 22px; border-radius: 30px;
+    font-family: var(--font-bithumb); font-size: 0.88rem;
     box-shadow: 0 10px 25px rgba(12,59,41,0.4);
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    z-index: 999;
-    white-space: nowrap;
-    pointer-events: none;
+    z-index: 999; white-space: nowrap; pointer-events: none;
   }
   .toast.show { transform: translateX(-50%) translateY(0); }
 
   #confetti {
-    position: fixed;
-    top: 0; left: 0;
+    position: fixed; top: 0; left: 0;
     width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 1000;
+    pointer-events: none; z-index: 1000;
   }
 </style>
 </head>
@@ -499,78 +348,151 @@
 
 <canvas id="confetti"></canvas>
 
-<!-- 세련된 마키 전광판 -->
+<!-- 마키 전광판 -->
 <div class="marquee-bar">
   <div class="marquee-track">
-    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;●&nbsp; 내 손안의 AI 비서 심부름 주문서 &nbsp;●&nbsp; 12월 써먹는 AI 루틴 멤버십 &nbsp;●&nbsp;
-    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;●&nbsp; 내 손안의 AI 비서 심부름 주문서 &nbsp;●&nbsp; 12월 써먹는 AI 루틴 멤버십 &nbsp;●&nbsp;
+    ✨ 미션 하나씩 깰 때마다 내 AI 비서가 진화합니다! &nbsp;●&nbsp; 손➡️발➡️헤드셋➡️노트북➡️모자➡️슈퍼비서 완성! &nbsp;●&nbsp;
+    ✨ 미션 하나씩 깰 때마다 내 AI 비서가 진화합니다! &nbsp;●&nbsp; 손➡️발➡️헤드셋➡️노트북➡️모자➡️슈퍼비서 완성! &nbsp;●&nbsp;
   </div>
 </div>
 
-<!-- 상단 네비 바 -->
+<!-- 상단 바 -->
 <div class="top-bar">
   <div class="top-brand">
-    <div class="brand-icon">🌱</div>
-    <span>AI 루틴 실습 앱</span>
+    <div class="brand-icon">🐣</div>
+    <span>내 AI 비서 키우기</span>
   </div>
   <button class="btn-bigfont" onclick="toggleBigFont(this)">🔍 큰 글씨</button>
 </div>
 
 <div class="wrap">
-  <!-- 히어로 카드 -->
-  <div class="hero-card">
-    <div class="pill-tag"><span class="pill-dot"></span> 생각아트 × 생각나름</div>
-    <h1>12월 써먹는 AI 루틴<br><span class="highlight-underline">원터치 심부름 주문서</span></h1>
-    <p class="hero-desc">초록색 버튼 한 번이면 복사됩니다.<br>피클 채팅창에 붙여넣기만 해보세요!</p>
-    <div class="hero-img-wrap">
-      <img src="https://piano4848.github.io/mini-1203/hero.jpg" alt="AI 비서와 편안하게 일하는 생각아트 일러스트">
-    </div>
-  </div>
 
-  <!-- 오늘의 실습 도장판 & 게이지 바 -->
-  <div class="stamp-board">
-    <div class="board-head">
-      <h2 class="board-title">오늘의 실습 도장판</h2>
-      <div class="board-count"><span id="stampCount">0</span> / 2 완료</div>
+  <!-- 6단계 내 AI 비서 진화 무대 -->
+  <div class="evo-stage-card">
+    <div class="pill-tag">● 생각아트 12월 멤버십 시연용</div>
+    <h1 class="evo-title">내 손안의 AI 비서 키우기</h1>
+    <div class="evo-subtitle" id="evoStatusText">0단계 : 아직 손발이 없는 아기 비서예요!</div>
+
+    <!-- SVG 캐릭터 무대 -->
+    <div class="character-arena" id="arena">
+      <svg class="char-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+        <!-- 6단계: 히어로 망토 (뒤쪽 레이어) -->
+        <g id="part-6-cape" class="evo-part">
+          <path d="M55 110 Q30 170 40 195 Q110 180 180 195 Q190 170 165 110 Z" fill="#E2543A" stroke="#B43822" stroke-width="3"/>
+        </g>
+
+        <!-- 2단계: 발 (아래 레이어) -->
+        <g id="part-2" class="evo-part">
+          <ellipse cx="82" cy="176" rx="16" ry="11" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+          <ellipse cx="138" cy="176" rx="16" ry="11" fill="#F97316" stroke="#C2410C" stroke-width="3"/>
+          <path d="M72 178 Q82 183 92 178" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M128 178 Q138 183 148 178" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- 1단계: 손 (양팔) -->
+        <g id="part-1" class="evo-part">
+          <path d="M56 125 Q30 115 36 96 Q45 92 52 108 Z" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+          <path d="M164 125 Q190 115 184 96 Q175 92 168 108 Z" fill="#FB923C" stroke="#C2410C" stroke-width="3"/>
+        </g>
+
+        <!-- 0단계: 기본 귀여운 비서 몸통 (항상 표시) -->
+        <g id="part-0">
+          <!-- 몸통 -->
+          <rect x="55" y="65" width="110" height="105" rx="52" fill="#FF9838" stroke="#D9620B" stroke-width="3.5"/>
+          <!-- 배 하이라이트 -->
+          <ellipse cx="110" cy="135" rx="34" ry="24" fill="#FFB86C" opacity="0.5"/>
+          <!-- 왼쪽 눈 -->
+          <circle cx="88" cy="108" r="8" fill="#1E2923"/>
+          <circle cx="85" cy="105" r="2.8" fill="#FFFFFF"/>
+          <!-- 오른쪽 눈 -->
+          <circle cx="132" cy="108" r="8" fill="#1E2923"/>
+          <circle cx="129" cy="105" r="2.8" fill="#FFFFFF"/>
+          <!-- 볼터치 -->
+          <ellipse cx="74" cy="118" rx="7" ry="4" fill="#FF5A5F" opacity="0.55"/>
+          <ellipse cx="146" cy="118" rx="7" ry="4" fill="#FF5A5F" opacity="0.55"/>
+          <!-- 미소 -->
+          <path d="M100 120 Q110 130 120 120" stroke="#1E2923" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+        </g>
+
+        <!-- 3단계: 프로 상담원 헤드셋 -->
+        <g id="part-3" class="evo-part">
+          <path d="M52 105 Q52 52 110 52 Q168 52 168 105" fill="none" stroke="#157A53" stroke-width="6" stroke-linecap="round"/>
+          <rect x="42" y="92" width="16" height="28" rx="8" fill="#157A53" stroke="#0C3B29" stroke-width="2.5"/>
+          <rect x="162" y="92" width="16" height="28" rx="8" fill="#157A53" stroke="#0C3B29" stroke-width="2.5"/>
+          <path d="M50 116 Q65 134 92 132" fill="none" stroke="#0C3B29" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="94" cy="132" r="4.5" fill="#1E2923"/>
+        </g>
+
+        <!-- 4단계: 스마트 노트북 -->
+        <g id="part-4" class="evo-part">
+          <rect x="74" y="136" width="72" height="44" rx="6" fill="#E2E8F0" stroke="#475569" stroke-width="2.5"/>
+          <rect x="80" y="142" width="60" height="32" rx="3" fill="#FFFFFF"/>
+          <circle cx="110" cy="158" r="6" fill="#22A36F" opacity="0.8"/>
+          <path d="M66 180 L154 180 L160 186 L60 186 Z" fill="#94A3B8" stroke="#475569" stroke-width="2"/>
+        </g>
+
+        <!-- 5단계: 멋진 신사 모자 -->
+        <g id="part-5" class="evo-part">
+          <ellipse cx="110" cy="64" rx="44" ry="8" fill="#1E2923"/>
+          <path d="M82 64 L88 32 Q110 26 132 32 L138 64 Z" fill="#1E2923"/>
+          <rect x="85" y="54" width="50" height="6" fill="#157A53"/>
+        </g>
+
+        <!-- 6단계: 황금 왕관 -->
+        <g id="part-6-crown" class="evo-part">
+          <path d="M88 32 L92 12 L103 24 L110 8 L117 24 L128 12 L132 32 Z" fill="#F6B62B" stroke="#B45309" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="110" cy="24" r="3" fill="#E2543A"/>
+        </g>
+      </svg>
     </div>
-    
-    <!-- 실시간 진행도 게이지 바 -->
+
+    <!-- 진화 게이지 바 -->
     <div class="gauge-wrap">
       <div class="gauge-fill" id="gaugeBar"></div>
     </div>
 
-    <div class="stamp-slots">
-      <div class="slot" id="slot-1">
-        <span class="slot-emoji">💳</span>
-        <span>돈찾기</span>
-      </div>
-      <div class="slot" id="slot-2">
-        <span class="slot-emoji">🎁</span>
-        <span>지원금</span>
-      </div>
+    <!-- 시연용 단계 버튼 (1~6단계 터치 즉시 확인) -->
+    <div class="stage-btn-grid">
+      <button class="stage-btn" id="btn-s1" onclick="toggleStage(1)">
+        <span class="stage-btn-emoji">💪</span>1. 손 달기
+      </button>
+      <button class="stage-btn" id="btn-s2" onclick="toggleStage(2)">
+        <span class="stage-btn-emoji">🏃</span>2. 발 달기
+      </button>
+      <button class="stage-btn" id="btn-s3" onclick="toggleStage(3)">
+        <span class="stage-btn-emoji">🎧</span>3. 헤드셋
+      </button>
+      <button class="stage-btn" id="btn-s4" onclick="toggleStage(4)">
+        <span class="stage-btn-emoji">💻</span>4. 노트북
+      </button>
+      <button class="stage-btn" id="btn-s5" onclick="toggleStage(5)">
+        <span class="stage-btn-emoji">🎩</span>5. 모자
+      </button>
+      <button class="stage-btn" id="btn-s6" onclick="toggleStage(6)">
+        <span class="stage-btn-emoji">👑</span>6. 슈퍼완성
+      </button>
     </div>
+    <button class="btn-reset" onclick="resetStages()">🔄 0단계 아기 비서로 초기화</button>
   </div>
 
   <!-- 탭 버튼 -->
   <div class="tabs">
-    <button class="tab-btn active" onclick="switchTab('mission', this)">📅 실습 1 : 돈·혜택</button>
+    <button class="tab-btn active" onclick="switchTab('mission', this)">📅 실습 1 주문서 예시</button>
     <button class="tab-btn" onclick="switchTab('faq', this)">🆘 막힘 해결소</button>
   </div>
 
-  <!-- 탭 1: 실습 미션 -->
+  <!-- 탭 1: 주문서 카드 -->
   <div id="tab-mission">
-    <!-- 카드 1 -->
-    <div class="order-card" id="card-1">
-      <div class="card-badge">🔥 대표 실습 · 본전 회수</div>
+    <div class="order-card">
+      <div class="card-badge">🔥 실습 1 · 손 달아주기 미션</div>
       <h3 class="card-title">1. 잠자는 카드 포인트 현금화 주문서</h3>
       <div class="prompt-box" id="p1">내가 가지고 있는 신용카드·체크카드 포인트 전부 조회해서 내 통장으로 현금 입금 신청해 줘.</div>
       <div class="btn-row">
-        <!-- 3D 푸시 버튼 -->
         <button class="push-btn-wrap" onclick="copyPrompt('p1')">
           <span class="push-btn-shadow"></span>
           <span class="push-btn-front">📋 주문서 복사하기</span>
         </button>
-        <button class="btn-stamp-action" onclick="toggleStamp(1, this)">💮 해봤어요</button>
+        <button class="btn-stamp-action" onclick="toggleStage(1); this.classList.toggle('stamped')">💮 해봤어요</button>
       </div>
       <div class="tip-box">
         <div class="tip-toggle" onclick="toggleTip(this)">
@@ -581,36 +503,13 @@
         </div>
       </div>
     </div>
-
-    <!-- 카드 2 -->
-    <div class="order-card" id="card-2">
-      <div class="card-badge">🌿 가벼운 선택 · 생활 혜택</div>
-      <h3 class="card-title">2. 우리 동네 숨은 정부 지원금 조회</h3>
-      <div class="prompt-box" id="p2">내가 사는 동네에서 40대 이상 가구가 놓치기 쉬운 생활 지원금이나 환급 혜택 3가지만 요약해 줘.</div>
-      <div class="btn-row">
-        <!-- 3D 푸시 버튼 -->
-        <button class="push-btn-wrap" onclick="copyPrompt('p2')">
-          <span class="push-btn-shadow"></span>
-          <span class="push-btn-front">📋 주문서 복사하기</span>
-        </button>
-        <button class="btn-stamp-action" onclick="toggleStamp(2, this)">💮 해봤어요</button>
-      </div>
-      <div class="tip-box">
-        <div class="tip-toggle" onclick="toggleTip(this)">
-          <span>💡 한도 아끼는 꿀팁 (클릭)</span><span>▾</span>
-        </div>
-        <div class="tip-content">
-          동네 이름을 미리 적어주면 비서가 되묻지 않아서 소중한 피클 한도를 절반이나 아낄 수 있습니다.
-        </div>
-      </div>
-    </div>
   </div>
 
   <!-- 탭 2: 해결소 -->
   <div id="tab-faq" style="display:none;">
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요! <span>▾</span></div>
-      <div class="faq-a">정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 비서가 몰래 훔쳐보지 못하도록 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다. 인증 후 [완료]만 누르시면 됩니다.</div>
+      <div class="faq-a">정상 동작입니다! 금융·본인인증처럼 중요한 비밀번호는 사용자가 직접 누르도록 화면을 넘겨주는 보안 기능입니다.</div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">❓ 오늘 한도가 얼마나 남았는지 어떻게 보나요? <span>▾</span></div>
@@ -622,12 +521,63 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  const stampedSet = new Set();
+  const unlocked = new Set();
+  const statusMessages = {
+    0: '0단계 : 아직 손발이 없는 아기 비서예요!',
+    1: '1단계 : 💪 튼튼한 손이 생겼어요! (돈·혜택 잡기)',
+    2: '2단계 : 🏃 날쌘 발이 생겼어요! (중고·쇼핑 발품)',
+    3: '3단계 : 🎧 프로 헤드셋 장착! (대리 전화·소통)',
+    4: '4단계 : 💻 스마트 노트북 장착! (자동화 루틴)',
+    5: '5단계 : 🎩 멋진 신사 모자 장착! (디지털 대청소)',
+    6: '👑 슈퍼 비서 완전체 달성! (망토+왕관 완성!)'
+  };
 
   function toggleBigFont(btn) {
     document.documentElement.classList.toggle('big-font');
     btn.classList.toggle('active');
-    showToast(document.documentElement.classList.contains('big-font') ? '🔍 큰 글씨로 전환했어요!' : '기본 글씨 크기로 돌아왔어요');
+  }
+
+  function toggleStage(stageNum) {
+    if (unlocked.has(stageNum)) {
+      unlocked.delete(stageNum);
+    } else {
+      unlocked.add(stageNum);
+      document.body.classList.add('shaking');
+      setTimeout(() => document.body.classList.remove('shaking'), 260);
+      showToast(`🎉 ${stageNum}단계 아이템 장착 완료!`);
+    }
+    updateCharacter();
+  }
+
+  function resetStages() {
+    unlocked.clear();
+    updateCharacter();
+    showToast('🐣 0단계 아기 비서로 돌아왔어요');
+  }
+
+  function updateCharacter() {
+    for (let i = 1; i <= 6; i++) {
+      const btn = document.getElementById('btn-s' + i);
+      const isOn = unlocked.has(i);
+      btn.classList.toggle('unlocked', isOn);
+
+      if (i === 6) {
+        document.getElementById('part-6-cape').classList.toggle('show', isOn);
+        document.getElementById('part-6-crown').classList.toggle('show', isOn);
+      } else {
+        document.getElementById('part-' + i).classList.toggle('show', isOn);
+      }
+    }
+
+    const maxStage = unlocked.size === 0 ? 0 : Math.max(...unlocked);
+    document.getElementById('evoStatusText').innerText = statusMessages[maxStage];
+    document.getElementById('gaugeBar').style.width = ((unlocked.size / 6) * 100) + '%';
+    document.getElementById('arena').classList.toggle('max-level', unlocked.size === 6);
+
+    if (unlocked.size === 6) {
+      launchConfetti();
+      setTimeout(() => showToast('👑 축하합니다! 슈퍼 전속 비서 완성!'), 300);
+    }
   }
 
   function switchTab(tab, el) {
@@ -646,60 +596,23 @@
     });
   }
 
-  function toggleStamp(num, btn) {
-    const card = document.getElementById('card-' + num);
-    const slot = document.getElementById('slot-' + num);
-    if (stampedSet.has(num)) {
-      stampedSet.delete(num);
-      btn.classList.remove('stamped');
-      btn.innerText = '💮 해봤어요';
-      card.classList.remove('completed');
-      slot.classList.remove('done');
-    } else {
-      stampedSet.add(num);
-      btn.classList.add('stamped');
-      btn.innerText = '완료 도장 쾅!';
-      card.classList.add('completed');
-      slot.classList.add('done');
-      
-      // 햅틱 느낌 화면 흔들림 효과
-      document.body.classList.add('shaking');
-      setTimeout(() => document.body.classList.remove('shaking'), 260);
-
-      showToast('🎉 도장 쾅! 참 잘하셨어요!');
-      if (stampedSet.size === 2) {
-        launchConfetti();
-        setTimeout(() => showToast('🎊 오늘 미션 올클리어! 완벽해요!'), 400);
-      }
-    }
-    const count = stampedSet.size;
-    document.getElementById('stampCount').innerText = count;
-    document.getElementById('gaugeBar').style.width = (count * 50) + '%';
-  }
-
-  function toggleTip(el) {
-    el.nextElementSibling.classList.toggle('open');
-  }
-
-  function toggleFaq(el) {
-    el.nextElementSibling.classList.toggle('open');
-  }
+  function toggleTip(el) { el.nextElementSibling.classList.toggle('open'); }
+  function toggleFaq(el) { el.nextElementSibling.classList.toggle('open'); }
 
   function showToast(msg) {
     const toast = document.getElementById('toast');
     toast.innerText = msg;
     toast.classList.add('show');
-    setTimeout(() => { toast.classList.remove('show'); }, 2500);
+    setTimeout(() => { toast.classList.remove('show'); }, 2400);
   }
 
-  /* 꽃가루 효과 */
   function launchConfetti() {
     const canvas = document.getElementById('confetti');
     const ctx = canvas.getContext('2d');
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     const colors = ['#E2543A', '#157A53', '#F6B62B', '#22A36F', '#FF8A65', '#3B82F6'];
-    const particles = Array.from({length: 70}, () => ({
+    const particles = Array.from({length: 80}, () => ({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height - canvas.height,
       r: Math.random() * 7 + 4,
@@ -718,7 +631,7 @@
         p.x += Math.sin(frame / 10 + p.tilt) * 1.5;
       });
       frame++;
-      if (frame < 95) requestAnimationFrame(draw);
+      if (frame < 100) requestAnimationFrame(draw);
       else ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
     draw();
