@@ -1302,7 +1302,7 @@
     <div class="box info" style="margin-top:16px; border: 2px solid var(--mint-border); background: var(--surface-sub); border-radius: 12px; padding: 16px;">
       <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
         <h3 style="margin:0; font-size:1.05rem; color:var(--green-d);">📱 피클 앱 설치 핵심 4단계</h3>
-        <button type="button" class="pill" style="background:var(--accent); color:#fff; font-size:0.8rem; font-weight:800; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);" onclick="openInstallModal()">📸 캡처 가이드 보기</button>
+        <button type="button" class="pill" style="background:var(--accent); color:#fff; font-size:0.8rem; font-weight:800; border:none; padding:5px 10px; border-radius:8px; cursor:pointer; box-shadow:0 2px 4px rgba(0,0,0,0.1);" onclick="openInstallModal()">📊 PPT 가이드 보기</button>
       </div>
       <ol class="steps" style="margin:0; padding-left:20px;">
         <li><strong>초대 링크 누르기</strong> (위의 초록색 링크 버튼 클릭)</li>
@@ -1312,7 +1312,7 @@
       </ol>
       <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border); display:flex; align-items:center; justify-content:space-between;">
         <span style="font-size:0.84rem; color:var(--text-sub);">화면이 헷갈리시나요?</span>
-        <a href="javascript:void(0)" onclick="openInstallModal()" style="font-size:0.85rem; font-weight:800; color:var(--accent); text-decoration:underline;">실물 화면 15장 캡처북 열기 ↗</a>
+        <a href="javascript:void(0)" onclick="openInstallModal()" style="font-size:0.85rem; font-weight:800; color:var(--accent); text-decoration:underline;">PPT 3단계 가이드북(5장) 열기 ↗</a>
       </div>
     </div>
 
@@ -1329,8 +1329,8 @@
     <p class="step-note">제가 먼저 해 보여 드립니다. 따라 하지 않으셔도 되니 편하게 보세요.</p>
 
     <div class="order">
-      <p class="name">시연 ① 전화 예약 협상 &amp; 비서 길들이기</p>
-      <p class="desc">제가 깐깐한 식당 사장님 역할을 맡습니다. 피클이 직접 전화를 걸어 예약을 협상하고, 통화가 끝나면 <b>그 자리에서 바로 피드백</b>을 줘 말투와 중복 질문을 고칩니다. 한 번 길들여 두면 다음 전화는 훨씬 매끄러워집니다.</p>
+      <p class="name">시연 ① 전화 예약 협상 (실전 상황극)</p>
+      <p class="desc">제가 깐깐한 식당 사장님 역할을 맡습니다. 피클이 직접 전화를 걸어 까다로운 조건에 맞게 식당 예약을 협상하는 모습을 보여 드립니다.</p>
       <p class="quote">[OO식당]([전화번호])에 전화해서 이번 주 토요일 저녁 7시 4명(어머님 포함) 예약 가능 여부, 등받이 의자, 주차 가능 여부를 확인하고 가능하면 예약 직전 조건만 정리해 줘.</p>
       <div class="btn-row">
         <button class="copy-btn" type="button" data-key="demo1">주문서 복사하기</button>
@@ -2104,9 +2104,9 @@
 
   
   
-  /* ───────── 설치 가이드 모달 JS ───────── */
+  /* ───────── 설치 가이드 PPT 슬라이드 JS ───────── */
   var currentInstallSlide = 1;
-  var totalInstallSlides = 15;
+  var totalInstallSlides = 5;
 
   window.openInstallModal = function() {
     var m = document.getElementById('installModal');
@@ -2128,8 +2128,14 @@
     var num = currentInstallSlide < 10 ? '0' + currentInstallSlide : currentInstallSlide;
     var img = document.getElementById('installSlideImg');
     var page = document.getElementById('installSlidePage');
-    if (img) img.src = 'install-imgs/page_' + num + '.jpg';
-    if (page) page.textContent = currentInstallSlide + ' / ' + totalInstallSlides + ' 단계';
+    if (img) img.src = 'install-imgs/slide_' + num + '.jpg';
+    if (page) page.textContent = currentInstallSlide + ' / ' + totalInstallSlides + ' 장';
+    for (var i = 1; i <= 5; i++) {
+      var th = document.getElementById('thumb' + i);
+      if (th) {
+        th.style.border = (i === currentInstallSlide) ? '2px solid var(--accent)' : '1px solid var(--border)';
+      }
+    }
   };
 
   window.prevInstallSlide = function() {
@@ -2149,25 +2155,6 @@
   window.jumpToInstallSlide = function(n) {
     currentInstallSlide = n;
     window.updateInstallSlide();
-    var g = document.getElementById('installGrid');
-    var b = document.getElementById('gridToggleBtn');
-    if (g) g.style.display = 'none';
-    if (b) b.textContent = '15장 전체 썸네일로 한눈에 보기 ▼';
-    // 상단으로 부드럽게 스크롤
-    var body = img.closest('div[style*="overflow-y:auto"]');
-    if (body) body.scrollTop = 0;
-  };
-
-  window.toggleInstallGrid = function() {
-    var g = document.getElementById('installGrid');
-    var b = document.getElementById('gridToggleBtn');
-    if (g.style.display === 'none' || !g.style.display) {
-      g.style.display = 'grid';
-      b.textContent = '썸네일 닫기 ▲';
-    } else {
-      g.style.display = 'none';
-      b.textContent = '15장 전체 썸네일로 한눈에 보기 ▼';
-    }
   };
 
   /* ───────── 3분 숙제 동적 처리 ───────── */
@@ -2214,105 +2201,60 @@
 })();
 </script>
 
-<!-- ══════════ 피클 설치 캡처 가이드 모달 ══════════ -->
-<div id="installModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.7); z-index:9999; backdrop-filter:blur(3px); align-items:center; justify-content:center; padding:16px; box-sizing:border-box;">
-  <div style="background:#fff; width:100%; max-width:480px; max-height:90vh; border-radius:18px; box-shadow:0 20px 40px rgba(0,0,0,0.3); display:flex; flex-direction:column; overflow:hidden;">
+<!-- ══════════ 피클 설치 PPT 슬라이드 가이드 모달 ══════════ -->
+<div id="installModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:9999; backdrop-filter:blur(3px); align-items:center; justify-content:center; padding:12px; box-sizing:border-box;">
+  <div style="background:#fff; width:100%; max-width:680px; max-height:92vh; border-radius:18px; box-shadow:0 20px 40px rgba(0,0,0,0.35); display:flex; flex-direction:column; overflow:hidden;">
     <!-- 모달 헤더 -->
-    <div style="padding:16px 20px; background:var(--surface-sub); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
+    <div style="padding:14px 18px; background:var(--surface-sub); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between;">
       <div>
-        <h3 style="margin:0; font-size:1.1rem; color:var(--green-d); font-weight:800;">📲 피클 설치 실물 캡처 가이드</h3>
-        <p style="margin:2px 0 0 0; font-size:0.8rem; color:var(--text-sub);">화면 그대로 따라 하시면 1분 만에 끝납니다</p>
+        <h3 style="margin:0; font-size:1.08rem; color:var(--green-d); font-weight:800;">📊 피클 설치·가입 PPT 가이드</h3>
+        <p style="margin:2px 0 0 0; font-size:0.78rem; color:var(--text-sub);">한눈에 3단계씩 쏙 들어오는 공식 5장 슬라이드</p>
       </div>
       <button type="button" onclick="closeInstallModal()" style="background:none; border:none; font-size:1.6rem; color:var(--text-sub); cursor:pointer; line-height:1;">&times;</button>
     </div>
 
-    <!-- 모달 본문 (슬라이더 / 스크롤) -->
-    <div style="padding:16px; overflow-y:auto; flex:1; -webkit-overflow-scrolling:touch;">
-      <!-- 상단 네비게이션 버튼 -->
-      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; background:var(--surface-sub); padding:8px 12px; border-radius:10px;">
-        <button type="button" onclick="prevInstallSlide()" style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 12px; font-weight:800; font-size:0.85rem; cursor:pointer;">◀ 이전</button>
-        <span id="installSlidePage" style="font-size:0.9rem; font-weight:800; color:var(--green-d);">1 / 15 단계</span>
-        <button type="button" onclick="nextInstallSlide()" style="background:var(--accent); color:#fff; border:none; border-radius:6px; padding:6px 12px; font-weight:800; font-size:0.85rem; cursor:pointer;">다음 ▶</button>
+    <!-- 모달 본문 (슬라이더) -->
+    <div style="padding:14px; overflow-y:auto; flex:1; -webkit-overflow-scrolling:touch;">
+      <!-- 네비게이션 버튼 -->
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; background:var(--surface-sub); padding:8px 12px; border-radius:10px;">
+        <button type="button" onclick="prevInstallSlide()" style="background:#fff; border:1px solid var(--border); border-radius:6px; padding:6px 14px; font-weight:800; font-size:0.85rem; cursor:pointer;">◀ 이전 장</button>
+        <span id="installSlidePage" style="font-size:0.92rem; font-weight:800; color:var(--green-d);">1 / 5 장</span>
+        <button type="button" onclick="nextInstallSlide()" style="background:var(--accent); color:#fff; border:none; border-radius:6px; padding:6px 14px; font-weight:800; font-size:0.85rem; cursor:pointer;">다음 장 ▶</button>
       </div>
 
-      <!-- 이미지 영역 -->
-      <div style="text-align:center; min-height:360px; display:flex; align-items:center; justify-content:center; background:#f9f9f9; border-radius:12px; overflow:hidden; border:1px solid var(--border);">
-        <img id="installSlideImg" src="install-imgs/page_01.jpg" alt="피클 설치 가이드" style="max-width:100%; height:auto; display:block; border-radius:8px;" />
+      <!-- 슬라이드 이미지 영역 -->
+      <div style="text-align:center; background:#111; border-radius:10px; overflow:hidden; border:1px solid var(--border); box-shadow:inset 0 0 10px rgba(0,0,0,0.5);">
+        <img id="installSlideImg" src="install-imgs/slide_01.jpg" alt="피클 설치 PPT 가이드" style="width:100%; height:auto; display:block; vertical-align:middle;" />
       </div>
 
-      <!-- 썸네일 그리드 토글 -->
-      <div style="margin-top:14px; text-align:center;">
-        <a href="javascript:void(0)" onclick="toggleInstallGrid()" id="gridToggleBtn" style="font-size:0.82rem; color:var(--text-sub); text-decoration:underline;">15장 전체 썸네일로 한눈에 보기 ▼</a>
-      </div>
-
-      <!-- 15장 전체 썸네일 그리드 (기본 숨김) -->
-      <div id="installGrid" style="display:none; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:12px;">
-        <div onclick="jumpToInstallSlide(1)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_01.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">1단계</span>
+      <!-- 썸네일 5장 가로 바 -->
+      <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:6px; margin-top:10px;">
+        <div onclick="jumpToInstallSlide(1)" style="cursor:pointer; border:2px solid var(--accent); border-radius:6px; overflow:hidden; background:#fff;" id="thumb1">
+          <img src="install-imgs/slide_01.jpg" style="width:100%; display:block;" />
+          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">1장</span>
         </div>
-        <div onclick="jumpToInstallSlide(2)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_02.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">2단계</span>
+        <div onclick="jumpToInstallSlide(2)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb2">
+          <img src="install-imgs/slide_02.jpg" style="width:100%; display:block;" />
+          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">2장</span>
         </div>
-        <div onclick="jumpToInstallSlide(3)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_03.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">3단계</span>
+        <div onclick="jumpToInstallSlide(3)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb3">
+          <img src="install-imgs/slide_03.jpg" style="width:100%; display:block;" />
+          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">3장</span>
         </div>
-        <div onclick="jumpToInstallSlide(4)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_04.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">4단계</span>
+        <div onclick="jumpToInstallSlide(4)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb4">
+          <img src="install-imgs/slide_04.jpg" style="width:100%; display:block;" />
+          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">4장</span>
         </div>
-        <div onclick="jumpToInstallSlide(5)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_05.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">5단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(6)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_06.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">6단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(7)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_07.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">7단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(8)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_08.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">8단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(9)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_09.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">9단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(10)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_10.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">10단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(11)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_11.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">11단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(12)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_12.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">12단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(13)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_13.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">13단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(14)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_14.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">14단계</span>
-        </div>
-        <div onclick="jumpToInstallSlide(15)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; text-align:center; background:#fff;">
-          <img src="install-imgs/page_15.jpg" style="width:100%; height:auto; display:block;" />
-          <span style="font-size:0.75rem; font-weight:700; color:var(--text-sub); display:block; padding:2px;">15단계</span>
+        <div onclick="jumpToInstallSlide(5)" style="cursor:pointer; border:1px solid var(--border); border-radius:6px; overflow:hidden; background:#fff;" id="thumb5">
+          <img src="install-imgs/slide_05.jpg" style="width:100%; display:block;" />
+          <span style="font-size:0.72rem; font-weight:700; color:var(--text-sub); display:block; padding:1px; text-align:center;">5장</span>
         </div>
       </div>
     </div>
 
     <!-- 모달 푸터 -->
-    <div style="padding:12px 16px; background:var(--surface-sub); border-top:1px solid var(--border); text-align:center;">
-      <button type="button" onclick="closeInstallModal()" style="width:100%; background:var(--green-d); color:#fff; border:none; padding:10px 0; border-radius:10px; font-size:0.95rem; font-weight:800; cursor:pointer;">가이드 닫고 설치하러 가기</button>
+    <div style="padding:10px 16px; background:var(--surface-sub); border-top:1px solid var(--border); text-align:center;">
+      <button type="button" onclick="closeInstallModal()" style="width:100%; background:var(--green-d); color:#fff; border:none; padding:10px 0; border-radius:10px; font-size:0.92rem; font-weight:800; cursor:pointer;">가이드 닫고 실습 계속하기</button>
     </div>
   </div>
 </div>
