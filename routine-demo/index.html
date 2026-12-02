@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>생각아트 | 써먹는 AI 루틴 (12월 실전 앱)</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
   @font-face {
     font-family: 'BithumbGothicOriginal';
@@ -110,10 +111,38 @@
   }
   .pill-tag {
     display: inline-flex; align-items: center; gap: 6px;
-    padding: 4px 12px; border-radius: 20px;
+    padding: 5px 14px; border-radius: 20px;
     border: 1px solid #F5C9BC; background: #FFF9F7;
     color: var(--coral); font-family: var(--font-bithumb);
     font-size: 0.78rem; margin-bottom: 8px;
+  }
+  /* 시그니처 로고: with (필기체) + 생각나름 (정자) */
+  .brand-with-logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 5px;
+    line-height: 1;
+  }
+  .logo-with {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.28em;
+    font-weight: 700;
+    color: var(--coral);
+    letter-spacing: 0.01em;
+  }
+  .logo-saenggak {
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    font-size: 0.98em;
+    font-weight: 800;
+    font-style: normal;
+    color: var(--green-d);
+    letter-spacing: -0.02em;
+  }
+  .site-footer {
+    text-align: center;
+    padding: 28px 16px 10px;
+    font-size: 0.85rem;
+    color: var(--ink-2);
   }
   h1 {
     margin: 0 0 6px;
@@ -348,8 +377,8 @@
 <!-- 마키 전광판 -->
 <div class="marquee-bar">
   <div class="marquee-track">
-    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;●&nbsp; 실습 완료할 때마다 내 3D 비서가 쑥쑥 성장해요! &nbsp;●&nbsp;
-    ✨ 누워서 폰으로 복붙만 하면 끝! &nbsp;●&nbsp; 실습 완료할 때마다 내 3D 비서가 쑥쑥 성장해요! &nbsp;●&nbsp;
+    ✨ 시간을 벌고 &nbsp;•&nbsp; 숨어있는 돈과 혜택은 찾고 &nbsp;•&nbsp; 귀찮은 일은 맡기고 &nbsp;•&nbsp; 심부름 주문서 100선 &nbsp;•&nbsp; 막힘 해결 공식 자료실 &nbsp;•&nbsp; 라이브·미니강의 녹화본 제공 &nbsp;•&nbsp; 내 3D 비서 키우기 &nbsp;•&nbsp;
+    ✨ 시간을 벌고 &nbsp;•&nbsp; 숨어있는 돈과 혜택은 찾고 &nbsp;•&nbsp; 귀찮은 일은 맡기고 &nbsp;•&nbsp; 심부름 주문서 100선 &nbsp;•&nbsp; 막힘 해결 공식 자료실 &nbsp;•&nbsp; 라이브·미니강의 녹화본 제공 &nbsp;•&nbsp; 내 3D 비서 키우기 &nbsp;•&nbsp;
   </div>
 </div>
 
@@ -365,7 +394,10 @@
 <div class="wrap">
   <!-- 히어로 카드 -->
   <div class="hero-card">
-    <div class="pill-tag">● 생각아트 × 생각나름</div>
+    <div class="pill-tag">
+      <span>생각아트</span>
+      <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>
+    </div>
     <h1>12월 써먹는 AI 루틴<br><span class="highlight-underline">원터치 심부름 주문서</span></h1>
     <p class="hero-desc">초록색 버튼 한 번이면 복사됩니다.<br>피클에 붙여넣기만 하면 내 비서가 자동으로 자라요!</p>
     <div class="hero-img-wrap">
@@ -512,6 +544,13 @@
       <div class="faq-q" onclick="toggleFaq(this)">❓ 오늘 한도가 얼마나 남았는지 어떻게 보나요? <span>▾</span></div>
       <div class="faq-a">피클 앱 왼쪽 위 메뉴(줄 세 개)를 누르시면 상단에 [오늘의 사용량] 게이지가 보입니다. 매일 새벽 4시에 100%로 가득 찹니다.</div>
     </div>
+  </div>
+</div>
+
+<div class="site-footer">
+  <div class="brand-with-logo" style="font-size: 1.05rem;">
+    <span class="logo-with">with</span>
+    <span class="logo-saenggak">생각나름</span>
   </div>
 </div>
 
