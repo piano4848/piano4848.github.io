@@ -2095,6 +2095,47 @@
     });
   }
 
+  
+  /* ───────── 3분 숙제 동적 처리 ───────── */
+  window.updateHwQuote = function() {
+    var t = document.getElementById('hwTask').value.trim();
+    var c = document.getElementById('hwCheck').value.trim();
+    var tSlot = document.getElementById('hwTaskSlot');
+    var cSlot = document.getElementById('hwCheckSlot');
+    tSlot.textContent = t ? t : '[동네 병원 문의]';
+    cSlot.textContent = c ? c : '[오늘 저녁 진료 여부랑 필요한 준비물]';
+  };
+
+  window.setHwPreset = function(task, check) {
+    document.getElementById('hwTask').value = task;
+    document.getElementById('hwCheck').value = check;
+    window.updateHwQuote();
+  };
+
+  window.copyHwQuote = function() {
+    var t = document.getElementById('hwTask').value.trim() || '동네 병원 문의';
+    var c = document.getElementById('hwCheck').value.trim() || '오늘 저녁 진료 여부랑 필요한 준비물';
+    var str = '내가 미루던 일은 ' + t + '야. 예약이나 신청은 하지 말고, 먼저 ' + c + '만 확인해서 3줄로 알려 줘.';
+    var btn = document.getElementById('hwCopyBtn');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(str).then(function() {
+        btn.textContent = '3분 숙제 복사 완료!';
+        btn.classList.add('done');
+        setTimeout(function() { btn.textContent = '3분 숙제 주문서 복사하기'; btn.classList.remove('done'); }, 2000);
+      }).catch(function() {
+        legacyCopy(str);
+        btn.textContent = '3분 숙제 복사 완료!';
+        btn.classList.add('done');
+        setTimeout(function() { btn.textContent = '3분 숙제 주문서 복사하기'; btn.classList.remove('done'); }, 2000);
+      });
+    } else {
+      legacyCopy(str);
+      btn.textContent = '3분 숙제 복사 완료!';
+      btn.classList.add('done');
+      setTimeout(function() { btn.textContent = '3분 숙제 주문서 복사하기'; btn.classList.remove('done'); }, 2000);
+    }
+  };
+
   /* 이미 완주한 상태로 다시 들어오면 배지 유지 (축하는 새로 찍을 때만) */
 })();
 </script>
