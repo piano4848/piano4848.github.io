@@ -438,6 +438,14 @@
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   summary:hover { color: var(--green); background: var(--surface-sub); }
+  summary::after {
+    content: "▾";
+    flex: 0 0 auto;
+    font-size: 0.95rem;
+    color: var(--text-sub);
+    transition: transform 0.2s;
+  }
+  details[open] summary::after { transform: rotate(180deg); }
   .details-content {
     padding: 15px 20px;
     font-size: 0.92rem;
