@@ -451,10 +451,10 @@
       qtag:'대신 전화',
       question:'피클에게 “식당에 대신 전화해서 자리 있나 물어봐 줘”라고 시키면?',
       options:[
-        {t:'내 허락을 받은 뒤 실제로 전화를 걸어 확인해 준다', best:true,
-         fb:'말로 알려주는 두뇌 AI가 아니라, 직접 움직이는 손발 비서예요!'},
         {t:'식당 전화번호랑 멘트만 적어 준다', best:false,
          fb:'번호와 멘트만 알려 주면 결국 내가 직접 전화해야 해요. 피클은 내 허락을 받은 뒤 전화까지 걸어 줘요.'},
+        {t:'내 허락을 받은 뒤 실제로 전화를 걸어 확인해 준다', best:true,
+         fb:'말로 알려주는 두뇌 AI가 아니라, 직접 움직이는 손발 비서예요!'},
         {t:'지도를 열어서 길만 알려 준다', best:false,
          fb:'길을 알려 주는 것과 전화를 걸어 확인하는 것은 달라요. 피클은 내 말을 듣고 실제로 전화를 걸어요.'}
       ]},
@@ -466,10 +466,10 @@
       options:[
         {t:'안 된다. 내 전화기 회선이 묶인다', best:false,
          fb:'피클은 내 폰 회선을 쓰지 않아요. 그래서 내 폰으로 다른 통화를 해도 전혀 상관없어요.'},
-        {t:'무음으로 해야만 걸린다', best:false,
-         fb:'무음으로 바꿀 필요도 없어요. 피클이 자기 전화로 걸기 때문에 내 폰은 그대로 쓰면 돼요.'},
         {t:'된다. 피클은 별도 시스템으로 걸어서 내 통화와 전혀 상관없다', best:true,
-         fb:'비서가 자기 전화로 대신 걸어 주는 거라 나는 내 폰을 그대로 쓰면 돼요!'}
+         fb:'비서가 자기 전화로 대신 걸어 주는 거라 나는 내 폰을 그대로 쓰면 돼요!'},
+        {t:'무음으로 해야만 걸린다', best:false,
+         fb:'무음으로 바꿀 필요도 없어요. 피클이 자기 전화로 걸기 때문에 내 폰은 그대로 쓰면 돼요.'}
       ]},
     { id:'vault', no:'03', name:'비밀 금고 지킴이', role:'내 정보 지키기 담당',
       mate:'t_mint', tint:'#DFF3EC',
@@ -490,12 +490,12 @@
       qtag:'한도 아끼기',
       question:'피클 사용량(한도)을 가장 빨리 까먹게 하는, 손해 보는 습관은?',
       options:[
+        {t:'같은 부탁의 조건을 한 말풍선에 모아서 말하기', best:false,
+         fb:'조건을 모아서 말하면 답장이 한 번이라 한도가 적게 들어요. 이건 아끼는 습관이에요.'},
         {t:'한 주제를 “안녕”, “질문 있어”, “이거 해 줘” 여러 번 나눠 말하기', best:true,
          fb:'답장할 때마다 기본 한도가 쓰이니까, 한 부탁은 한 번에 모아서 말하는 게 이득이에요!'},
-        {t:'같은 부탁의 조건을 한 채팅창 대화 안에 모아서 말하기', best:false,
-         fb:'조건을 모아서 말하면 답장이 한 번이라 한도가 적게 들어요. 이건 아끼는 습관이에요.'},
         {t:'안 쓰는 매일 자동 알림은 꺼 두기', best:false,
-         fb:'안 쓰는 자동 알림을 꺼 두면 한도를 아낼 수 있어요. 이것도 이득이 되는 습관이에요.'}
+         fb:'안 쓰는 자동 알림을 꺼 두면 한도를 아낄 수 있어요. 이것도 이득이 되는 습관이에요.'}
       ]},
     { id:'finalcheck', no:'05', name:'마지막 확인 파트너', role:'실수 막기 담당',
       mate:'ch_pinkstar', tint:'#F5E6FB',
@@ -505,10 +505,10 @@
       options:[
         {t:'아무것도 안 보고 100% 믿고 넘기기', best:false,
          fb:'AI도 가끔 틀릴 수 있어요. 중요한 날짜와 금액은 넘기기 전에 한 번 더 보는 게 좋아요.'},
-        {t:'비서한테 안 맡기고 내가 다 직접 하기', best:false,
-         fb:'다 직접 하면 비서를 쓰는 뜻이 없어요. 맡기되 마지막 한 번만 확인하면 돼요.'},
         {t:'중요한 날짜·금액·제출 직전엔 내 눈으로 한 번 더 확인하기', best:true,
-         fb:'AI도 가끔 틀릴 수 있어요. 맡길 일은 과감히 맡기되, 마지막 확인 한 번이 실수를 막아 줘요!'}
+         fb:'AI도 가끔 틀릴 수 있어요. 맡길 일은 과감히 맡기되, 마지막 확인 한 번이 실수를 막아 줘요!'},
+        {t:'비서한테 안 맡기고 내가 다 직접 하기', best:false,
+         fb:'다 직접 하면 비서를 쓰는 뜻이 없어요. 맡기되 마지막 한 번만 확인하면 돼요.'}
       ]}
   ];
 
@@ -662,7 +662,7 @@
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'opt';
-      b.innerHTML = '<span class="k">' + (i + 1) + '</span><span class="t">' + o.t + '</span>';
+      b.innerHTML = '<span class="k">' + 'ABC'[i] + '</span><span class="t">' + o.t + '</span>';
       b.addEventListener('click', function(){ pick(i); });
       box.appendChild(b);
     });
@@ -1391,9 +1391,6 @@
     state = freshState(slug, typedName());
     stage = 0;
     lvShown = 1;
-    combo = 0;
-    var cb = $('combo');
-    if(cb) cb.classList.remove('on');
     state.stage = 0;
     saveState();
     show('quiz');
@@ -1405,9 +1402,6 @@
     var s = loadState();
     if(!s){ startGame(selSlug); return; }
     state = s;
-    combo = 0;
-    var cb = $('combo');
-    if(cb) cb.classList.remove('on');
     if(state.done || state.unlocked.length >= CARDS.length){
       stage = CARDS.length - 1;
       show('result');
