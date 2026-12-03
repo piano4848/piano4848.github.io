@@ -1,5 +1,5 @@
-/* 피클 비서 카드 도감 — 12/3 무료 미니강의 2탄 (5문항 · 카드 5장) */
-const CACHE = 'pickle-dex-1203-v1';
+/* 피클 퀴즈 이벤트 — 12/3 무료 미니강의 2탄 (5문항 · 카드 5장) */
+const CACHE = 'pickle-dex-1203-v2';
 const ASSETS = [
   './', './index.html', './manifest.json', './icon.svg',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './icon-apple-180.png',
