@@ -82,6 +82,106 @@
       radial-gradient(42% 30% at 84% 92%, rgba(246,182,43,.16), rgba(246,182,43,0) 72%);
   }
 
+  /* ───────────────── 최상단 움직이는 띠 (마퀴 + 쉬머) ───────────────── */
+  .marquee-ribbon{
+    position:relative;
+    z-index:70;
+    width:100%;
+    max-width:100%;
+    overflow:hidden;
+    padding:9px 0;
+    color:#fff;
+    background:linear-gradient(100deg,#0A3223 0%,#136749 46%,#0C3B29 100%);
+    border-bottom:3px solid var(--coral);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 10px 22px -20px rgba(8,51,31,.9);
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  /* 주기적으로 지나가는 빛(쉬머) */
+  .marquee-ribbon::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-40%;
+    width:26%;
+    height:100%;
+    background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.34),rgba(255,255,255,0));
+    transform:skewX(-18deg);
+    animation:mqShimmer 4.6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  .marquee-track{
+    display:flex;
+    width:max-content;
+    will-change:transform;
+    animation:mqScroll 52s linear infinite;
+  }
+  .marquee-ribbon:hover .marquee-track{animation-play-state:paused}
+  @keyframes mqScroll{
+    from{transform:translateX(0)}
+    to{transform:translateX(-50%)}
+  }
+  @keyframes mqShimmer{
+    0%{left:-40%}
+    45%{left:125%}
+    100%{left:125%}
+  }
+  .marquee-item{
+    display:flex;
+    flex:0 0 auto;
+    align-items:center;
+    white-space:nowrap;
+    font-size:.82rem;
+    font-weight:800;
+    letter-spacing:-.2px;
+    line-height:1.2;
+  }
+  .mq-brand{
+    display:inline-flex;
+    align-items:baseline;
+    gap:5px;
+    padding:0 14px 0 20px;
+    font-size:.84rem;
+    font-weight:900;
+    color:#FFD98A;
+    white-space:nowrap;
+  }
+  .mq-brand .logo-with{
+    font-family:'Dancing Script',cursive;
+    font-size:1.34em;
+    font-weight:700;
+    color:#FFB07A;
+    letter-spacing:.01em;
+  }
+  .mq-phrase{
+    display:inline-flex;
+    align-items:center;
+    padding:4px 13px;
+    border-radius:999px;
+    background:rgba(255,255,255,.10);
+    border:1px solid rgba(255,255,255,.17);
+    color:#F2FBF6;
+  }
+  .mq-dot{
+    flex:0 0 auto;
+    width:5px;height:5px;
+    margin:0 7px;
+    border-radius:50%;
+    background:rgba(246,182,43,.9);
+  }
+  @media (max-width:520px){
+    .marquee-ribbon{padding:8px 0}
+    .marquee-item{font-size:.76rem}
+    .mq-brand{padding:0 10px 0 14px;font-size:.78rem}
+    .mq-phrase{padding:3px 10px}
+    .mq-dot{margin:0 5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .marquee-ribbon{overflow-x:auto}
+    .marquee-ribbon::after{display:none}
+    .marquee-track{animation:none !important}
+  }
+
   /* ───────────────── 상단 고정 바 ───────────────── */
   .appbar{
     position:sticky;
@@ -1214,6 +1314,72 @@
 </head>
 <body id="top">
 
+<!-- ══════════ 최상단 움직이는 띠 ══════════ -->
+<div class="marquee-ribbon">
+  <div class="marquee-track">
+    <div class="marquee-item">
+      <span class="mq-brand"><span class="logo-with">with</span> 생각나름</span>
+      <span class="mq-dot" aria-hidden="true"></span>
+      <span class="mq-phrase">⏰ 나만의 AI 비서 덕에 내 시간을 벌고</span>
+      <span class="mq-dot" aria-hidden="true"></span>
+      <span class="mq-phrase">💰 숨겨진 돈과 혜택을 찾고</span>
+      <span class="mq-dot" aria-hidden="true"></span>
+      <span class="mq-phrase">🙌 귀찮은 일은 맡기고</span>
+      <span class="mq-dot" aria-hidden="true"></span>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span class="mq-brand"><span class="logo-with">with</span> 생각나름</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">⏰ 나만의 AI 비서 덕에 내 시간을 벌고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">💰 숨겨진 돈과 혜택을 찾고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">🙌 귀찮은 일은 맡기고</span>
+      <span class="mq-dot"></span>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span class="mq-brand"><span class="logo-with">with</span> 생각나름</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">⏰ 나만의 AI 비서 덕에 내 시간을 벌고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">💰 숨겨진 돈과 혜택을 찾고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">🙌 귀찮은 일은 맡기고</span>
+      <span class="mq-dot"></span>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span class="mq-brand"><span class="logo-with">with</span> 생각나름</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">⏰ 나만의 AI 비서 덕에 내 시간을 벌고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">💰 숨겨진 돈과 혜택을 찾고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">🙌 귀찮은 일은 맡기고</span>
+      <span class="mq-dot"></span>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span class="mq-brand"><span class="logo-with">with</span> 생각나름</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">⏰ 나만의 AI 비서 덕에 내 시간을 벌고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">💰 숨겨진 돈과 혜택을 찾고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">🙌 귀찮은 일은 맡기고</span>
+      <span class="mq-dot"></span>
+    </div>
+    <div class="marquee-item" aria-hidden="true">
+      <span class="mq-brand"><span class="logo-with">with</span> 생각나름</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">⏰ 나만의 AI 비서 덕에 내 시간을 벌고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">💰 숨겨진 돈과 혜택을 찾고</span>
+      <span class="mq-dot"></span>
+      <span class="mq-phrase">🙌 귀찮은 일은 맡기고</span>
+      <span class="mq-dot"></span>
+    </div>
+  </div>
+</div>
+
 <!-- ══════════ 상단 고정 바 ══════════ -->
 <header class="appbar" id="appbar">
   <div class="appbar-in">
@@ -1236,7 +1402,6 @@
       <a class="pill" href="#step3"><span class="pn">3</span>실습</a>
       <a class="pill" href="#step4"><span class="pn">4</span>보안</a>
       <a class="pill" href="#step5"><span class="pn">5</span>복습·신청</a>
-      <a class="pill" href="#step6"><span class="pn">6</span>보너스</a>
     </div>
   </nav>
 </header>
@@ -1256,7 +1421,7 @@
 
     <div class="hero-chips">
       <span class="chip g">✅ 도장 7개</span>
-      <span class="chip c">📋 복사 8곳</span>
+      <span class="chip c">📋 복사 6곳</span>
       <span class="chip y">🔍 큰 글씨</span>
     </div>
   </section>
@@ -1547,43 +1712,6 @@
     <button class="check-btn" type="button" data-check="game" data-off="✅ 해봤어요 · 게임까지 완료" data-on="✓ 해봤어요! 다시 누르면 취소" aria-pressed="false"><span class="cb-tx">✅ 해봤어요 · 게임까지 완료</span></button>
   </section>
 
-  <!-- ══════════ 보너스 ══════════ -->
-  <section class="card alt" id="step6">
-    <div class="step-head">
-      <span class="step-badge">보너스</span>
-    </div>
-    <h2>보너스 실습 · 멤버십 맛보기 3가지</h2>
-    <p class="step-note">12월 멤버십에서 다루는 실습 중 세 가지를 미리 맛보세요. 그대로 복사해서 오늘 시켜 보세요.</p>
-
-    <div class="order">
-      <p class="name">① [정부24] 등본 0원 발급</p>
-      <p class="desc">집에서 서류를 떼러 가지 않아도 됩니다. 카카오톡 간편인증 한 번이면 발급까지 됩니다.</p>
-      <p class="quote">정부24에서 주민등록등본 한 통 무료로 발급해 줘. 로그인 단계 나오면 나한테 알려 줘.</p>
-      <div class="btn-row">
-        <button class="copy-btn" type="button" data-key="bonus1">주문서 복사하기</button>
-      </div>
-    </div>
-
-    <div class="order">
-      <p class="name">② [KTX] 기차표 좌석 조회</p>
-      <p class="desc">시간표와 요금만 먼저 확인하고, 예매는 내가 결정합니다. 비서가 마음대로 결제하지 않습니다.</p>
-      <p class="quote">다음 주 토요일 오전 서울에서 부산 가는 KTX 시간표랑 요금 찾아주고, 예매는 결제 직전에 멈춰 줘.</p>
-      <div class="btn-row">
-        <button class="copy-btn" type="button" data-key="bonus2">주문서 복사하기</button>
-      </div>
-    </div>
-
-    <div class="order">
-      <p class="name">③ [보이스피싱 예방] 사칭 모의훈련 전화</p>
-      <p class="desc">피클이 사기범 역할을 맡아 실제처럼 전화를 걸어 옵니다. 끊는 연습을 미리 해 두면, 진짜 전화가 왔을 때 손이 먼저 움직입니다.</p>
-      <p class="quote">내가 보이스피싱 예방 연습하려고 해. 지금 끊고 카드 배송 사칭인 것처럼 바로 전화 걸어 줘.</p>
-      <div class="btn-row">
-        <button class="copy-btn" type="button" data-key="bonus3">주문서 복사하기</button>
-      </div>
-    </div>
-
-  </section>
-
   <p class="foot">
     <b>생각아트</b> <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span><br />
     12/3(목) 무료 미니강의 2탄 수강생 안내용<br />
@@ -1675,11 +1803,6 @@
     demo1: '[OO식당]([전화번호])에 전화해서 이번 주 토요일 저녁 7시 4명(어머님 포함) 예약 가능 여부, 등받이 의자, 주차 가능 여부를 확인하고 가능하면 예약 직전 조건만 정리해 줘.',
     demo2: '11번가에서 생수 2L 12병 무료배송 최저가 상품 찾아서 장바구니에 담아 줘. 결제는 하지 말고 장바구니 화면까지만 보여줘.',
     prac3: '[건강검진 및 무료 예방접종 안내문]\n안녕하세요, 국민건강보험공단 서울서부지사입니다. 2026년 국가건강검진 마감이 다가오고 있습니다. 올해 짝수년도 출생자 중 아직 일반건강검진과 암검진(위암·대장암·유방암·자궁경부암 등 해당자)을 받지 않으신 분은 12월 20일(일)까지 지정 병원에 방문해 주시기 바랍니다.\n검진 전날 저녁 9시 이후부터는 물, 껌, 커피를 포함해 반드시 금식해야 정확한 결과를 얻을 수 있습니다. 당뇨약이나 혈압약은 검진 당일 아침 6시경 최소량의 물과 함께 복용 여부가 다르므로 반드시 사전에 병원에 문의하시고, 당일 신분증을 꼭 지참해 주세요. 또한 65세 이상 어르신은 무료 독감·폐렴구균 예방접종도 동시 접종이 가능하오니 신분증을 챙겨 보건소나 지정 의원을 방문하시기 바랍니다.\n\n이 안내문에서 내가 할 일만 딱 3줄로 정리해 줘. 그리고 검진 전날 밤 9시 금식 시작이랑 당일 준비물 알림을 내 구글 캘린더에 등록해 줘.',
-    bonus1: '정부24에서 주민등록등본 한 통 무료로 발급해 줘. 로그인 단계 나오면 나한테 알려 줘.',
-    bonus2: '다음 주 토요일 오전 서울에서 부산 가는 KTX 시간표랑 요금 찾아주고, 예매는 결제 직전에 멈춰 줘.',
-    bonus3: '내가 보이스피싱 예방 연습하려고 해. 지금 끊고 카드 배송 사칭인 것처럼 바로 전화 걸어 줘.',
-    bonus4: '내 아시아나(또는 대한항공) 계정에서 올해 12월 31일 사라지는 마일리지가 얼마인지, 지금 가진 마일리지로 12월 16일 전에 바로 쓸 수 있는 이마트·CGV·쇼핑몰 혜택이 뭐가 있는지 찾아서 정리해 줘. 결제나 신청은 내가 직접 할게.',
-    bonus5: '우리 가족 음력 기념일을 2027년 양력 날짜로 정확히 변환해서 내 구글 캘린더에 등록해 줘. (예: 어머니 생신 음력 [1월 4일], 아버지 기일 음력 [8월 12일] → 전날 오전 9시 알림도 꼭 같이 넣어줘!)'
   };
 
   var DEFAULT_DONE = '복사 완료! 피클 채팅창에 붙여넣으세요';
@@ -2059,7 +2182,7 @@
   /* ───────── ③ 알약 퀵 네비 ScrollSpy ───────── */
   var pillWrap = $('#pillWrap');
   var pills = $$('.pill');
-  var sections = ['step1', 'step2', 'step3', 'step4', 'step5', 'step6']
+  var sections = ['step1', 'step2', 'step3', 'step4', 'step5']
     .map(function (id) { return document.getElementById(id); })
     .filter(Boolean);
   var spyActive = null;
