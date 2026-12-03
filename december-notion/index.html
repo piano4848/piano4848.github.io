@@ -531,6 +531,9 @@
     border-radius: 5px;
     padding: 2px 3px;
     text-align: center;
+    white-space: nowrap;
+    word-break: keep-all;
+    overflow-wrap: normal;
   }
   .cal-badge.live { background: var(--coral); color: #FFFFFF; }
   .cal-badge.mission { background: #142B63; color: #FFFFFF; }
@@ -848,9 +851,11 @@
     .mhero h2 { font-size: 1.24rem; }
     .cal-card { padding: 12px 8px 14px; border-radius: 16px; }
     .cal-grid { gap: 3px; }
-    .cal-cell { min-height: 54px; padding: 4px 3px; }
-    .cal-num { font-size: 0.76rem; }
-    .cal-badge { font-size: 0.56rem; padding: 1px 2px; }
+    .cal-cell { min-height: 54px; padding: 4px 2px; }
+    .cal-num { font-size: 0.78rem; }
+    .cal-badge { font-size: 0.6rem; padding: 1px 2px; }
+    .cal-badge .em { display: none; }
+    .cal-title small { display: none; }
     .cal-sub { font-size: 0.55rem; }
     .cal-legend { display: none; }
     .agenda-item { padding: 10px 11px; gap: 10px; }
@@ -966,24 +971,24 @@
         <div class="cal-cell" data-day="4"><span class="cal-num">4</span></div>
         <button class="cal-cell ev sat" data-day="5" data-go="live1" aria-label="12월 5일 토요일, 1차 라이브 밤 9시">
           <span class="cal-num">5</span>
-          <span class="cal-badge live">🎬 라이브</span>
+          <span class="cal-badge live"><span class="em">🎬 </span>라이브</span>
           <span class="cal-sub">1차 · 밤 9시</span>
         </button>
 
         <button class="cal-cell ev sun" data-day="6" data-go="m0" aria-label="12월 6일 일요일, 그림 작업실">
           <span class="cal-num">6</span>
-          <span class="cal-badge art">🎨 그림</span>
+          <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
         <button class="cal-cell ev" data-day="7" data-go="m1" aria-label="12월 7일 월요일, 미션 1 숨어 있는 돈과 혜택">
           <span class="cal-num">7</span>
-          <span class="cal-badge mission">📍 미션1</span>
+          <span class="cal-badge mission"><span class="em">📍 </span>미션1</span>
           <span class="cal-sub">숨은 돈·혜택</span>
         </button>
         <div class="cal-cell" data-day="8"><span class="cal-num">8</span></div>
         <div class="cal-cell" data-day="9"><span class="cal-num">9</span></div>
         <button class="cal-cell ev" data-day="10" data-go="m2" aria-label="12월 10일 목요일, 미션 2 최저가 장보기">
           <span class="cal-num">10</span>
-          <span class="cal-badge mission">📍 미션2</span>
+          <span class="cal-badge mission"><span class="em">📍 </span>미션2</span>
           <span class="cal-sub">최저가 장보기</span>
         </button>
         <div class="cal-cell" data-day="11"><span class="cal-num">11</span></div>
@@ -991,41 +996,41 @@
 
         <button class="cal-cell ev sun" data-day="13" data-go="m0" aria-label="12월 13일 일요일, 그림 작업실">
           <span class="cal-num">13</span>
-          <span class="cal-badge art">🎨 그림</span>
+          <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
         <button class="cal-cell ev" data-day="14" data-go="m3" aria-label="12월 14일 월요일, 미션 3 아침 브리핑과 특가">
           <span class="cal-num">14</span>
-          <span class="cal-badge mission">📍 미션3</span>
+          <span class="cal-badge mission"><span class="em">📍 </span>미션3</span>
           <span class="cal-sub">아침 브리핑·특가</span>
         </button>
         <div class="cal-cell" data-day="15"><span class="cal-num">15</span></div>
         <div class="cal-cell" data-day="16"><span class="cal-num">16</span></div>
         <button class="cal-cell ev" data-day="17" data-go="m4" aria-label="12월 17일 목요일, 미션 4 메일과 용량 정리">
           <span class="cal-num">17</span>
-          <span class="cal-badge mission">📍 미션4</span>
+          <span class="cal-badge mission"><span class="em">📍 </span>미션4</span>
           <span class="cal-sub">메일·용량 정리</span>
         </button>
         <div class="cal-cell" data-day="18"><span class="cal-num">18</span></div>
         <button class="cal-cell ev sat" data-day="19" data-go="live2" aria-label="12월 19일 토요일, 2차 라이브 밤 9시">
           <span class="cal-num">19</span>
-          <span class="cal-badge live">🎬 라이브</span>
+          <span class="cal-badge live"><span class="em">🎬 </span>라이브</span>
           <span class="cal-sub">2차 · 밤 9시</span>
         </button>
 
         <button class="cal-cell ev sun" data-day="20" data-go="m0" aria-label="12월 20일 일요일, 그림 작업실">
           <span class="cal-num">20</span>
-          <span class="cal-badge art">🎨 그림</span>
+          <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
         <button class="cal-cell ev" data-day="21" data-go="m5" aria-label="12월 21일 월요일, 미션 5 대리 전화와 예약">
           <span class="cal-num">21</span>
-          <span class="cal-badge mission">📍 미션5</span>
+          <span class="cal-badge mission"><span class="em">📍 </span>미션5</span>
           <span class="cal-sub">대리 전화·예약</span>
         </button>
         <div class="cal-cell" data-day="22"><span class="cal-num">22</span></div>
         <div class="cal-cell" data-day="23"><span class="cal-num">23</span></div>
         <button class="cal-cell ev" data-day="24" data-go="m6" aria-label="12월 24일 목요일, 미션 6 미니앱과 글쓰기">
           <span class="cal-num">24</span>
-          <span class="cal-badge mission">📍 미션6</span>
+          <span class="cal-badge mission"><span class="em">📍 </span>미션6</span>
           <span class="cal-sub">미니앱·글쓰기</span>
         </button>
         <div class="cal-cell" data-day="25"><span class="cal-num">25</span></div>
@@ -1033,7 +1038,7 @@
 
         <button class="cal-cell ev sun" data-day="27" data-go="m0" aria-label="12월 27일 일요일, 그림 작업실">
           <span class="cal-num">27</span>
-          <span class="cal-badge art">🎨 그림</span>
+          <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
         <div class="cal-cell" data-day="28"><span class="cal-num">28</span></div>
         <div class="cal-cell" data-day="29"><span class="cal-num">29</span></div>
