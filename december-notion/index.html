@@ -970,6 +970,196 @@
   .fb-login .em { flex: 0 0 auto; font-size: 1.05rem; line-height: 1.35; }
   html.dark-mode .fb-login { background: #1C8A5F; box-shadow: none; }
 
+  /* ====== 미션 1 · 내 비서 성장판 & 6대 미션 배지 ====== */
+  .growth-card {
+    position: relative;
+    background: var(--surface);
+    border: 2px solid var(--brand-line);
+    border-radius: 20px;
+    padding: 21px 18px 16px;
+    margin: 0 0 18px;
+    box-shadow: 0 10px 26px rgba(12,59,41,0.07);
+    overflow: hidden;
+  }
+  .growth-card::before {
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 6px;
+    background: linear-gradient(90deg, #22A36F 0%, #F6B62B 55%, #E2543A 100%);
+  }
+  .gc-head {
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-bithumb);
+    font-size: 1.1rem; color: var(--green-d);
+    line-height: 1.35; margin-bottom: 6px;
+  }
+  .gc-head .em { font-size: 1.2rem; line-height: 1; flex: 0 0 auto; }
+  .gc-sub { margin: 0 0 15px; font-size: 0.9rem; color: var(--text-sub); line-height: 1.62; }
+  .gc-sub b { color: var(--brand-2); }
+
+  .gc-lv-row {
+    display: flex; align-items: center; gap: 14px;
+    background: var(--surface-sub);
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    padding: 13px 14px;
+  }
+  .gc-avatar {
+    flex: 0 0 auto;
+    width: 76px; height: 76px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; line-height: 1;
+    background: radial-gradient(120% 120% at 30% 20%, #FFFFFF 0%, #EDE7D6 100%);
+    border: 2.5px solid #E6B23A;
+    box-shadow: 0 6px 16px rgba(180,130,20,0.18);
+    transition: transform 0.35s cubic-bezier(0.2,0.9,0.3,1.4);
+  }
+  .gc-avatar.lv0 {
+    border-color: #C9D3E6;
+    background: radial-gradient(120% 120% at 30% 20%, #FFFFFF 0%, #E7EDF7 100%);
+    box-shadow: none;
+  }
+  .gc-avatar.pop { transform: scale(1.12); }
+  html.dark-mode .gc-avatar { background: radial-gradient(120% 120% at 30% 20%, #2A3B31 0%, #1E2E25 100%); border-color: #7A6428; box-shadow: none; }
+  html.dark-mode .gc-avatar.lv0 { background: radial-gradient(120% 120% at 30% 20%, #23302A 0%, #1A241E 100%); border-color: #2C4D3D; }
+  .gc-lv-info { min-width: 0; }
+  .gc-lv { font-family: var(--font-main); font-weight: 800; font-size: 1.1rem; color: var(--green-d); line-height: 1.32; letter-spacing: -0.01em; }
+  .gc-msg { margin: 5px 0 0; font-size: 0.88rem; color: var(--text-sub); line-height: 1.52; }
+
+  .gc-meter { margin-top: 16px; }
+  .gc-meter-top {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    font-size: 0.9rem; color: var(--text-sub);
+  }
+  .gc-meter-top b { font-family: var(--font-main); font-weight: 800; font-size: 1.2rem; color: var(--green-d); letter-spacing: -0.01em; }
+  .gc-bar {
+    height: 22px; margin-top: 8px;
+    border-radius: 99px;
+    background: var(--surface-sub);
+    border: 1.5px solid var(--line);
+    overflow: hidden;
+  }
+  .gc-bar-fill {
+    display: block; height: 100%; width: 0%; border-radius: 99px;
+    background: linear-gradient(90deg, #1F9A63 0%, #38C186 58%, #F6B62B 100%);
+    transition: width 0.55s cubic-bezier(0.2,0.8,0.2,1);
+  }
+  .gc-next { margin: 8px 0 0; font-size: 0.84rem; color: var(--text-sub); line-height: 1.52; }
+
+  .gc-badge-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 16px; }
+  .gc-badge {
+    position: relative;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 3px;
+    text-align: center;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-sub);
+    padding: 11px 6px 9px;
+    min-height: 108px;
+  }
+  .gc-badge .bg-em {
+    font-size: 27px; line-height: 1.15;
+    filter: grayscale(0.85); opacity: 0.62;
+    transition: filter 0.3s, opacity 0.3s, transform 0.3s;
+  }
+  .gc-badge .bg-t { font-family: var(--font-bithumb); font-size: 0.86rem; color: var(--text-sub); line-height: 1.3; }
+  .gc-badge .bg-t .bg-n { display: block; font-family: var(--font-main); font-size: 0.78rem; font-weight: 700; margin-top: 1px; }
+  .gc-badge .bg-s { margin-top: auto; padding-top: 4px; font-size: 0.74rem; font-weight: 800; color: var(--text-sub); }
+  .gc-badge .bg-lock { position: absolute; top: 6px; right: 8px; font-size: 0.72rem; opacity: 0.55; }
+  .gc-badge.on {
+    background: linear-gradient(180deg, #FFFBF0 0%, #FFF3D3 100%);
+    border-color: #E6B23A;
+    box-shadow: 0 6px 16px rgba(230,178,58,0.22);
+  }
+  .gc-badge.on .bg-em { filter: none; opacity: 1; transform: scale(1.08); }
+  .gc-badge.on .bg-t { color: #7A5300; }
+  .gc-badge.on .bg-s { color: #B4690E; }
+  .gc-badge.on .bg-lock { display: none; }
+  html.dark-mode .gc-badge.on { background: linear-gradient(180deg, #342A11 0%, #2A2314 100%); border-color: #7A6428; box-shadow: none; }
+  html.dark-mode .gc-badge.on .bg-t { color: #FFE3A6; }
+  html.dark-mode .gc-badge.on .bg-s { color: #FFD98A; }
+
+  .gc-note {
+    margin: 14px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 0.82rem; color: var(--text-sub); line-height: 1.58;
+  }
+
+  /* 도장 찍기 버튼 */
+  .stamp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    margin-top: 14px;
+    min-height: 56px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2.5px dashed #E0A020;
+    background: #FFFAEE;
+    color: #8A5A00;
+    font-family: var(--font-bithumb);
+    font-size: 1.04rem;
+    line-height: 1.35;
+    cursor: pointer;
+    transition: transform 0.12s, background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .stamp-btn:hover { background: #FFF4D6; }
+  .stamp-btn:active { transform: scale(0.985); }
+  .stamp-btn.done { border-style: solid; border-color: #2E9E63; background: #EAF7EF; color: #14562F; }
+  .stamp-btn.done:hover { background: #DFF3E6; }
+  html.dark-mode .stamp-btn { background: #33290F; border-color: #7A6428; color: #FFD98A; }
+  html.dark-mode .stamp-btn:hover { background: #3D3113; }
+  html.dark-mode .stamp-btn.done { background: #12301F; border-color: #38C186; color: #9FE3BA; }
+
+  /* 도장 찍힌 주문서 카드 강조 */
+  .order-card.stamped { border-color: #2E9E63; }
+  .order-card.stamped > summary { background: #F4FBF7; }
+  html.dark-mode .order-card.stamped { border-color: #38C186; }
+  html.dark-mode .order-card.stamped > summary { background: #172B21; }
+  .oc-stamped-chip {
+    display: none;
+    flex: 0 0 auto;
+    margin-left: auto;
+    align-self: flex-start;
+    font-family: var(--font-main);
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: #14562F;
+    background: #DFF3E6;
+    border: 1px solid #7FC69A;
+    border-radius: 20px;
+    padding: 2px 9px;
+    white-space: nowrap;
+  }
+  .order-card.stamped .oc-stamped-chip { display: inline-block; }
+  html.dark-mode .oc-stamped-chip { background: #12301F; color: #9FE3BA; border-color: #2E9E63; }
+
+  /* 축하 토스트 */
+  .stamp-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 88px;
+    transform: translate(-50%, 18px);
+    z-index: 1200;
+    width: max-content;
+    max-width: min(92vw, 560px);
+    padding: 14px 18px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #142B63 0%, #22479E 100%);
+    color: #FFFFFF;
+    font-family: var(--font-bithumb);
+    font-size: 0.98rem;
+    line-height: 1.5;
+    text-align: center;
+    word-break: keep-all;
+    box-shadow: 0 16px 38px rgba(8,22,54,0.34);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  .stamp-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
   @media (min-width: 1000px) {
     .tabbar {
       width: min(1560px, calc(100vw - 44px));
@@ -1001,6 +1191,19 @@
     .replay-card { padding: 13px 14px; gap: 11px; }
     .replay-card .rc-t { font-size: 0.93rem; }
     .form-box { padding: 14px 14px 16px; }
+    .growth-card { padding: 18px 13px 13px; border-radius: 16px; }
+    .gc-head { font-size: 1rem; gap: 6px; }
+    .gc-sub { font-size: 0.86rem; }
+    .gc-lv-row { padding: 11px 12px; gap: 11px; border-radius: 14px; }
+    .gc-avatar { width: 62px; height: 62px; font-size: 31px; border-width: 2px; }
+    .gc-lv { font-size: 0.98rem; }
+    .gc-msg { font-size: 0.84rem; }
+    .gc-meter-top b { font-size: 1.08rem; }
+    .gc-badge-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .gc-badge { min-height: 100px; padding: 10px 5px 8px; }
+    .gc-badge .bg-em { font-size: 25px; }
+    .stamp-btn { min-height: 58px; font-size: 1rem; }
+    .stamp-toast { bottom: 98px; font-size: 0.94rem; padding: 13px 16px; }
     .cal-card { padding: 12px 8px 14px; border-radius: 16px; }
     .cal-grid { gap: 3px; }
     .cal-cell { min-height: 54px; padding: 4px 2px; }
@@ -1538,6 +1741,67 @@
       <p class="rhythm-foot">💡 제출은 월요일에 한 번만 하면 됩니다. 화·수요일 것은 굳이 올리지 않아도 내 것이 됩니다.</p>
     </div>
 
+    <!-- ===== 내 비서 성장판 & 6대 미션 배지 ===== -->
+    <div class="growth-card searchable" id="growthCard" data-keys="내 비서 성장판 도장 찍기 6대 미션 배지 레벨 경험치 수집판 기록 저장">
+      <div class="gc-head"><span class="em">🎮</span><span>내 비서 성장판 &amp; 6대 미션 배지</span></div>
+      <p class="gc-sub">주문서를 하나 해볼 때마다 그 카드 맨 아래 <b>[💮 해봤어요]</b> 버튼을 누르면 도장이 찍혀요. 도장이 쌓이면 내 비서가 한 단계씩 자랍니다.</p>
+
+      <div class="gc-lv-row">
+        <div class="gc-avatar lv0" id="gcAvatar" aria-hidden="true">🐣</div>
+        <div class="gc-lv-info">
+          <div class="gc-lv" id="gcLevel">Lv.0 아기 비서</div>
+          <p class="gc-msg" id="gcMsg">첫 도장을 찍으면 비서가 깨어나요!</p>
+        </div>
+      </div>
+
+      <div class="gc-meter">
+        <div class="gc-meter-top"><span>내가 해본 주문서</span><b id="gcCount">0 / 10개</b></div>
+        <div class="gc-bar" id="gcBarWrap" role="progressbar" aria-label="내가 해본 주문서 개수" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><span class="gc-bar-fill" id="gcBar"></span></div>
+        <p class="gc-next" id="gcNext">첫 도장 하나면 Lv.1 뚜뚜한 손 비서가 돼요.</p>
+      </div>
+
+      <div class="gc-badge-grid" aria-label="6대 미션 배지 수집판">
+        <div class="gc-badge" data-badge="m1" id="badgeM1">
+          <span class="bg-lock" aria-hidden="true">🔒</span>
+          <span class="bg-em">💰</span>
+          <span class="bg-t">미션 1<span class="bg-n">돈·혜택</span></span>
+          <span class="bg-s">도장 대기</span>
+        </div>
+        <div class="gc-badge" data-badge="m2">
+          <span class="bg-lock" aria-hidden="true">🔒</span>
+          <span class="bg-em">🛒</span>
+          <span class="bg-t">미션 2<span class="bg-n">장보기</span></span>
+          <span class="bg-s">예정</span>
+        </div>
+        <div class="gc-badge" data-badge="m3">
+          <span class="bg-lock" aria-hidden="true">🔒</span>
+          <span class="bg-em">⏰</span>
+          <span class="bg-t">미션 3<span class="bg-n">전용 비서</span></span>
+          <span class="bg-s">예정</span>
+        </div>
+        <div class="gc-badge" data-badge="m4">
+          <span class="bg-lock" aria-hidden="true">🔒</span>
+          <span class="bg-em">🧹</span>
+          <span class="bg-t">미션 4<span class="bg-n">용량 비우기</span></span>
+          <span class="bg-s">예정</span>
+        </div>
+        <div class="gc-badge" data-badge="m5">
+          <span class="bg-lock" aria-hidden="true">🔒</span>
+          <span class="bg-em">📞</span>
+          <span class="bg-t">미션 5<span class="bg-n">대리 전화</span></span>
+          <span class="bg-s">예정</span>
+        </div>
+        <div class="gc-badge" data-badge="m6">
+          <span class="bg-lock" aria-hidden="true">🔒</span>
+          <span class="bg-em">📱</span>
+          <span class="bg-t">미션 6<span class="bg-n">미니앱·글</span></span>
+          <span class="bg-s">예정</span>
+        </div>
+      </div>
+
+      <p class="gc-note">💡 도장 기록은 내 폰에 저장돼요. 카톡에서 열지 말고 크롬·사파리 '홈 화면에 추가'로 열면 기록이 쭉 이어집니다.</p>
+    </div>
+
     <h2>이렇게 따라 하세요</h2>
     <div class="mini-list">
       <div class="mini-item"><span class="n">1</span><div>아래에서 <strong>단계(🟢·🟡·🔵)</strong>를 먼저 봅니다. 1단계는 계정 연결 없이 바로 됩니다.</div></div>
@@ -1559,11 +1823,12 @@
       </div>
       <p class="stage-desc">내 계정을 연결하지 않아도, 지금 바로 찾아서 정리해 줍니다. 오늘 처음이라면 여기서 1개를 골라 보세요.</p>
 
-      <details class="order-card searchable" data-keys="지원금 환급금 숨은 돈 동네 복지 신청 조건 준비 서류 마감일" open>
+      <details class="order-card searchable" data-stamp="m1o1" data-keys="지원금 환급금 숨은 돈 동네 복지 신청 조건 준비 서류 마감일" open>
         <summary>
           <span class="oc-head">
             <span class="oc-no">1</span>
             <span class="oc-title">내 동네 숨은 지원금·환급금 찾기<span class="oc-meta">연결 없음 · 바로 시작</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1584,14 +1849,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>지원금은 마감일이 지나면 못 받습니다. 목록을 받으면 마감일을 꼭 함께 확인해 두세요. ‘숨은 돈 찾아 드립니다’ 같은 문자·전화는 사기이니 공식 사이트에서만 확인합니다.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o1" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="통신사 부가서비스 유료 점검 해지 방법 요금 KT SKT LG유플러스">
+      <details class="order-card searchable" data-stamp="m1o2" data-keys="통신사 부가서비스 유료 점검 해지 방법 요금 KT SKT LG유플러스">
         <summary>
           <span class="oc-head">
             <span class="oc-no">2</span>
             <span class="oc-title">안 쓰는 통신사 유료 부가서비스 점검법<span class="oc-meta">연결 없음 · 방법만 안내</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1612,14 +1879,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>약정이 남아 있거나 다시 가입이 안 되는 상품도 있습니다. 해지 전에 조건을 먼저 확인하고, 실제 해지는 내가 결정합니다.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o2" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="카드 포인트 휴면예금 숨은 돈 어카운트인포 여신금융협회 공식 사이트">
+      <details class="order-card searchable" data-stamp="m1o3" data-keys="카드 포인트 휴면예금 숨은 돈 어카운트인포 여신금융협회 공식 사이트">
         <summary>
           <span class="oc-head">
             <span class="oc-no">3</span>
             <span class="oc-title">흩어진 카드 포인트·휴면예금 찾는 공식 길잡이<span class="oc-meta">연결 없음 · 공식 사이트 안내</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1640,6 +1909,7 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>카드 포인트·휴면예금은 공식 사이트에서만 조회합니다. 출처가 분명하지 않은 문자 링크나 전화로는 개인정보를 절대 주지 마세요.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o3" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
     </div>
@@ -1653,11 +1923,12 @@
       </div>
       <p class="stage-desc">피클에 구글 메일·캘린더를 연결해 두면, 내 실제 내역을 읽어서 표로 정리해 줍니다. 읽기만 하고 해지·삭제는 하지 않습니다.</p>
 
-      <details class="order-card searchable" data-keys="메일 구독료 정기결제 표 정리 자동 결제 넷플릭스 유튜브 멤버십">
+      <details class="order-card searchable" data-stamp="m1o4" data-keys="메일 구독료 정기결제 표 정리 자동 결제 넷플릭스 유튜브 멤버십">
         <summary>
           <span class="oc-head">
             <span class="oc-no">4</span>
             <span class="oc-title">내 메일 속 매달 빠져나가는 구독료 싹 찾아 표로 정리<span class="oc-meta">메일 연결 필요</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1678,14 +1949,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>보고만 받고 해지는 내가 직접 결정합니다. 메일 속 ‘해지’ 링크는 확인만 하고, 카드 정보를 입력하는 화면은 열지 마세요.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o4" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="결제 예정 갱신 임박 무료체험 종료 알림 메일 골라내기">
+      <details class="order-card searchable" data-stamp="m1o5" data-keys="결제 예정 갱신 임박 무료체험 종료 알림 메일 골라내기">
         <summary>
           <span class="oc-head">
             <span class="oc-no">5</span>
             <span class="oc-title">내 메일함에서 ‘결제 예정·갱신 임박’ 알림만 골라내기<span class="oc-meta">메일 연결 필요</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1706,14 +1979,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>메일 안의 결제 링크는 누르지 마세요. 진짜 결제·해지는 그 서비스 공식 앱에서 합니다. 수상한 링크가 보이면 비서에게 먼저 보여 주세요.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o5" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="정기결제 해지일 무료체험 마감일 캘린더 등록 알림">
+      <details class="order-card searchable" data-stamp="m1o6" data-keys="정기결제 해지일 무료체험 마감일 캘린더 등록 알림">
         <summary>
           <span class="oc-head">
             <span class="oc-no">6</span>
             <span class="oc-title">놓치면 돈 나가는 정기결제 해지일·무료체험 마감일 캘린더 등록<span class="oc-meta">메일·캘린더 연결 필요</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1734,14 +2009,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>캘린더 일정은 잘못 들어가면 지워 달라고 하면 됩니다. 알림을 받은 뒤 실제 해지는 내가 합니다.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o6" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="쿠폰 포인트 소멸 마감 임박 쇼핑몰 배달앱 카드사 메일">
+      <details class="order-card searchable" data-stamp="m1o7" data-keys="쿠폰 포인트 소멸 마감 임박 쇼핑몰 배달앱 카드사 메일">
         <summary>
           <span class="oc-head">
             <span class="oc-no">7</span>
             <span class="oc-title">쇼핑몰·배달앱·카드사 안 쓴 쿠폰·포인트 만료 안내 찾기<span class="oc-meta">메일 연결 필요</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1762,6 +2039,7 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>쿠폰은 ‘받은 날’과 ‘쓸 수 있는 마지막 날’이 다릅니다. 두 날짜를 꼭 나눠서 확인하고, 문자로 온 모르는 쿠폰 링크는 열지 마세요.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o7" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
     </div>
@@ -1775,11 +2053,12 @@
       </div>
       <p class="stage-desc">여기서부터는 비서가 대신 로그인하거나 인증할 수 없습니다. 로그인 카드와 본인인증은 내가 직접 하고, 비서는 어디서 멈추는지 미리 알려 줍니다.</p>
 
-      <details class="order-card searchable" data-keys="구글 네이버 계정 유료 결제 구독 내역 로그인 확인">
+      <details class="order-card searchable" data-stamp="m1o8" data-keys="구글 네이버 계정 유료 결제 구독 내역 로그인 확인">
         <summary>
           <span class="oc-head">
             <span class="oc-no">8</span>
             <span class="oc-title">내 구글·네이버 계정 불필요한 유료 결제·구독 내역 확인<span class="oc-meta">로그인·본인인증 내가</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1800,14 +2079,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>확인만 하고 결제 취소·해지는 내가 합니다. 비밀번호는 채팅으로 보내지 말고, 화면에 직접 입력하세요.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o8" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="통신사 카드사 홈페이지 요금제 청구 내역 절약 위약금 약정">
+      <details class="order-card searchable" data-stamp="m1o9" data-keys="통신사 카드사 홈페이지 요금제 청구 내역 절약 위약금 약정">
         <summary>
           <span class="oc-head">
             <span class="oc-no">9</span>
             <span class="oc-title">통신사·카드사 홈페이지에서 내 요금제·청구 내역 확인 후 절약안 묻기<span class="oc-meta">로그인·본인인증 내가</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1828,14 +2109,16 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>요금제를 바꾸기 전에 약정 기간과 위약금을 먼저 확인하세요. 실제 변경·해지는 내가 승인한 뒤에만 진행합니다.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o9" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
 
-      <details class="order-card searchable" data-keys="정부24 지자체 복지 환급 지원금 신청 조건 서류 대조">
+      <details class="order-card searchable" data-stamp="m1o10" data-keys="정부24 지자체 복지 환급 지원금 신청 조건 서류 대조">
         <summary>
           <span class="oc-head">
             <span class="oc-no">10</span>
             <span class="oc-title">정부24·지자체 복지 페이지 같이 열어 신청 조건·서류 대조하기<span class="oc-meta">로그인·본인인증 내가</span></span>
+            <span class="oc-stamped-chip" aria-hidden="true">💮 해냈어요</span>
           </span>
         </summary>
         <div class="details-content">
@@ -1856,6 +2139,7 @@
             </ul>
           </div>
           <div class="oc-warn"><b>🛡️ 알아둘 주의사항</b><br>신청·제출은 내가 합니다. 주민등록번호 같은 개인정보는 채팅에 적지 말고, 마감일과 필요한 서류를 꼭 함께 확인하세요.</div>
+          <button class="stamp-btn" type="button" data-stamp-btn="m1o10" onclick="toggleStamp(this)" aria-pressed="false">💮 해봤어요 · 도장 찍기</button>
         </div>
       </details>
     </div>
@@ -2471,6 +2755,8 @@
   <button class="dock-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆️ 맨위로</button>
 </div>
 
+<div class="stamp-toast" id="stampToast" role="status" aria-live="polite"></div>
+
 <script>
   // 1. 실시간 D-Day 카운트다운 (1차 라이브 → 2차 라이브 순서)
   var live1 = new Date(2026, 11, 5, 21, 0, 0);
@@ -2693,6 +2979,140 @@
     document.documentElement.classList.toggle('dark-mode');
     btn.classList.toggle('active');
   }
+
+  // 7-1. 미션 1 성장판 · 도장 찍기 (내 폰 localStorage에 저장)
+  var STAMP_KEY = 'december_m1_stamps';
+  var STAMP_TOTAL = 10;
+  var STAMP_LEVELS = [
+    { min: 0,  em: '🐣', name: 'Lv.0 아기 비서',       msg: '첫 도장을 찍으면 비서가 깨어나요!' },
+    { min: 1,  em: '💪', name: 'Lv.1 튼튼 손 비서',    msg: '첫 심부름 성공! 감을 잡으셨어요' },
+    { min: 3,  em: '🏃', name: 'Lv.2 부지런한 비서',   msg: '생활이 한결 가벼워졌어요' },
+    { min: 6,  em: '💼', name: 'Lv.3 야무진 비서',     msg: '이제 웬만한 일은 척척 맡기시네요!' },
+    { min: 10, em: '👑', name: 'Lv.4 생각나름 마스터 비서', msg: '미션 1 완전 정복! 대단하세요' }
+  ];
+
+  function loadStamps() {
+    try {
+      var raw = localStorage.getItem(STAMP_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function (k) { return typeof k === 'string'; });
+    } catch (e) { return []; }
+  }
+
+  function saveStamps(arr) {
+    try { localStorage.setItem(STAMP_KEY, JSON.stringify(arr)); } catch (e) {}
+  }
+
+  function levelFor(n) {
+    var lv = STAMP_LEVELS[0];
+    for (var i = 0; i < STAMP_LEVELS.length; i++) {
+      if (n >= STAMP_LEVELS[i].min) lv = STAMP_LEVELS[i];
+    }
+    return lv;
+  }
+
+  function renderGrowth() {
+    var stamps = loadStamps();
+    var n = Math.min(stamps.length, STAMP_TOTAL);
+    var lv = levelFor(n);
+
+    var avatar = document.getElementById('gcAvatar');
+    if (avatar) {
+      avatar.innerHTML = lv.em;
+      avatar.classList.toggle('lv0', n === 0);
+    }
+    var lvEl = document.getElementById('gcLevel');
+    if (lvEl) lvEl.innerHTML = lv.name;
+    var msgEl = document.getElementById('gcMsg');
+    if (msgEl) msgEl.innerHTML = lv.msg;
+
+    var countEl = document.getElementById('gcCount');
+    if (countEl) countEl.innerHTML = n + ' / ' + STAMP_TOTAL + '개';
+    var bar = document.getElementById('gcBar');
+    if (bar) bar.style.width = Math.round((n / STAMP_TOTAL) * 100) + '%';
+    var barWrap = document.getElementById('gcBarWrap');
+    if (barWrap) barWrap.setAttribute('aria-valuenow', String(n));
+
+    var nextEl = document.getElementById('gcNext');
+    if (nextEl) {
+      var next = null;
+      for (var i = 0; i < STAMP_LEVELS.length; i++) {
+        if (STAMP_LEVELS[i].min > n) { next = STAMP_LEVELS[i]; break; }
+      }
+      if (next) {
+        nextEl.innerHTML = '도장 ' + (next.min - n) + '개 더 찍으면 ' + next.name + '가 돼요.';
+      } else {
+        nextEl.innerHTML = '10개를 모두 해봤어요. 미션 1 완전 정복! 이제 자유롭게 다시 써먹으세요.';
+      }
+    }
+
+    var m1 = document.getElementById('badgeM1');
+    if (m1) {
+      m1.classList.toggle('on', n >= 1);
+      var s = m1.querySelector('.bg-s');
+      if (s) s.innerHTML = n >= 1 ? '달성!' : '도장 대기';
+    }
+
+    var cards = document.querySelectorAll('.order-card[data-stamp]');
+    Array.prototype.forEach.call(cards, function (card) {
+      var key = card.getAttribute('data-stamp');
+      var done = stamps.indexOf(key) !== -1;
+      card.classList.toggle('stamped', done);
+      var btn = card.querySelector('.stamp-btn');
+      if (btn) {
+        btn.classList.toggle('done', done);
+        btn.innerHTML = done ? '✅ 완료! 도장 찍힘' : '💮 해봤어요 · 도장 찍기';
+        btn.setAttribute('aria-pressed', done ? 'true' : 'false');
+      }
+    });
+  }
+
+  var stampToastTimer = null;
+  function showStampToast(msg) {
+    var t = document.getElementById('stampToast');
+    if (!t) return;
+    t.innerHTML = msg;
+    t.classList.add('show');
+    if (stampToastTimer) clearTimeout(stampToastTimer);
+    stampToastTimer = setTimeout(function () { t.classList.remove('show'); }, 3400);
+  }
+
+  function toggleStamp(btn) {
+    var card = btn.closest ? btn.closest('.order-card') : null;
+    if (!card) return;
+    var key = card.getAttribute('data-stamp');
+    var stamps = loadStamps();
+    var idx = stamps.indexOf(key);
+    var beforeLv = levelFor(stamps.length);
+    var noEl = card.querySelector('.oc-no');
+    var no = noEl ? noEl.textContent.trim() : '';
+
+    if (idx === -1) {
+      stamps.push(key);
+      saveStamps(stamps);
+      renderGrowth();
+      var afterLv = levelFor(stamps.length);
+      var msg = '🎉 ' + stamps.length + '번째 도장 완료!';
+      if (no) msg += ' 주문서 ' + no + '번을 해냈어요.';
+      if (afterLv.name !== beforeLv.name) {
+        msg += '<br>' + afterLv.em + ' ' + afterLv.name + '로 성장했어요!';
+        var avatar = document.getElementById('gcAvatar');
+        if (avatar) {
+          avatar.classList.add('pop');
+          setTimeout(function () { avatar.classList.remove('pop'); }, 420);
+        }
+      }
+      showStampToast(msg);
+    } else {
+      stamps.splice(idx, 1);
+      saveStamps(stamps);
+      renderGrowth();
+      showStampToast('↩️ 도장을 하나 지웠어요. 지금 ' + stamps.length + '개예요.');
+    }
+  }
+
+  renderGrowth();
 
   // 8. 오늘 표시 + 첫 탭 열기
   window.addEventListener('hashchange', function () {
