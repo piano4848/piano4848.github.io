@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
-<title>피클 비서 카드 도감 · 12/3 무료 미니강의 2탄</title>
+<title>피클 퀴즈 이벤트 · 12/3 무료 미니강의 2탄</title>
 <meta name="description" content="12/3 무료 미니강의 2탄 — 고른 피클 비서와 다섯 상황을 풀며 홀로그램 카드를 모으는 생각나름 복습 게임" />
 <meta name="theme-color" content="#FBF9F4" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-title" content="피클 카드 도감" />
+<meta name="apple-mobile-web-app-title" content="피클 퀴즈 이벤트" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <link rel="manifest" href="manifest.json" />
 <link rel="apple-touch-icon" href="icon-apple-180.png" />
@@ -271,8 +271,8 @@
   <section id="screen-intro" class="screen active" aria-labelledby="heroTitle">
     <p class="brand">생각나름 · 12/3 무료 미니강의 2탄</p>
     <h1 class="hero-title" id="heroTitle">
-      <span>피클 비서</span>
-      <span class="hl">카드 도감</span>
+      <span>피클</span>
+      <span class="hl">퀴즈 이벤트</span>
     </h1>
     <p class="hero-sub">마음에 드는 피클 비서를 고르고,<br>다섯 상황을 풀며 <b>Lv.5 만렙 단짝</b>으로 키워 보세요.</p>
 
@@ -1210,7 +1210,7 @@
 
     ctx.fillStyle = '#14261F';
     ctx.font = '900 58px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
-    ctx.fillText('피클 비서 카드 도감', W / 2, 192);
+    ctx.fillText('피클 퀴즈 이벤트', W / 2, 192);
 
     ctx.fillStyle = '#7C8B83';
     ctx.font = '800 22px "Apple SD Gothic Neo","Malgun Gothic",sans-serif';
@@ -1325,7 +1325,7 @@
     var a = document.createElement('a');
     a.href = dataURL;
     var nd = new Date();
-    a.download = '피클-카드도감-성장기록-' + nd.getFullYear() + '-' + String(nd.getMonth() + 1).padStart(2, '0') + '-' + String(nd.getDate()).padStart(2, '0') + '.png';
+    a.download = '피클-퀴즈이벤트-인증기록-' + nd.getFullYear() + '-' + String(nd.getMonth() + 1).padStart(2, '0') + '-' + String(nd.getDate()).padStart(2, '0') + '.png';
     document.body.appendChild(a);
     a.click();
     setTimeout(function(){ a.remove(); }, 400);
@@ -1374,7 +1374,7 @@
   function braggingText(){
     var c = CHAR[state.picked];
     return [
-      '12/3 피클 비서 카드 도감 완주!',
+      '12/3 피클 퀴즈 이벤트 완주!',
       '',
       '내가 고른 비서: ' + dispName() + ' (' + c.letter + ') → Lv.5 만렙 단짝 비서 👑',
       '모은 홀로그램 카드 ' + CARDS.length + '장: ' + CARDS.map(function(x){ return x.name; }).join(', '),
