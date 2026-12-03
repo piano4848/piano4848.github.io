@@ -118,6 +118,7 @@
 
   /* parallel band */
   .parallel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 40px; }
+  .parallel--single { grid-template-columns: minmax(0, 1fr); }
   .parallel__cell { background: var(--paper-2); padding: 22px 26px 24px; }
   .parallel__label { font-family: var(--mono); font-size: 9.5px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: var(--soft); }
   .parallel__title { margin-top: 8px; font-size: 15.5px; font-weight: 600; color: var(--ink); }
@@ -183,7 +184,7 @@
       <p class="eyebrow">생각나름 · 2026년 12월</p>
       <h1>12월 한 달 과정 · 8회차 수업 흐름</h1>
       <p class="subtitle">생각나름 써먹는 AI 루틴 클래스 · <span class="nowrap">12/5(토) ~ 12/24(목)</span></p>
-      <p class="meta">8회차 · 라이브 줌 2회 · 핵심 실습 6회</p>
+      <p class="meta">8회차 · 라이브 줌 2회 · 미션 6회</p>
     </div>
     <div class="actions">
       <button type="button" class="btn" id="saveSvg">SVG 파일 저장</button>
@@ -195,7 +196,7 @@
     <div class="diagram__scroll">
 <svg id="flowSvg" viewBox="0 0 1120 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flowTitle flowDesc">
   <title id="flowTitle">12월 한 달 과정 8회차 수업 흐름</title>
-  <desc id="flowDesc">12월 5일 1차 라이브 줌에서 시작해 핵심 실습 1~4를 지나 12월 19일 2차 라이브 줌, 이어 핵심 실습 5~6으로 이어지는 8회차 흐름.</desc>
+  <desc id="flowDesc">12월 5일 1차 라이브 줌에서 시작해 미션 1~4를 지나 12월 19일 2차 라이브 줌, 이어 미션 5~6으로 이어지는 8회차 흐름.</desc>
   <defs>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(24,24,27,0.10)"/></pattern>
     <marker id="arrow" viewBox="0 0 8 8" refX="7.2" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0.8 0.8 L7.2 4 L0.8 7.2" fill="none" stroke="#5A5A63" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -226,65 +227,79 @@
     <rect class="node-card node-card--live" x="60" y="96" width="220" height="172" rx="3" fill="#F8FBF9" stroke="#1B7F4E" stroke-width="1.25"/>
     <text x="80" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="600" fill="#1B7F4E">1차 라이브 줌</text>
     <text x="80" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">12.05 (토) 21:00</text>
-    <text x="80" y="184" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">내 폰 안에 비서 들이기</text>
-    <text x="80" y="206" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">100선 주문서 고르는 법</text>
-    <text x="80" y="228" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">필수 보안</text>
-    <text x="80" y="250" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">주 3회 그림 작업실</text>
+    <text x="80" y="184" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">첫 단추 OT</text>
+    <text x="80" y="206" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">안심 보안 8가지</text>
+    <text x="80" y="228" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">피클 주문서 사용법</text>
+    <text x="80" y="250" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">그림 작업실</text>
     <text x="260" y="126" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="600" letter-spacing="0.16em" fill="#1B7F4E">LIVE</text>
   </g>
-  <g class="flow-node" data-target="card-2" role="button" tabindex="0" aria-label="02회차 핵심 실습 1 내 돈과 혜택 챙기기">
+  <g class="flow-node" data-target="card-2" role="button" tabindex="0" aria-label="02회차 미션 1 12.07 (월) 숨어 있는 돈과 혜택 찾기">
     <rect class="node-card" x="320" y="96" width="220" height="172" rx="3" fill="#FFFFFF" stroke="rgba(24,24,27,0.16)" stroke-width="1"/>
-    <text x="340" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">핵심 실습 1</text>
-    <text x="340" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B">내 돈과 혜택 챙기기</text>
-    <text x="340" y="184" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">부가서비스 · 카드</text>
-    <text x="340" y="206" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">지원금 · 보험</text>
+    <text x="340" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">미션 1</text>
+    <text x="520" y="126" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="500" letter-spacing="0.1em" fill="#7A7A85">12.07 (월)</text>
+    <text x="340" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">숨어 있는</text>
+    <text x="340" y="174" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">돈과 혜택 찾기</text>
+    <text x="340" y="198" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">구독·부가서비스 해지</text>
+    <text x="340" y="216" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">카드 포인트</text>
+    <text x="340" y="234" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">지원금·환불</text>
   </g>
-  <g class="flow-node" data-target="card-3" role="button" tabindex="0" aria-label="03회차 핵심 실습 2 똑똑하게 사고팔기">
+  <g class="flow-node" data-target="card-3" role="button" tabindex="0" aria-label="03회차 미션 2 12.10 (목) 최저가 비교 똑똑한 장보기">
     <rect class="node-card" x="580" y="96" width="220" height="172" rx="3" fill="#FFFFFF" stroke="rgba(24,24,27,0.16)" stroke-width="1"/>
-    <text x="600" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">핵심 실습 2</text>
-    <text x="600" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B">똑똑하게 사고팔기</text>
-    <text x="600" y="184" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">최저가 비교 · 장보기</text>
-    <text x="600" y="206" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">중고 매물 · 시세</text>
-    <text x="600" y="228" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">판매글</text>
+    <text x="600" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">미션 2</text>
+    <text x="780" y="126" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="500" letter-spacing="0.1em" fill="#7A7A85">12.10 (목)</text>
+    <text x="600" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">최저가 비교,</text>
+    <text x="600" y="174" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">똑똑한 장보기</text>
+    <text x="600" y="198" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">장바구니 담기</text>
+    <text x="600" y="216" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">할인 정보</text>
+    <text x="600" y="234" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">중고 거래</text>
   </g>
-  <g class="flow-node" data-target="card-4" role="button" tabindex="0" aria-label="04회차 핵심 실습 3 발품 대신 손품 생활 심부름">
+  <g class="flow-node" data-target="card-4" role="button" tabindex="0" aria-label="04회차 미션 3 12.14 (월) 알아서 챙겨주는 내 전용 비서">
     <rect class="node-card" x="840" y="96" width="220" height="172" rx="3" fill="#FFFFFF" stroke="rgba(24,24,27,0.16)" stroke-width="1"/>
-    <text x="860" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">핵심 실습 3</text>
-    <text x="860" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B">발품 대신 손품 생활 심부름</text>
-    <text x="860" y="184" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">병원 · 주차</text>
-    <text x="860" y="206" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">문의 전화 · 기차표</text>
-    <text x="860" y="228" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">서류</text>
+    <text x="860" y="126" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">미션 3</text>
+    <text x="1040" y="126" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="500" letter-spacing="0.1em" fill="#7A7A85">12.14 (월)</text>
+    <text x="860" y="154" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">알아서 챙겨주는</text>
+    <text x="860" y="174" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">내 전용 비서</text>
+    <text x="860" y="198" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">맞춤 아침 브리핑</text>
+    <text x="860" y="216" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">특가·해지일 감시</text>
+    <text x="860" y="234" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">정산·가족 알림</text>
   </g>
-  <g class="flow-node" data-target="card-5" role="button" tabindex="0" aria-label="05회차 핵심 실습 4 나만의 매일 AI 루틴">
+  <g class="flow-node" data-target="card-5" role="button" tabindex="0" aria-label="05회차 미션 4 12.17 (목) 쌓인 메일·용량 한 번에 비우기">
     <rect class="node-card" x="840" y="396" width="220" height="172" rx="3" fill="#FFFFFF" stroke="rgba(24,24,27,0.16)" stroke-width="1"/>
-    <text x="860" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">핵심 실습 4</text>
-    <text x="860" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B">나만의 매일 AI 루틴</text>
-    <text x="860" y="484" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">동네 소식 · 약 챙김 전화</text>
-    <text x="860" y="506" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">항공권 · 일정</text>
+    <text x="860" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">미션 4</text>
+    <text x="1040" y="426" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="500" letter-spacing="0.1em" fill="#7A7A85">12.17 (목)</text>
+    <text x="860" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">쌓인 메일·용량</text>
+    <text x="860" y="474" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">한 번에 비우기</text>
+    <text x="860" y="498" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">안 읽은 메일</text>
+    <text x="860" y="516" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">폴더 정리</text>
+    <text x="860" y="534" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">구글·네이버 용량</text>
   </g>
   <g class="flow-node is-live" data-target="card-6" role="button" tabindex="0" aria-label="06회차 2차 라이브 줌 12.19 (토) 21:00">
     <rect class="node-card node-card--live" x="580" y="396" width="220" height="172" rx="3" fill="#F8FBF9" stroke="#1B7F4E" stroke-width="1.25"/>
     <text x="600" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="600" fill="#1B7F4E">2차 라이브 줌</text>
     <text x="600" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">12.19 (토) 21:00</text>
-    <text x="600" y="484" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">중간 점검 &amp; Q&amp;A</text>
-    <text x="600" y="506" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">막힌 점 같이 풀기</text>
-    <text x="600" y="528" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">실전 응용 확장</text>
+    <text x="600" y="484" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">중간 피드백 &amp; Q&amp;A</text>
+    <text x="600" y="506" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">대리 전화·비서 대화</text>
+    <text x="600" y="528" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">나만의 미니앱</text>
     <text x="780" y="426" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="600" letter-spacing="0.16em" fill="#1B7F4E">LIVE</text>
   </g>
-  <g class="flow-node" data-target="card-7" role="button" tabindex="0" aria-label="07회차 핵심 실습 5 디지털 대청소">
+  <g class="flow-node" data-target="card-7" role="button" tabindex="0" aria-label="07회차 미션 5 12.21 (월) 내 대신 전화하고 대화하는 비서">
     <rect class="node-card" x="320" y="396" width="220" height="172" rx="3" fill="#FFFFFF" stroke="rgba(24,24,27,0.16)" stroke-width="1"/>
-    <text x="340" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">핵심 실습 5</text>
-    <text x="340" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B">디지털 대청소</text>
-    <text x="340" y="484" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">메일함 · 드라이브 폴더</text>
-    <text x="340" y="506" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">구독 점검 · PDF 요약</text>
+    <text x="340" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">미션 5</text>
+    <text x="520" y="426" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="500" letter-spacing="0.1em" fill="#7A7A85">12.21 (월)</text>
+    <text x="340" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">내 대신 전화하고</text>
+    <text x="340" y="474" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">대화하는 비서</text>
+    <text x="340" y="498" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">식당·병원 대리 전화</text>
+    <text x="340" y="516" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">빈자리·예약 확인</text>
+    <text x="340" y="534" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">비서끼리 전언</text>
   </g>
-  <g class="flow-node" data-target="card-8" role="button" tabindex="0" aria-label="08회차 핵심 실습 6 챗GPT × 피클 확장">
+  <g class="flow-node" data-target="card-8" role="button" tabindex="0" aria-label="08회차 미션 6 12.24 (목) 나만의 미니앱과 내 이야기 글쓰기">
     <rect class="node-card" x="60" y="396" width="220" height="172" rx="3" fill="#FFFFFF" stroke="rgba(24,24,27,0.16)" stroke-width="1"/>
-    <text x="80" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">핵심 실습 6</text>
-    <text x="80" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B">챗GPT × 피클 확장</text>
-    <text x="80" y="484" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">홍보 페이지 · 블로그</text>
-    <text x="80" y="506" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">초대장 · 팩트체크</text>
-    <text x="80" y="528" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">답장</text>
+    <text x="80" y="426" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="500" fill="#5A5A63">미션 6</text>
+    <text x="260" y="426" text-anchor="end" font-family="'Geist Mono',ui-monospace,monospace" font-size="9" font-weight="500" letter-spacing="0.1em" fill="#7A7A85">12.24 (목)</text>
+    <text x="80" y="454" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">나만의 미니앱 &amp;</text>
+    <text x="80" y="474" font-family="'Noto Sans KR','Geist',sans-serif" font-size="15" font-weight="600" fill="#18181B" letter-spacing="0.01em">내 이야기 글쓰기</text>
+    <text x="80" y="498" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">내 폰 미니앱 제작</text>
+    <text x="80" y="516" font-family="'Noto Sans KR','Geist',sans-serif" font-size="12" font-weight="400" fill="#5A5A63">블로그 글 완성</text>
   </g>
   <circle cx="170" cy="96" r="17" fill="#1B7F4E" stroke="#1B7F4E" stroke-width="1.25"/>
   <text x="170" y="100" text-anchor="middle" font-family="'Geist Mono',ui-monospace,monospace" font-size="11" font-weight="600" letter-spacing="0.04em" fill="#FFFFFF">01</text>
@@ -305,14 +320,14 @@
 </svg>
     </div>
     <ol class="mobile-flow">
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-1"><span class="mnode__num is-live">01</span><span class="mnode__body"><span class="mnode__kind is-live">1차 라이브 줌</span><span class="mnode__title">12.05 (토) 21:00</span><span class="mnode__items">내 폰 안에 비서 들이기 · 100선 주문서 고르는 법 · 필수 보안 · 주 3회 그림 작업실</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-2"><span class="mnode__num">02</span><span class="mnode__body"><span class="mnode__kind">핵심 실습 1</span><span class="mnode__title">내 돈과 혜택 챙기기</span><span class="mnode__items">부가서비스 · 카드 · 지원금 · 보험</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-3"><span class="mnode__num">03</span><span class="mnode__body"><span class="mnode__kind">핵심 실습 2</span><span class="mnode__title">똑똑하게 사고팔기</span><span class="mnode__items">최저가 비교 · 장보기 · 중고 매물 · 시세 · 판매글</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-4"><span class="mnode__num">04</span><span class="mnode__body"><span class="mnode__kind">핵심 실습 3</span><span class="mnode__title">발품 대신 손품 생활 심부름</span><span class="mnode__items">병원 · 주차 · 문의 전화 · 기차표 · 서류</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-5"><span class="mnode__num">05</span><span class="mnode__body"><span class="mnode__kind">핵심 실습 4</span><span class="mnode__title">나만의 매일 AI 루틴</span><span class="mnode__items">동네 소식 · 약 챙김 전화 · 항공권 · 일정</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-6"><span class="mnode__num is-live">06</span><span class="mnode__body"><span class="mnode__kind is-live">2차 라이브 줌</span><span class="mnode__title">12.19 (토) 21:00</span><span class="mnode__items">중간 점검 &amp; Q&amp;A · 막힌 점 같이 풀기 · 실전 응용 확장</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-7"><span class="mnode__num">07</span><span class="mnode__body"><span class="mnode__kind">핵심 실습 5</span><span class="mnode__title">디지털 대청소</span><span class="mnode__items">메일함 · 드라이브 폴더 · 구독 점검 · PDF 요약</span></span></button></li>
-      <li class="mflow__item"><button type="button" class="mnode" data-target="card-8"><span class="mnode__num">08</span><span class="mnode__body"><span class="mnode__kind">핵심 실습 6</span><span class="mnode__title">챗GPT × 피클 확장</span><span class="mnode__items">홍보 페이지 · 블로그 · 초대장 · 팩트체크 · 답장</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-1"><span class="mnode__num is-live">01</span><span class="mnode__body"><span class="mnode__kind is-live">1차 라이브 줌 · 12/5 (토)</span><span class="mnode__title">12.05 (토) 21:00</span><span class="mnode__items">첫 단추 OT · 안심 보안 8가지 · 피클 주문서 사용법 · 그림 작업실</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-2"><span class="mnode__num">02</span><span class="mnode__body"><span class="mnode__kind">미션 1 · 12/7 (월)</span><span class="mnode__title">숨어 있는 돈과 혜택 찾기</span><span class="mnode__items">구독·부가서비스 해지 · 카드 포인트 · 지원금·환불</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-3"><span class="mnode__num">03</span><span class="mnode__body"><span class="mnode__kind">미션 2 · 12/10 (목)</span><span class="mnode__title">최저가 비교, 똑똑한 장보기</span><span class="mnode__items">장바구니 담기 · 할인 정보 · 중고 거래</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-4"><span class="mnode__num">04</span><span class="mnode__body"><span class="mnode__kind">미션 3 · 12/14 (월)</span><span class="mnode__title">알아서 챙겨주는 내 전용 비서</span><span class="mnode__items">맞춤 아침 브리핑 · 특가·해지일 감시 · 정산·가족 알림</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-5"><span class="mnode__num">05</span><span class="mnode__body"><span class="mnode__kind">미션 4 · 12/17 (목)</span><span class="mnode__title">쌓인 메일·용량 한 번에 비우기</span><span class="mnode__items">안 읽은 메일 · 폴더 정리 · 구글·네이버 용량</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-6"><span class="mnode__num is-live">06</span><span class="mnode__body"><span class="mnode__kind is-live">2차 라이브 줌 · 12/19 (토)</span><span class="mnode__title">12.19 (토) 21:00</span><span class="mnode__items">중간 피드백 &amp; Q&amp;A · 대리 전화·비서 대화 · 나만의 미니앱</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-7"><span class="mnode__num">07</span><span class="mnode__body"><span class="mnode__kind">미션 5 · 12/21 (월)</span><span class="mnode__title">내 대신 전화하고 대화하는 비서</span><span class="mnode__items">식당·병원 대리 전화 · 빈자리·예약 확인 · 비서끼리 전언</span></span></button></li>
+      <li class="mflow__item"><button type="button" class="mnode" data-target="card-8"><span class="mnode__num">08</span><span class="mnode__body"><span class="mnode__kind">미션 6 · 12/24 (목)</span><span class="mnode__title">나만의 미니앱 &amp; 내 이야기 글쓰기</span><span class="mnode__items">내 폰 미니앱 제작 · 블로그 글 완성</span></span></button></li>
     </ol>
   </section>
 
@@ -327,71 +342,66 @@
         <p class="card__num">01</p>
         <p class="card__kicker"><span class="tag tag--live">LIVE</span><span class="card__kind">1차 라이브 줌</span></p>
         <h3 class="card__title">12월 5일 (토) 21:00</h3>
-        <ul class="card__list"><li>내 폰 안에 비서 들이기</li><li>100선 주문서 고르는 법</li><li>필수 보안</li><li>주 3회 그림 작업실</li></ul>
-        <p class="card__tip"><span class="card__tip-label">팁</span>수업 전날 폰에 비서를 설치해 두고, 100선 주문서에서 오늘 해 볼 한 가지를 미리 골라 두세요.</p>
+        <ul class="card__list"><li>첫 단추 OT</li><li>안심 보안 8가지</li><li>피클 주문서 사용법</li><li>그림 작업실</li></ul>
+        <p class="card__tip"><span class="card__tip-label">팁</span>수업 전날 폰에 비서를 설치해 두고, 피클 주문서에서 오늘 해 볼 한 가지를 미리 골라 두세요.</p>
       </article>
       <article class="card" id="card-2" tabindex="-1">
         <p class="card__num">02</p>
-        <p class="card__kicker"><span class="card__kind">핵심 실습 1</span></p>
-        <h3 class="card__title">내 돈과 혜택 챙기기</h3>
-        <ul class="card__list"><li>부가서비스</li><li>카드</li><li>지원금</li><li>보험</li></ul>
+        <p class="card__kicker"><span class="card__kind">미션 1</span><span class="card__date">12/7 (월)</span></p>
+        <h3 class="card__title">숨어 있는 돈과 혜택 찾기</h3>
+        <ul class="card__list"><li>안 쓰는 구독·부가서비스 해지</li><li>카드 포인트·마일리지</li><li>지원금·환불 챙기기</li></ul>
         <p class="card__tip"><span class="card__tip-label">팁</span>카드 명세서나 고지서 한 장을 옆에 두고 오시면 그 자리에서 바로 점검합니다.</p>
       </article>
       <article class="card" id="card-3" tabindex="-1">
         <p class="card__num">03</p>
-        <p class="card__kicker"><span class="card__kind">핵심 실습 2</span></p>
-        <h3 class="card__title">똑똑하게 사고팔기</h3>
-        <ul class="card__list"><li>최저가 비교</li><li>장보기</li><li>중고 매물</li><li>시세</li><li>판매글</li></ul>
+        <p class="card__kicker"><span class="card__kind">미션 2</span><span class="card__date">12/10 (목)</span></p>
+        <h3 class="card__title">최저가 비교, 똑똑한 장보기</h3>
+        <ul class="card__list"><li>최저가 비교</li><li>장바구니 담기</li><li>할인 정보</li><li>중고 거래</li></ul>
         <p class="card__tip"><span class="card__tip-label">팁</span>사고 싶은 것 하나, 팔고 싶은 것 하나를 정해 오시면 비교부터 판매글까지 한 번에 해 봅니다.</p>
       </article>
       <article class="card" id="card-4" tabindex="-1">
         <p class="card__num">04</p>
-        <p class="card__kicker"><span class="card__kind">핵심 실습 3</span></p>
-        <h3 class="card__title">발품 대신 손품 생활 심부름</h3>
-        <ul class="card__list"><li>병원</li><li>주차</li><li>문의 전화</li><li>기차표</li><li>서류</li></ul>
-        <p class="card__tip"><span class="card__tip-label">팁</span>이번 주에 실제로 해야 할 심부름 하나를 메모해 오세요. 수업 중에 그대로 끝내 봅니다.</p>
+        <p class="card__kicker"><span class="card__kind">미션 3</span><span class="card__date">12/14 (월)</span></p>
+        <h3 class="card__title">알아서 챙겨주는 내 전용 비서</h3>
+        <ul class="card__list"><li>맞춤 아침 브리핑</li><li>특가·해지일 감시</li><li>정산·가족 알림</li></ul>
+        <p class="card__tip"><span class="card__tip-label">팁</span>루틴은 하나만 정하는 게 오래 갑니다. 매일 아침 알림 한 번으로 끝나는 것으로 골라 보세요.</p>
       </article>
       <article class="card" id="card-5" tabindex="-1">
         <p class="card__num">05</p>
-        <p class="card__kicker"><span class="card__kind">핵심 실습 4</span></p>
-        <h3 class="card__title">나만의 매일 AI 루틴</h3>
-        <ul class="card__list"><li>동네 소식</li><li>약 챙김 전화</li><li>항공권</li><li>일정</li></ul>
-        <p class="card__tip"><span class="card__tip-label">팁</span>루틴은 하나만 정하는 게 오래 갑니다. 매일 아침 알림 한 번으로 끝나는 것으로 골라 보세요.</p>
+        <p class="card__kicker"><span class="card__kind">미션 4</span><span class="card__date">12/17 (목)</span></p>
+        <h3 class="card__title">쌓인 메일·용량 한 번에 비우기</h3>
+        <ul class="card__list"><li>안 읽은 메일 정리</li><li>폴더 정리</li><li>구글·네이버 용량 비우기</li></ul>
+        <p class="card__tip"><span class="card__tip-label">팁</span>버려도 되는 메일과 파일을 몇 개 표시해 오시면 정리 순서가 훨씬 빨라집니다.</p>
       </article>
       <article class="card" id="card-6" tabindex="-1">
         <p class="card__num">06</p>
         <p class="card__kicker"><span class="tag tag--live">LIVE</span><span class="card__kind">2차 라이브 줌</span></p>
         <h3 class="card__title">12월 19일 (토) 21:00</h3>
-        <ul class="card__list"><li>중간 점검 &amp; Q&amp;A</li><li>막힌 점 같이 풀기</li><li>실전 응용 확장</li></ul>
+        <ul class="card__list"><li>중간 피드백 &amp; Q&amp;A</li><li>대리 전화 &amp; 비서 대화</li><li>나만의 미니앱 만들기</li></ul>
         <p class="card__tip"><span class="card__tip-label">팁</span>1~5회차에서 막혔던 화면을 캡처해 오시면 그 자리에서 같이 풉니다.</p>
       </article>
       <article class="card" id="card-7" tabindex="-1">
         <p class="card__num">07</p>
-        <p class="card__kicker"><span class="card__kind">핵심 실습 5</span></p>
-        <h3 class="card__title">디지털 대청소</h3>
-        <ul class="card__list"><li>메일함</li><li>드라이브 폴더</li><li>구독 점검</li><li>PDF 요약</li></ul>
-        <p class="card__tip"><span class="card__tip-label">팁</span>버려도 되는 메일과 파일을 몇 개 표시해 오시면 정리 순서가 훨씬 빨라집니다.</p>
+        <p class="card__kicker"><span class="card__kind">미션 5</span><span class="card__date">12/21 (월)</span></p>
+        <h3 class="card__title">내 대신 전화하고 대화하는 비서</h3>
+        <ul class="card__list"><li>식당·병원 대리 전화</li><li>빈자리·예약 확인</li><li>비서끼리 전언</li></ul>
+        <p class="card__tip"><span class="card__tip-label">팁</span>전화해서 물어볼 곳 하나를 정해 오세요. 식당이든 병원이든 그 자리에서 대신 걸어 봅니다.</p>
       </article>
       <article class="card" id="card-8" tabindex="-1">
         <p class="card__num">08</p>
-        <p class="card__kicker"><span class="card__kind">핵심 실습 6</span></p>
-        <h3 class="card__title">챗GPT × 피클 확장</h3>
-        <ul class="card__list"><li>홍보 페이지</li><li>블로그</li><li>초대장</li><li>팩트체크</li><li>답장</li></ul>
-        <p class="card__tip"><span class="card__tip-label">팁</span>홍보할 일 하나를 정해 오세요. 모임이든 작품이든 가게든 그 자리에서 만들어 봅니다.</p>
+        <p class="card__kicker"><span class="card__kind">미션 6</span><span class="card__date">12/24 (목)</span></p>
+        <h3 class="card__title">나만의 미니앱 &amp; 내 이야기 글쓰기</h3>
+        <ul class="card__list"><li>내 폰에 깔아 쓰는 미니앱</li><li>내 경험 담아 블로그 글</li></ul>
+        <p class="card__tip"><span class="card__tip-label">팁</span>12월에 겪은 일 하나를 떠올려 오세요. 그 이야기가 미니앱과 글의 재료가 됩니다.</p>
       </article>
     </div>
   </section>
 
-  <section class="parallel" aria-label="함께 이어지는 것">
+  <section class="parallel parallel--single" aria-label="함께 이어지는 것">
     <div class="parallel__cell">
-      <p class="parallel__label">Tue · Wed · Fri</p>
-      <p class="parallel__title">평일에는 작은 AI 루틴</p>
-      <p class="parallel__text">화·수·금, 짧게 하나씩. 회차 사이에 손이 쉬지 않도록 그날 바로 쓸 수 있는 것부터 붙입니다.</p>
-    </div>
-    <div class="parallel__cell">
-      <p class="parallel__label">3 times a week</p>
-      <p class="parallel__title">주 3회 이상 그림 작업실</p>
-      <p class="parallel__text">12월 내내 함께 갑니다. 만든 그림은 그대로 쌓여 다음 재료가 됩니다.</p>
+      <p class="parallel__label">BONUS · Every weekend</p>
+      <p class="parallel__title">보너스 · 주말 1회 그림 작업실</p>
+      <p class="parallel__text">미션과 별도로 주말에 한 번, 챗GPT 「나만의 생각과 감각을 깨우는 그림 작업실」로 함께 갑니다. 만든 그림은 그대로 쌓여 다음 재료가 됩니다.</p>
     </div>
   </section>
 
