@@ -30,6 +30,10 @@
     --green-b: #3563CC;
     --coral: #E2543A;
     --yellow: #F6B62B;
+    --brand: #0C3B29;
+    --brand-2: #157A53;
+    --brand-soft: #E9F2EC;
+    --brand-line: #CFE3D6;
     --font-bithumb: 'BithumbGothicOriginal', -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
     --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
   }
@@ -44,8 +48,10 @@
     --mint-border: #2C4D3D;
     --green-d: #A3E4C1;
     --green: #38C186;
+    --brand-soft: #17352A;
+    --brand-line: #2C4D3D;
   }
-  html { font-size: 16px; transition: font-size 0.2s, background-color 0.3s; scroll-behavior: smooth; }
+  html { font-size: 16px; transition: font-size 0.2s, background-color 0.3s; scroll-behavior: smooth; scroll-padding-top: 70px; }
   html.big-font { font-size: 19.5px; }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -54,7 +60,9 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--font-main);
-    line-height: 1.6;
+    line-height: 1.62;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
     transition: background-color 0.3s, color 0.3s;
@@ -75,17 +83,18 @@
   .live-ticker {
     background: linear-gradient(90deg, #0C3B29 0%, #157A53 50%, #0C3B29 100%);
     color: #FFFFFF;
-    padding: 10px 16px;
+    padding: 9px 16px;
     font-family: var(--font-bithumb);
     font-size: 0.86rem;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     box-shadow: 0 4px 16px rgba(12,59,41,0.22);
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    position: relative;
+    z-index: 99;
   }
+  .ticker-left { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
   .ticker-badge {
     background: var(--coral);
     color: #FFFFFF;
@@ -98,29 +107,27 @@
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.78; transform: scale(0.95); }
   }
-  .ticker-countdown { font-size: 0.85rem; color: #FFE082; }
+  .ticker-countdown { font-size: 0.82rem; color: #FFE082; white-space: nowrap; }
 
-  /* 상단 시그니처 파노라마 커버 */
+  /* 상단 시그니처 파노라마 커버 — PC 와이드에서도 잘리지 않게 */
   .hero-cover-wrap {
     width: 100%;
-    height: 230px;
+    background: radial-gradient(130% 150% at 50% 0%, #17553C 0%, #0C3B29 58%, #082B1D 100%);
+    padding: 12px 16px 0;
     position: relative;
-    background: #0C3B29;
-    overflow: hidden;
   }
   .hero-bg-cover {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 35%;
     display: block;
-    transition: transform 0.6s ease;
-  }
-  .hero-cover-wrap:hover .hero-bg-cover { transform: scale(1.03); }
-  .hero-gradient-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(12,59,41,0.1) 0%, rgba(12,59,41,0.4) 60%, rgba(12,59,41,0.85) 100%);
+    width: 100%;
+    max-width: 900px;
+    aspect-ratio: 12 / 5;
+    height: auto;
+    object-fit: cover;
+    object-position: center center;
+    margin: 0 auto;
+    border-radius: 0 0 18px 18px;
+    background: #FFFFFF;
+    box-shadow: 0 14px 34px rgba(6,32,22,0.28);
   }
 
   .container {
@@ -185,26 +192,71 @@
     color: var(--green-d);
     line-height: 1.25;
   }
-  .meta-desc { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 22px; }
+  .meta-desc { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 6px; }
+  .tab-hint { font-size: 0.86rem; color: var(--brand-2); font-weight: 700; margin: 0 0 14px; }
 
-  /* 2. 기발한 기능: 실시간 스마트 검색 & 원터치 태그 칩 */
+  /* 2. 날짜별 탭 바 (구글 독스식) */
+  .tabbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin: 0 -22px 14px;
+    padding: 10px 22px;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1.5px solid var(--line);
+    box-shadow: 0 6px 16px rgba(20,43,99,0.05);
+  }
+  .tabbar::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 13px;
+    border-radius: 11px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: var(--font-bithumb);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .tab .d { font-size: 0.76rem; font-weight: 700; opacity: 0.72; }
+  .tab:hover { border-color: var(--mint-border); color: var(--green-d); }
+  .tab.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(12,59,41,0.24);
+  }
+  .tab.active .d { opacity: 0.85; }
+  .tab:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+
+  /* 3. 실시간 원터치 키워드 검색 허브 */
   .search-hub {
     background: var(--surface);
-    border: 2px solid var(--mint-border);
+    border: 1.5px solid var(--mint-border);
     border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 24px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
     box-shadow: 0 8px 26px rgba(12,59,41,0.06);
   }
-  .search-input-wrap {
-    position: relative;
-    display: flex;
-    align-items: center;
-  }
+  .search-input-wrap { position: relative; display: flex; align-items: center; }
   .search-icon { position: absolute; left: 14px; font-size: 1.1rem; }
   .search-input {
     width: 100%;
-    padding: 13px 40px 13px 42px;
+    padding: 12px 42px 12px 42px;
     border-radius: 12px;
     border: 1.5px solid var(--line);
     background: var(--bg);
@@ -223,17 +275,12 @@
     cursor: pointer; display: none;
     font-size: 0.8rem; font-weight: bold;
   }
-  .chip-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 12px;
-  }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
   .chip {
     background: var(--surface-sub);
     border: 1px solid var(--mint-border);
     color: var(--green-d);
-    padding: 5px 12px;
+    padding: 5px 11px;
     border-radius: 20px;
     font-size: 0.8rem;
     font-weight: 700;
@@ -245,48 +292,64 @@
     color: #FFFFFF;
     border-color: var(--green);
   }
-  .search-empty {
+  .search-status {
     display: none;
-    text-align: center;
-    padding: 24px;
-    color: var(--text-sub);
-    font-size: 0.92rem;
+    margin: -6px 0 14px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--brand-soft);
+    border: 1.5px solid var(--brand-line);
+    color: var(--brand);
+    font-size: 0.88rem;
+    font-weight: 700;
   }
+  html.dark-mode .search-status { color: #C8EBD6; }
 
-  /* 콜아웃 */
+  /* 패널 */
+  .panel { display: none; }
+  .panel.active { display: block; animation: panelIn 0.32s cubic-bezier(0.16, 1, 0.3, 1); }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* 공통 안내 박스 */
   .callout {
     display: flex; gap: 14px;
     background: var(--surface-sub);
     border: 1.5px solid var(--mint-border);
     border-radius: 14px;
-    padding: 16px 20px;
-    margin-bottom: 28px;
+    padding: 15px 18px;
+    margin: 0 0 20px;
     font-size: 0.92rem;
     color: var(--green-d);
   }
   .callout-icon { font-size: 24px; line-height: 1.2; }
+  .callout.green { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand); }
+  html.dark-mode .callout.green { color: #C8EBD6; }
+  .callout.warn { background: #FFF7E8; border-color: #F3D69A; color: #6B4A00; }
+  html.dark-mode .callout.warn { background: #2A2314; border-color: #5A4A22; color: #F4DDA8; }
 
   h2 {
     font-family: var(--font-bithumb);
-    font-size: 1.26rem;
-    margin: 36px 0 16px;
+    font-size: 1.24rem;
+    margin: 30px 0 14px;
     padding-bottom: 8px;
     border-bottom: 1.5px solid var(--line);
     color: var(--green-d);
     display: flex; align-items: center; gap: 8px;
   }
+  h3 { font-family: var(--font-bithumb); color: var(--green-d); margin: 0 0 8px; }
+  .panel > h2:first-child { margin-top: 6px; }
 
-  /* 3. 애플/Linear 스타일 스포트라이트 광택 카드 */
+  /* 4. 애플/Linear 스타일 카드 */
   .grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 16px;
-    margin-top: 14px;
+    gap: 14px;
+    margin-top: 12px;
   }
   .notion-card {
     border: 1.5px solid var(--line);
     border-radius: 18px;
-    padding: 20px 18px;
+    padding: 18px 18px;
     background: var(--surface);
     transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s, border-color 0.25s;
     text-decoration: none;
@@ -296,7 +359,6 @@
     position: relative;
     overflow: hidden;
   }
-  /* 스포트라이트 시머 효과 */
   .notion-card::before {
     content: "";
     position: absolute;
@@ -315,35 +377,37 @@
   }
   .card-top-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
   .card-icon {
-    font-size: 28px; width: 48px; height: 48px;
+    font-size: 26px; width: 46px; height: 46px;
     background: var(--surface-sub);
     border-radius: 12px;
     display: flex; align-items: center; justify-content: center;
+    flex: 0 0 auto;
   }
-  .card-h { font-family: var(--font-bithumb); font-size: 1.05rem; color: var(--green-d); margin: 0; }
-  .card-p { font-size: 0.86rem; color: var(--text-sub); margin: 0; line-height: 1.45; }
+  .card-h { font-family: var(--font-bithumb); font-size: 1.02rem; color: var(--green-d); margin: 0; }
+  .card-p { font-size: 0.86rem; color: var(--text-sub); margin: 0; line-height: 1.5; }
 
-  /* 4. 캘린더 1초 등록 버튼 & 체크 저장 기능 */
+  /* 달력 1초 등록 버튼 */
   .cal-btn {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     margin-top: 10px;
-    padding: 8px 14px;
+    padding: 9px 14px;
     background: var(--green);
     color: #FFFFFF;
     text-decoration: none;
     border-radius: 10px;
     font-family: var(--font-bithumb);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     box-shadow: 0 3px 8px rgba(21,122,83,0.25);
     transition: transform 0.15s;
   }
   .cal-btn:active { transform: scale(0.96); }
+  .cal-btn.small { padding: 7px 12px; font-size: 0.8rem; }
 
-  /* 아코디언 토글 & 스크롤 등장 모션 */
+  /* 아코디언 */
   details {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     border-radius: 14px;
     border: 1.5px solid var(--line);
     background: var(--surface);
@@ -362,17 +426,18 @@
     padding: 15px 18px;
     color: var(--green-d);
     background: var(--surface);
-    display: flex; align-items: center; justify-content: space-between;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
   }
   summary:hover { color: var(--green); background: var(--surface-sub); }
   .details-content {
-    padding: 16px 20px;
+    padding: 15px 20px;
     font-size: 0.92rem;
     color: var(--text-sub);
-    line-height: 1.7;
+    line-height: 1.72;
     background: var(--surface);
     border-top: 1px solid var(--line);
   }
+  .details-content strong { color: var(--text); }
 
   /* 스크롤 등장 애니메이션 */
   .reveal {
@@ -380,15 +445,12 @@
     transform: translateY(20px);
     transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  /* 5. 우측 하단 고급 플로팅 독 (큰글씨 · 밤모드 · 맨위로) */
+  /* 우측 하단 고급 플로팅 독 */
   .floating-dock {
     position: fixed;
-    bottom: 20px;
+    bottom: 18px;
     right: 16px;
     background: rgba(12, 59, 41, 0.92);
     backdrop-filter: blur(12px);
@@ -412,17 +474,383 @@
     transition: all 0.2s;
     display: flex; align-items: center; gap: 4px;
   }
-  .dock-btn:hover, .dock-btn.active {
-    background: var(--yellow);
-    color: #0C3B29;
+  .dock-btn:hover, .dock-btn.active { background: var(--yellow); color: #0C3B29; }
+
+  /* ====== 달력 ====== */
+  .cal-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 20px;
+    padding: 14px 12px 16px;
+    box-shadow: 0 10px 30px rgba(20,43,99,0.07);
   }
+  .cal-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    padding: 2px 8px 12px;
+  }
+  .cal-title { font-family: var(--font-bithumb); font-size: 1.2rem; color: var(--green-d); }
+  .cal-title small { font-family: var(--font-main); font-size: 0.78rem; color: var(--text-sub); margin-left: 6px; font-weight: 600; }
+  .cal-legend { display: flex; gap: 10px; font-size: 0.72rem; color: var(--text-sub); flex-wrap: wrap; justify-content: flex-end; }
+  .cal-legend i { font-style: normal; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+  .cal-dow { text-align: center; font-size: 0.74rem; font-weight: 800; color: var(--text-sub); padding: 4px 0 6px; }
+  .cal-dow.sun { color: #D14343; }
+  .cal-dow.sat { color: #2A63C9; }
+  html.dark-mode .cal-dow.sun { color: #FF8F8F; }
+  html.dark-mode .cal-dow.sat { color: #8FB6FF; }
+  .cal-cell {
+    min-height: 62px;
+    border-radius: 10px;
+    padding: 5px 5px 4px;
+    text-align: left;
+    display: flex; flex-direction: column; gap: 3px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-main);
+    cursor: default;
+  }
+  .cal-cell.empty { visibility: hidden; }
+  .cal-num { font-size: 0.82rem; font-weight: 800; line-height: 1.1; }
+  .cal-cell.sun .cal-num { color: #D14343; }
+  .cal-cell.sat .cal-num { color: #2A63C9; }
+  .cal-cell.today { outline: 2.5px solid var(--yellow); outline-offset: -1px; background: #FFFBEF; }
+  html.dark-mode .cal-cell.today { background: #2A2314; }
+  .cal-cell.ev {
+    background: var(--brand-soft);
+    border-color: var(--brand-line);
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cal-cell.ev:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(12,59,41,0.16); }
+  .cal-badge {
+    font-size: 0.63rem;
+    font-weight: 800;
+    line-height: 1.3;
+    border-radius: 5px;
+    padding: 2px 3px;
+    text-align: center;
+  }
+  .cal-badge.live { background: var(--coral); color: #FFFFFF; }
+  .cal-badge.mission { background: #142B63; color: #FFFFFF; }
+  .cal-badge.art { background: #FFFFFF; color: var(--brand-2); border: 1px solid var(--brand-line); }
+  html.dark-mode .cal-badge.art { background: #1A2E24; }
+  .cal-sub {
+    font-size: 0.6rem;
+    line-height: 1.2;
+    color: var(--text-sub);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .cal-foot { font-size: 0.78rem; color: var(--text-sub); margin: 10px 8px 0; }
+
+  /* ====== 일정 리스트 ====== */
+  .agenda { display: flex; flex-direction: column; gap: 8px; }
+  .agenda-item {
+    display: flex; align-items: center; gap: 12px;
+    width: 100%; text-align: left;
+    padding: 11px 13px;
+    border-radius: 14px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: inherit;
+    cursor: pointer;
+    font-family: var(--font-main);
+    transition: border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+  }
+  .agenda-item:hover { border-color: var(--brand-2); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(12,59,41,0.10); }
+  .agenda-date {
+    flex: 0 0 auto;
+    min-width: 62px;
+    text-align: center;
+    font-family: var(--font-bithumb);
+    font-size: 0.8rem;
+    line-height: 1.3;
+    color: #FFFFFF;
+    background: var(--green-d);
+    border-radius: 9px;
+    padding: 5px 7px;
+  }
+  .agenda-item.live .agenda-date { background: var(--coral); }
+  .agenda-item.bonus .agenda-date { background: var(--brand-2); }
+  .agenda-text { min-width: 0; }
+  .agenda-t { font-weight: 800; font-size: 0.95rem; color: var(--text); }
+  .agenda-s { font-size: 0.8rem; color: var(--text-sub); }
+  .agenda-go { margin-left: auto; font-size: 0.8rem; font-weight: 800; color: var(--green); white-space: nowrap; }
+
+  /* 커리큘럼 이미지 */
+  .curriculum-wrap {
+    display: block;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    background: #FFFFFF;
+    box-shadow: 0 8px 24px rgba(20,43,99,0.07);
+  }
+  .curriculum-wrap img { display: block; width: 100%; height: auto; }
+  .curriculum-cap { font-size: 0.8rem; color: var(--text-sub); margin-top: 8px; text-align: right; }
+
+  /* ====== 라이브/미션 히어로 ====== */
+  .mhero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0C3B29 0%, #15553C 55%, #1B6B4B 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 20px 20px 18px;
+    margin: 4px 0 18px;
+    box-shadow: 0 14px 30px rgba(12,59,41,0.22);
+  }
+  .mhero::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -50px;
+    width: 190px; height: 190px;
+    background: radial-gradient(circle, rgba(246,182,43,0.28), transparent 70%);
+    pointer-events: none;
+  }
+  .mhero .kicker {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #FFF3CF;
+    font-family: var(--font-bithumb);
+    font-size: 0.78rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+  .mhero h2 {
+    color: #FFFFFF;
+    border: none;
+    padding: 0;
+    margin: 10px 0 6px;
+    font-size: 1.42rem;
+    line-height: 1.32;
+    display: block;
+  }
+  .mhero p { margin: 0; color: #CFE3D6; font-size: 0.92rem; }
+  .mhero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .mhero-chip {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #E9F6EE;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 3px 8px;
+  }
+  .mhero-chip.gold { background: rgba(246,182,43,0.22); border-color: rgba(246,182,43,0.5); color: #FFE7AE; }
+
+  /* 단계별 진행 */
+  .steps { margin: 6px 0 0; }
+  .step {
+    position: relative;
+    margin-left: 19px;
+    padding: 0 0 22px 34px;
+    border-left: 2px dashed var(--brand-line);
+  }
+  .step:last-child { border-left-color: transparent; padding-bottom: 4px; }
+  .step-num {
+    position: absolute;
+    left: -20px; top: -2px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--brand);
+    color: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-bithumb);
+    font-size: 0.98rem;
+    box-shadow: 0 4px 12px rgba(12,59,41,0.26);
+  }
+  .step-num.gold { background: var(--yellow); color: #3A2A00; }
+  .step-h {
+    display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px;
+    margin: 4px 0 8px;
+  }
+  .step-h .t { font-family: var(--font-bithumb); font-size: 1.1rem; color: var(--green-d); }
+  .step-h .m { font-size: 0.76rem; color: var(--text-sub); background: var(--surface-sub); border-radius: 6px; padding: 2px 7px; }
+  .step-body { font-size: 0.92rem; color: var(--text-sub); }
+  .step-body ul { margin: 6px 0 0; padding-left: 18px; }
+  .step-body li { margin-bottom: 4px; }
+  .step-card {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 15px;
+    margin-top: 10px;
+  }
+
+  /* 보안 8가지 카드 */
+  .sec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 10px; margin-top: 10px; }
+  .sec-card {
+    position: relative;
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px 12px;
+    background: var(--surface);
+  }
+  .sec-card.hot { border-color: #EBC46A; background: linear-gradient(180deg, #FFF9EA 0%, var(--surface) 70%); }
+  html.dark-mode .sec-card.hot { background: linear-gradient(180deg, #2A2314 0%, var(--surface) 70%); border-color: #5A4A22; }
+  .sec-no {
+    position: absolute; top: 11px; right: 12px;
+    font-family: var(--font-bithumb);
+    font-size: 0.72rem;
+    color: var(--text-sub);
+    background: var(--surface-sub);
+    border-radius: 20px;
+    padding: 1px 7px;
+  }
+  .sec-t { font-weight: 800; color: var(--green-d); font-size: 0.95rem; padding-right: 34px; margin-bottom: 4px; }
+  .sec-d { font-size: 0.84rem; color: var(--text-sub); }
+  .sec-path {
+    display: inline-block;
+    margin-top: 7px;
+    font-size: 0.74rem;
+    color: var(--green-d);
+    background: var(--surface-sub);
+    border-radius: 6px;
+    padding: 3px 7px;
+    line-height: 1.45;
+  }
+  html.big-font .sec-path { font-size: 0.7rem; }
+
+  /* 복사 박스 */
+  .copybox {
+    background: #F7FAF8;
+    border: 1.6px dashed #9CC3AC;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 0.95rem;
+    color: #12321F;
+    line-height: 1.65;
+    word-break: keep-all;
+  }
+  html.dark-mode .copybox { background: #12251B; color: #D7EEE0; border-color: #2C4D3D; }
+  .copy-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .copy-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    background: var(--brand);
+    color: #FFFFFF;
+    font-family: var(--font-bithumb);
+    font-size: 0.9rem;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(12,59,41,0.22);
+    transition: transform 0.15s, background 0.2s;
+  }
+  .copy-btn:active { transform: scale(0.97); }
+  .copy-btn.done { background: var(--brand-2); }
+  .copy-note { font-size: 0.78rem; color: var(--text-sub); }
+
+  /* 큰 버튼 */
+  .btn-primary, .btn-ghost {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 18px;
+    border-radius: 12px;
+    font-family: var(--font-bithumb);
+    font-size: 0.98rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1.6px solid transparent;
+    transition: transform 0.15s, box-shadow 0.2s;
+  }
+  .btn-primary { background: var(--coral); color: #FFFFFF; box-shadow: 0 6px 16px rgba(226,84,58,0.28); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-ghost { background: var(--surface); color: var(--green-d); border-color: var(--mint-border); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  /* 미션 카드 */
+  .mission-goal {
+    display: flex; gap: 12px;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-left: 6px solid var(--coral);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+  .mission-goal .ic { font-size: 26px; line-height: 1.1; }
+  .mission-goal b { color: var(--green-d); }
+  .mini-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+  .mini-item {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.9rem;
+  }
+  .mini-item .n {
+    flex: 0 0 auto;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--brand-soft);
+    color: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.76rem; font-weight: 800;
+  }
+  html.dark-mode .mini-item .n { color: #C8EBD6; }
+  .panel-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; }
+  .panel-nav button {
+    flex: 1;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--green-d);
+    font-family: var(--font-bithumb);
+    font-size: 0.86rem;
+    cursor: pointer;
+    text-align: center;
+  }
+  .panel-nav button:hover { border-color: var(--brand-2); }
+
+  .badge-soft {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 800;
+    color: var(--green-d);
+    background: var(--surface-sub);
+    border: 1px solid var(--mint-border);
+    border-radius: 20px;
+    padding: 2px 9px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-soft.live { color: var(--coral); background: rgba(226,84,58,0.1); border-color: rgba(226,84,58,0.3); }
+
+  .divider { height: 1px; background: var(--line); border: none; margin: 24px 0; }
+  .small-note { font-size: 0.8rem; color: var(--text-sub); }
 
   @media (max-width: 640px) {
     .container { padding: 0 16px 110px; }
-    h1 { font-size: 1.45rem; }
-    .hero-cover-wrap { height: 165px; }
+    h1 { font-size: 1.42rem; }
+    .hero-cover-wrap { padding: 8px 10px 0; }
+    .hero-bg-cover { border-radius: 0 0 14px 14px; }
+    .tabbar { margin: 0 -16px 12px; padding: 9px 16px; }
+    .tab { padding: 8px 11px; font-size: 0.84rem; }
     .grid { grid-template-columns: 1fr; }
     .floating-dock { right: 50%; transform: translateX(50%); width: max-content; }
+    .mhero { padding: 17px 16px; border-radius: 16px; }
+    .mhero h2 { font-size: 1.24rem; }
+    .cal-card { padding: 12px 8px 14px; border-radius: 16px; }
+    .cal-grid { gap: 3px; }
+    .cal-cell { min-height: 54px; padding: 4px 3px; }
+    .cal-num { font-size: 0.76rem; }
+    .cal-badge { font-size: 0.56rem; padding: 1px 2px; }
+    .cal-sub { font-size: 0.55rem; }
+    .cal-legend { display: none; }
+    .agenda-item { padding: 10px 11px; gap: 10px; }
+    .agenda-date { min-width: 56px; font-size: 0.75rem; }
+    .agenda-t { font-size: 0.9rem; }
+    .agenda-go { display: none; }
+    .step { margin-left: 17px; padding-left: 30px; }
+    .step-num { width: 34px; height: 34px; left: -18px; font-size: 0.9rem; }
+    .ticker-countdown { font-size: 0.74rem; }
+    .live-ticker { font-size: 0.8rem; padding: 8px 12px; }
   }
 </style>
 </head>
@@ -432,20 +860,19 @@
 
 <!-- 실시간 D-Day 타이머 전광판 -->
 <div class="live-ticker">
-  <div style="display: flex; align-items: center; gap: 8px;">
+  <div class="ticker-left">
     <span class="ticker-badge" id="ddayBadge">D-2</span>
-    <span>1차 라이브까지</span>
+    <span id="ddayLabel">1차 라이브까지</span>
   </div>
   <div class="ticker-countdown" id="liveCountdown">⏳ 계산 중...</div>
 </div>
 
-<!-- 상단 시그니처 와이드 파노라마 커버 -->
+<!-- 상단 시그니처 파노라마 커버 -->
 <div class="hero-cover-wrap">
-  <img src="https://piano4848.github.io/mini-1203/hero.jpg" class="hero-bg-cover" alt="생각아트 시그니처 AI 비서 일러스트">
-  <div class="hero-gradient-overlay"></div>
+  <img src="./hero.jpg" class="hero-bg-cover" alt="생각아트 시그니처 AI 비서 일러스트">
 </div>
 
-<div class="container">
+<main class="container">
   <div class="brand-stamp-icon" style="padding:0;overflow:hidden;"><img src="./app-icon.png" alt="생각아트 피클 비서" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
 
   <div class="tag-row">
@@ -458,56 +885,235 @@
 
   <h1 style="word-break:keep-all;line-height:1.32;">★[공식] 써먹는 AI 루틴<br>스마트 자료실★</h1>
   <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
+  <p class="tab-hint">👇 오늘 볼 자료는 아래 <strong>날짜 탭</strong>을 누르면 바로 열립니다</p>
 
-  <!-- 기발한 기능 1: 실시간 원터치 키워드 검색 허브 -->
-  <div class="search-hub reveal visible">
+  <!-- 날짜별 탭 바 -->
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="12월 날짜별 자료실">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="all" onclick="onTabClick('all')">📅 전체 일정</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="live1" onclick="onTabClick('live1')">🎬 1차 라이브 <span class="d">12/5</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="m1" onclick="onTabClick('m1')">📍 미션 1 <span class="d">12/7</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="m2" onclick="onTabClick('m2')">📍 미션 2 <span class="d">12/10</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="m3" onclick="onTabClick('m3')">📍 미션 3 <span class="d">12/14</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="m4" onclick="onTabClick('m4')">📍 미션 4 <span class="d">12/17</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="live2" onclick="onTabClick('live2')">🎬 2차 라이브 <span class="d">12/19</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="m5" onclick="onTabClick('m5')">📍 미션 5 <span class="d">12/21</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="m6" onclick="onTabClick('m6')">📍 미션 6 <span class="d">12/24</span></button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="order" onclick="onTabClick('order')">📋 주문서 100선</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="guide" onclick="onTabClick('guide')">🧰 보안·가이드</button>
+  </nav>
+
+  <!-- 검색 허브 -->
+  <div class="search-hub">
     <div class="search-input-wrap">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="궁금한 단어를 쳐보세요! (예: 비밀번호, 줌, 한도)" oninput="filterItems()">
-      <button class="search-clear" id="clearBtn" onclick="clearSearch()">✕</button>
+      <input type="text" id="searchInput" class="search-input" placeholder="궁금한 단어를 쳐보세요 (예: 비밀번호, 복사, 한도)" oninput="filterItems()">
+      <button class="search-clear" id="clearBtn" onclick="clearSearch()" aria-label="검색어 지우기">✕</button>
     </div>
     <div class="chip-row">
       <button class="chip" onclick="quickSearch('1차 라이브', this)">#1차라이브</button>
-      <button class="chip" onclick="quickSearch('비밀번호', this)">#비밀번호보안</button>
-      <button class="chip" onclick="quickSearch('한도', this)">#한도확인</button>
+      <button class="chip" onclick="quickSearch('피클 개선에 함께하기', this)">#보안8가지</button>
       <button class="chip" onclick="quickSearch('복사', this)">#복사안될때</button>
-      <button class="chip" onclick="quickSearch('실습', this)">#6대실습일정</button>
+      <button class="chip" onclick="quickSearch('한도', this)">#한도확인</button>
+      <button class="chip" onclick="quickSearch('미션', this)">#6회실습</button>
     </div>
   </div>
+  <div class="search-status" id="searchStatus" role="status"></div>
 
-  <div class="callout reveal">
-    <div class="callout-icon">💡</div>
-    <div>
-      <strong>스마트 자료실 업그레이드 안내</strong><br>
-      이번 12월 과정부터는 스마트폰과 PC 어디서나 잘 보이도록 업그레이드되었습니다. 아래 <strong>[밤모드 / 큰글씨]</strong> 버튼과 <strong>[🔍 검색창]</strong>을 마음껏 눌러보세요!
+  <!-- ================= 전체 일정 & 달력 ================= -->
+  <section class="panel active" id="panel-all" data-panel="all" role="tabpanel" aria-labelledby="tab-all">
+    <div class="callout green reveal">
+      <div class="callout-icon">🗓️</div>
+      <div>
+        <strong>12월 자료실, 날짜 탭으로 새 단장했습니다</strong><br>
+        위 탭을 누르면 그날 자료만 보입니다. 달력의 <strong>색 칸을 눌러도</strong> 바로 그 탭으로 이동해요. 글씨가 작으면 오른쪽 아래 <strong>[🔍 큰 글씨]</strong>, 눈이 부시면 <strong>[🌙 밤모드]</strong>를 눌러 주세요.
+      </div>
     </div>
-  </div>
 
-  <div class="search-section">
+    <h2 class="reveal">📅 2026년 12월 한눈에 보는 달력</h2>
+    <div class="cal-card searchable reveal" data-keys="달력 일정 12월 라이브 미션 날짜 클릭">
+      <div class="cal-head">
+        <div class="cal-title">2026년 12월<small>색 칸을 누르면 그날 자료로 이동</small></div>
+        <div class="cal-legend">
+          <span><i>🎬</i> 라이브</span>
+          <span><i>📍</i> 미션</span>
+          <span><i>🎨</i> 그림 작업실</span>
+        </div>
+      </div>
+      <div class="cal-grid" role="grid" aria-label="2026년 12월 달력">
+        <div class="cal-dow sun" role="columnheader">일</div>
+        <div class="cal-dow" role="columnheader">월</div>
+        <div class="cal-dow" role="columnheader">화</div>
+        <div class="cal-dow" role="columnheader">수</div>
+        <div class="cal-dow" role="columnheader">목</div>
+        <div class="cal-dow" role="columnheader">금</div>
+        <div class="cal-dow sat" role="columnheader">토</div>
+
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell" data-day="1"><span class="cal-num">1</span></div>
+        <div class="cal-cell" data-day="2"><span class="cal-num">2</span></div>
+        <div class="cal-cell" data-day="3"><span class="cal-num">3</span></div>
+        <div class="cal-cell" data-day="4"><span class="cal-num">4</span></div>
+        <button class="cal-cell ev sat" data-day="5" data-go="live1" aria-label="12월 5일 토요일, 1차 라이브 밤 9시">
+          <span class="cal-num">5</span>
+          <span class="cal-badge live">🎬 라이브</span>
+          <span class="cal-sub">1차 · 밤 9시</span>
+        </button>
+
+        <button class="cal-cell ev sun" data-day="6" data-go="m0" aria-label="12월 6일 일요일, 그림 작업실">
+          <span class="cal-num">6</span>
+          <span class="cal-badge art">🎨 그림</span>
+        </button>
+        <button class="cal-cell ev" data-day="7" data-go="m1" aria-label="12월 7일 월요일, 미션 1 숨어 있는 돈과 혜택">
+          <span class="cal-num">7</span>
+          <span class="cal-badge mission">📍 미션1</span>
+          <span class="cal-sub">숨은 돈·혜택</span>
+        </button>
+        <div class="cal-cell" data-day="8"><span class="cal-num">8</span></div>
+        <div class="cal-cell" data-day="9"><span class="cal-num">9</span></div>
+        <button class="cal-cell ev" data-day="10" data-go="m2" aria-label="12월 10일 목요일, 미션 2 최저가 장보기">
+          <span class="cal-num">10</span>
+          <span class="cal-badge mission">📍 미션2</span>
+          <span class="cal-sub">최저가 장보기</span>
+        </button>
+        <div class="cal-cell" data-day="11"><span class="cal-num">11</span></div>
+        <div class="cal-cell" data-day="12"><span class="cal-num">12</span></div>
+
+        <button class="cal-cell ev sun" data-day="13" data-go="m0" aria-label="12월 13일 일요일, 그림 작업실">
+          <span class="cal-num">13</span>
+          <span class="cal-badge art">🎨 그림</span>
+        </button>
+        <button class="cal-cell ev" data-day="14" data-go="m3" aria-label="12월 14일 월요일, 미션 3 아침 브리핑과 특가">
+          <span class="cal-num">14</span>
+          <span class="cal-badge mission">📍 미션3</span>
+          <span class="cal-sub">아침 브리핑·특가</span>
+        </button>
+        <div class="cal-cell" data-day="15"><span class="cal-num">15</span></div>
+        <div class="cal-cell" data-day="16"><span class="cal-num">16</span></div>
+        <button class="cal-cell ev" data-day="17" data-go="m4" aria-label="12월 17일 목요일, 미션 4 메일과 용량 정리">
+          <span class="cal-num">17</span>
+          <span class="cal-badge mission">📍 미션4</span>
+          <span class="cal-sub">메일·용량 정리</span>
+        </button>
+        <div class="cal-cell" data-day="18"><span class="cal-num">18</span></div>
+        <button class="cal-cell ev sat" data-day="19" data-go="live2" aria-label="12월 19일 토요일, 2차 라이브 밤 9시">
+          <span class="cal-num">19</span>
+          <span class="cal-badge live">🎬 라이브</span>
+          <span class="cal-sub">2차 · 밤 9시</span>
+        </button>
+
+        <button class="cal-cell ev sun" data-day="20" data-go="m0" aria-label="12월 20일 일요일, 그림 작업실">
+          <span class="cal-num">20</span>
+          <span class="cal-badge art">🎨 그림</span>
+        </button>
+        <button class="cal-cell ev" data-day="21" data-go="m5" aria-label="12월 21일 월요일, 미션 5 대리 전화와 예약">
+          <span class="cal-num">21</span>
+          <span class="cal-badge mission">📍 미션5</span>
+          <span class="cal-sub">대리 전화·예약</span>
+        </button>
+        <div class="cal-cell" data-day="22"><span class="cal-num">22</span></div>
+        <div class="cal-cell" data-day="23"><span class="cal-num">23</span></div>
+        <button class="cal-cell ev" data-day="24" data-go="m6" aria-label="12월 24일 목요일, 미션 6 미니앱과 글쓰기">
+          <span class="cal-num">24</span>
+          <span class="cal-badge mission">📍 미션6</span>
+          <span class="cal-sub">미니앱·글쓰기</span>
+        </button>
+        <div class="cal-cell" data-day="25"><span class="cal-num">25</span></div>
+        <div class="cal-cell" data-day="26"><span class="cal-num">26</span></div>
+
+        <button class="cal-cell ev sun" data-day="27" data-go="m0" aria-label="12월 27일 일요일, 그림 작업실">
+          <span class="cal-num">27</span>
+          <span class="cal-badge art">🎨 그림</span>
+        </button>
+        <div class="cal-cell" data-day="28"><span class="cal-num">28</span></div>
+        <div class="cal-cell" data-day="29"><span class="cal-num">29</span></div>
+        <div class="cal-cell" data-day="30"><span class="cal-num">30</span></div>
+        <div class="cal-cell" data-day="31"><span class="cal-num">31</span></div>
+        <div class="cal-cell empty"></div>
+        <div class="cal-cell empty"></div>
+      </div>
+      <div class="cal-foot">🎨 그림 작업실은 주말에 가볍게 함께하는 보너스 시간입니다.</div>
+    </div>
+
+    <h2 class="reveal">🗒️ 이번 달 일정 한눈에</h2>
+    <div class="agenda reveal">
+      <button class="agenda-item live" onclick="goTab('live1')" type="button">
+        <span class="agenda-date">12/5<br>토</span>
+        <span class="agenda-text"><span class="agenda-t">1차 라이브 · 밤 9시</span><br><span class="agenda-s">첫 단추 OT · 안심 보안 8가지 · 주문서 사용법 · 그림 작업실</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item" onclick="goTab('m1')" type="button">
+        <span class="agenda-date">12/7<br>월</span>
+        <span class="agenda-text"><span class="agenda-t">미션 1 · 숨어 있는 돈과 혜택 찾기</span><br><span class="agenda-s">안 쓰는 구독·부가서비스, 카드 포인트, 지원금</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item" onclick="goTab('m2')" type="button">
+        <span class="agenda-date">12/10<br>목</span>
+        <span class="agenda-text"><span class="agenda-t">미션 2 · 최저가 비교, 똑똑한 장보기</span><br><span class="agenda-s">최저가 비교 · 장바구니 · 할인 · 중고 거래</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item" onclick="goTab('m3')" type="button">
+        <span class="agenda-date">12/14<br>월</span>
+        <span class="agenda-text"><span class="agenda-t">미션 3 · 알아서 챙겨주는 내 전용 비서</span><br><span class="agenda-s">아침 브리핑 · 특가·해지일 감시 · 가족 알림</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item" onclick="goTab('m4')" type="button">
+        <span class="agenda-date">12/17<br>목</span>
+        <span class="agenda-text"><span class="agenda-t">미션 4 · 쌓인 메일과 용량 비우기</span><br><span class="agenda-s">안 읽은 메일 · 폴더 정리 · 구글·네이버 용량</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item live" onclick="goTab('live2')" type="button">
+        <span class="agenda-date">12/19<br>토</span>
+        <span class="agenda-text"><span class="agenda-t">2차 라이브 · 밤 9시</span><br><span class="agenda-s">중간 피드백 · 대리 전화 · 비서 대화 · 미니앱</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item" onclick="goTab('m5')" type="button">
+        <span class="agenda-date">12/21<br>월</span>
+        <span class="agenda-text"><span class="agenda-t">미션 5 · 내 대신 전화하고 대화하는 비서</span><br><span class="agenda-s">식당·병원 대리 전화 · 빈자리 확인 · 비서끼리 전언</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item" onclick="goTab('m6')" type="button">
+        <span class="agenda-date">12/24<br>목</span>
+        <span class="agenda-text"><span class="agenda-t">미션 6 · 나만의 미니앱 &amp; 내 이야기 글쓰기</span><br><span class="agenda-s">내 폰에 깔아 쓰는 미니앱 · 블로그 글 완성</span></span>
+        <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item bonus" onclick="goTab('guide')" type="button">
+        <span class="agenda-date">주말<br>1회</span>
+        <span class="agenda-text"><span class="agenda-t">보너스 · 그림 작업실</span><br><span class="agenda-s">챗GPT 「나만의 생각과 감각을 깨우는 그림 작업실」</span></span>
+        <span class="agenda-go">안내 →</span>
+      </button>
+    </div>
+
+    <h2 class="reveal">🖼️ 12월 커리큘럼 한눈에 보기</h2>
+    <a href="./curriculum.png" target="_blank" rel="noopener" class="curriculum-wrap reveal searchable" data-keys="커리큘럼 8회차 전체 일정표">
+      <img src="./curriculum.png" alt="12월 멤버십 8회차 커리큘럼 표" loading="lazy">
+    </a>
+    <div class="curriculum-cap">이미지를 누르면 크게 볼 수 있어요 · 고정 화면에 저장해 두셔도 좋습니다</div>
+
     <h2 class="reveal">🗺️ 핵심 바로가기 4대 공간</h2>
     <div class="grid reveal">
-      <a href="https://piano4848.github.io/routine-demo/?v=4" class="notion-card searchable" data-keys="모바일 심부름 주문서 앱 복사 도장" target="_blank">
+      <a href="https://piano4848.github.io/routine-demo/" class="notion-card searchable" data-keys="모바일 심부름 주문서 앱 복사 도장" target="_blank" rel="noopener">
         <div class="card-top-row">
           <div class="card-icon">📱</div>
-          <h3 class="card-h">모바일 심부름 주문서 앱</h3>
+          <h3 class="card-h">모바일 심부름 주문서</h3>
         </div>
         <p class="card-p">폰 바탕화면에 두고 매일 원터치로 복사해서 피클에 시키는 실습 앱 (도장판 포함)</p>
       </a>
-      <a href="https://piano4848.github.io/december-flow/" class="notion-card searchable" data-keys="12월 8회차 전체 흐름도 로드맵 일정" target="_blank">
+      <a href="https://piano4848.github.io/december-flow/" class="notion-card searchable" data-keys="12월 8회차 전체 흐름도 로드맵 일정" target="_blank" rel="noopener">
         <div class="card-top-row">
           <div class="card-icon">🧭</div>
           <h3 class="card-h">12월 8회차 전체 흐름도</h3>
         </div>
         <p class="card-p">도해로 한눈에 보는 12월 라이브와 월·목 미션 로드맵</p>
       </a>
-      <a href="https://curious-500.com/v2/membership/joined/110/library/999" class="notion-card searchable" data-keys="라이브 미니강의 녹화본 영상 다시보기" target="_blank">
+      <a href="https://curious-500.com/v2/membership/joined/110/library/999" class="notion-card searchable" data-keys="라이브 미니강의 녹화본 영상 다시보기" target="_blank" rel="noopener">
         <div class="card-top-row">
           <div class="card-icon">🎬</div>
-          <h3 class="card-h">라이브 & 미니강의 영상관</h3>
+          <h3 class="card-h">라이브 &amp; 미니강의 영상관</h3>
         </div>
         <p class="card-p">놓친 수업도 언제든 다시 볼 수 있는 큐리어스 전용 다시보기 영상관</p>
       </a>
-      <a href="https://piano4848.github.io/partner-dex-1203/" class="notion-card searchable" data-keys="AI 비서 카드 복습 게임 짝맞추기" target="_blank">
+      <a href="https://piano4848.github.io/partner-dex-1203/" class="notion-card searchable" data-keys="AI 비서 카드 복습 게임 짝맞추기" target="_blank" rel="noopener">
         <div class="card-top-row">
           <div class="card-icon">🎮</div>
           <h3 class="card-h">AI 비서 카드 복습 게임</h3>
@@ -515,85 +1121,501 @@
         <p class="card-p">재미있게 터치하며 핵심 원리와 주의점을 익히는 짝 맞추기 게임</p>
       </a>
     </div>
-  </div>
 
-  <div class="search-section">
-    <h2 class="reveal">📅 라이브 일정 & 1초 캘린더 등록</h2>
-    <details class="searchable reveal" data-keys="1차 라이브 12월 5일 토요일 밤 9시 줌 링크 보안 첫 단추 OT 멤버십 OT 안전 세팅 8가지 그림 작업실 피클 주문서 사용법" open>
-      <summary>🎬 1차 라이브 : 12월 5일(토) 밤 9시 [첫 단추 OT · 안심 보안 8가지]</summary>
+    <h2 class="reveal">❓ 자주 묻는 질문</h2>
+    <details class="searchable reveal" data-keys="줌 링크 라이브 입장 당일 저녁 8시 단톡방">
+      <summary>🎥 라이브 줌 링크는 언제 알 수 있나요?</summary>
       <div class="details-content">
-        • <strong>주제</strong>: 멤버십 OT · 안전 세팅 8가지 · 그림 작업실 · 피클 주문서 사용법<br>
-        • <strong>준비물</strong>: 스마트폰, 피클 앱 설치, 편안한 마음<br>
-        • 줌 입장 링크는 당일 저녁 8시 단톡방에 공지됩니다.<br>
-        <!-- 기발한 기능 2: 내 구글 캘린더에 1초 만에 쏙 넣기 -->
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5B%EC%83%9D%EA%B0%81%EC%95%84%ED%8A%B8%5D+12%EC%9B%94+%EB%A9%A4%EB%B2%84%EC%8B%AD+1%EC%B0%A8+%EB%9D%BC%EC%9D%B4%EB%B8%8C&dates=20261205T120000Z/20261205T133000Z&details=%EC%A4%8C+%EC%9E%85%EC%9E%A5+%EB%A7%81%ED%81%AC%EB%8A%94+%EB%8B%B9%EC%9D%BC+%EC%A0%80%EB%85%81+8%EC%8B%9C+%EB%8B%A8%ED%86%A1%EB%B0%A9+%EA%B3%B5%EC%A7%80" target="_blank" class="cal-btn">📅 내 구글 캘린더에 1초 만에 일정 넣기</a>
+        라이브 당일 <strong>저녁 8시</strong>에 단톡방으로 입장 링크를 공지합니다. 밤 9시 시작이지만, <strong>8시 50분부터</strong> 미리 들어와 화면과 소리를 확인하시면 좋습니다.
+        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%EC%83%9D%EA%B0%81%EC%95%84%ED%8A%B8%5D+12%EC%9B%94+%EB%A9%A4%EB%B2%84%EC%8B%AD+1%EC%B0%A8+%EB%9D%BC%EC%9D%B4%EB%B8%8C&amp;dates=20261205T120000Z/20261205T133000Z&amp;details=%EC%A4%8C+%EC%9E%85%EC%9E%A5+%EB%A7%81%ED%81%AC%EB%8A%94+%EB%8B%B9%EC%9D%BC+%EC%A0%80%EB%85%81+8%EC%8B%9C+%EB%8B%A8%ED%86%A1%EB%B0%A9+%EA%B3%B5%EC%A7%80" target="_blank" rel="noopener" class="cal-btn">📅 내 구글 캘린더에 1초 만에 일정 넣기</a>
       </div>
     </details>
-
-    <details class="searchable reveal" data-keys="2차 라이브 12월 19일 토요일 밤 9시 중간 피드백 대리 전화 비서 대화 나만의 미니앱 제작">
-      <summary>🎬 2차 라이브 : 12월 19일(토) 밤 9시 [중간 피드백 · 대리 전화 · 미니앱]</summary>
+    <details class="searchable reveal" data-keys="라이브 못 들었을 때 녹화본 다시보기 영상관">
+      <summary>🎬 라이브를 못 들으면 어떡하나요?</summary>
       <div class="details-content">
-        • <strong>주제</strong>: 중간 피드백 · 대리 전화 &amp; 비서 대화 · 나만의 미니앱 제작<br>
-        • 수강생분들의 중간 질문과 막힌 곳을 라이브 화면으로 함께 풀어드립니다.<br>
-        <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=%5B%EC%83%9D%EA%B0%81%EC%95%84%ED%8A%B8%5D+12%EC%9B%94+%EB%A9%A4%EB%B2%84%EC%8B%AD+2%EC%B0%A8+%EB%9D%BC%EC%9D%B4%EB%B8%8C&dates=20261219T120000Z/20261219T133000Z&details=%EC%A4%91%EA%B0%84+%ED%94%BC%EB%93%9C%EB%B0%B1+%C2%B7+%EB%8C%80%EB%A6%AC+%EC%A0%84%ED%99%94+%EB%B0%8F+%EB%B9%84%EC%84%9C+%EB%8C%80%ED%99%94+%C2%B7+%EB%AF%B8%EB%8B%88%EC%95%B1+%EC%A0%9C%EC%9E%91" target="_blank" class="cal-btn">📅 내 구글 캘린더에 1초 만에 일정 넣기</a>
+        라이브와 미니강의는 <strong>녹화본</strong>으로 남겨 영상관에 올립니다. 놓친 부분은 영상관에서 다시 보시고, 막히는 곳은 단톡방에 남겨 주세요.
       </div>
     </details>
-
-    <details class="searchable reveal" data-keys="월 목 실전 미션 6회 실습 일정 12/7 12/10 12/14 12/17 12/21 12/24 숨어 있는 돈 혜택 구독료 부가서비스 지원금 환불 최저가 장보기 중고거래 아침 브리핑 특가 감시 메일 정리 용량 대리 전화 예약 미니앱 글쓰기 보너스 그림 작업실">
-      <summary>📍 월·목 실전 미션 6회 전체 일정표 (12/7 ~ 12/24)</summary>
+    <details class="searchable reveal" data-keys="자료 어디 날짜 탭 달력">
+      <summary>🗂️ 그날 자료는 어디서 보나요?</summary>
       <div class="details-content">
-        월요일과 목요일마다 10개씩 주문서가 열립니다. 10개를 다 하실 필요 없이 <strong>딱 1개만 골라서 피클에 시키면 미션 성공!</strong><br><br>
-        • <strong>실습 1 (12/7 월) · 숨어 있는 돈과 혜택 찾기</strong> — 안 쓰는 구독·부가서비스 해지 · 지원금·환불 챙기기<br>
-        • <strong>실습 2 (12/10 목) · 최저가 비교 · 똑똑한 장보기</strong> — 최저가 비교 · 장바구니 담기 · 할인 정보 · 중고 거래<br>
-        • <strong>실습 3 (12/14 월) · 알아서 챙겨주는 내 전용 비서</strong> — 맞춤 아침 브리핑 · 특가·해지일 감시 · 정산·가족 알림<br>
-        • <strong>실습 4 (12/17 목) · 쌓인 메일·용량 한 번에 비우기</strong> — 안 읽은 메일·폴더 정리 · 구글·네이버 용량 비우기<br>
-        • <strong>실습 5 (12/21 월) · 내 대신 전화·대화하는 비서</strong> — 식당·병원 대리 전화 · 빈자리 예약 확인 · 피클 비서 간 대화<br>
-        • <strong>실습 6 (12/24 목) · 나만의 미니앱 &amp; 내 이야기 글쓰기</strong> — 내 폰에 깔아 쓰는 미니앱 제작 · 내 경험 담아 블로그 글 완성<br>
-        • <strong>보너스 (주말 주 1회)</strong>: 챗GPT 「나만의 생각과 감각을 깨우는 그림 작업실」도 함께 운영됩니다.
+        맨 위 <strong>날짜 탭</strong>에서 그날을 누르면 됩니다. 달력의 색 칸을 눌러도 같은 곳으로 이동합니다. 탭 주소를 복사해 두면 단톡방에서 바로 열 수 있어요.
       </div>
     </details>
-  </div>
-
-  
-  <div class="search-section">
-    <h2 class="reveal">📱 [실습 6 대비] 피클 미니앱 제작 &amp; 공유 가이드</h2>
-
-    <details class="searchable reveal" data-keys="미니앱 원리 차이 저장소 폰 홈화면 실습6">
-      <summary>🧩 미니앱이란? (일반 대화 vs 미니앱 차이)</summary>
+    <details class="searchable reveal" data-keys="복사 안 될 때 붙여넣기 길게 누르기">
+      <summary>📋 폰에서 주문서 복사가 안 될 땐 어떻게 하나요?</summary>
       <div class="details-content">
-        • <strong>한 줄 요약</strong> : 채팅창에서 말로만 끝나는 게 아니라, <strong>내 피클 앱 안에 딱 붙어 있는 나만의 전용 화면(앱)</strong>을 말 한마디로 만드는 기능입니다.<br>
-        • <strong>대화창과 다른 점</strong> : 대화창은 위로 스크롤되면 지나가 버리지만, 미니앱은 버튼·체크박스·차트·방명록이 그대로 살아 있고 누른 기록이 저장됩니다.<br>
-        • <strong>만드는 법</strong> : 피클에게 "내가 매일 체크할 수 있는 ○○ 미니앱 만들어 줘"라고 말하면 바로 만들어 줍니다. 자주 쓰는 건 하단 탭에 고정할 수도 있어요.<br>
-        • <strong>주의할 점</strong> : 스마트폰 카메라·마이크를 직접 켜는 기능이나 실시간 GPS 상시 추적은 보안상 제한됩니다.
+        [주문서 복사하기]를 누른 뒤, 피클 채팅창 입력칸을 <strong>1초간 꾹 눌러</strong> [붙여넣기]를 선택하시면 됩니다. 아이폰은 입력칸을 한 번 탭한 뒤 [붙여넣기]가 뜨기도 합니다.
       </div>
     </details>
-
-    <details class="searchable reveal" data-keys="공유 조건 초대하기 보기 전용 링크 연락처 수락">
-      <summary>🔑 공유하기 2가지 조건 (초대하기 vs 보기 전용 링크)</summary>
+    <details class="searchable reveal" data-keys="한도 사용량 새벽 4시 초기화">
+      <summary>⏳ 사용량(한도)은 언제 다시 채워지나요?</summary>
       <div class="details-content">
-        미니앱 화면 오른쪽 위 <strong>⋯ → 공유</strong>를 누르면 2가지 방식이 나옵니다.<br><br>
-        <strong>1️⃣ 초대하기 (다 같이 누르고 글 쓰는 공유)</strong><br>
-        • 상대방도 <strong>피클 앱</strong>을 쓰고 있어야 합니다.<br>
-        • 상대방 스마트폰 연락처(주소록)에 <strong>내 전화번호가 저장</strong>되어 있어야 초대가 보입니다.<br>
-        • 상대방이 <strong>초대를 수락</strong>하면 함께 투표·글쓰기·체크를 할 수 있습니다.<br>
-        • <em>보안 포인트</em> : 누군가 초대를 수락하는 순간부터, 이 앱은 내 개인 메일·달력·파일과 완전히 분리된 독립 공간에서 안전하게 돌아갑니다.<br><br>
-        <strong>2️⃣ 보기 전용 링크 (구경만 하는 공유)</strong><br>
-        • 피클 앱이나 연락처 저장이 <strong>전혀 필요 없습니다</strong>. 링크만 누르면 누구나 인터넷 창으로 구경할 수 있어요.<br>
-        • 단, 구경하는 사람은 화면을 보기만 할 뿐 버튼을 눌러 저장하거나 글을 올릴 수는 없습니다.
+        매일 <strong>새벽 4시</strong>에 100%로 돌아옵니다. 오늘 쓴 양은 피클 앱 <strong>나의 피클</strong> 탭 맨 위에서 확인할 수 있어요.
       </div>
     </details>
-
-    <details class="searchable reveal" data-keys="아이디어 추천 강사 수강생 공동 챌린지 미니앱">
-      <summary>💡 추천 미니앱 아이디어 모음 (개인용 · 수강생용 · 공동용)</summary>
+    <details class="searchable reveal" data-keys="브라우저 창 비밀번호 보안 본인인증 결제">
+      <summary>🔐 비서가 갑자기 브라우저 창을 띄웠어요!</summary>
       <div class="details-content">
-        • <strong>강사용 추천</strong> : 오늘의 1순위 보드, 수업·출석 레이더, 식단·건강 수첩, 블로그 1일 1편 글감 바구니<br>
-        • <strong>중장년 수강생 추천</strong> : 약 복용·건강검진 수첩, 냉장고 유통기한·장보기 바구니, 잠자는 혜택·마일리지 지도, 만보 걷기·화분 물주기 도장판<br>
-        • <strong>공동 놀이터 추천 (숙제와 안 겹치는 테마)</strong> : ① 전국 방방곡곡 동네 자랑 지도 ② 오늘의 생각 찬반 판결 ③ 우리 반 한 평 미술관 &amp; 제목 지어주기 ④ 다 함께 키우는 산타 피클
+        정상 동작입니다. 금융 비밀번호나 카드 결제, 본인인증 번호는 비서가 보지 못하도록 <strong>사용자가 직접 입력</strong>하게 넘겨주는 보안 장치입니다. 직접 입력하고 [완료]만 누르면 비서가 일을 이어갑니다.
       </div>
     </details>
+  </section>
 
+  <!-- ================= 1차 라이브 ================= -->
+  <section class="panel" id="panel-live1" data-panel="live1" role="tabpanel" aria-labelledby="tab-live1">
+    <div class="mhero searchable" data-keys="1차 라이브 12월 5일 토요일 밤 9시 줌 첫 단추 OT 안심 보안 8가지 주문서 그림 작업실">
+      <span class="kicker">🎬 1차 라이브 · 12월 5일(토) 밤 9시 · 줌</span>
+      <h2>첫 단추 OT &amp; 안심 보안 8가지</h2>
+      <p>오늘 밤 이 순서로 1번부터 끝까지 따라오시면 됩니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">① 멤버십 OT</span>
+        <span class="mhero-chip gold">② 안심 보안 8가지</span>
+        <span class="mhero-chip gold">③ 주문서 원터치 복사</span>
+        <span class="mhero-chip">④ 그림 작업실</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">🎒</div>
+      <div><strong>준비물</strong> — 스마트폰(피클 앱 설치), 충전기, 편안한 마음. PC로 들으시면 폰은 옆에 두고 함께 눌러 주세요.</div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num gold">0</div>
+        <div class="step-h"><span class="t">줌 입장</span><span class="m">밤 8시 50분부터</span></div>
+        <div class="step-body">
+          입장 링크는 <strong>당일 저녁 8시</strong> 단톡방에 올라옵니다. 미리 들어와 마이크와 화면을 확인해 두세요.
+          <div class="step-card">
+            <span class="small-note">링크를 아직 못 받으셨다면 단톡방 공지를 먼저 확인해 주세요. 시작 후에는 채팅창에 “링크 못 받았어요”라고 남겨 주시면 다시 보내 드립니다.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-h"><span class="t">멤버십 OT — 12월 한 달 지도</span></div>
+        <div class="step-body">
+          이번 달은 <strong>라이브 2회 + 미션 6회 + 주말 그림 작업실</strong>로 갑니다. 오늘 12월 자료실을 직접 눌러 보면서 사용법을 익힙니다.
+          <ul>
+            <li><strong>라이브</strong> — 12/5(토), 12/19(토) 밤 9시 · 줌</li>
+            <li><strong>미션</strong> — 월·목 6회 (12/7 ~ 12/24)</li>
+            <li><strong>보너스</strong> — 주말 주 1회 그림 작업실</li>
+          </ul>
+          <div class="step-card">
+            <strong>자료실 사용법 3줄</strong><br>
+            ① 위 <strong>날짜 탭</strong>을 누르면 그날 자료만 보여요.<br>
+            ② <strong>달력 색 칸</strong>을 눌러도 그날로 이동해요.<br>
+            ③ 주문서는 <strong>[복사] → 채팅창에 붙여넣기</strong>만 하면 끝.
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-h"><span class="t">안심 보안 세팅 8가지</span><span class="m">오늘의 핵심</span></div>
+        <div class="step-body">
+          오늘은 8가지 중에서 <strong>가장 급한 4가지</strong>를 먼저 잠급니다. 나머지는 오늘 화면으로 한 번 훑고, 미션하면서 하나씩 마무리해요.
+          <div class="sec-grid">
+            <div class="sec-card hot">
+              <span class="sec-no">1</span>
+              <div class="sec-t">권한 설정</div>
+              <div class="sec-d">읽는 건 알아서, 전화·결제·해지는 내 허락을 받게. <strong>중간 자율성</strong>을 추천합니다.</div>
+              <span class="sec-path">나의 피클 → 권한 설정</span>
+            </div>
+            <div class="sec-card hot">
+              <span class="sec-no">2</span>
+              <div class="sec-t">12/8 학습 차단</div>
+              <div class="sec-d">새 개인정보 처리방침 시행일이 12/8입니다. 스위치가 켜져 있으면 그 뒤 대화·작업 기록이 모델 학습에 쓰입니다. <strong>끄면 쓰지 않고, 기능은 그대로</strong>입니다.</div>
+              <span class="sec-path">나의 피클 → 내 계정 → 피클 개선에 함께하기 끄기</span>
+            </div>
+            <div class="sec-card hot">
+              <span class="sec-no">3</span>
+              <div class="sec-t">연결 앱 권한 잠금</div>
+              <div class="sec-d">메일·캘린더·드라이브·위치·연락처 중 지금 필요한 것만 연결합니다. 끊어도 이미 대화·기억에 남은 내용은 남습니다.</div>
+              <span class="sec-path">나의 피클 → {비서 이름}에 연결된 앱 및 서비스</span>
+            </div>
+            <div class="sec-card hot">
+              <span class="sec-no">4</span>
+              <div class="sec-t">결제 금고 잠금</div>
+              <div class="sec-d">카드 화면은 폰 비밀번호·지문을 통과해야 열립니다. 카드번호·보안코드는 비서에게 전달되지 않습니다.</div>
+              <span class="sec-path">나의 피클 → 연결된 결제 수단</span>
+            </div>
+            <div class="sec-card">
+              <span class="sec-no">5</span>
+              <div class="sec-t">접근 유지 기간 · 비상 잠금</div>
+              <div class="sec-d">열쇠를 빌려주는 기간을 정하고, 급하면 한 번에 접근을 끕니다. 접근 기록도 남습니다.</div>
+              <span class="sec-path">연결 상세 → 데이터와 개인 정보 → 접근 기록 → 설정</span>
+            </div>
+            <div class="sec-card">
+              <span class="sec-no">6</span>
+              <div class="sec-t">정보 공개 범위 3겹</div>
+              <div class="sec-d">누구에게도 말하지 않는 것 + 서비스별 ‘말하지 않음’ + 사람별 4단계.</div>
+              <span class="sec-path">나의 피클 → 정보 공개 범위 설정</span>
+            </div>
+            <div class="sec-card">
+              <span class="sec-no">7</span>
+              <div class="sec-t">사람별 공개 범위 · 차단</div>
+              <div class="sec-d">가족·지인마다 말해도 되는 범위를 다르게 두고, 별도 당부 사항을 적습니다.</div>
+              <span class="sec-path">메뉴 → 연락처 → 사람 선택</span>
+            </div>
+            <div class="sec-card">
+              <span class="sec-no">8</span>
+              <div class="sec-t">기억(함께한 추억) 삭제</div>
+              <div class="sec-d">지우고 싶은 날의 기억 일기를 골라 지웁니다. 지운 기억은 비서도 다시 꺼내지 못합니다.</div>
+              <span class="sec-path">채팅 화면 위 캐릭터 → 함께한 추억</span>
+            </div>
+          </div>
+          <div class="step-card">
+            <strong>오늘 꼭 기억할 3가지</strong><br>
+            ① 이미 쓰고 계신 분은 <strong>권한 설정의 단계 버튼을 누르지 마세요</strong>. 지금 정해 둔 세부 규칙이 기본값으로 돌아갈 수 있습니다.<br>
+            ② <strong>‘피클 개선에 함께하기’는 제가 대신 끌 수 없습니다.</strong> 내 폰에서 직접 끄고, 꺼진 화면을 함께 확인합니다.<br>
+            ③ 8가지를 다 해도 100% 안전해지는 건 아닙니다. 무엇을 막는 설정인지 알고 켜 두는 것이 핵심입니다.
+          </div>
+          <div class="btn-row">
+            <button class="btn-ghost" onclick="goTab('guide')" type="button">🧰 보안 8가지 자세히 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-h"><span class="t">심부름 주문서 사용법 &amp; 원터치 복사 체험</span></div>
+        <div class="step-body">
+          오늘은 주문서 <strong>딱 1장</strong>만 복사해서 직접 시켜 봅니다. 10장을 다 할 필요 없어요.
+          <div class="mini-list">
+            <div class="mini-item"><span class="n">1</span><div><strong>주문서 열기</strong> — 아래 [주문서 열기]를 눌러 내 미션 카드를 찾습니다.</div></div>
+            <div class="mini-item"><span class="n">2</span><div><strong>1장 고르기</strong> — 오늘 끌리는 것 하나만 고릅니다.</div></div>
+            <div class="mini-item"><span class="n">3</span><div><strong>[주문서 복사하기] → 피클 채팅창에 붙여넣기</strong> — 그리고 전송. 끝입니다.</div></div>
+          </div>
+          <div class="step-card">
+            <strong>지금 바로 체험 — 이 주문서를 복사해 보세요</strong>
+            <div class="copybox" id="orderSample" style="margin-top:10px;">내가 가지고 있는 신용카드·체크카드 포인트 전부 조회해서 내 통장으로 현금 입금 신청해 줘.</div>
+            <div class="copy-actions">
+              <button class="copy-btn" onclick="copyText('orderSample', this)" type="button">📋 이 주문서 복사하기</button>
+              <span class="copy-note">복사한 뒤 피클 채팅창을 1초 꾹 눌러 [붙여넣기]</span>
+            </div>
+          </div>
+          <div class="btn-row">
+            <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 주문서 100선 열기</a>
+            <button class="btn-ghost" onclick="goTab('order')" type="button">사용법 더 보기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-h"><span class="t">그림 작업실 안내</span><span class="m">주말 보너스</span></div>
+        <div class="step-body">
+          피클만 쓰는 게 아니라, 챗GPT 안에 만든 <strong>「나만의 생각과 감각을 깨우는 그림 작업실」</strong>에서 주 1회 그림을 만듭니다.
+          <ul>
+            <li><strong>무엇을</strong> — 내 사진과 생각을 그림으로 바꾸는 연습</li>
+            <li><strong>언제</strong> — 주말에 가볍게, 주 1회</li>
+            <li><strong>준비</strong> — 좋아하는 사진 1장, 오늘의 기분 한 줄</li>
+          </ul>
+          <div class="step-card">이번 달에는 <strong>계절 그림 → 연말 인사 카드 → 달력·아트북</strong> 순서로 넓혀 갈 수 있습니다. 만든 그림은 그대로 피클에게 맡겨 카드·달력·블로그에 씁니다.</div>
+        </div>
+      </div>
+    </div>
+
+    <h2>🎯 라이브 끝나고 할 일 3가지</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div><strong>보안 8칸 점검표</strong>대로 내 폰을 10분 점검합니다. (<button class="chip" onclick="goTab('guide')" type="button">점검표 보기</button>)</div></div>
+      <div class="mini-item"><span class="n">2</span><div><strong>주문서 앱을 폰 홈 화면에 추가</strong>합니다. 사파리는 [공유] → [홈 화면에 추가], 크롬은 [⋮] → [홈 화면에 추가].</div></div>
+      <div class="mini-item"><span class="n">3</span><div><strong>미션 1 (12/7 월)</strong>을 미리 열어 두고, 그날 10장 중 1장만 고르면 됩니다. (<button class="chip" onclick="goTab('m1')" type="button">미션 1 열기</button>)</div></div>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('all')" type="button">← 전체 일정</button>
+      <button onclick="goTab('m1')" type="button">미션 1 (12/7) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 미션 1 ================= -->
+  <section class="panel" id="panel-m1" data-panel="m1" role="tabpanel" aria-labelledby="tab-m1">
+    <div class="mhero">
+      <span class="kicker">📍 미션 1 · 12월 7일(월)</span>
+      <h2>숨어 있는 돈과 혜택 찾기</h2>
+      <p>안 쓰는 구독·부가서비스를 찾아내고, 잠자는 포인트와 지원금을 챙깁니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">구독·부가서비스</span>
+        <span class="mhero-chip">카드 포인트</span>
+        <span class="mhero-chip">지원금·환불</span>
+      </div>
+    </div>
+
+    <div class="mission-goal">
+      <div class="ic">🎯</div>
+      <div><b>오늘의 규칙</b> — 주문서 10장 중 <b>딱 1장</b>만 골라 복사해서 피클에게 시키면 미션 성공입니다. 다 하지 않아도 됩니다.</div>
+    </div>
+
+    <h2>이렇게 따라 하세요</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div>주문서 앱에서 <strong>‘돈·혜택’ 카드</strong>를 찾습니다.</div></div>
+      <div class="mini-item"><span class="n">2</span><div>끌리는 1장을 골라 <strong>[주문서 복사하기]</strong>를 누릅니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div>피클 채팅창에 붙여넣고 전송합니다. 비서가 찾아 온 목록을 보고 <strong>내가 결정</strong>합니다.</div></div>
+    </div>
+
+    <h2>이번 미션에서 하는 일</h2>
+    <div class="step-card searchable" data-keys="구독 부가서비스 해지 카드 포인트 마일리지 지원금 환불 숨은 돈">
+      <ul style="margin:0;padding-left:18px;">
+        <li>안 쓰는 <strong>구독·부가서비스</strong> 목록을 뽑아 해지 후보를 정리</li>
+        <li><strong>카드 포인트·항공 마일리지</strong>처럼 잠자는 돈 찾기</li>
+        <li><strong>지원금·환불·숨은 혜택</strong> 조회해서 신청할 것만 추리기</li>
+      </ul>
+    </div>
+
+    <h2>대표 주문서 예시</h2>
+    <div class="copybox" id="m1Sample">내가 가지고 있는 신용카드·체크카드 포인트 전부 조회해서 내 통장으로 현금 입금 신청해 줘.</div>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyText('m1Sample', this)" type="button">📋 이 주문서 복사하기</button>
+      <span class="copy-note">예시 1장입니다. 실제로는 주문서 앱에서 골라 주세요.</span>
+    </div>
+
+    <div class="callout warn" style="margin-top:18px;">
+      <div class="callout-icon">🛡️</div>
+      <div><strong>돈이 걸린 일은 순서를 지킵니다</strong> — 해지·탈퇴·결제는 <strong>찾아 보고 → 내가 승인 → 그다음 실행</strong>입니다. 비서가 먼저 해지하지 않습니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 오늘의 주문서 열기</a>
+      <button class="btn-ghost" onclick="goTab('order')" type="button">주문서 사용법</button>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('live1')" type="button">← 1차 라이브</button>
+      <button onclick="goTab('m2')" type="button">미션 2 (12/10) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 미션 2 ================= -->
+  <section class="panel" id="panel-m2" data-panel="m2" role="tabpanel" aria-labelledby="tab-m2">
+    <div class="mhero">
+      <span class="kicker">📍 미션 2 · 12월 10일(목)</span>
+      <h2>최저가 비교, 똑똑한 장보기</h2>
+      <p>같은 물건을 가장 싸게 사고, 안 쓰는 물건은 잘 팔아 봅니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">최저가 비교</span>
+        <span class="mhero-chip">장바구니</span>
+        <span class="mhero-chip">중고 거래</span>
+      </div>
+    </div>
+
+    <div class="mission-goal">
+      <div class="ic">🎯</div>
+      <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 결제 직전에서 멈추고 <b>내가 확인</b>한 뒤 결제합니다.</div>
+    </div>
+
+    <h2>이렇게 따라 하세요</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div>사고 싶은 물건 이름이나 사진을 준비합니다.</div></div>
+      <div class="mini-item"><span class="n">2</span><div>주문서에서 <strong>‘사고팔기’ 카드</strong> 1장을 복사해 보냅니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div>비서가 비교한 표를 보고, <strong>장바구니까지만</strong> 담게 합니다. 결제는 내가 합니다.</div></div>
+    </div>
+
+    <h2>이번 미션에서 하는 일</h2>
+    <div class="step-card searchable" data-keys="최저가 비교 장바구니 할인 쿠폰 중고나라 판매 시세">
+      <ul style="margin:0;padding-left:18px;">
+        <li>여러 쇼핑몰 <strong>최저가 비교</strong>와 배송 조건 확인</li>
+        <li><strong>장바구니 담기</strong>까지 맡기고 결제는 직접</li>
+        <li>안 쓰는 물건은 <strong>사진 1장으로 판매 글</strong>과 시세까지</li>
+      </ul>
+    </div>
+
+    <h2>대표 주문서 예시</h2>
+    <div class="copybox" id="m2Sample">이 물건 사진 보고 중고나라 판매 제목, 설명, 적정 시세까지 다 써서 올려줘.</div>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyText('m2Sample', this)" type="button">📋 이 주문서 복사하기</button>
+      <span class="copy-note">글만 써 주고, 실제 올리기는 내가 확인하고 누릅니다.</span>
+    </div>
+
+    <div class="callout warn" style="margin-top:18px;">
+      <div class="callout-icon">🛡️</div>
+      <div><strong>결제는 내 손으로</strong> — 로그인이 필요한 쇼핑몰은 비서가 화면을 넘겨줍니다. 비밀번호·카드번호는 내가 직접 입력합니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 오늘의 주문서 열기</a>
+      <button class="btn-ghost" onclick="goTab('guide')" type="button">쇼핑몰별 가능 여부</button>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('m1')" type="button">← 미션 1</button>
+      <button onclick="goTab('m3')" type="button">미션 3 (12/14) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 미션 3 ================= -->
+  <section class="panel" id="panel-m3" data-panel="m3" role="tabpanel" aria-labelledby="tab-m3">
+    <div class="mhero">
+      <span class="kicker">📍 미션 3 · 12월 14일(월)</span>
+      <h2>알아서 챙겨주는 내 전용 비서</h2>
+      <p>매일 아침 브리핑, 특가와 해지일 감시를 비서에게 맡깁니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">아침 브리핑</span>
+        <span class="mhero-chip">특가·해지일 감시</span>
+        <span class="mhero-chip">정산·가족 알림</span>
+      </div>
+    </div>
+
+    <div class="mission-goal">
+      <div class="ic">🎯</div>
+      <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만 골라 <b>예약</b>까지 걸어 봅니다. 예약은 실제로 실행될 때 한도가 쓰입니다.</div>
+    </div>
+
+    <h2>이렇게 따라 하세요</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div>주문서에서 <strong>‘자동화’ 카드</strong> 1장을 고릅니다.</div></div>
+      <div class="mini-item"><span class="n">2</span><div>몇 시에, 무엇을, 어디로 알려 줄지 한 줄로 정합니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div>예약이 걸리면 다음 날 아침 알림을 받아 봅니다. 마음에 안 들면 시간을 바꿉니다.</div></div>
+    </div>
+
+    <h2>이번 미션에서 하는 일</h2>
+    <div class="step-card searchable" data-keys="아침 브리핑 특가 감시 해지일 정산 가족 알림 예약 작업">
+      <ul style="margin:0;padding-left:18px;">
+        <li>내 생활에 맞춘 <strong>아침 브리핑</strong> 만들기</li>
+        <li><strong>특가·해지일·마감일</strong>을 지켜보다 알려 주기</li>
+        <li>가족 일정·정산처럼 <strong>잊으면 안 되는 알림</strong> 맡기기</li>
+      </ul>
+    </div>
+
+    <h2>대표 주문서 예시</h2>
+    <div class="copybox" id="m3Sample">매일 아침 8시에 우리 동네 무료 전시랑 새로운 생활 혜택만 추려서 알림 보내줘.</div>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyText('m3Sample', this)" type="button">📋 이 주문서 복사하기</button>
+      <span class="copy-note">‘우리 동네’ 대신 사는 동네 이름을 넣어도 좋습니다.</span>
+    </div>
+
+    <div class="callout" style="margin-top:18px;">
+      <div class="callout-icon">⏰</div>
+      <div><strong>예약은 한 번에 하나부터</strong> — 여러 개를 걸어 두면 한도가 나눠 나갑니다. 먼저 하나만 걸어 보고 늘리는 편이 안전합니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 오늘의 주문서 열기</a>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('m2')" type="button">← 미션 2</button>
+      <button onclick="goTab('m4')" type="button">미션 4 (12/17) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 미션 4 ================= -->
+  <section class="panel" id="panel-m4" data-panel="m4" role="tabpanel" aria-labelledby="tab-m4">
+    <div class="mhero">
+      <span class="kicker">📍 미션 4 · 12월 17일(목)</span>
+      <h2>쌓인 메일·용량 한 번에 비우기</h2>
+      <p>안 읽은 메일과 폴더를 정리하고, 구글·네이버 용량을 비웁니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">메일 정리</span>
+        <span class="mhero-chip">폴더 정리</span>
+        <span class="mhero-chip">용량 비우기</span>
+      </div>
+    </div>
+
+    <div class="mission-goal">
+      <div class="ic">🎯</div>
+      <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 지우기 전에 <b>목록을 먼저 보고</b> 내가 승인합니다.</div>
+    </div>
+
+    <h2>이렇게 따라 하세요</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div>정리할 곳 하나를 정합니다. (지메일, 네이버 메일, 드라이브 중 하나)</div></div>
+      <div class="mini-item"><span class="n">2</span><div>주문서에서 <strong>‘디지털 청소’ 카드</strong> 1장을 복사해 보냅니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div>비서가 <strong>지울 후보 목록</strong>을 보여 주면, 확인하고 [이대로 진행]이라고 답합니다.</div></div>
+    </div>
+
+    <h2>이번 미션에서 하는 일</h2>
+    <div class="step-card searchable" data-keys="안 읽은 메일 스팸 프로모션 폴더 정리 구글 드라이브 네이버 용량">
+      <ul style="margin:0;padding-left:18px;">
+        <li><strong>광고·프로모션 메일</strong>만 골라 한 번에 정리</li>
+        <li>흩어진 <strong>폴더와 파일</strong> 이름 정리</li>
+        <li><strong>구글·네이버 용량</strong>에서 큰 파일 찾아 비우기</li>
+      </ul>
+    </div>
+
+    <h2>대표 주문서 예시</h2>
+    <div class="copybox" id="m4Sample">내 지메일에서 광고·프로모션 메일만 싹 골라내서 한 번에 정리해 줘.</div>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyText('m4Sample', this)" type="button">📋 이 주문서 복사하기</button>
+      <span class="copy-note">지우기 전에 꼭 목록을 확인하세요.</span>
+    </div>
+
+    <div class="callout warn" style="margin-top:18px;">
+      <div class="callout-icon">🗑️</div>
+      <div><strong>지우는 일은 되돌리기 어렵습니다</strong> — 비서가 먼저 지우지 않습니다. 후보 목록을 보고 내가 승인한 것만 지웁니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 오늘의 주문서 열기</a>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('m3')" type="button">← 미션 3</button>
+      <button onclick="goTab('live2')" type="button">2차 라이브 (12/19) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 2차 라이브 ================= -->
+  <section class="panel" id="panel-live2" data-panel="live2" role="tabpanel" aria-labelledby="tab-live2">
+    <div class="mhero searchable" data-keys="2차 라이브 12월 19일 토요일 밤 9시 중간 피드백 대리 전화 비서 대화 미니앱">
+      <span class="kicker">🎬 2차 라이브 · 12월 19일(토) 밤 9시 · 줌</span>
+      <h2>중간 피드백 · 대리 전화 · 미니앱</h2>
+      <p>한 주 동안 막힌 곳을 함께 풀고, 전화와 미니앱까지 이어 갑니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">중간 피드백</span>
+        <span class="mhero-chip">대리 전화 &amp; 비서 대화</span>
+        <span class="mhero-chip gold">나만의 미니앱</span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout-icon">📝</div>
+      <div><strong>준비 중인 순서입니다</strong> — 12/5 라이브에서 확인한 수강생 상황에 따라 순서와 예시는 조금 바뀔 수 있습니다. 확정되면 이 탭에 다시 올려 드립니다.</div>
+    </div>
+
+    <h2>예정 순서</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-h"><span class="t">중간 피드백</span><span class="m">미션 1~4 돌아보기</span></div>
+        <div class="step-body">막힌 곳, 안 된 것, 궁금한 것을 모아 함께 풉니다. 미리 단톡방에 남겨 주시면 그 화면으로 바로 보여 드립니다.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-h"><span class="t">대리 전화</span><span class="m">승인 → 통화 → 요약</span></div>
+        <div class="step-body">
+          전화는 <strong>내가 승인해야</strong> 나갑니다. 통화가 끝나면 비서가 무슨 말을 했는지 요약해 줍니다.
+          <div class="step-card">통화를 받는 분께는 <strong>AI 비서가 거는 전화</strong>임을 먼저 밝힙니다. 예약이 꼭 필요한 곳은 내가 직접 확인하는 편이 안전합니다.</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-h"><span class="t">비서끼리 대화</span><span class="m">전언·약속 잡기</span></div>
+        <div class="step-body">가족·친구의 비서와 직접 이야기해 약속을 잡거나 안부를 전합니다. 내가 말한 것만 전달하고, 무엇을 말할지는 내가 정합니다.</div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-h"><span class="t">나만의 미니앱 만들기</span><span class="m">함께 만들기</span></div>
+        <div class="step-body">
+          말 한마디로 내 폰에 붙는 작은 화면(미니앱)을 만듭니다. 체크리스트, 가계부, 건강 수첩처럼 <strong>매일 누르는 것</strong>이 좋습니다.
+          <div class="btn-row">
+            <button class="btn-ghost" onclick="goTab('guide')" type="button">🧩 미니앱 가이드 미리 보기</button>
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-h"><span class="t">마무리</span><span class="m">미션 5·6 예고</span></div>
+        <div class="step-body">대리 전화·예약(12/21)과 미니앱·글쓰기(12/24)를 예고하고, 한도를 아끼는 방법을 정리합니다.</div>
+      </div>
+    </div>
+
+    <h2>함께 만들 공동 미니앱 시안</h2>
     <details class="searchable reveal" data-keys="동네 자랑 지도 생각 판결 한평 미술관 산타 피클 시안">
-      <summary>🛠️ 12월 시범 제작 완료! 공동 미니앱 4대 시안 (12/19 라이브 예정)</summary>
+      <summary>🛠️ 12월 시범 제작 완료! 공동 미니앱 4대 시안</summary>
       <div class="details-content">
         1. <strong>🗺️ 전국 방방곡곡 동네 자랑 지도</strong> (3D 소프트 쿠션 스타일) — 7개 권역 색칠 지도 + 동네 맛집·산책길 추천 + 하트 누르기<br>
         2. <strong>⚖️ 오늘의 생각 판결</strong> (네오 브루탈리즘 매거진 스타일) — AI·생활 고민 A/B 실시간 투표 + 한 줄 변론<br>
@@ -601,71 +1623,349 @@
         4. <strong>🎄 12월 산타 피클 키우기</strong> (크리스마스 동화 스타일) — 간식 주기·쓰다듬기 경험치 성장 + 덕담 방명록
       </div>
     </details>
-  </div>
 
-  <div class="search-section">
-    <h2 class="reveal">💡 강사 시크릿 꿀팁 & AI 작동 원리</h2>
-    
-    <details class="searchable reveal" data-keys="파란색 숫자 백그라운드 타이머 크레딧 분신 동시 작업">
-      <summary>⏱️ 파란색 타이머의 비밀 : 백그라운드 vs 직행 처리</summary>
+    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%5B%EC%83%9D%EA%B0%81%EC%95%84%ED%8A%B8%5D+12%EC%9B%94+%EB%A9%A4%EB%B2%84%EC%8B%AD+2%EC%B0%A8+%EB%9D%BC%EC%9D%B4%EB%B8%8C&amp;dates=20261219T120000Z/20261219T133000Z&amp;details=%EC%A4%91%EA%B0%84+%ED%94%BC%EB%93%9C%EB%B0%B1+%C2%B7+%EB%8C%80%EB%A6%AC+%EC%A0%84%ED%99%94+%EB%B0%8F+%EB%B9%84%EC%84%9C+%EB%8C%80%ED%99%94+%C2%B7+%EB%AF%B8%EB%8B%88%EC%95%B1+%EC%A0%9C%EC%9E%91" target="_blank" rel="noopener" class="cal-btn">📅 내 구글 캘린더에 1초 만에 일정 넣기</a>
+
+    <div class="panel-nav">
+      <button onclick="goTab('m4')" type="button">← 미션 4</button>
+      <button onclick="goTab('m5')" type="button">미션 5 (12/21) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 미션 5 ================= -->
+  <section class="panel" id="panel-m5" data-panel="m5" role="tabpanel" aria-labelledby="tab-m5">
+    <div class="mhero">
+      <span class="kicker">📍 미션 5 · 12월 21일(월)</span>
+      <h2>내 대신 전화하고 대화하는 비서</h2>
+      <p>식당·병원에 대신 전화해 묻고, 예약 자리를 확인해 옵니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">대리 전화</span>
+        <span class="mhero-chip">빈자리·예약 확인</span>
+        <span class="mhero-chip">비서끼리 전언</span>
+      </div>
+    </div>
+
+    <div class="mission-goal">
+      <div class="ic">🎯</div>
+      <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 전화는 <b>내가 승인한 뒤</b>에만 나갑니다.</div>
+    </div>
+
+    <h2>이렇게 따라 하세요</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div>물어볼 곳과 질문을 정합니다. (예: “오늘 저녁 6시, 네 명 자리 있나요?”)</div></div>
+      <div class="mini-item"><span class="n">2</span><div>주문서에서 <strong>‘대리 전화’ 카드</strong>를 복사해 보냅니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div>걸기 전 확인 카드가 뜨면 <strong>[전화 걸기]</strong>를 누릅니다. 끝나면 요약을 확인합니다.</div></div>
+    </div>
+
+    <h2>이번 미션에서 하는 일</h2>
+    <div class="step-card searchable" data-keys="식당 병원 대리 전화 예약 빈자리 피클 비서 간 대화 전언">
+      <ul style="margin:0;padding-left:18px;">
+        <li><strong>식당·병원</strong>에 대신 전화해 운영시간·진료 여부 묻기</li>
+        <li><strong>빈자리·예약</strong> 확인하고 내 일정에 맞춰 조율</li>
+        <li>가족·친구의 <strong>비서와 대화</strong>해 약속 잡기</li>
+      </ul>
+    </div>
+
+    <h2>대표 주문서 예시</h2>
+    <div class="copybox" id="m5Sample">연세365의원에 전화해서 오늘 일요일 오후 진료랑 X-ray 촬영 되는지 물어봐 줘.</div>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyText('m5Sample', this)" type="button">📋 이 주문서 복사하기</button>
+      <span class="copy-note">병원·식당 이름은 내가 다니는 곳으로 바꿔 주세요.</span>
+    </div>
+
+    <div class="callout warn" style="margin-top:18px;">
+      <div class="callout-icon">📞</div>
+      <div><strong>전화 전에 꼭 확인</strong> — ① 받는 분께는 AI 비서가 거는 전화임을 먼저 밝힙니다. ② 예약·결제가 꼭 필요한 곳은 통화 후 내가 한 번 더 확인합니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 오늘의 주문서 열기</a>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('live2')" type="button">← 2차 라이브</button>
+      <button onclick="goTab('m6')" type="button">미션 6 (12/24) →</button>
+    </div>
+  </section>
+
+  <!-- ================= 미션 6 ================= -->
+  <section class="panel" id="panel-m6" data-panel="m6" role="tabpanel" aria-labelledby="tab-m6">
+    <div class="mhero">
+      <span class="kicker">📍 미션 6 · 12월 24일(목)</span>
+      <h2>나만의 미니앱 &amp; 내 이야기 글쓰기</h2>
+      <p>12월의 마무리 — 내 폰에 깔아 쓰는 작은 앱을 만들고, 내 경험을 글로 남깁니다.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">나만의 미니앱</span>
+        <span class="mhero-chip">블로그 글</span>
+        <span class="mhero-chip gold">12월 완주</span>
+      </div>
+    </div>
+
+    <div class="mission-goal">
+      <div class="ic">🎯</div>
+      <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 글은 <b>임시저장까지</b>, 발행은 내가 확인하고 누릅니다.</div>
+    </div>
+
+    <h2>이렇게 따라 하세요</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div>매일 체크하고 싶은 것 하나를 정합니다. (약·건강, 장보기, 가계부, 물 주기…)</div></div>
+      <div class="mini-item"><span class="n">2</span><div>“내가 매일 체크할 수 있는 ○○ 미니앱 만들어 줘”라고 말합니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div>만들어진 화면을 눌러 보고, 필요한 부분만 고쳐 달라고 합니다.</div></div>
+    </div>
+
+    <h2>이번 미션에서 하는 일</h2>
+    <div class="step-card searchable" data-keys="미니앱 만들기 공유 블로그 글쓰기 임시저장 사진">
+      <ul style="margin:0;padding-left:18px;">
+        <li><strong>내 폰에 깔아 쓰는 미니앱</strong> 만들기 (체크리스트·수첩·기록장)</li>
+        <li>가족과 <strong>함께 쓰는 미니앱</strong>으로 초대해 보기</li>
+        <li>내 경험을 담아 <strong>블로그 글</strong> 완성하고 임시저장</li>
+      </ul>
+    </div>
+
+    <h2>대표 주문서 예시</h2>
+    <div class="copybox" id="m6Sample">오늘 내가 겪은 일화 3줄로 블로그 글 초안 잡아서 임시저장해 줘.</div>
+    <div class="copy-actions">
+      <button class="copy-btn" onclick="copyText('m6Sample', this)" type="button">📋 이 주문서 복사하기</button>
+      <span class="copy-note">발행은 내가 읽고 고친 뒤에 직접 누릅니다.</span>
+    </div>
+
+    <div class="callout" style="margin-top:18px;">
+      <div class="callout-icon">🧩</div>
+      <div><strong>미니앱이 처음이라면</strong> — 무엇이 다른지, 어떻게 공유하는지는 <strong>보안·가이드 탭</strong>에 그림처럼 정리해 두었습니다.</div>
+    </div>
+
+    <div class="btn-row">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 오늘의 주문서 열기</a>
+      <button class="btn-ghost" onclick="goTab('guide')" type="button">🧩 미니앱 가이드</button>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('m5')" type="button">← 미션 5</button>
+      <button onclick="goTab('order')" type="button">주문서 100선 →</button>
+    </div>
+  </section>
+
+  <!-- ================= 주문서 100선 ================= -->
+  <section class="panel" id="panel-order" data-panel="order" role="tabpanel" aria-labelledby="tab-order">
+    <div class="mhero searchable" data-keys="심부름 주문서 100선 주문서 앱 복사 도장 홈화면">
+      <span class="kicker">📋 12월 내내 쓰는 주문서</span>
+      <h2>심부름 주문서 100선</h2>
+      <p>오늘 할 일 하나를 골라 복사하고, 피클에게 붙여넣으면 끝.</p>
+      <div class="mhero-chips">
+        <span class="mhero-chip">100장</span>
+        <span class="mhero-chip">원터치 복사</span>
+        <span class="mhero-chip">해봤어요 도장</span>
+      </div>
+    </div>
+
+    <div class="btn-row" style="margin-top:0;margin-bottom:18px;">
+      <a class="btn-primary" href="https://piano4848.github.io/routine-demo/" target="_blank" rel="noopener">📱 주문서 앱 바로 열기</a>
+    </div>
+
+    <h2>사용법 3단계</h2>
+    <div class="mini-list">
+      <div class="mini-item"><span class="n">1</span><div><strong>열기</strong> — 위 버튼으로 주문서 앱을 엽니다. 미션 1~6 카드가 모여 있어요.</div></div>
+      <div class="mini-item"><span class="n">2</span><div><strong>1장 고르기</strong> — 오늘 끌리는 것 하나만. 10장을 다 할 필요 없습니다.</div></div>
+      <div class="mini-item"><span class="n">3</span><div><strong>[주문서 복사하기] → 피클 채팅창에 붙여넣기 → 전송</strong> — 끝나면 [💮 해봤어요]를 눌러 둡니다.</div></div>
+    </div>
+
+    <div class="callout green" style="margin-top:18px;">
+      <div class="callout-icon">💡</div>
+      <div><strong>왜 1장만일까요?</strong> — 100장을 다 하는 게 목표가 아닙니다. <strong>내 생활에서 진짜 써먹는 1장</strong>을 찾는 게 목표입니다. 그 1장이 습관이 되면 나머지는 저절로 늘어납니다.</div>
+    </div>
+
+    <h2>폰 홈 화면에 앱처럼 두기</h2>
+    <div class="step-card">
+      <strong>아이폰(사파리)</strong> — 주문서 페이지 아래 [공유] → [홈 화면에 추가]<br>
+      <strong>안드로이드(크롬)</strong> — 오른쪽 위 [⋮] → [홈 화면에 추가]<br>
+      <span class="small-note">카카오톡 안에서 열었다면, 오른쪽 위 [⋯] → [다른 브라우저로 열기]로 먼저 넘어가 주세요.</span>
+    </div>
+
+    <h2>막힐 때</h2>
+    <details class="searchable reveal" data-keys="복사 안 됨 클립보드 붙여넣기 카톡">
+      <summary>📋 복사 버튼을 눌렀는데 붙여넣기가 안 돼요</summary>
       <div class="details-content">
-        • <strong>파란색 숫자(타이머)가 뜰 때</strong> : 비서가 '전담 분신'을 띄워 백그라운드에서 일하는 중입니다! (100% 백그라운드 작업)<br>
-        • <strong>동시 작업 가능</strong> : 파란 숫자가 돌고 있어도 기다리지 않고 다른 일(B, C)을 동시에 2~3개 더 맡길 수 있습니다.<br>
-        • <strong>크레딧 소모</strong> : 분신이 독립적으로 도구를 쓰며 깊게 고민하므로 일반 대화보다 크레딧이 조금 더 묵직하게 소모됩니다.<br>
-        • <strong>직행 처리</strong> : 비서가 대화창에서 바로 답하는 일은 가벼운 채팅 크레딧만 들며 타이머 대신 바로 결과가 옵니다.
+        채팅창 입력칸을 <strong>1초간 꾹</strong> 누른 뒤 [붙여넣기]를 고르세요. 카카오톡 안 브라우저에서는 복사가 막히기도 하니, 사파리·크롬으로 열어 주세요.
+      </div>
+    </details>
+    <details class="searchable reveal" data-keys="주문서 어디 미션 카드 100선">
+      <summary>🗂️ 주문서가 100장인데 다 보여요?</summary>
+      <div class="details-content">
+        미션별 카드로 나뉘어 있습니다. 오늘 미션 카드만 펼쳐 <strong>1장</strong>을 고르면 됩니다.
       </div>
     </details>
 
+    <div class="panel-nav">
+      <button onclick="goTab('m6')" type="button">← 미션 6</button>
+      <button onclick="goTab('guide')" type="button">보안·가이드 →</button>
+    </div>
+  </section>
+
+  <!-- ================= 보안·가이드 ================= -->
+  <section class="panel" id="panel-guide" data-panel="guide" role="tabpanel" aria-labelledby="tab-guide">
+    <h2 class="searchable" data-keys="안심 보안 세팅 8가지 권한 설정 학습 차단 연결 앱 결제 금고 공개 범위 기억 삭제">🔐 안심 보안 세팅 8가지</h2>
+    <p class="small-note" style="margin-top:-6px;">피클 앱에서 내가 직접 통제할 수 있는 8가지입니다. 메뉴 이름은 수강생 폰에 보이는 한국어 그대로 적었습니다.</p>
+
+    <div class="sec-grid">
+      <div class="sec-card hot searchable" data-keys="권한 설정 자율성 중간 자율성">
+        <span class="sec-no">1</span>
+        <div class="sec-t">권한 설정</div>
+        <div class="sec-d">비서가 어디까지 알아서 할지 3단계로 정합니다. <strong>중간 자율성</strong>을 권합니다 — 읽는 건 알아서, 전화·결제·해지는 허락을 받습니다.</div>
+        <span class="sec-path">나의 피클 → 권한 설정</span>
+      </div>
+      <div class="sec-card hot searchable" data-keys="피클 개선에 함께하기 학습 AI 학습 차단 12월 8일">
+        <span class="sec-no">2</span>
+        <div class="sec-t">피클 개선에 함께하기 끄기</div>
+        <div class="sec-d"><strong>12/8부터 시행되는 새 개인정보 처리방침</strong>에서는 이 스위치가 켜져 있을 때 그 뒤의 대화·작업 기록을 모델 학습에 쓸 수 있습니다. 끄면 쓰지 않고, 기능은 그대로입니다. 기억 파일·카메라 화면·연결 계정 자료·저장한 카드와 로그인은 이 스위치와 상관없이 학습에 쓰이지 않습니다.</div>
+        <span class="sec-path">나의 피클 → 내 계정 → 피클 개선에 함께하기</span>
+      </div>
+      <div class="sec-card searchable" data-keys="연결된 앱 및 서비스 메일 캘린더 드라이브 위치 연락처">
+        <span class="sec-no">3</span>
+        <div class="sec-t">연결된 앱 및 서비스</div>
+        <div class="sec-d">메일·캘린더·드라이브, 폰의 위치·일정·연락처, 저장한 사이트 로그인을 필요한 것만 켭니다. 끊어도 이미 대화·기억에 남은 내용은 지워지지 않습니다.</div>
+        <span class="sec-path">나의 피클 → {비서 이름}에 연결된 앱 및 서비스</span>
+      </div>
+      <div class="sec-card searchable" data-keys="접근 유지 기간 카드 연결 접근 끄기 접근 기록 자물쇠">
+        <span class="sec-no">4</span>
+        <div class="sec-t">접근 유지 기간 · 접근 끄기 · 접근 기록</div>
+        <div class="sec-d">빌려준 열쇠의 유효기간을 정하고, 급하면 한 번에 접근을 끕니다. 접근 기록은 <strong>카드와 연결이 쓰인 기록</strong>이지 모든 읽기 기록은 아닙니다.</div>
+        <span class="sec-path">연결 상세 → 데이터와 개인 정보 → 내가 정할 수 있는 것 → 접근 기록 → 설정<br>(또는 연결 화면 위 자물쇠 표시)</span>
+      </div>
+      <div class="sec-card hot searchable" data-keys="연결된 결제 수단 카드 금고 지문 비밀번호 카드번호">
+        <span class="sec-no">5</span>
+        <div class="sec-t">연결된 결제 수단 (결제 금고)</div>
+        <div class="sec-d">저장한 카드는 <strong>폰 비밀번호나 지문</strong>을 통과해야 열립니다. 카드번호·보안코드는 비서에게 전달되지 않고, 카드 끝 네 자리와 유효기간만 보입니다. 안 쓰는 카드는 지워 두세요.</div>
+        <span class="sec-path">나의 피클 → 연결된 결제 수단</span>
+      </div>
+      <div class="sec-card searchable" data-keys="정보 공개 범위 설정 누구에게도 말하지 않는 것 4단계">
+        <span class="sec-no">6</span>
+        <div class="sec-t">정보 공개 범위 설정</div>
+        <div class="sec-d">세 겹으로 막습니다. ① 누구에게도 말하지 않는 것 ② 서비스별 ‘말하지 않음’ ③ 사람별 4단계. 사람에게 말하는 범위를 정하는 설정입니다.</div>
+        <span class="sec-path">나의 피클 → 정보 공개 범위 설정</span>
+      </div>
+      <div class="sec-card searchable" data-keys="사람별 공개 범위 별도 당부 사항 차단 연락처">
+        <span class="sec-no">7</span>
+        <div class="sec-t">사람별 공개 범위 · 당부 사항 · 차단</div>
+        <div class="sec-d">가족·지인마다 공개 단계를 다르게 두고, 그 사람에 대한 당부 사항을 적습니다. 원치 않는 사람은 차단할 수 있습니다.</div>
+        <span class="sec-path">메뉴 → 연락처 → 사람 선택</span>
+      </div>
+      <div class="sec-card searchable" data-keys="함께한 추억 기억 삭제 일기">
+        <span class="sec-no">8</span>
+        <div class="sec-t">함께한 추억(기억) 개별 삭제</div>
+        <div class="sec-d">비서가 하루 단위로 남긴 기억 일기를 골라 지웁니다. 지운 기억은 비서도 다시 꺼내지 못합니다. (채팅 말풍선을 지우는 기능은 아닙니다.)</div>
+        <span class="sec-path">채팅 화면 위 캐릭터 → 함께한 추억</span>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:16px;">
+      <div class="callout-icon">🗣️</div>
+      <div><strong>이번 달 새로 생긴 기능 — 대화 되돌리기</strong><br>채팅 말풍선을 <strong>길게 누르면</strong> 나오는 메뉴에서 [되돌리기]를 쓸 수 있습니다. 앱 업데이트가 순서대로 배포되므로, 안 보이면 앱을 최신으로 올린 뒤 다시 확인해 주세요.</div>
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-icon">⚠️</div>
+      <div>
+        <strong>8가지를 다 해도 100% 안전해지지는 않습니다.</strong> 이 설정들은 <strong>내가 통제하는 범위를 넓히는 장치</strong>입니다. 사람에게 말하는 범위(6·7번), 실행 권한(1번), 학습 활용(2번), 연결·결제 열쇠(3~5번), 기억(8번)이 각각 막는 대상이 다릅니다.
+      </div>
+    </div>
+
+    <h2>✅ 보안 8칸 자가 점검표</h2>
+    <div class="step-card">
+      ☐ 권한 설정이 <strong>중간 자율성</strong>인가 → 나의 피클 → 권한 설정<br>
+      ☐ <strong>피클 개선에 함께하기</strong>가 꺼져 있는가 → 나의 피클 → 내 계정<br>
+      ☐ 연결된 앱이 지금 필요한 것만인가 → 나의 피클 → 연결된 앱 및 서비스<br>
+      ☐ 접근 유지 기간을 정했는가 → 접근 기록 → 설정<br>
+      ☐ 저장한 카드가 맞고, 안 쓰는 카드는 지웠는가 → 연결된 결제 수단<br>
+      ☐ <strong>누구에게도 말하지 않는 것</strong>을 적었는가 → 정보 공개 범위 설정<br>
+      ☐ 가족·지인 공개 범위와 당부 사항을 정했는가 → 연락처 → 사람<br>
+      ☐ 지우고 싶은 기억이 없는가 → 캐릭터 → 함께한 추억
+    </div>
+
+    <hr class="divider">
+
+    <h2 class="searchable" data-keys="미니앱 제작 공유 가이드 원리 초대 보기 전용">🧩 피클 미니앱 제작 &amp; 공유 가이드</h2>
+    <details class="searchable reveal" data-keys="미니앱 원리 차이 저장소 폰 홈화면">
+      <summary>미니앱이란? (일반 대화 vs 미니앱 차이)</summary>
+      <div class="details-content">
+        • <strong>한 줄 요약</strong> : 채팅창에서 말로만 끝나는 게 아니라, <strong>내 피클 앱 안에 딱 붙어 있는 나만의 전용 화면(앱)</strong>을 말 한마디로 만드는 기능입니다.<br>
+        • <strong>대화창과 다른 점</strong> : 대화창은 위로 스크롤되면 지나가 버리지만, 미니앱은 버튼·체크박스·차트·방명록이 그대로 살아 있고 누른 기록이 저장됩니다.<br>
+        • <strong>만드는 법</strong> : 피클에게 "내가 매일 체크할 수 있는 ○○ 미니앱 만들어 줘"라고 말하면 바로 만들어 줍니다. 자주 쓰는 건 하단 탭에 고정할 수도 있어요.<br>
+        • <strong>주의할 점</strong> : 스마트폰 카메라·마이크를 직접 켜는 기능이나 실시간 위치 상시 추적은 보안상 제한됩니다.
+      </div>
+    </details>
+    <details class="searchable reveal" data-keys="공유 조건 초대하기 보기 전용 링크 연락처 수락">
+      <summary>공유하기 2가지 조건 (초대하기 vs 보기 전용 링크)</summary>
+      <div class="details-content">
+        미니앱 화면 오른쪽 위 <strong>⋯ → 공유</strong>를 누르면 2가지 방식이 나옵니다.<br><br>
+        <strong>1️⃣ 초대하기 (다 같이 누르고 글 쓰는 공유)</strong><br>
+        • 상대방도 <strong>피클 앱</strong>을 쓰고 있어야 합니다.<br>
+        • 상대방 스마트폰 연락처(주소록)에 <strong>내 전화번호가 저장</strong>되어 있어야 초대가 보입니다.<br>
+        • 상대방이 <strong>초대를 수락</strong>하면 함께 투표·글쓰기·체크를 할 수 있습니다.<br>
+        • <em>보안 포인트</em> : 누군가 초대를 수락하는 순간부터, 이 앱은 내 개인 메일·달력·파일과 완전히 분리된 독립 공간에서 돌아갑니다.<br><br>
+        <strong>2️⃣ 보기 전용 링크 (구경만 하는 공유)</strong><br>
+        • 피클 앱이나 연락처 저장이 <strong>전혀 필요 없습니다</strong>. 링크만 누르면 누구나 인터넷 창으로 구경할 수 있어요.<br>
+        • 단, 구경하는 사람은 화면을 보기만 할 뿐 버튼을 눌러 저장하거나 글을 올릴 수는 없습니다.
+      </div>
+    </details>
+    <details class="searchable reveal" data-keys="아이디어 추천 강사 수강생 공동 챌린지 미니앱">
+      <summary>추천 미니앱 아이디어 모음 (개인용 · 수강생용 · 공동용)</summary>
+      <div class="details-content">
+        • <strong>강사용 추천</strong> : 오늘의 1순위 보드, 수업·출석 레이더, 식단·건강 수첩, 블로그 1일 1편 글감 바구니<br>
+        • <strong>중장년 수강생 추천</strong> : 약 복용·건강검진 수첩, 냉장고 유통기한·장보기 바구니, 잠자는 혜택·마일리지 지도, 만보 걷기·화분 물주기 도장판<br>
+        • <strong>공동 놀이터 추천</strong> : ① 전국 방방곡곡 동네 자랑 지도 ② 오늘의 생각 찬반 판결 ③ 우리 반 한 평 미술관 &amp; 제목 지어주기 ④ 다 함께 키우는 산타 피클
+      </div>
+    </details>
+
+    <hr class="divider">
+
+    <h2 class="searchable" data-keys="쇼핑몰 11번가 SSG 쿠팡 G마켓 다이소 올리브영 네이버 장바구니">🛒 쇼핑몰 8곳 접속 &amp; 장바구니 성공 공식</h2>
     <details class="searchable reveal" data-keys="쇼핑몰 접속 장바구니 11번가 ssg 쿠팡 g마켓 다이소몰 올리브영 네이버">
-      <summary>🛒 쇼핑몰 8곳 접속 & 장바구니 성공 공식 (1~8위)</summary>
+      <summary>쇼핑몰별 가능한 것 / 막히는 것</summary>
       <div class="details-content">
-        • <strong>🟢 1위 11번가 / 2위 SSG닷컴</strong> : 로그인 없이도 검색 → 최저가 비교 → 장바구니 담기까지 프리패스 통과! (생방송 시연 1순위)<br>
-        • <strong>🟡 3위 G마켓 / 4위 다이소몰 / 5위 쿠팡</strong> : 조건부 가능! 검색은 자유로우나 장바구니나 결제 전 계정 로그인이 필요합니다.<br>
-        • <strong>🟠 6위 테무(Temu)</strong> : 상품 검색은 원활하나 장바구니 클릭 시 문자 캡차(보안 퀴즈) 확인이 필요합니다.<br>
-        • <strong>🔴 7위 올리브영 / 8위 네이버 스마트스토어</strong> : 엄격한 봇 차단막(클라우드플레어, 영수증 캡차)으로 AI 진입이 제한되니 급한 시연에는 피하세요.
+        • <strong>🟢 1위 11번가 / 2위 SSG닷컴</strong> : 로그인 없이도 검색 → 최저가 비교 → 장바구니 담기까지 통과!<br>
+        • <strong>🟡 3위 G마켓 / 4위 다이소몰 / 5위 쿠팡</strong> : 조건부 가능. 검색은 자유롭지만 장바구니나 결제 전 계정 로그인이 필요합니다.<br>
+        • <strong>🟠 6위 테무(Temu)</strong> : 상품 검색은 되지만 장바구니에서 문자 캡차(보안 퀴즈)를 확인해야 합니다.<br>
+        • <strong>🔴 7위 올리브영 / 8위 네이버 스마트스토어</strong> : 봇 차단이 엄격해 AI 진입이 제한됩니다. 급한 시연에는 피하세요.
       </div>
     </details>
 
-    <details class="searchable reveal" data-keys="크레딧 아끼는 절약 비법 7가지 쪽지 한장 주소 한줄">
-      <summary>✂️ 비서 크레딧(사용량) 확 아끼는 3대 황금 원칙</summary>
+    <h2 class="searchable" data-keys="한도 크레딧 아끼는 3대 원칙 절약">✂️ 한도(사용량) 확 아끼는 3대 원칙</h2>
+    <details class="searchable reveal" data-keys="한도 크레딧 아끼는 절약 비법 쪽지 한장 주소 한줄">
+      <summary>한도를 아끼는 3가지 습관</summary>
       <div class="details-content">
-        ① <strong>쪽지 한 장처럼 한 번에</strong> : 조금씩 여러 번 부르기보다 링크·조건을 한 메시지에 묶어주면 턴 수가 줄어 크레딧이 1/3로 절약됩니다.<br>
-        ② <strong>주소 한 줄 콕 찍어주기</strong> : '찾아봐' 대신 정확한 사이트 주소를 주면 인터넷을 헤매는 과정이 사라집니다.<br>
-        ③ <strong>챗GPT와 피클의 황금 분담</strong> : 무거운 기획·글쓰기는 챗GPT에서 완성하고, 피클에게는 장바구니·전화·예약 등 '손발'만 맡기세요!
-      </div>
-    </details>
-  </div>
-
-  <div class="search-section">
-    <h2 class="reveal">🆘 막힘 해결소 Q&A</h2>
-    <details class="searchable reveal" data-keys="비서 브라우저 창 비밀번호 보안 본인인증">
-      <summary>❓ 비서가 갑자기 화면에 브라우저 창을 띄웠어요!</summary>
-      <div class="details-content">
-        정상 동작입니다! 금융 비밀번호나 카드 결제, 본인인증 번호는 비서가 훔쳐보지 못하도록 사용자가 직접 입력하도록 넘겨주는 철저한 보안 장치입니다. 직접 입력 후 [완료]만 누르시면 비서가 일을 이어갑니다.
+        ① <strong>쪽지 한 장처럼 한 번에</strong> : 조금씩 여러 번 부르기보다 링크·조건을 한 메시지에 묶어 주세요. 대화 턴 수가 줄어 한도가 훨씬 적게 나갑니다.<br>
+        ② <strong>주소 한 줄 콕 찍어주기</strong> : '찾아봐' 대신 정확한 사이트 주소를 주면 헤매는 과정이 사라집니다.<br>
+        ③ <strong>챗GPT와 피클의 분담</strong> : 무거운 기획·글쓰기는 챗GPT에서, 장바구니·전화·예약 같은 '손발'은 피클에게.<br>
+        • <strong>예약 작업</strong>은 걸어 둘 때가 아니라 <strong>실제로 실행될 때</strong> 한도가 쓰입니다. 매일 새벽 4시에 한도가 100%로 돌아옵니다.
       </div>
     </details>
 
-    <details class="searchable reveal" data-keys="사용량 한도 얼마나 남았는지 새벽 4시 초기화">
-      <summary>❓ 사용량 한도가 얼마나 남았는지 어떻게 확인하나요?</summary>
+    <h2 class="searchable" data-keys="그림 작업실 챗GPT 나만의 생각과 감각">🎨 그림 작업실 안내</h2>
+    <div class="step-card">
+      <strong>「나만의 생각과 감각을 깨우는 그림 작업실」</strong><br>
+      챗GPT 안에 만든 나만의 작업실에서 <strong>주 1회, 주말에 가볍게</strong> 그림을 만듭니다. 내 사진과 생각을 그림으로 바꾸고, 만든 그림은 피클에게 맡겨 카드·달력·블로그에 씁니다.<br>
+      <span class="small-note">준비물: 좋아하는 사진 1장, 오늘의 기분 한 줄. 못 하신 주는 다음 주에 이어서 하면 됩니다.</span>
+    </div>
+
+    <h2 class="searchable" data-keys="강사 시크릿 꿀팁 AI 작동 원리 타이머 백그라운드">💡 AI 작동 원리 — 파란 타이머의 비밀</h2>
+    <details class="searchable reveal" data-keys="파란색 숫자 백그라운드 타이머 한도 분신 동시 작업">
+      <summary>파란 숫자가 돌 때 무슨 일이 일어나나요?</summary>
       <div class="details-content">
-        피클 앱 왼쪽 위 [줄 세 개] 메뉴를 누르시면 상단에 [오늘의 사용량] 게이지가 보입니다. 매일 새벽 4시에 100%로 리셋됩니다.
+        • <strong>파란색 숫자(타이머)가 뜰 때</strong> : 비서가 '전담 분신'을 띄워 백그라운드에서 일하는 중입니다.<br>
+        • <strong>동시 작업 가능</strong> : 파란 숫자가 돌고 있어도 기다리지 않고 다른 일을 2~3개 더 맡길 수 있습니다.<br>
+        • <strong>한도 소모</strong> : 분신이 도구를 쓰며 깊게 일하므로 일반 대화보다 한도가 조금 더 나갑니다.<br>
+        • <strong>직행 처리</strong> : 대화창에서 바로 답하는 일은 타이머 없이 결과가 옵니다.
       </div>
     </details>
 
-    <details class="searchable reveal" data-keys="폰 심부름 주문서 복사 안될때 붙여넣기">
-      <summary>❓ 폰에서 심부름 주문서가 복사가 안 될 땐 어떻게 하나요?</summary>
-      <div class="details-content">
-        [주문서 복사하기] 버튼을 누르시면 클립보드에 자동으로 복사됩니다. 피클 채팅창 입력칸을 1초간 꾹 길게 누르신 뒤 [붙여넣기]를 선택하시면 됩니다.
-      </div>
-    </details>
-  </div>
+    <div class="panel-nav">
+      <button onclick="goTab('order')" type="button">← 주문서 100선</button>
+      <button onclick="goTab('all')" type="button">전체 일정 →</button>
+    </div>
+  </section>
+</main>
 
-  <div class="search-empty" id="searchEmpty">
-    😅 찾으시는 내용이 없어요. 위의 `#해시태그` 버튼을 눌러보세요!
-  </div>
-</div>
-
-<!-- 기발한 기능 3: 중장년 맞춤 3단 플로팅 툴바 -->
+<!-- 중장년 맞춤 플로팅 툴바 -->
 <div class="floating-dock">
   <button class="dock-btn" id="btnBigFont" onclick="toggleBigFont(this)">🔍 큰 글씨</button>
   <button class="dock-btn" id="btnDarkMode" onclick="toggleDarkMode(this)">🌙 밤모드</button>
@@ -673,87 +1973,219 @@
 </div>
 
 <script>
-  // 1. 실시간 D-Day 카운트다운
+  // 1. 실시간 D-Day 카운트다운 (1차 라이브 → 2차 라이브 순서)
+  var live1 = new Date(2026, 11, 5, 21, 0, 0);
+  var live2 = new Date(2026, 11, 19, 21, 0, 0);
   function updateCountdown() {
-    const target = new Date(2026, 11, 5, 21, 0, 0);
-    const now = new Date();
-    const diff = target - now;
-    if (diff <= 0) {
-      document.getElementById('liveCountdown').innerText = '🎉 라이브 진행 중!';
+    var now = new Date();
+    var target = now < live1 ? live1 : (now < live2 ? live2 : null);
+    var badge = document.getElementById('ddayBadge');
+    var label = document.getElementById('ddayLabel');
+    var out = document.getElementById('liveCountdown');
+    if (!target) {
+      if (badge) badge.innerText = '진행 중';
+      if (label) label.innerText = '12월 과정';
+      out.innerText = '🎄 12월 완주까지 함께 갑니다';
       return;
     }
-    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const badge = document.getElementById('ddayBadge');
+    var isSecond = target === live2;
+    if (label) label.innerText = isSecond ? '2차 라이브까지' : '1차 라이브까지';
+    var diff = target - now;
+    var d = Math.floor(diff / (1000 * 60 * 60 * 24));
     if (badge) badge.innerText = d === 0 ? 'D-DAY' : 'D-' + d;
-    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const m = Math.floor((diff / (1000 * 60)) % 60);
-    const s = Math.floor((diff / 1000) % 60);
-    document.getElementById('liveCountdown').innerText = `${d}일 ${h}시간 ${m}분 ${s}초 남음`;
+    var h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    var m = Math.floor((diff / (1000 * 60)) % 60);
+    var s = Math.floor((diff / 1000) % 60);
+    out.innerText = d + '일 ' + h + '시간 ' + m + '분 ' + s + '초 남음';
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
   // 2. 상단 스크롤 리딩 프로그레스 바
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+  window.addEventListener('scroll', function () {
+    var scrollTop = window.scrollY;
+    var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
     document.getElementById('progressBar').style.width = progress + '%';
   });
 
-  // 3. 스크롤 스르륵 등장 (IntersectionObserver)
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+  // 3. 스크롤 스르륵 등장
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
     });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }, { threshold: 0.06 });
+  document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
 
-  // 4. 실시간 키워드 필터링 & 자동 열림
+  // 4. 탭 전환
+  var tabbar = document.getElementById('tabbar');
+  var panels = {};
+  document.querySelectorAll('.panel').forEach(function (p) { panels[p.dataset.panel] = p; });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var currentTab = 'all';
+
+  function stickyHeight() {
+    return (tabbar ? tabbar.offsetHeight : 0) + 8;
+  }
+
+  function showTab(id, opts) {
+    opts = opts || {};
+    if (!panels[id]) id = 'all';
+    currentTab = id;
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    Object.keys(panels).forEach(function (k) {
+      panels[k].classList.toggle('active', k === id);
+    });
+    if (opts.hash !== false) {
+      try { history.replaceState(null, '', '#' + id); } catch (e) {}
+    }
+    if (opts.scroll) {
+      var y = panels[id].getBoundingClientRect().top + window.scrollY - stickyHeight();
+      window.scrollTo({ top: Math.max(y, 0), behavior: 'smooth' });
+    }
+    if (opts.scrollTab !== false) {
+      var active = tabs.filter(function (t) { return t.dataset.tab === id; })[0];
+      if (active) {
+        var left = active.offsetLeft - tabbar.clientWidth / 2 + active.offsetWidth / 2;
+        tabbar.scrollTo({ left: Math.max(left, 0), behavior: 'smooth' });
+      }
+    }
+  }
+
+  function goTab(id) {
+    if (document.getElementById('searchInput').value.trim()) {
+      clearSearch(true);
+    }
+    showTab(id, { scroll: true });
+  }
+
+  function onTabClick(id) {
+    if (document.getElementById('searchInput').value.trim()) {
+      clearSearch(true);
+    }
+    showTab(id, { scroll: true });
+  }
+
+  // 달력·일정 목록 클릭
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (!el) return;
+    var go = el.getAttribute('data-go');
+    if (go === 'm0') {
+      goTab('guide');
+    } else {
+      goTab(go);
+    }
+  });
+
+  // 5. 검색
+  var searchInput = document.getElementById('searchInput');
+  var clearBtn = document.getElementById('clearBtn');
+  var searchStatus = document.getElementById('searchStatus');
+  var searching = false;
+  var tabBeforeSearch = 'all';
+
+  function resetItems() {
+    document.querySelectorAll('.searchable').forEach(function (item) { item.style.display = ''; });
+  }
+
   function filterItems() {
-    const query = document.getElementById('searchInput').value.trim().toLowerCase();
-    document.getElementById('clearBtn').style.display = query ? 'block' : 'none';
-    
-    const items = document.querySelectorAll('.searchable');
-    let matchCount = 0;
+    var q = searchInput.value.trim().toLowerCase();
+    clearBtn.style.display = q ? 'block' : 'none';
+    if (!q) { clearSearch(true); return; }
 
-    items.forEach(item => {
-      const text = (item.innerText + ' ' + (item.getAttribute('data-keys') || '')).toLowerCase();
-      if (!query || text.includes(query)) {
-        item.style.display = '';
-        if (query && item.tagName === 'DETAILS') item.open = true;
-        matchCount++;
-      } else {
-        item.style.display = 'none';
-      }
+    if (!searching) { tabBeforeSearch = currentTab; searching = true; }
+    var total = 0;
+    var firstPanel = null;
+
+    Object.keys(panels).forEach(function (k) {
+      var hit = 0;
+      panels[k].querySelectorAll('.searchable').forEach(function (item) {
+        var hay = (item.innerText + ' ' + (item.getAttribute('data-keys') || '')).toLowerCase();
+        var ok = hay.indexOf(q) !== -1;
+        item.style.display = ok ? '' : 'none';
+        if (ok) hit++;
+      });
+      if (hit > 0 && !firstPanel) firstPanel = k;
+      total += hit;
     });
 
-    document.getElementById('searchEmpty').style.display = matchCount === 0 ? 'block' : 'none';
+    if (total > 0) {
+      searchStatus.innerHTML = '🔍 <strong>' + searchInput.value.trim().replace(/[<>&]/g, '') + '</strong> — ' + total + '개를 찾았어요. 첫 결과가 있는 탭으로 이동했습니다.';
+      showTab(firstPanel, { scroll: false, hash: false });
+    } else {
+      searchStatus.innerHTML = '😅 찾는 내용이 없어요. 다른 단어로 쳐 보시거나 위 탭에서 직접 찾아 주세요.';
+      showTab(tabBeforeSearch, { scroll: false, hash: false });
+    }
+    searchStatus.style.display = 'block';
+  }
+
+  function clearSearch(silent) {
+    searchInput.value = '';
+    clearBtn.style.display = 'none';
+    searchStatus.style.display = 'none';
+    document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+    resetItems();
+    if (searching) {
+      searching = false;
+      showTab(tabBeforeSearch, { scroll: false, hash: false });
+    } else if (!silent) {
+      showTab(currentTab, { scroll: false });
+    }
   }
 
   function quickSearch(keyword, chipEl) {
-    const input = document.getElementById('searchInput');
-    const isSame = chipEl.classList.contains('active');
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    
-    if (isSame) {
-      input.value = '';
-    } else {
-      chipEl.classList.add('active');
-      input.value = keyword;
+    var same = chipEl.classList.contains('active');
+    document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
+    if (same) {
+      clearSearch();
+      return;
     }
+    chipEl.classList.add('active');
+    searchInput.value = keyword;
     filterItems();
   }
 
-  function clearSearch() {
-    document.getElementById('searchInput').value = '';
-    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-    filterItems();
+  // 6. 복사 버튼
+  function copyText(id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var text = el.innerText.trim();
+    var done = function () {
+      if (!btn.getAttribute('data-label')) btn.setAttribute('data-label', btn.innerHTML);
+      var old = btn.getAttribute('data-label');
+      btn.classList.add('done');
+      btn.innerHTML = '✅ 복사했어요! 채팅창에 붙여넣으세요';
+      setTimeout(function () {
+        btn.classList.remove('done');
+        btn.innerHTML = old;
+      }, 2800);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+  function fallbackCopy(text, done) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    try { document.execCommand('copy'); done(); } catch (e) { alert('복사가 안 되면 글자를 길게 눌러 직접 복사해 주세요.'); }
+    document.body.removeChild(ta);
   }
 
-  // 5. 플로팅 독 컨트롤 (큰 글씨 & 눈 편한 밤모드)
+  // 7. 플로팅 독
   function toggleBigFont(btn) {
     document.documentElement.classList.toggle('big-font');
     btn.classList.toggle('active');
@@ -762,6 +2194,19 @@
     document.documentElement.classList.toggle('dark-mode');
     btn.classList.toggle('active');
   }
+
+  // 8. 오늘 표시 + 첫 탭 열기
+  (function () {
+    var now = new Date();
+    if (now.getFullYear() === 2026 && now.getMonth() === 11) {
+      var cell = document.querySelector('.cal-cell[data-day="' + now.getDate() + '"]');
+      if (cell) cell.classList.add('today');
+    }
+    var h = (location.hash || '').replace('#', '');
+    if (h && panels[h]) {
+      setTimeout(function () { showTab(h, { scroll: true, hash: false }); }, 120);
+    }
+  })();
 </script>
 </body>
 </html>
