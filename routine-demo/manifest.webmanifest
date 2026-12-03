@@ -3,8 +3,8 @@
   "short_name": "피클 주문서",
   "start_url": "/routine-demo/",
   "display": "standalone",
-  "background_color": "#E54D2E",
-  "theme_color": "#E54D2E",
+  "background_color": "#FAF8F3",
+  "theme_color": "#0C3B29",
   "icons": [
     {
       "src": "./app-icon.png",
