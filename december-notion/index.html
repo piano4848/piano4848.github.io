@@ -2220,6 +2220,10 @@
   }
 
   // 8. 오늘 표시 + 첫 탭 열기
+  window.addEventListener('hashchange', function () {
+    var h = (location.hash || '').replace('#', '');
+    if (h && panels[h] && h !== currentTab) showTab(h, { scroll: true, hash: false });
+  });
   (function () {
     var now = new Date();
     if (now.getFullYear() === 2026 && now.getMonth() === 11) {
