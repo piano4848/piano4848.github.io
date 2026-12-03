@@ -1391,6 +1391,9 @@
     state = freshState(slug, typedName());
     stage = 0;
     lvShown = 1;
+    combo = 0;
+    var cb = $('combo');
+    if(cb) cb.classList.remove('on');
     state.stage = 0;
     saveState();
     show('quiz');
@@ -1402,6 +1405,9 @@
     var s = loadState();
     if(!s){ startGame(selSlug); return; }
     state = s;
+    combo = 0;
+    var cb = $('combo');
+    if(cb) cb.classList.remove('on');
     if(state.done || state.unlocked.length >= CARDS.length){
       stage = CARDS.length - 1;
       show('result');
