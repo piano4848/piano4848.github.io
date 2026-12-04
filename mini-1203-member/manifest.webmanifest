@@ -1,0 +1,17 @@
+{
+  "name": "실습 가이드 (멤버십 복습)",
+  "short_name": "복습 가이드",
+  "start_url": "/mini-1203-member/",
+  "scope": "/mini-1203-member/",
+  "display": "standalone",
+  "background_color": "#0B533C",
+  "theme_color": "#0B533C",
+  "icons": [
+    {
+      "src": "./app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
