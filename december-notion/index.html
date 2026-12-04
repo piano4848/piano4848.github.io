@@ -117,11 +117,11 @@
   .hero-head {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 284px;
+    grid-template-columns: minmax(0, 1fr) 292px;
     align-items: center;
     column-gap: 16px;
     margin: 20px 0 18px;
-    padding: 24px 26px 24px 30px;
+    padding: 22px 26px 22px 30px;
     border-radius: 22px;
     background:
       radial-gradient(118% 132% at 94% -6%, rgba(246,182,43,0.24) 0%, rgba(246,182,43,0) 54%),
@@ -189,7 +189,7 @@
   .hero-head .logo-saenggak { color: #FFF8EA; }
   .hero-title {
     font-family: var(--font-bithumb);
-    font-size: 2.04rem;
+    font-size: 2.3rem;
     margin: 0 0 9px;
     color: #FFFFFF;
     line-height: 1.24;
@@ -200,7 +200,7 @@
   .hero-title .hl { color: #FFD98A; }
   .hero-sub {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: 0.94rem;
     line-height: 1.55;
     color: #DDF2E6;
     letter-spacing: -0.01em;
@@ -208,10 +208,10 @@
   .hero-sub strong { color: #FFFFFF; }
   /* 자료실 안내 줄 — 부제와 함께 카드 안에 넣어 초록 배경이 여기까지 이어지게 */
   .hero-hint {
-    margin: 13px 0 0;
-    padding-top: 11px;
+    margin: 12px 0 0;
+    padding-top: 10px;
     border-top: 1px solid rgba(255,248,232,0.20);
-    font-size: 0.84rem;
+    font-size: 0.87rem;
     line-height: 1.45;
     color: #D7EEE1;
   }
@@ -223,18 +223,18 @@
     position: relative;
     justify-self: end;
     align-self: center;
-    width: 284px;
+    width: 292px;
     max-width: 100%;
     line-height: 0;
   }
   .hero-art::before {
     content: "";
     position: absolute;
-    inset: -16% -5%;
+    inset: -20% -8%;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(255,247,224,0.55) 0%, rgba(216,243,229,0.34) 42%, rgba(216,243,229,0.10) 66%, rgba(216,243,229,0) 78%);
+    background: radial-gradient(closest-side, rgba(255,249,229,0.62) 0%, rgba(220,245,231,0.40) 40%, rgba(220,245,231,0.12) 64%, rgba(220,245,231,0) 80%);
     z-index: -1;
-    filter: blur(3px);
+    filter: blur(5px);
   }
   .hero-art img {
     position: relative;
@@ -1281,7 +1281,7 @@
   @media (min-width: 641px) and (max-width: 900px) {
     .hero-head { grid-template-columns: minmax(0, 1fr) 214px; column-gap: 14px; padding: 22px 22px 22px 26px; }
     .hero-art { width: 214px; }
-    .hero-title { font-size: 1.66rem; }
+    .hero-title { font-size: 1.82rem; }
   }
   @media (max-width: 640px) {
     .container { padding: 0 16px calc(180px + env(safe-area-inset-bottom, 0px)); }
@@ -1291,10 +1291,11 @@
     .hero-eyebrow { gap: 6px; margin-bottom: 11px; }
     .hero-badge { font-size: 0.7rem; padding: 4px 9px; gap: 5px; }
     .hero-badge-live { font-size: 0.68rem; }
-    .hero-title { font-size: 1.34rem; line-height: 1.26; margin-bottom: 7px; letter-spacing: -0.03em; }
-    .hero-sub { font-size: 0.8rem; }
-    .hero-hint { margin-top: 11px; padding-top: 10px; font-size: 0.76rem; }
-    .hero-art { width: 124px; margin: 12px auto 0; }
+    .hero-title { font-size: 1.4rem; line-height: 1.26; margin-bottom: 7px; letter-spacing: -0.03em; }
+    .hero-sub { font-size: 0.82rem; }
+    .hero-hint { margin-top: 11px; padding-top: 10px; font-size: 0.78rem; }
+    .hero-art { width: 130px; margin: 11px auto 0; }
+    .hero-art::before { inset: -24% -12%; }
     .tabbar { margin: 0 -16px 12px; padding: 9px 16px; }
     .tab { padding: 8px 11px; font-size: 0.84rem; }
     .grid { grid-template-columns: 1fr; }
