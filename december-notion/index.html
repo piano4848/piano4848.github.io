@@ -226,6 +226,10 @@
     box-shadow: 0 6px 16px rgba(20,43,99,0.05);
   }
   .tabbar::-webkit-scrollbar { display: none; }
+  /* PC는 탭이 두 줄로 접혀 11개가 모두 한눈에 · 모바일은 손가락 옆스크롤 유지 */
+  @media (min-width: 641px) {
+    .tabbar { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
+  }
   .tab {
     flex: 0 0 auto;
     display: inline-flex;
