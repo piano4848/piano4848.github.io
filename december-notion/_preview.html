@@ -15,9 +15,16 @@
   var w = parseInt(q.get('w') || '1440', 10);
   var h = parseInt(q.get('h') || '900', 10);
   var dark = q.get('dark') === '1';
+  var s = parseFloat(q.get('s') || '1');
   var f = document.createElement('iframe');
   f.width = w;
   f.height = h;
+  if (s !== 1) {
+    f.style.transform = 'scale(' + s + ')';
+    f.style.transformOrigin = 'top left';
+    document.documentElement.style.width = (w * s) + 'px';
+    document.body.style.height = (h * s) + 'px';
+  }
   f.src = './index.html?pv=' + Date.now();
   f.onload = function () {
     if (dark) { try { f.contentDocument.documentElement.classList.add('dark-mode'); } catch (e) {} }
