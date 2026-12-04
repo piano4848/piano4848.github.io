@@ -4393,6 +4393,7 @@
       bt.addEventListener('input', function () { setStored(BOT_KEY, bt.value.trim()); renderGrowth(); });
     }
   })();
+  renderGrowth();
 
   // 8. 오늘 표시 + 첫 탭 열기
   window.addEventListener('hashchange', function () {
