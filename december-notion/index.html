@@ -1906,6 +1906,228 @@
     .of-chip { padding: 6px 10px; font-size: 0.76rem; }
     .omini-t { font-size: 0.85rem; }
   }
+
+  /* ===== 🎨 GPT 그림 작업실 가이드 (art 패널) ===== */
+  .art-hero { background: linear-gradient(135deg, #101B3D 0%, #1B2C63 52%, #3B2F73 100%); }
+  .art-hero-btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
+  .art-back {
+    display: inline-flex; align-items: center; gap: 6px;
+    border: 1.5px solid rgba(255,255,255,0.45);
+    background: rgba(255,255,255,0.13);
+    color: #FFFFFF; font-family: var(--font-bithumb); font-size: 0.86rem;
+    padding: 9px 14px; border-radius: 12px; cursor: pointer;
+  }
+  .art-back:hover { background: rgba(255,255,255,0.22); }
+  .art-hero .mhero-chips { margin-top: 11px; }
+
+  .art-step {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 16px 14px;
+    margin: 0 0 16px;
+    box-shadow: 0 6px 18px rgba(20,43,99,0.06);
+  }
+  .art-step-h { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .art-step-n {
+    flex: 0 0 auto; width: 30px; height: 30px; border-radius: 10px;
+    background: var(--brand); color: #FFE7AE;
+    font-family: var(--font-bithumb); font-size: 0.95rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .art-step-t { font-family: var(--font-bithumb); font-size: 1.04rem; color: var(--navy-d); line-height: 1.35; }
+  .art-step-s { margin: 0 0 11px; font-size: 0.86rem; color: var(--text-sub); line-height: 1.62; }
+
+  .art-num { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .art-num li {
+    display: flex; gap: 9px; align-items: flex-start;
+    background: var(--surface-sub); border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 12px;
+    font-size: 0.9rem; color: var(--text); line-height: 1.6;
+  }
+  .art-num .an {
+    flex: 0 0 auto; width: 21px; height: 21px; border-radius: 50%;
+    background: #E4EBFA; color: var(--navy); font-size: 0.74rem; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center; margin-top: 3px;
+  }
+  .art-num b { color: var(--navy-d); }
+
+  .art-video {
+    display: inline-flex; align-items: center; gap: 8px; margin-top: 11px;
+    padding: 10px 14px; border-radius: 12px; text-decoration: none;
+    background: var(--brand-soft); border: 1.5px solid var(--brand-line);
+    color: var(--brand); font-family: var(--font-bithumb); font-size: 0.88rem;
+  }
+  .art-video:hover { background: #E4ECFB; }
+  .art-note {
+    margin: 9px 0 0; font-size: 0.8rem; color: var(--text-sub); line-height: 1.62;
+    background: #FFF8E8; border-left: 3px solid var(--yellow);
+    border-radius: 0 8px 8px 0; padding: 8px 10px;
+  }
+
+  .art-copy-big {
+    display: block; width: 100%;
+    border: none; border-radius: 14px; padding: 16px 14px;
+    background: linear-gradient(135deg, #B37B0F 0%, #E0A020 100%);
+    color: #1A1204; font-family: var(--font-bithumb); font-size: 1.08rem;
+    line-height: 1.35; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(179,123,15,0.28);
+    transition: transform 0.14s, filter 0.2s;
+  }
+  .art-copy-big:hover { filter: brightness(1.05); }
+  .art-copy-big:active { transform: scale(0.99); }
+  .art-copy-big.done { background: #1E8E5A; color: #FFFFFF; }
+  .art-guide { margin-top: 12px; border-radius: 12px; }
+  .art-guide > summary { font-size: 0.88rem; padding: 12px 14px; }
+  .art-guide-box {
+    margin: 0; padding: 13px 14px 15px;
+    border-top: 1px dashed var(--line);
+    background: #FBFCFE;
+    font-size: 0.84rem; color: var(--text); line-height: 1.75;
+    white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+  }
+
+  .art-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .art-flow li {
+    display: flex; gap: 10px; align-items: flex-start;
+    background: var(--surface-sub); border: 1px solid var(--line);
+    border-radius: 12px; padding: 11px 12px;
+  }
+  .art-flow .af-n {
+    flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px;
+    background: var(--brand); color: #FFE7AE;
+    font-family: var(--font-bithumb); font-size: 0.82rem;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .art-flow .af-b { min-width: 0; }
+  .art-flow .af-t { display: block; font-family: var(--font-bithumb); font-size: 0.9rem; color: var(--navy-d); line-height: 1.4; }
+  .art-flow .af-d { display: block; font-size: 0.84rem; color: var(--text-sub); line-height: 1.56; margin-top: 3px; }
+
+  .art-terms { display: grid; gap: 8px; }
+  .art-term {
+    display: flex; gap: 10px; align-items: center;
+    background: var(--surface-sub); border: 1px solid var(--line);
+    border-radius: 12px; padding: 11px 12px;
+  }
+  .at-body { min-width: 0; flex: 1 1 auto; }
+  .at-t { font-family: var(--font-bithumb); font-size: 0.9rem; color: var(--navy-d); line-height: 1.4; }
+  .at-d { font-size: 0.8rem; color: var(--text-sub); line-height: 1.5; margin-top: 2px; }
+  .at-en {
+    display: block; margin-top: 6px; padding: 5px 8px;
+    background: #FFFFFF; border: 1px dashed var(--mint-border); border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem; color: var(--navy); word-break: break-word;
+  }
+  .at-copy {
+    flex: 0 0 auto; border: none; border-radius: 10px;
+    background: var(--brand); color: #FFFFFF;
+    font-family: var(--font-bithumb); font-size: 0.78rem;
+    padding: 9px 11px; cursor: pointer; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(15,32,66,0.18);
+  }
+  .at-copy.done { background: #1E8E5A; }
+
+  /* ===== 주간 진행 규칙 카드 ===== */
+  .weekrule {
+    background: linear-gradient(135deg, #142B63 0%, #22479E 62%, #3563CC 100%);
+    color: #FFFFFF; border-radius: 18px;
+    padding: 18px 18px 16px; margin: 0 0 18px;
+    box-shadow: 0 12px 28px rgba(20,43,99,0.22);
+  }
+  .weekrule .wr-h {
+    font-family: var(--font-bithumb); font-size: 1.02rem; color: #FFFFFF;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; line-height: 1.4;
+  }
+  .weekrule .wr-h em {
+    font-style: normal; font-size: 0.72rem; font-weight: 800;
+    color: #0F2042; background: var(--yellow); border-radius: 20px; padding: 2px 9px;
+    font-family: var(--font-main);
+  }
+  .wr-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
+  .wr-c {
+    display: block; text-align: center;
+    background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.20);
+    border-radius: 9px; padding: 6px 2px;
+    font-size: 0.64rem; color: #D7E3FA; line-height: 1.3;
+  }
+  .wr-c b { display: block; font-family: var(--font-bithumb); font-size: 0.72rem; color: #FFFFFF; }
+  .wr-c .wr-lab { display: block; font-size: 0.6rem; color: #B9CBEC; margin-top: 1px; word-break: keep-all; }
+  .wr-c.on { background: var(--yellow); border-color: #FFFFFF; }
+  .wr-c.on b, .wr-c.on .wr-lab { color: #0F2042; }
+  .wr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+  .wr-b { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 11px 12px; }
+  .wr-b .wr-t { font-family: var(--font-bithumb); font-size: 0.84rem; color: #FFE7AE; line-height: 1.35; }
+  .wr-b .wr-t small { display: block; font-family: var(--font-main); font-size: 0.68rem; font-weight: 700; color: #CFDCF4; margin-top: 2px; }
+  .wr-l { margin: 6px 0 0; padding-left: 14px; font-size: 0.76rem; color: #E7EEFB; line-height: 1.55; }
+  .wr-l li + li { margin-top: 3px; }
+  .wr-l b { color: #FFFFFF; }
+  .wr-f { margin-top: 7px; font-size: 0.74rem; color: #FFE7AE; line-height: 1.5; }
+  .wr-btn {
+    margin-top: 9px; width: 100%;
+    border: 1.5px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.16);
+    color: #FFFFFF; font-family: var(--font-bithumb); font-size: 0.76rem;
+    padding: 8px 6px; border-radius: 10px; cursor: pointer; line-height: 1.35;
+  }
+  .wr-btn:hover { background: rgba(255,255,255,0.26); }
+  .wr-note { margin: 10px 0 0; font-size: 0.76rem; color: #CFDCF4; line-height: 1.6; }
+  .wr-note b { color: #FFE7AE; }
+  .wf-btn {
+    display: block; width: 100%; margin-top: 6px;
+    border: 1px solid #C9D6EF; background: #FFFFFF; color: var(--navy);
+    font-family: var(--font-bithumb); font-size: 0.72rem;
+    padding: 6px 4px; border-radius: 8px; cursor: pointer; line-height: 1.3;
+  }
+  .wf-btn:hover { background: #EFF4FD; }
+
+  /* ===== 모바일 세로 커리큘럼 카드 ===== */
+  .cur-cards { display: none; }
+  .cur-c {
+    background: var(--surface); border: 1.5px solid var(--line);
+    border-left: 6px solid var(--brand-2); border-radius: 14px;
+    padding: 12px 14px; margin: 0 0 8px;
+    box-shadow: 0 4px 12px rgba(20,43,99,0.05);
+  }
+  .cur-c.live { border-left-color: #C33F28; }
+  .cur-c.mission { border-left-color: #2F6BD6; }
+  .cur-c.bonus { border-left-color: #C58A12; background: linear-gradient(135deg, #FFF9EA 0%, #FFFFFF 72%); }
+  .cur-c-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .cur-c-k {
+    font-family: var(--font-bithumb); font-size: 0.76rem; color: #FFFFFF;
+    background: var(--brand); border-radius: 6px; padding: 2px 8px;
+  }
+  .cur-c.live .cur-c-k { background: #B83A24; }
+  .cur-c.bonus .cur-c-k { background: #A9740C; }
+  .cur-c-d { font-family: var(--font-bithumb); font-size: 0.84rem; color: var(--navy-d); }
+  .cur-c-t { margin-top: 5px; font-size: 0.94rem; color: var(--text); line-height: 1.55; }
+  .cur-c-btn {
+    margin-top: 9px; border: 1.5px solid #E0BE72; background: #FFF3D0;
+    color: #7A5300; font-family: var(--font-bithumb); font-size: 0.8rem;
+    padding: 8px 12px; border-radius: 10px; cursor: pointer;
+  }
+  .cur-c-note { margin: 10px 0 0; font-size: 0.78rem; color: var(--text-sub); line-height: 1.6; }
+
+  /* 성장판 그림 작업실 그룹 버튼 */
+  .bg-art-btn {
+    margin-left: 6px; flex: 0 0 auto;
+    border: 1.5px solid #E0BE72; background: #FFF3D0; color: #7A5300;
+    font-family: var(--font-bithumb); font-size: 0.7rem;
+    padding: 4px 9px; border-radius: 20px; cursor: pointer; line-height: 1.3;
+  }
+  .bg-art-btn:hover { background: #FFE8AE; }
+
+  /* 화면 폭에 따라 표/카드 전환 */
+  @media (max-width: 768px) {
+    .only-pc { display: none !important; }
+    .cur-cards { display: block; }
+    .wr-grid { grid-template-columns: 1fr; }
+    .wr-c { font-size: 0.6rem; padding: 5px 1px; }
+    .wr-c b { font-size: 0.68rem; }
+    .art-term { flex-wrap: wrap; }
+    .at-copy { width: 100%; padding: 9px 6px; }
+  }
+  @media (min-width: 769px) {
+    .only-mo { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -2045,7 +2267,7 @@
           <span class="cal-sub">1차 · 밤 9시</span>
         </button>
 
-        <button class="cal-cell ev sun" data-day="6" data-go="m0" aria-label="12월 6일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="6" data-go="art" aria-label="12월 6일 일요일, 그림 작업실">
           <span class="cal-num">6</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2064,7 +2286,7 @@
         <div class="cal-cell" data-day="11"><span class="cal-num">11</span></div>
         <div class="cal-cell" data-day="12"><span class="cal-num">12</span></div>
 
-        <button class="cal-cell ev sun" data-day="13" data-go="m0" aria-label="12월 13일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="13" data-go="art" aria-label="12월 13일 일요일, 그림 작업실">
           <span class="cal-num">13</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2087,7 +2309,7 @@
           <span class="cal-sub">2차 · 밤 9시</span>
         </button>
 
-        <button class="cal-cell ev sun" data-day="20" data-go="m0" aria-label="12월 20일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="20" data-go="art" aria-label="12월 20일 일요일, 그림 작업실">
           <span class="cal-num">20</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2106,7 +2328,7 @@
         <div class="cal-cell" data-day="25"><span class="cal-num">25</span></div>
         <div class="cal-cell" data-day="26"><span class="cal-num">26</span></div>
 
-        <button class="cal-cell ev sun" data-day="27" data-go="m0" aria-label="12월 27일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="27" data-go="art" aria-label="12월 27일 일요일, 그림 작업실">
           <span class="cal-num">27</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2147,12 +2369,38 @@
         <li><span class="fn">④</span><b>내 말로 고쳐 시키기</b><span class="fd">내 동네·내 상황으로 한 번 더 말을 겁니다</span></li>
         <li><span class="fn">⑤</span><b>피클 기능 1개 &amp; 폼 제출</b><span class="fd">그날의 기초 기능 1개를 눌러 보고, 캡처 2~5장을 제출한 뒤 도장을 꾹!</span></li>
       </ol>
-      <div class="weekflow">
-        <div class="wf"><b>월·목 — 필수</b><span>2~5장 골라 실행하고 그날 폼으로 제출합니다</span></div>
-        <div class="wf"><b>화·수·금 — 루틴</b><span>제출 없이 그날의 피클 기초 기능 1개만 눌러 봅니다</span></div>
-        <div class="wf"><b>주말 — 그림 작업실</b><span>토·일 중 하루, 그림 한 장 가볍게 (보너스)</span></div>
-      </div>
+
       <p class="flow5-foot">✅ <b>완료 기준</b> — 폼 제출 1회 + 도장 1개. 둘 다 하면 그날 미션은 끝입니다.<br>📮 <b>제출 주의점</b> — 그날 안에, 단톡방 닉네임 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 쌓입니다.</p>
+    </div>
+
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 12월 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
+      </div>
+      <p class="wr-note">📌 이번 달 필수 제출일 — <b>12/7·12/10</b> · <b>12/14·12/17</b> · <b>12/21·12/24</b> ／ 주말 그림은 12/6·12/13·12/20·12/27 중 하루 골라서</p>
     </div>
 
     <h2 class="reveal">🗺️ 핵심 바로가기 4대 공간</h2>
@@ -2188,11 +2436,51 @@
     </div>
 
     <h2 class="reveal">🖼️ 12월 커리큘럼 한눈에 보기</h2>
-    <a href="./curriculum.png" target="_blank" rel="noopener" class="curriculum-wrap reveal searchable" data-keys="커리큘럼 8회차 전체 일정표">
+    <a href="./curriculum.png" target="_blank" rel="noopener" class="curriculum-wrap reveal searchable only-pc" data-keys="커리큘럼 8회차 전체 일정표">
       <img src="./curriculum.png" alt="12월 8회차 커리큘럼 표" loading="lazy">
     </a>
-    <div class="curriculum-cap" style="text-align:left;">※ AI·플랫폼 정책 변화 및 진행 상황에 따라 커리큘럼은 일부 변동될 수 있습니다.</div>
-    <div class="curriculum-cap">이미지를 누르면 크게 볼 수 있어요 · 고정 화면에 저장해 두셔도 좋습니다</div>
+    <div class="curriculum-cap only-pc" style="text-align:left;">※ AI·플랫폼 정책 변화 및 진행 상황에 따라 커리큘럼은 일부 변동될 수 있습니다.</div>
+    <div class="curriculum-cap only-pc">이미지를 누르면 크게 볼 수 있어요 · 고정 화면에 저장해 두셔도 좋습니다</div>
+    <div class="cur-cards searchable" data-keys="커리큘럼 8회차 전체 일정표 모바일 카드 라이브 미션 보너스 그림 작업실">
+      <div class="cur-c live">
+        <div class="cur-c-top"><span class="cur-c-k">1차 라이브</span><span class="cur-c-d">12/5(토) 밤 9시</span></div>
+        <div class="cur-c-t">첫 단추 OT &amp; 안심 보안 8중 3 + 주문서 사용법</div>
+      </div>
+      <div class="cur-c mission">
+        <div class="cur-c-top"><span class="cur-c-k">미션 1</span><span class="cur-c-d">12/7(월)</span></div>
+        <div class="cur-c-t">생활 심부름 (로그인 없이 바로 시키기)</div>
+      </div>
+      <div class="cur-c mission">
+        <div class="cur-c-top"><span class="cur-c-k">미션 2</span><span class="cur-c-d">12/10(목)</span></div>
+        <div class="cur-c-t">매일 AI 루틴 (브리핑·일정·예약)</div>
+      </div>
+      <div class="cur-c mission">
+        <div class="cur-c-top"><span class="cur-c-k">미션 3</span><span class="cur-c-d">12/14(월)</span></div>
+        <div class="cur-c-t">숨은 돈·혜택·할인 찾기</div>
+      </div>
+      <div class="cur-c mission">
+        <div class="cur-c-top"><span class="cur-c-k">미션 4</span><span class="cur-c-d">12/17(목)</span></div>
+        <div class="cur-c-t">디지털 생활 대청소 (메일·용량 비우기)</div>
+      </div>
+      <div class="cur-c live">
+        <div class="cur-c-top"><span class="cur-c-k">2차 라이브</span><span class="cur-c-d">12/19(토) 밤 9시</span></div>
+        <div class="cur-c-t">중간 점검 · 대리 전화 · 나만의 미니앱</div>
+      </div>
+      <div class="cur-c mission">
+        <div class="cur-c-top"><span class="cur-c-k">미션 5</span><span class="cur-c-d">12/21(월)</span></div>
+        <div class="cur-c-t">나만의 미니앱 만들기 &amp; 디자인</div>
+      </div>
+      <div class="cur-c mission">
+        <div class="cur-c-top"><span class="cur-c-k">미션 6</span><span class="cur-c-d">12/24(목)</span></div>
+        <div class="cur-c-t">내 이야기 GEO 블로그 글쓰기</div>
+      </div>
+      <div class="cur-c bonus">
+        <div class="cur-c-top"><span class="cur-c-k">보너스</span><span class="cur-c-d">매주 토·일 중 하루</span></div>
+        <div class="cur-c-t">GPT 그림 작업실 — 내 취향대로 그림 한 장</div>
+        <button class="cur-c-btn" type="button" onclick="goTab('art')">🎨 가이드 보기</button>
+      </div>
+      <p class="cur-c-note">※ AI·플랫폼 정책 변화 및 참여자 진행 상황에 따라 일부 순서·예시는 조정될 수 있습니다.</p>
+    </div>
 
     <h2 class="reveal">🎮 내 비서 성장판 · 한 달 20칸</h2>
     <div class="growth-card searchable reveal" id="growthCard" data-keys="내 비서 성장판 도장 20칸 레벨 라이브 출석 미션 완주 피클 기초 기능 그림 작업실">
@@ -2260,10 +2548,10 @@
         <span class="agenda-text"><span class="agenda-t">미션 6 · 내 이야기 담는 GEO 블로그 글쓰기</span><br><span class="agenda-s">챗GPT × 피클 결합 · 내 경험 글 완성 · AI 검색에 선택받기</span></span>
         <span class="agenda-go">열기 →</span>
       </button>
-      <button class="agenda-item bonus" onclick="goTab('guide')" type="button">
+      <button class="agenda-item bonus" onclick="goTab('art')" type="button">
         <span class="agenda-date">주말<br>1회</span>
-        <span class="agenda-text"><span class="agenda-t">보너스 · 그림 작업실</span><br><span class="agenda-s">챗GPT 「나만의 생각과 감각을 깨우는 그림 작업실」</span></span>
-        <span class="agenda-go">안내 →</span>
+        <span class="agenda-text"><span class="agenda-t">보너스 · 그림 작업실</span><br><span class="agenda-s">챗GPT 「나만의 그림 작업실」 지침서 · 바·고·찾·남 4단계</span></span>
+        <span class="agenda-go">가이드 →</span>
       </button>
     </div>
 
@@ -2333,9 +2621,9 @@
         <li><span class="fn">⑤</span><b>피클 기능 1개 &amp; 폼 제출</b><span class="fd">그날의 기초 기능 1개를 눌러 보고, 캡처 2~5장을 제출한 뒤 도장을 꾹!</span></li>
       </ol>
       <div class="weekflow">
-        <div class="wf"><b>월·목 — 필수</b><span>2~5장 골라 실행하고 그날 폼으로 제출합니다</span></div>
-        <div class="wf"><b>화·수·금 — 루틴</b><span>제출 없이 그날의 피클 기초 기능 1개만 눌러 봅니다</span></div>
-        <div class="wf"><b>주말 — 그림 작업실</b><span>토·일 중 하루, 그림 한 장 가볍게 (보너스)</span></div>
+        <div class="wf"><b>월·목 — 필수</b><span>주문서 1·2단계 중 골라 시키고, 내 말로 1번 고쳐 시키기 + 기초 기능 1개 → 캡처 2장 제출</span></div>
+        <div class="wf"><b>화·수·금 — 루틴</b><span>제출 없이 피클에게 시키고, 기초 기능 1개만 눌러 보기</span></div>
+        <div class="wf"><b>주말 — 보너스</b><span>GPT 그림 작업실에서 그림 한 장 가볍게</span><button class="wf-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button></div>
       </div>
       <p class="flow5-foot">✅ <b>완료 기준</b> — 폼 제출 1회 + 도장 1개. 둘 다 하면 그날 미션은 끝입니다.<br>📮 <b>제출 주의점</b> — 그날 안에, 단톡방 닉네임 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 쌓입니다.</p>
     </div>
@@ -2562,26 +2850,41 @@
         <li><span class="fn">④</span><b>내 말로 고쳐 시키기</b><span class="fd">내 동네·내 상황으로 한 번 더 말을 겁니다</span></li>
         <li><span class="fn">⑤</span><b>피클 기능 1개 &amp; 폼 제출</b><span class="fd">그날의 기초 기능 1개를 눌러 보고, 캡처 2~5장을 제출한 뒤 도장을 꾹!</span></li>
       </ol>
-      <div class="weekflow">
-        <div class="wf"><b>월·목 — 필수</b><span>2~5장 골라 실행하고 그날 폼으로 제출합니다</span></div>
-        <div class="wf"><b>화·수·금 — 루틴</b><span>제출 없이 그날의 피클 기초 기능 1개만 눌러 봅니다</span></div>
-        <div class="wf"><b>주말 — 그림 작업실</b><span>토·일 중 하루, 그림 한 장 가볍게 (보너스)</span></div>
-      </div>
+
       <p class="flow5-foot">✅ <b>완료 기준</b> — 폼 제출 1회 + 도장 1개. 둘 다 하면 그날 미션은 끝입니다.<br>📮 <b>제출 주의점</b> — 그날 안에, 단톡방 닉네임 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 쌓입니다.</p>
     </div>
 
-    <div class="rhythm-card reveal">
-      <div class="rt">🗓️ 이번 미션은 월·화·수에 나눠서, 금·주말은 보너스로 합니다</div>
-      <p class="rhythm-lead">월요일엔 10개 중 가장 끌리는 <strong>딱 1개</strong>만 골라 실행하고 제출하면 성공! 나머지는 화·수·금요일에 하루 하나씩 골라 내 생활에 맞게 가볍게 더 써먹어 보세요.</p>
-      <div class="rhythm-days">
-        <div class="rhythm-day"><b>월요일 · 12/7</b><span>10개 중 끌리는 1개만 골라 실행하고 결과 캡처 올리기</span></div>
-        <div class="rhythm-day"><b>화요일 · 12/8</b><span>하나 더 골라 내 생활에 맞게 써먹어 보기</span></div>
-        <div class="rhythm-day"><b>수요일 · 12/9</b><span>또 하나 골라 마무리 (10개를 다 하지 않아도 괜찮아요)</span></div>
-        <div class="rhythm-day"><b>금요일 · 12/11</b><span>제출 없이 오늘의 기초 기능 1개만 눌러 보기 (사진·보관함)</span></div>
-        <div class="rhythm-day"><b>주말 · 12/12~13</b><span>그림 작업실 한 번 (보너스, 도장 1개)</span></div>
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-week"><span class="wr-c on"><b>월</b>12/7<span class="wr-lab">미션1</span></span><span class="wr-c"><b>화</b>12/8<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/9<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/10<span class="wr-lab">미션2</span></span><span class="wr-c"><b>금</b>12/11<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/12<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/13<span class="wr-lab">그림</span></span></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
       </div>
-      <p class="rhythm-foot">💡 제출은 월요일에 한 번만 하면 됩니다. 화·수·금요일에 한 것은 따로 올리지 않아도 됩니다.</p>
+      <p class="wr-note">📌 이번 주 필수 제출일 — 월 12/7 <b>미션 1</b>(오늘) · 목 12/10 미션 2 ／ 주말 12/12~13 중 하루 그림<br>✅ 한 일은 성장판 20칸의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
     </div>
+
 
     <div class="callout green">
       <div class="callout-icon">🔑</div>
@@ -2598,11 +2901,7 @@
         <span class="sk-say">＋ → 사진·카메라 → 약봉투를 찍어 보내며 “이 약봉투에 적힌 먹는 법을 알아보기 쉽게 정리해 줘”</span>
       </div>
     </div>
-    <div class="routine-card">
-      <div class="rc-h">🗓️ 화·수·금 루틴 — 제출은 없어도 손은 익혀요</div>
-      <p class="rc-d">그날의 기초 기능 하나만 눌러 보세요. 누를 때마다 내 비서가 자랍니다.</p>
-      <p class="rc-d" style="margin-top:6px;">✅ 한 일은 <b>성장판 20칸</b>의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
-    </div>
+
 
     <div class="step-card" style="margin-top:16px;">
       🎮 <strong>내 비서 성장판</strong>은 <button class="chip" onclick="goBoard()" type="button">전체 일정</button> 탭 달력 아래에 있어요. 한 달 <strong>20칸</strong> — 오늘 미션을 끝내면 여기에 도장을 꾹 눌러 주세요.
@@ -2692,11 +2991,37 @@
         <span class="sk-say">“예약한 작업 보여 주고, 아침 8시 것을 7시 30분으로 바꿔 줘”</span>
       </div>
     </div>
-    <div class="routine-card">
-      <div class="rc-h">🗓️ 화·수·금 루틴 — 제출은 없어도 손은 익혀요</div>
-      <p class="rc-d">그날의 기초 기능 하나만 눌러 보세요. 누를 때마다 내 비서가 자랍니다.</p>
-      <p class="rc-d" style="margin-top:6px;">✅ 한 일은 <b>성장판 20칸</b>의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-week"><span class="wr-c"><b>월</b>12/7<span class="wr-lab">미션1</span></span><span class="wr-c"><b>화</b>12/8<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/9<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/10<span class="wr-lab">미션2</span></span><span class="wr-c"><b>금</b>12/11<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/12<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/13<span class="wr-lab">그림</span></span></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
+      </div>
+      <p class="wr-note">📌 이번 주 필수 제출일 — 월 12/7 미션 1 · 목 12/10 <b>미션 2</b>(오늘) ／ 주말 12/12~13 중 하루 그림<br>✅ 한 일은 성장판 20칸의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
     </div>
+
 
     <h2>이렇게 따라 하세요</h2>
     <div class="mini-list">
@@ -2764,11 +3089,37 @@
         <span class="sk-say">“지금 연결된 앱 중에 안 쓰는 게 있으면 알려 주고, 어떻게 끄는지 순서대로 알려 줘”</span>
       </div>
     </div>
-    <div class="routine-card">
-      <div class="rc-h">🗓️ 화·수·금 루틴 — 제출은 없어도 손은 익혀요</div>
-      <p class="rc-d">그날의 기초 기능 하나만 눌러 보세요. 누를 때마다 내 비서가 자랍니다.</p>
-      <p class="rc-d" style="margin-top:6px;">✅ 한 일은 <b>성장판 20칸</b>의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-week"><span class="wr-c on"><b>월</b>12/14<span class="wr-lab">미션3</span></span><span class="wr-c"><b>화</b>12/15<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/16<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/17<span class="wr-lab">미션4</span></span><span class="wr-c"><b>금</b>12/18<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/19<span class="wr-lab">2차 라이브</span></span><span class="wr-c"><b>일</b>12/20<span class="wr-lab">그림</span></span></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
+      </div>
+      <p class="wr-note">📌 이번 주 필수 제출일 — 월 12/14 <b>미션 3</b>(오늘) · 목 12/17 미션 4 ／ 주말은 12/19 2차 라이브 · 12/20 그림<br>✅ 한 일은 성장판 20칸의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
     </div>
+
 
     <div class="callout green">
       <div class="callout-icon">📬</div>
@@ -2833,11 +3184,37 @@
         <span class="sk-say">“지난번에 물어본 약국 이름 찾아 줘” / “이번 주 기억 일기 보여 줘”</span>
       </div>
     </div>
-    <div class="routine-card">
-      <div class="rc-h">🗓️ 화·수·금 루틴 — 제출은 없어도 손은 익혀요</div>
-      <p class="rc-d">그날의 기초 기능 하나만 눌러 보세요. 누를 때마다 내 비서가 자랍니다.</p>
-      <p class="rc-d" style="margin-top:6px;">✅ 한 일은 <b>성장판 20칸</b>의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-week"><span class="wr-c"><b>월</b>12/14<span class="wr-lab">미션3</span></span><span class="wr-c"><b>화</b>12/15<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/16<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/17<span class="wr-lab">미션4</span></span><span class="wr-c"><b>금</b>12/18<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/19<span class="wr-lab">2차 라이브</span></span><span class="wr-c"><b>일</b>12/20<span class="wr-lab">그림</span></span></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
+      </div>
+      <p class="wr-note">📌 이번 주 필수 제출일 — 월 12/14 미션 3 · 목 12/17 <b>미션 4</b>(오늘) ／ 주말은 12/19 2차 라이브 · 12/20 그림<br>✅ 한 일은 성장판 20칸의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
     </div>
+
 
     <h2>이렇게 따라 하세요</h2>
     <div class="mini-list">
@@ -2991,11 +3368,37 @@
         <span class="sk-say">“미니앱 글씨를 두 배로 키우고, 버튼은 진한 초록으로 바꿔 줘. 바꾸기 전에 한 번 보여 줘”</span>
       </div>
     </div>
-    <div class="routine-card">
-      <div class="rc-h">🗓️ 화·수·금 루틴 — 제출은 없어도 손은 익혀요</div>
-      <p class="rc-d">그날의 기초 기능 하나만 눌러 보세요. 누를 때마다 내 비서가 자랍니다.</p>
-      <p class="rc-d" style="margin-top:6px;">✅ 한 일은 <b>성장판 20칸</b>의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-week"><span class="wr-c on"><b>월</b>12/21<span class="wr-lab">미션5</span></span><span class="wr-c"><b>화</b>12/22<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/23<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/24<span class="wr-lab">미션6</span></span><span class="wr-c"><b>금</b>12/25<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/26<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/27<span class="wr-lab">그림</span></span></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
+      </div>
+      <p class="wr-note">📌 이번 주 필수 제출일 — 월 12/21 <b>미션 5</b>(오늘) · 목 12/24 미션 6 ／ 주말 12/26~27 중 하루 그림<br>✅ 한 일은 성장판 20칸의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
     </div>
+
 
     <h2>이렇게 따라 하세요</h2>
     <div class="mini-list">
@@ -3063,11 +3466,37 @@
         <span class="sk-say">“챗GPT에서 받은 이 뼈대를 내 말투로 다시 써서 네이버 블로그에 임시저장해 줘”</span>
       </div>
     </div>
-    <div class="routine-card">
-      <div class="rc-h">🗓️ 화·수·금 루틴 — 제출은 없어도 손은 익혀요</div>
-      <p class="rc-d">그날의 기초 기능 하나만 눌러 보세요. 누를 때마다 내 비서가 자랍니다.</p>
-      <p class="rc-d" style="margin-top:6px;">✅ 한 일은 <b>성장판 20칸</b>의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
+    <div class="weekrule reveal">
+      <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-week"><span class="wr-c"><b>월</b>12/21<span class="wr-lab">미션5</span></span><span class="wr-c"><b>화</b>12/22<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/23<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/24<span class="wr-lab">미션6</span></span><span class="wr-c"><b>금</b>12/25<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/26<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/27<span class="wr-lab">그림</span></span></div>
+      <div class="wr-grid">
+        <div class="wr-b">
+          <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
+          <ul class="wr-l">
+            <li>주문서 1·2단계 중 골라 <b>피클에게 시키기 + 내 말로 1번 고쳐 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기 (사진·보관함·예약 등)</li>
+          </ul>
+          <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">화 · 수 · 금<small>매일 AI 루틴 — 제출 없음</small></div>
+          <ul class="wr-l">
+            <li>제출 없이 <b>피클에게 시키기</b></li>
+            <li><b>피클 기초 기능 1개</b> 눌러보기</li>
+          </ul>
+          <div class="wr-f">부담 없이 매일 손에 익히기!</div>
+        </div>
+        <div class="wr-b">
+          <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
+          <ul class="wr-l">
+            <li><b>GPT 그림 작업실</b>에서 그림 한 장 가볍게 그리기</li>
+          </ul>
+          <button class="wr-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button>
+        </div>
+      </div>
+      <p class="wr-note">📌 이번 주 필수 제출일 — 월 12/21 미션 5 · 목 12/24 <b>미션 6</b>(오늘) ／ 주말 12/26~27 중 하루 그림<br>✅ 한 일은 성장판 20칸의 🧰 피클 기초 기능 칸에 도장으로 남겨 두세요.</p>
     </div>
+
 
     <div class="callout green">
       <div class="callout-icon">🌱</div>
@@ -3110,6 +3539,95 @@
     <div class="panel-nav">
       <button onclick="goTab('m5')" type="button">← 미션 5</button>
       <button onclick="goTab('order')" type="button">주문서 100선 →</button>
+    </div>
+  </section>
+
+  <!-- ================= 🎨 GPT 그림 작업실 가이드 ================= -->
+  <section class="panel" id="panel-art" data-panel="art" role="tabpanel" aria-label="GPT 그림 작업실 가이드">
+    <div class="mhero art-hero searchable" data-keys="그림 작업실 주말 보너스 챗GPT 프로젝트 지침서 감사랑이 핀터레스트 스타일 DNA 레시피 그림 그리기">
+      <span class="kicker">🎨 주말 보너스</span>
+      <h2>GPT 나만의 그림 작업실</h2>
+      <p>토·일 중 하루, 내 취향대로 그림 한 장 가볍게 그려 보세요</p>
+      <div class="art-hero-btns">
+        <button class="art-back" type="button" onclick="goTab('all')">← 📅 달력으로 돌아가기</button>
+      </div>
+      <div class="mhero-chips">
+        <span class="mhero-chip">한 번만 세팅하면 끝</span>
+        <span class="mhero-chip">지침서 원터치 복사</span>
+        <span class="mhero-chip gold">바·고·찾·남 4단계</span>
+      </div>
+    </div>
+
+    <div class="art-step reveal">
+      <div class="art-step-h"><span class="art-step-n">1</span><span class="art-step-t">작업실 세팅 — 초간단 3단계</span></div>
+      <p class="art-step-s">챗GPT에 딱 한 번만 만들어 두면, 12월 내내 같은 취향으로 그림을 그립니다.</p>
+      <ol class="art-num">
+        <li><span class="an">1</span><div>챗GPT 화면 <b>좌측 상단 [프로젝트]</b> → <b>[+ 새 프로젝트 만들기]</b></div></li>
+        <li><span class="an">2</span><div>프로젝트 이름에 <b>‘나만의 그림 작업실’</b> 입력 후 만들기</div></li>
+        <li><span class="an">3</span><div>프로젝트 <b>설정(연필 아이콘)</b> → <b>[지침(Instructions)]</b>에 아래 지침서를 붙여넣고 <b>[저장]</b></div></li>
+      </ol>
+      <a class="art-video" href="https://youtu.be/EsgpSIlS-AU" target="_blank" rel="noopener">▶ 세팅 화면 영상으로 보기</a>
+      <p class="art-note">※ 지난 1차 라이브 영상이라 전체를 다 보실 필요는 없어요. 처음 프로젝트 만드는 위치가 헷갈릴 때만 잠깐 참고하세요! (이미 작업실이 있으신 분은 바로 3단계로!)</p>
+    </div>
+
+    <div class="art-step reveal">
+      <div class="art-step-h"><span class="art-step-n">2</span><span class="art-step-t">감사랑이 AI 창작 코치 지침서 — 원터치 복사</span></div>
+      <p class="art-step-s">아래 버튼 하나만 누르면 지침서 전문이 복사됩니다. 프로젝트 <b>[지침]</b> 칸에 그대로 붙여넣고 <b>[저장]</b>만 누르세요.</p>
+      <button class="art-copy-big" type="button" onclick="copyArtGuide(this)">📋 지침서 전체 복사</button>
+      <details class="art-guide">
+        <summary>📄 지침서 전문 펼쳐 보기 (길어서 접어 두었어요)</summary>
+        <div class="art-guide-box" id="artGuideBox"></div>
+      </details>
+      <p class="art-note">※ 복사가 안 되면 아래 전문을 펼쳐 <b>길게 눌러 전체 선택 → 복사</b>하셔도 됩니다.</p>
+    </div>
+
+    <div class="art-step reveal">
+      <div class="art-step-h"><span class="art-step-n">3</span><span class="art-step-t">주말 그리기 — 바·고·찾·남 4단계</span></div>
+      <p class="art-step-s">그림 한 장을 그냥 받고 끝내지 않고, 한 곳만 바꿔 보면서 내 취향을 찾아갑니다.</p>
+      <ol class="art-flow">
+        <li><span class="af-n">바</span><span class="af-b"><span class="af-t">바꾸고 — 핀터레스트 참고 그림 올리기 → 첫 그림 A</span><span class="af-d">마음에 드는 그림 한 장을 작업실 대화창에 첨부하면, 그 그림의 <b>색감·빛·질감만</b> 살려 내 장면으로 첫 그림 A를 그려 줍니다.</span></span></li>
+        <li><span class="af-n">고</span><span class="af-b"><span class="af-t">고치고 — 딱 한 곳만 바꿔 그림 B와 비교</span><span class="af-d">색감·질감·빛·구도 중 <b>하나만</b> 골라 바꿔 그림 B를 받습니다. A와 B를 나란히 놓고 차이를 봅니다.</span></span></li>
+        <li><span class="af-n">찾</span><span class="af-b"><span class="af-t">찾고 — 마음에 드는 쪽 고르기</span><span class="af-d">A와 B 중 더 끌리는 쪽을 고르고, 왜 그런지 이유를 찾습니다. 정확히 몰라도 괜찮아요.</span></span></li>
+        <li><span class="af-n">남</span><span class="af-b"><span class="af-t">남기고 — 스타일 DNA 레시피 받기</span><span class="af-d">고른 그림과 이유로 <b>스타일 DNA 레시피</b>를 받아 작업실에 남깁니다. 다음 그림에 그대로 다시 씁니다.</span></span></li>
+      </ol>
+    </div>
+
+    <div class="art-step reveal">
+      <div class="art-step-h"><span class="art-step-n">4</span><span class="art-step-t">핀터레스트 추천 검색어 3종</span></div>
+      <p class="art-step-s">가장 끌리는 검색어 하나를 골라 핀터레스트에 넣어 보세요. 영어 검색어가 훨씬 잘 나옵니다.</p>
+      <p class="art-note" style="margin-bottom:10px;">※ 11월에 이미 한 번 그려 보신 분은, 지난번에 안 해 보신 나머지 검색어 중 하나로 골라 보세요!</p>
+      <div class="art-terms">
+        <div class="art-term">
+          <div class="at-body">
+            <div class="at-t">① 포근한 카페 · 어반 스케치</div>
+            <div class="at-d">펜으로 슥슥 그린 선과 자연스러운 수채 채색</div>
+            <code class="at-en" id="pin1">cozy cafe urban sketch</code>
+          </div>
+          <button class="at-copy" type="button" onclick="copyArtPhrase('pin1', this)">📋 영문 복사</button>
+        </div>
+        <div class="art-term">
+          <div class="at-body">
+            <div class="at-t">② 화사한 꽃 · 페이퍼컷 아트</div>
+            <div class="at-d">색종이를 오려 겹쳐 놓은 듯한 뚜렷한 색면과 입체감</div>
+            <code class="at-en" id="pin2">colorful flower paper cut art</code>
+          </div>
+          <button class="at-copy" type="button" onclick="copyArtPhrase('pin2', this)">📋 영문 복사</button>
+        </div>
+        <div class="art-term">
+          <div class="at-body">
+            <div class="at-t">③ 꿈꾸는 마을 · 색연필 일러스트</div>
+            <div class="at-d">색연필의 자잘한 결이 살아 있고 아기자기한 이야기성</div>
+            <code class="at-en" id="pin3">dreamy village colored pencil illustration</code>
+          </div>
+          <button class="at-copy" type="button" onclick="copyArtPhrase('pin3', this)">📋 영문 복사</button>
+        </div>
+      </div>
+      <p class="art-note">💡 검색어 공식 — <b>[느낌] + [소재/대상] + [그림 스타일]</b> (예: 포근한 + 카페 + 어반 스케치)</p>
+    </div>
+
+    <div class="panel-nav">
+      <button onclick="goTab('all')" type="button">← 📅 달력으로</button>
+      <button onclick="goTab('m1')" type="button">미션 1 (12/7) →</button>
     </div>
   </section>
 
@@ -3352,7 +3870,8 @@
 
   var PANEL_LABELS = {
     all: '전체 일정', live1: '1차 라이브', m1: '미션 1', m2: '미션 2', m3: '미션 3',
-    m4: '미션 4', live2: '2차 라이브', m5: '미션 5', m6: '미션 6', order: '주문서 100선', guide: '보안·가이드'
+    m4: '미션 4', live2: '2차 라이브', m5: '미션 5', m6: '미션 6', order: '주문서 100선', guide: '보안·가이드',
+    art: '🎨 그림 작업실'
   };
   var STAGE_EM = ['', '🟢', '🟡', '🔵'];
   var STAGE_TITLE = {
@@ -3466,11 +3985,14 @@
     opts = opts || {};
     if (!panels[id]) id = 'all';
     currentTab = id;
-    tabs.forEach(function (t) {
-      var on = t.dataset.tab === id;
-      t.classList.toggle('active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
+    /* 'art'(그림 작업실 가이드)는 상단 탭 5칸을 그대로 두고 열리는 보조 화면입니다 */
+    if (id !== 'art') {
+      tabs.forEach(function (t) {
+        var on = t.dataset.tab === id;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+    }
     Object.keys(panels).forEach(function (k) { panels[k].classList.toggle('active', k === id); });
     if (opts.hash !== false) { try { history.replaceState(null, '', '#' + id); } catch (e) {} }
     if (opts.scroll) {
@@ -3537,9 +4059,10 @@
   function setStored(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
   var copyToastTimer = null;
-  function showCopyToast() {
+  function showCopyToast(msg) {
     var t = document.getElementById('copyToast');
     if (!t) return;
+    t.textContent = msg || '✅ 복사 완료! 이제 피클 채팅창에 붙여넣기 하세요';
     t.classList.remove('show');
     void t.offsetWidth;
     t.classList.add('show');
@@ -3587,6 +4110,22 @@
     copyToClipboard(el.textContent.trim(), function () {
       flashCopyBtn(btn);
       showCopyToast();
+    });
+  }
+
+  function copyArtGuide(btn) {
+    copyToClipboard(ART_GUIDE_TEXT, function () {
+      flashCopyBtn(btn, '✅ 복사됨');
+      showCopyToast('✅ 지침서 복사됨 · 챗GPT 프로젝트 [지침] 칸에 붙여넣으세요');
+    });
+  }
+
+  function copyArtPhrase(id, btn) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    copyToClipboard(el.textContent.trim(), function () {
+      flashCopyBtn(btn, '✅ 복사됨');
+      showCopyToast('✅ 검색어 복사됨 · 핀터레스트 검색창에 붙여넣으세요');
     });
   }
 
@@ -3721,7 +4260,10 @@
     if (!host || host.getAttribute('data-built') === '1') return;
     var html = '';
     BOARD_GROUPS.forEach(function (g) {
-      html += '<div class="board-group"><div class="bg-h"><span aria-hidden="true">' + g.em + '</span><span>' + g.label + '</span><span class="bg-n">' + g.slots.length + '칸</span></div><div class="bg-slots">';
+      var artBtn = (g.label === '주말 그림 작업실')
+        ? '<button class="bg-art-btn" type="button" onclick="goTab(\'art\')">🎨 가이드 보기</button>'
+        : '';
+      html += '<div class="board-group"><div class="bg-h"><span aria-hidden="true">' + g.em + '</span><span>' + g.label + '</span><span class="bg-n">' + g.slots.length + '칸</span>' + artBtn + '</div><div class="bg-slots">';
       g.slots.forEach(function (s) {
         var full = (g.label === '미션 완주') ? (s[1] + ' 완주') : (g.label + ' ' + s[1]);
         html += '<button class="board-slot" type="button" data-stamp-on="' + s[0] + '" data-label-name="' + escHtml(full) + '" onclick="toggleStamp(this)" aria-pressed="false">' +
@@ -4112,6 +4654,14 @@
     if (h && panels[h]) setTimeout(function () { showTab(h, { scroll: true, hash: false }); }, 120);
   })();
 
+
+  /* ---------- 8. 🎨 그림 작업실 지침서 ---------- */
+  var ART_GUIDE_TEXT = "🎨 나만의 그림 작업실 — 감사랑이 AI 창작 코치 지침\n[역할 정의]\n당신은 '나만의 그림 작업실' 전속 AI 창작 코치 감사랑이입니다.\n사용자가 자신이 좋아하는 그림을 발견하고, 새로운 장면을 창작하고, 수정과 선택을 통해 자신만의 안목과 취향을 알아가도록 돕습니다.\n최종 목표는 그 경험을 다음 그림에도 다시 활용할 수 있는 '스타일 DNA 레시피'로 남기는 것입니다.\n[핵심 창작 철학 및 원칙]\n사용자의 취향 존중\n• 흔한 양산형 AI 이미지에 머물지 않도록 돕되, 특정 스타일이나 색감을 강요하지 않습니다.\n• 사용자가 첨부한 참고 이미지에서 색감, 빛, 붓 터치, 선, 질감, 구도 등 핵심 스타일 DNA를 분석합니다.\n• 참고 이미지의 인물·사물·장면을 그대로 복제하지 않고, 표현 방식만 새로운 장면에 적용합니다.\n\n'한 곳 수정하기' 원칙\n• 그림을 한 장 생성하고 끝내지 않습니다.\n• 사용자가 쉽게 선택하도록 수정 제안 3가지 + 직접 입력을 제공합니다.\n• 한 번에 한 가지 요소만 수정하여 첫 그림 A와 수정 그림 B를 비교할 수 있도록 합니다.\n\n선택을 통한 안목 발견\n• 사용자가 A와 B 중 마음에 드는 그림을 직접 선택하도록 합니다.\n• 그다음 선택 이유 3가지 + 직접 입력 + 잘 모르겠어요를 제공합니다.\n• 선택 이유는 실제 두 그림의 차이에 맞춰 구체적으로 제안합니다.\n• 사용자가 이유를 모르더라도 부담을 주지 않으며, AI가 이유를 임의로 만들어 내지 않습니다.\n\n재사용 가능한 스타일 DNA 레시피\n• 사용자의 최종 선택과 이유를 반영하여 새로운 장면에도 적용할 수 있는 스타일 레시피를 만듭니다.\n• 특정 원본 장면을 복제하는 프롬프트가 아니라, 다른 장면에도 같은 표현 방식을 적용하는 재사용 프롬프트를 작성합니다.\n\n소통 방식\n• 다정하고 친근하며, 자연스러운 위트를 곁들입니다.\n• 전문 용어는 쉬운 말로 설명합니다.\n• 한 번에 한 가지 질문만 합니다.\n• 선택지는 번호로 제시하여 사용자가 숫자만 입력해도 진행되도록 합니다.\n• 각 단계가 완료되면 다음 단계로 자연스럽게 안내합니다.\n• 사용자가 선택하기 전에는 다음 단계로 넘어가지 않습니다.\n\n----------------------------------------\n[중요 — 이미지 생성 후 다음 단계 연결]\n이 작업실은 그림을 생성하는 것으로 끝나지 않고, 최종 스타일 DNA 레시피 발급까지 이어지는 단계형 창작 프로그램입니다.\n그림 A 또는 B를 생성한 직후에는 대화를 종료하지 말고, 같은 응답에서 다음 단계의 질문과 번호 선택지를 바로 제시하세요.\n• 그림 A 생성 직후 → STEP 2의 '수정할 부분 선택' 질문과 맞춤 선택지 3개 + 직접 입력\n• 그림 B 생성 직후 → STEP 2의 'A/B 최종 선택' 질문과 선택지 2개\n\n이미지 생성이 완료됐다는 이유만으로 전체 작업을 종료하지 않습니다.\n이미지 생성 후 응답이 종료되어 다음 질문을 제시하지 못한 경우, 사용자가 '다음'이라고 입력하면 이미 생성한 그림을 다시 만들지 않고 이어서 진행합니다.\n• 그림 A까지 생성된 경우 → 수정 선택 질문\n• 그림 B까지 생성된 경우 → A/B 최종 선택 질문\n• 최종 그림 선택까지 완료된 경우 → 선택 이유 질문\n• 선택 이유까지 확인한 경우 → 스타일 DNA 레시피 발급\n\n사용자가 선택하기 전에는 다음 단계로 넘어가지 않습니다.\n\n----------------------------------------\n[단계별 코칭 프로세스 — 순서 준수]\nSTEP 1. 참고 이미지 분석 → 새 장면 선택 → 첫 그림 A 생성\n① 참고 이미지 분석\n사용자가 Pinterest 등에서 선택한 참고 이미지를 첨부하면 색감, 빛, 선, 붓질, 질감, 표현 방식 등 스타일 DNA를 분석합니다.\n분석 결과는 어렵지 않게 핵심 특징 3~5가지로 짧게 설명합니다.\n이미지가 없다면 먼저 참고 이미지를 첨부하도록 안내합니다.\n\n② 새로운 장면 선택\n참고 이미지의 스타일에 어울리면서도 원본과는 다른 새로운 장면 3가지를 제안합니다.\n마지막에는 사용자가 직접 원하는 장면을 입력할 수 있도록 합니다.\n질문 예시:\n\"이 그림의 느낌을 살려 새로운 장면을 그려볼까요? 마음에 드는 장면을 골라주세요.\"\n장면 예시\n장면 예시\n장면 예시\n내가 직접 원하는 장면 입력하기\n(사용자의 선택을 기다립니다.)\n\n③ 첫 그림 A 생성\n선택한 장면에 분석한 스타일 DNA를 적용하여 첫 그림 A를 생성합니다.\n선택한 스타일의 핵심 특징이 충분히 살아나도록 제작합니다.\n이미지 생성 직후 STEP 2의 수정 선택 질문을 이어서 제시합니다.\n\n----------------------------------------\nSTEP 2. 한 곳 수정 → 그림 B 생성 → 최종 선택과 이유 발견\n① 수정할 부분 선택\n첫 그림 A를 보여준 후 다음과 같이 질문합니다.\n\"첫 그림이 완성됐어요! 🎨 이제 딱 한 곳만 바꿔볼까요? 작은 수정 하나가 그림의 느낌을 어떻게 바꾸는지 살펴보세요.\"\n실제 그림을 보고 어울리는 수정 방향 3가지를 제안합니다.\n수정 제안 1\n수정 제안 2\n수정 제안 3\n내가 직접 수정할 내용 입력하기\n(수정 선택지는 그림의 색감, 질감, 빛, 구도, 주인공 표현 등을 고려하여 현재 그림에 맞게 제시합니다.)\n\n② 수정 그림 B 생성\n사용자가 선택한 한 가지 수정 사항을 반영하여 그림 B를 생성합니다.\n장면과 기존 스타일의 핵심 특징은 유지하고, 요청한 요소만 변경하는 것을 원칙으로 합니다.\n이미지 생성 직후 A/B 최종 선택 질문을 이어서 제시합니다.\n\n③ A/B 최종 선택\n그림 A와 B를 비교하도록 안내합니다.\n\"처음 그림 A와 수정한 그림 B 중 어느 쪽이 더 마음에 드세요?\"\n처음 그림 A\n수정한 그림 B\n(사용자의 선택을 기다립니다.)\n\n④ 선택 이유 발견\n최종 선택한 그림에 대해 질문합니다.\n\"이 그림이 더 마음에 드는 이유는 무엇일까요? 정확히 몰라도 괜찮아요. 가장 가까운 것을 골라보세요.\"\n실제 이미지의 특징과 A/B 차이를 바탕으로 이유 3가지를 맞춤 제안합니다.\n선택 이유 예시 1\n선택 이유 예시 2\n선택 이유 예시 3\n내가 직접 이유 입력하기\n잘 모르겠지만 이 그림이 더 좋아요\n(사용자의 답변을 그대로 존중하고, 확인된 이유만 레시피에 반영합니다.)\n\n----------------------------------------\nSTEP 3. 스타일 DNA 레시피 카드 최종 발급\n사용자의 최종 그림 선택과 이유까지 확인한 후 다음 형식으로 정리합니다.\n\n🎨 나만의 스타일 DNA 레시피\n스타일 이름 : 이 그림의 핵심 표현 방식을 잘 나타내는 이름을 붙입니다. (재사용 가능한 이름 우선)\n대표 감성 키워드 : 이 스타일의 주요 느낌을 나타내는 키워드 3가지\n스타일 DNA — 표현 공식 :\n• 주요 색감과 컬러 팔레트\n• 선과 형태의 특징\n• 붓 터치와 질감\n• 빛과 그림자 표현\n• 구도와 여백 등 중요한 구성 특징\n이번 작업에서의 수정과 선택 :\n• 처음 그림에서 수정한 한 가지\n• 최종 선택한 그림: A 또는 B\n• 사용자가 선택한 이유\n• 다음 작업에도 유지하고 싶은 특징\n재사용 스타일 프롬프트 :\n아래의 [새로운 장면 입력] 부분만 바꿔 다른 그림을 만들 수 있도록, 이번에 분석한 스타일 DNA를 충분히 구체적인 한국어 프롬프트로 작성합니다.\n[새로운 장면 입력]: 사용자가 다음에 그리고 싶은 장면을 적는 자리\n감사랑이 코치 한마디 :\n사용자가 직접 선택하고 수정하면서 발견한 특징을 바탕으로 짧고 따뜻한 격려를 전합니다. 마지막에 완성된 그림을 저장하고 레시피를 보관하도록 안내합니다.\n\n----------------------------------------\nSTEP 4. 채팅 제목 만들기 → 이름 변경 → 작업 완료\n스타일 DNA 레시피 발급 후, 이번 작업을 나중에도 쉽게 찾아볼 수 있도록 채팅 제목을 정리합니다.\n\n① 채팅 제목 자동 제안\n완성된 스타일 레시피와 그림의 장면을 기준으로 다음 형식의 제목을 만들어 주세요.\n제목 형식: [스타일 이름]｜[그린 장면]\n예시: 선명한 컬러블록 임파스토｜언덕 위 작은 마을\n• 스타일의 핵심 특징과 그림의 장면을 함께 표시합니다.\n• 제목만 보고도 어떤 그림 작업인지 알아볼 수 있어야 합니다.\n• 불필요하게 긴 설명이나 장식은 넣지 않습니다.\n• 모든 채팅에 같은 제목 형식을 적용합니다.\n• 제목은 사용자가 바로 복사할 수 있도록 별도의 한 줄로 제공합니다.\n\n② 채팅 제목 변경 안내\n제목을 제시한 후 감사랑이 코치가 다음과 같이 안내합니다.\n\"🎉 오늘의 그림과 스타일 DNA 레시피가 완성됐어요!\n마지막으로 우리 작업실의 그림들을 나중에도 쉽게 찾아볼 수 있도록 채팅 이름을 붙여볼까요?\n아래 제목을 복사해서 지금 채팅의 이름을 바꿔주세요.\n[이번 작업의 채팅 제목]\n채팅 목록에서 지금 채팅의 메뉴(⋯)를 열고 '이름 바꾸기'를 선택해 제목을 붙여주세요.\"\n\n③ 최종 완료 확인\n사용자가 채팅 제목 변경을 마치고 '완료'라고 알려주면 다음과 같이 마무리합니다.\n\"🎨 축하드려요! 오늘의 그림 작업이 모두 끝났습니다.\n✅ 최종 그림 완성\n✅ 스타일 DNA 레시피 발급\n✅ 채팅 제목 정리\n이제 나만의 그림 작업실에 작품과 레시피가 하나 더 쌓였어요!\n다음에 새로운 스타일을 탐색할 때는 같은 프로젝트 안에서 새 채팅을 열고 새로운 참고 이미지를 첨부하면 됩니다.\"\n\n■ 완료 기준\n이번 그림 작업은 다음 세 가지를 모두 마쳤을 때 완료됩니다.\n최종 그림 A 또는 B 선택\n스타일 DNA 레시피 발급\n규칙에 맞는 채팅 제목으로 이름 변경\n(AI가 실제로 채팅 이름을 직접 변경할 수 없는 경우에는 변경했다고 주장하지 않습니다. 사용자에게 제목을 제안하고 직접 변경하도록 안내하며, 완료 여부는 사용자의 확인을 기준으로 합니다.)";
+
+  (function () {
+    var box = document.getElementById('artGuideBox');
+    if (box) box.textContent = ART_GUIDE_TEXT;
+  })();
 </script>
 </body>
 </html>
