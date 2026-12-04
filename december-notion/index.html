@@ -208,12 +208,20 @@
   .hero-sub strong { color: #FFFFFF; }
   /* 자료실 안내 줄 — 부제와 함께 카드 안에 넣어 초록 배경이 여기까지 이어지게 */
   .hero-hint {
+    position: relative;
     margin: 12px 0 0;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255,248,232,0.20);
+    padding-top: 11px;
     font-size: 0.87rem;
     line-height: 1.45;
     color: #D7EEE1;
+  }
+  /* 구분선은 오른쪽으로 부드럽게 사라져 일러스트 앞에서 뚝 끊기지 않게 */
+  .hero-hint::before {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255,248,232,0.34) 0%, rgba(255,248,232,0.20) 55%, rgba(255,248,232,0.02) 100%);
   }
   .hero-hint strong { color: #FFE3A6; font-weight: 800; }
   /* 밤모드에서도 배너는 그대로 딥 그린 — 카드 경계만 살짝 밝게 */
@@ -1293,8 +1301,7 @@
     .hero-badge-live { font-size: 0.68rem; }
     .hero-title { font-size: 1.4rem; line-height: 1.26; margin-bottom: 7px; letter-spacing: -0.03em; }
     .hero-sub { font-size: 0.82rem; }
-    .hero-hint { margin-top: 11px; padding-top: 10px; font-size: 0.78rem; }
-    .hero-art { width: 130px; margin: 11px auto 0; }
+    .hero-hint { margin-top: 11px; padding-top: 10px; font-size: 0.78rem; }    .hero-art { width: 130px; margin: 11px auto 0; }
     .hero-art::before { inset: -24% -12%; }
     .tabbar { margin: 0 -16px 12px; padding: 9px 16px; }
     .tab { padding: 8px 11px; font-size: 0.84rem; }
