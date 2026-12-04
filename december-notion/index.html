@@ -37,6 +37,9 @@
     --brand-line: #CFE3D6;
     --font-bithumb: 'BithumbGothicOriginal', -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
     --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    /* 좌우 정렬 기준 — 상단 배너·제목·검색창·탭바·카드가 모두 이 두 값만 씁니다 */
+    --page-max: 900px;
+    --page-pad: 22px;
   }
   /* 밤모드 (딥 에메랄드 다크) */
   html.dark-mode {
@@ -110,32 +113,35 @@
   }
   .ticker-countdown { font-size: 0.82rem; color: #FFE082; white-space: nowrap; }
 
-  /* 상단 시그니처 파노라마 커버 — PC 와이드에서도 잘리지 않게 */
+  /* 상단 시그니처 파노라마 커버 — 원본 비율(1440×720) 그대로, 위아래 절대 잘리지 않게 */
   .hero-cover-wrap {
     width: 100%;
     background: radial-gradient(130% 150% at 50% 0%, #17553C 0%, #0C3B29 58%, #082B1D 100%);
-    padding: 12px 16px 0;
+    padding: 12px 0 0;
     position: relative;
+  }
+  /* 배너 자리도 본문과 같은 폭 상자 안에서 시작·끝나도록 */
+  .hero-cover-inner {
+    max-width: var(--page-max);
+    margin: 0 auto;
+    padding: 0 var(--page-pad);
   }
   .hero-bg-cover {
     display: block;
     width: 100%;
-    max-width: 900px;
-    aspect-ratio: 12 / 5;
+    max-width: 100%;
     height: auto;
-    object-fit: cover;
-    object-position: center center;
-    margin: 0 auto;
+    margin: 0;
     border-radius: 0 0 18px 18px;
     background: #FFFFFF;
     box-shadow: 0 14px 34px rgba(6,32,22,0.28);
   }
 
   .container {
-    max-width: 900px;
+    max-width: var(--page-max);
     margin: 0 auto;
     /* 하단 고정 툴바(큰 글씨·밤모드·맨위로)가 마지막 카드를 가리지 않도록 넉넉히 비워 둡니다 */
-    padding: 0 22px calc(160px + env(safe-area-inset-bottom, 0px));
+    padding: 0 var(--page-pad) calc(160px + env(safe-area-inset-bottom, 0px));
     position: relative;
   }
 
@@ -192,7 +198,10 @@
     font-size: 1.8rem;
     margin: 0 0 8px;
     color: var(--green-d);
-    line-height: 1.25;
+    line-height: 1.3;
+    word-break: keep-all;
+    /* PC에서는 한 줄로 시원하게, 좁은 화면에서는 두 줄이 균형 있게 */
+    text-wrap: balance;
   }
   .meta-desc { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 6px; }
   .tab-hint { font-size: 0.86rem; color: var(--brand-2); font-weight: 700; margin: 0 0 14px; }
@@ -207,8 +216,8 @@
     overflow-x: auto;
     scrollbar-width: none;
     -ms-overflow-style: none;
-    margin: 0 -22px 14px;
-    padding: 10px 22px;
+    margin: 0 calc(var(--page-pad) * -1) 14px;
+    padding: 10px var(--page-pad);
     background: var(--bg);
     background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(10px);
@@ -1161,19 +1170,11 @@
   }
   .stamp-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
-  @media (min-width: 1000px) {
-    .tabbar {
-      width: min(1560px, calc(100vw - 44px));
-      margin-left: calc((100% - min(1560px, calc(100vw - 44px))) / 2);
-      margin-right: calc((100% - min(1560px, calc(100vw - 44px))) / 2);
-      border-radius: 0 0 14px 14px;
-    }
-  }
-
   @media (max-width: 640px) {
     .container { padding: 0 16px calc(180px + env(safe-area-inset-bottom, 0px)); }
     h1 { font-size: 1.42rem; }
-    .hero-cover-wrap { padding: 8px 10px 0; }
+    .hero-cover-wrap { padding: 8px 0 0; }
+    .hero-cover-inner { padding: 0 16px; }
     .hero-bg-cover { border-radius: 0 0 14px 14px; }
     .tabbar { margin: 0 -16px 12px; padding: 9px 16px; }
     .tab { padding: 8px 11px; font-size: 0.84rem; }
@@ -1240,7 +1241,9 @@
 
 <!-- 상단 시그니처 파노라마 커버 -->
 <div class="hero-cover-wrap">
-  <img src="./hero.jpg" class="hero-bg-cover" alt="생각아트 시그니처 AI 비서 일러스트">
+  <div class="hero-cover-inner">
+    <img src="./hero.jpg" class="hero-bg-cover" alt="생각아트 시그니처 AI 비서 일러스트">
+  </div>
 </div>
 
 <main class="container">
@@ -1254,7 +1257,7 @@
     <span class="tag tag-live">● 12월 멤버십 공식 스마트 자료실</span>
   </div>
 
-  <h1 style="word-break:keep-all;line-height:1.32;">★[공식] 써먹는 AI 루틴<br>스마트 자료실★</h1>
+  <h1>★[공식] 써먹는 AI 루틴 스마트 자료실★</h1>
   <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
   <p class="tab-hint">👇 오늘 볼 자료는 아래 <strong>날짜 탭</strong>을 누르면 바로 열립니다</p>
 
