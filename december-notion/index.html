@@ -192,6 +192,7 @@
     letter-spacing: -0.01em;
   }
   .hero-sub strong { color: #FFFFFF; }
+  .hero-nw { white-space: nowrap; }
   /* 자료실 안내 줄 — 부제와 함께 카드 안에 넣어 남색 배경이 여기까지 이어지게 */
   .hero-hint {
     position: relative;
@@ -340,17 +341,16 @@
   .br-mo { display: none; }
 
   /* 2. 날짜별 탭 바 (구글 독스식) */
+  /* 두 줄 그룹 탭 — 1줄 핵심 메뉴 / 2줄 미션 1~6 */
   .tabbar {
     position: sticky;
     top: 0;
     z-index: 90;
     display: flex;
+    flex-direction: column;
     gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
     margin: 0 calc(var(--page-pad) * -1) 14px;
-    padding: 10px var(--page-pad);
+    padding: 9px var(--page-pad);
     background: var(--bg);
     background: color-mix(in srgb, var(--bg) 94%, transparent);
     backdrop-filter: blur(10px);
@@ -358,15 +358,12 @@
     border-bottom: 1.5px solid var(--line);
     box-shadow: 0 6px 16px rgba(20,43,99,0.05);
   }
-  .tabbar::-webkit-scrollbar { display: none; }
-  /* PC는 탭이 두 줄로 접혀 11개가 모두 한눈에 · 모바일은 손가락 옆스크롤 유지 */
-  @media (min-width: 641px) {
-    .tabbar { flex-wrap: wrap; overflow-x: visible; row-gap: 6px; }
-  }
+  .tab-group { display: flex; gap: 6px; min-width: 0; }
   .tab {
     flex: 0 0 auto;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 5px;
     padding: 9px 13px;
     border-radius: 11px;
@@ -379,8 +376,9 @@
     white-space: nowrap;
     cursor: pointer;
     transition: all 0.18s;
+    min-width: 0;
   }
-  .tab .d { font-size: 0.76rem; font-weight: 700; opacity: 0.72; }
+  .tab .t-d { font-size: 0.76rem; font-weight: 700; opacity: 0.72; }
   .tab:hover { border-color: var(--mint-border); color: var(--navy-d); }
   .tab.active {
     background: var(--brand);
@@ -388,8 +386,24 @@
     color: #FFFFFF;
     box-shadow: 0 6px 16px rgba(15,32,66,0.24);
   }
-  .tab.active .d { opacity: 0.85; }
+  .tab.active .t-d { opacity: 0.9; }
   .tab:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  /* 미션 줄은 민트 칩으로 한 눈에 구분 */
+  .tab-group.mission .tab {
+    background: var(--surface-sub);
+    border-color: var(--mint-border);
+    color: var(--navy-d);
+    font-size: 0.86rem;
+    padding: 8px 10px;
+  }
+  .tab-group.mission .tab .t-num { color: var(--navy-b); font-weight: 800; }
+  .tab-group.mission .tab.active { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+  .tab-group.mission .tab.active .t-num { color: #FFD98A; }
+  /* 좁은 화면 전용 짧은 이름 */
+  .t-mo { display: none; }
+  @media (min-width: 641px) {
+    .tab-group.core .tab, .tab-group.mission .tab { flex: 1 1 0; }
+  }
 
   /* 3. 실시간 원터치 키워드 검색 허브 */
   .search-hub {
@@ -600,34 +614,66 @@
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
 
-  /* 우측 하단 고급 플로팅 독 */
-  .floating-dock {
+  /* 화면 맨 아래 고정 4버튼 바 (달력·오늘·100선·보안) */
+  .bottom-dock {
     position: fixed;
-    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
-    right: 16px;
-    background: rgba(15, 32, 66, 0.92);
-    backdrop-filter: blur(12px);
-    padding: 8px;
-    border-radius: 40px;
-    display: flex;
-    gap: 6px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.28);
-    border: 1px solid rgba(255,255,255,0.18);
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     z-index: 999;
+    width: min(520px, calc(100% - 24px));
+    display: flex;
+    gap: 4px;
+    padding: 7px;
+    border-radius: 20px;
+    background: rgba(15, 32, 66, 0.94);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(6,14,34,0.30);
+    border: 1px solid rgba(255,255,255,0.18);
   }
-  .dock-btn {
-    background: rgba(255,255,255,0.12);
-    color: #FFFFFF;
+  .bd-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 6px 2px;
     border: none;
-    padding: 8px 13px;
-    border-radius: 30px;
+    border-radius: 14px;
+    background: transparent;
+    color: #D9E3F7;
     font-family: var(--font-bithumb);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+    line-height: 1.15;
     cursor: pointer;
-    transition: all 0.2s;
-    display: flex; align-items: center; gap: 4px;
+    transition: background-color 0.18s, color 0.18s;
   }
-  .dock-btn:hover, .dock-btn.active { background: var(--yellow); color: #0F2042; }
+  .bd-btn .bd-i { font-size: 1.06rem; line-height: 1.1; }
+  .bd-btn:hover { background: rgba(255,255,255,0.12); color: #FFFFFF; }
+  .bd-btn.active { background: var(--yellow); color: #0F2042; }
+  .bd-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+  @media (max-width: 640px) {
+    .bottom-dock {
+      left: 0; right: 0; bottom: 0;
+      transform: none;
+      width: 100%;
+      max-width: none;
+      border-radius: 16px 16px 0 0;
+      border-left: none;
+      border-right: none;
+      border-bottom: none;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+    .bd-btn { padding: 7px 2px; font-size: 0.78rem; border-radius: 12px; }
+    .bd-btn .bd-i { font-size: 1.12rem; }
+  }
+  /* 넓은 PC 화면에서는 상단 고정 탭바으로 충분하므로 하단 바는 숨김 (카드 가림 방지) */
+  @media (min-width: 901px) {
+    .bottom-dock { display: none; }
+  }
 
   /* ====== 달력 ====== */
   .cal-card {
@@ -1564,7 +1610,7 @@
   @media (max-width: 640px) {
     .container { padding: 0 16px calc(180px + env(safe-area-inset-bottom, 0px)); }
     /* 모바일: 딥 네이비 히어로 — 배지 → 제목 → 부제 → 안내, 일러스트는 아래 가운데 */
-    .hero-head { display: block; margin: 14px 0 12px; padding: 17px 16px 15px; border-radius: 18px; }
+    .hero-head { display: block; margin: 10px 0 10px; padding: 17px 16px 15px; border-radius: 18px; }
     /* 모바일은 배너가 세로로 길어져 별빛 자리를 따로 잡아 줍니다 (글자·일러스트 위로 올라가지 않게) */
     .hero-stars i { left: var(--mx, var(--x)); top: var(--my, var(--y)); }
     .hero-head .brand-stamp-icon { width: 32px; height: 32px; border-radius: 10px; }
@@ -1572,13 +1618,19 @@
     .hero-badge { font-size: 0.7rem; padding: 4px 9px; gap: 5px; }
     .hero-badge-live { font-size: 0.68rem; }
     .hero-title { font-size: 1.4rem; line-height: 1.26; margin-bottom: 7px; letter-spacing: -0.03em; }
-    .hero-sub { font-size: 0.82rem; }
-    .hero-hint { margin-top: 11px; padding-top: 10px; font-size: 0.78rem; }
-    .hero-art { width: 88%; max-width: 268px; margin: 14px auto 2px; }
-    .tabbar { margin: 0 -16px 12px; padding: 9px 16px; }
-    .tab { padding: 8px 11px; font-size: 0.84rem; }
+    .hero-sub { font-size: 0.82rem; line-height: 1.45; }
+    .hero-hint { margin-top: 9px; padding-top: 9px; font-size: 0.78rem; }
+    .hero-art { width: 78%; max-width: 192px; margin: 9px auto 0; }
+    .tabbar { margin: 0 -16px 12px; padding: 7px 16px; gap: 4px; }
+    .tab-group.core { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
+    .tab-group.mission { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+    .tab { flex-wrap: wrap; gap: 2px; padding: 6px 3px; font-size: 0.72rem; border-radius: 10px; line-height: 1.15; }
+    .tab-group.mission .tab { font-size: 0.76rem; padding: 8px 4px; }
+    .tab-group.core .tab .t-d { flex: 0 0 100%; text-align: center; font-size: 0.62rem; }
+    .tab-group.mission .tab .t-d { font-size: 0.66rem; }
+    .t-pc { display: none; }
+    .t-mo { display: inline; }
     .grid { grid-template-columns: 1fr; }
-    .floating-dock { right: 50%; transform: translateX(50%); width: max-content; }
     .mhero { padding: 17px 16px; border-radius: 16px; }
     .mhero h2 { font-size: 1.24rem; }
     .rhythm-card { padding: 16px 14px 14px; border-radius: 16px; }
@@ -1685,6 +1737,15 @@
   }
   .nb-edit:active { transform: scale(0.97); }
   .nb-edit[aria-expanded="true"] { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
+  .nb-bigfont {
+    flex: 0 0 auto;
+    border: 1.5px solid var(--mint-border); background: #FFFFFF; color: var(--navy-d);
+    border-radius: 10px; padding: 7px 10px;
+    font-family: var(--font-bithumb); font-size: 0.76rem; cursor: pointer;
+    white-space: nowrap; transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  }
+  .nb-bigfont:active { transform: scale(0.97); }
+  .nb-bigfont.active { background: var(--brand); color: #FFFFFF; border-color: var(--brand); }
   .nb-form { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .nb-form[hidden] { display: none; }
   .nb-form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -1823,6 +1884,13 @@
     .nb-line { font-size: 0.82rem; white-space: normal; overflow: visible; text-overflow: clip; order: 1; flex: 1 1 0; }
     .nb-lv { order: 2; margin-left: 0; font-size: 0.66rem; padding: 1px 6px; }
     .nb-edit { order: 3; padding: 6px 9px; font-size: 0.71rem; margin-left: auto; }
+    .nb-bigfont { order: 4; padding: 6px 8px; font-size: 0.68rem; }
+    /* 큰 글씨 모드에서는 인사말이 세로로 짓눌리지 않게 한 줄을 다 쓰고 버튼은 아랫줄로 */
+    html.big-font .nb-row { row-gap: 6px; }
+    html.big-font .nb-line { flex: 1 1 12em; }
+    @media (max-width: 379px) {
+      .nb-line { flex: 1 1 6.5em; }
+    }
     .nb-edit-y { display: none; }
     .cal-cell { min-height: 50px; }
     .cal-sub { -webkit-line-clamp: 2; font-size: 0.5rem; line-height: 1.15; }
@@ -1831,8 +1899,8 @@
     .bg-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .board-slot { min-height: 48px; font-size: 0.68rem; }
     .gc-extra { font-size: 0.68rem; }
-    .hero-art { width: 74%; max-width: 218px; margin: 10px auto 0; }
-    .hero-head { padding: 15px 14px 13px; }
+    .hero-art { width: 66%; max-width: 158px; margin: 7px auto 0; }
+    .hero-head { padding: 13px 14px 11px; }
     .sr-card { padding: 9px 10px; }
     .sr-t { font-size: 0.85rem; }
     .of-chip { padding: 6px 10px; font-size: 0.76rem; }
@@ -1873,7 +1941,7 @@
       <i style="--x:98.6%;--y:62%;--mx:97.4%;--my:41%;--s:3px;--c:#FFFFFF;--dur:6.4s;--del:-4.2s"></i>
       <i style="--x:98.9%;--y:84%;--mx:97.8%;--my:60%;--s:1.5px;--c:#E8EEFA;--dur:4.6s;--del:-2.7s"></i>
       <i style="--x:1.9%;--y:24%;--mx:1.8%;--my:20%;--s:1.5px;--c:#DCE8FF;--dur:5.1s;--del:-3.8s"></i>
-      <i style="--x:1.5%;--y:52%;--mx:1.6%;--my:44%;--s:2.5px;--c:#FFFFFF;--dur:6.9s;--del:-1.6s"></i>
+      <i style="--x:1.5%;--y:52%;--mx:1.6%;--my:62%;--s:2.5px;--c:#FFFFFF;--dur:6.9s;--del:-1.6s"></i>
       <i style="--x:2.1%;--y:78%;--mx:2%;--my:70%;--s:1.5px;--c:#E8EEFA;--dur:3.4s;--del:-4.9s"></i>
       <i class="cross" style="--x:54.4%;--y:28%;--mx:52%;--my:50.4%;--s:6px;--c:#DCE8FF;--dur:4.4s;--del:-2.2s"></i>
       <i style="--x:20%;--y:93.5%;--mx:18%;--my:96.6%;--s:2.5px;--c:#DCE8FF;--dur:5.9s;--del:-0.9s"></i>
@@ -1890,7 +1958,7 @@
         <span class="hero-badge hero-badge-live"><span class="dot"></span><span>12월 공통 자료실</span></span>
       </div>
       <h1 class="hero-title">써먹는 <span class="hl">AI 루틴</span> 자료실</h1>
-      <p class="hero-sub">라이브 2회 · 핵심 실습 6회 한 달 완주 가이드</p>
+      <p class="hero-sub">내 시간을 벌고, 숨은 돈과 혜택을 찾고, 귀찮은 일을 맡기는 <span class="hero-nw">AI 에이전트</span> 첫걸음 가이드</p>
       <p class="hero-hint">👇 오늘 볼 자료는 아래 <strong>날짜 탭</strong>을 누르면 바로 열립니다</p>
     </div>
     <div class="hero-art">
@@ -1898,19 +1966,23 @@
     </div>
   </header>
 
-  <!-- 날짜별 탭 바 -->
+  <!-- 날짜별 탭 바 — 1줄 핵심 메뉴 / 2줄 미션 -->
   <nav class="tabbar" id="tabbar" role="tablist" aria-label="12월 날짜별 자료실">
-    <button class="tab active" role="tab" aria-selected="true" data-tab="all" onclick="onTabClick('all')">📅 전체 일정</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="live1" onclick="onTabClick('live1')">🎬 1차 라이브 <span class="d">12/5</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="m1" onclick="onTabClick('m1')">📍 미션 1 <span class="d">12/7</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="m2" onclick="onTabClick('m2')">📍 미션 2 <span class="d">12/10</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="m3" onclick="onTabClick('m3')">📍 미션 3 <span class="d">12/14</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="m4" onclick="onTabClick('m4')">📍 미션 4 <span class="d">12/17</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="live2" onclick="onTabClick('live2')">🎬 2차 라이브 <span class="d">12/19</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="m5" onclick="onTabClick('m5')">📍 미션 5 <span class="d">12/21</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="m6" onclick="onTabClick('m6')">📍 미션 6 <span class="d">12/24</span></button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="order" onclick="onTabClick('order')">📋 주문서 100선</button>
-    <button class="tab" role="tab" aria-selected="false" data-tab="guide" onclick="onTabClick('guide')">🧰 보안·가이드</button>
+    <div class="tab-group core" role="presentation">
+      <button class="tab active" role="tab" aria-selected="true" data-tab="all" onclick="onTabClick('all')">📅 <span class="t-pc">전체 일정</span><span class="t-mo">달력</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="live1" onclick="onTabClick('live1')">🎬 <span class="t-pc">1차 라이브</span><span class="t-mo">1차</span> <span class="t-d">12/5</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="live2" onclick="onTabClick('live2')">🎬 <span class="t-pc">2차 라이브</span><span class="t-mo">2차</span> <span class="t-d">12/19</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="order" onclick="onTabClick('order')">📋 <span class="t-pc">주문서 100선</span><span class="t-mo">100선</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="guide" onclick="onTabClick('guide')">🔒 <span class="t-pc">보안·가이드</span><span class="t-mo">보안</span></button>
+    </div>
+    <div class="tab-group mission" role="presentation">
+      <button class="tab" role="tab" aria-selected="false" data-tab="m1" onclick="onTabClick('m1')"><span class="t-num">①</span> 생활 <span class="t-d">12/7</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="m2" onclick="onTabClick('m2')"><span class="t-num">②</span> 루틴 <span class="t-d">12/10</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="m3" onclick="onTabClick('m3')"><span class="t-num">③</span> 숨은돈 <span class="t-d">12/14</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="m4" onclick="onTabClick('m4')"><span class="t-num">④</span> 대청소 <span class="t-d">12/17</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="m5" onclick="onTabClick('m5')"><span class="t-num">⑤</span> 미니앱 <span class="t-d">12/21</span></button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="m6" onclick="onTabClick('m6')"><span class="t-num">⑥</span> 글쓰기 <span class="t-d">12/24</span></button>
+    </div>
   </nav>
 
 
@@ -1924,6 +1996,7 @@
         <span class="nb-line" id="ncLine">✨ 내 비서 ‘생각이’</span>
         <span class="nb-lv" id="nbLv">Lv.0 · 도장 0/20</span>
         <button class="nb-edit" type="button" id="ncEditBtn" onclick="toggleNameForm()" aria-expanded="false" aria-controls="ncForm">✏️ 이름<span class="nb-edit-y"> 설정</span></button>
+        <button class="nb-bigfont" type="button" id="btnBigFont" onclick="toggleBigFont(this)" aria-pressed="false">🔍 큰 글씨</button>
       </div>
       <div class="nb-form" id="ncForm" hidden>
         <div class="nc-field">
@@ -3258,10 +3331,12 @@
   </section>
 </main>
 
-<!-- 중장년 맞춤 플로팅 툴바 -->
-<div class="floating-dock">
-  <button class="dock-btn" id="btnBigFont" onclick="toggleBigFont(this)">🔍 큰 글씨</button>
-  <button class="dock-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})">⬆️ 맨위로</button>
+<!-- 화면 맨 아래 고정 4버튼 바 -->
+<div class="bottom-dock" id="bottomDock" role="navigation" aria-label="빠른 이동">
+  <button class="bd-btn" type="button" data-dock="all" onclick="dockGo('all')"><span class="bd-i" aria-hidden="true">📅</span>달력</button>
+  <button class="bd-btn" type="button" data-dock="today" onclick="dockGo('today')"><span class="bd-i" aria-hidden="true">📌</span>오늘</button>
+  <button class="bd-btn" type="button" data-dock="order" onclick="dockGo('order')"><span class="bd-i" aria-hidden="true">📋</span>100선</button>
+  <button class="bd-btn" type="button" data-dock="guide" onclick="dockGo('guide')"><span class="bd-i" aria-hidden="true">🔒</span>보안</button>
 </div>
 
 <div class="stamp-toast" id="stampToast" role="status" aria-live="polite"></div>
@@ -3341,7 +3416,51 @@
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var currentTab = 'all';
 
-  function stickyHeight() { return (tabbar ? tabbar.offsetHeight : 0) + 10; }
+  function stickyHeight() {
+    if (!tabbar) return 0;
+    var pos = window.getComputedStyle(tabbar).position;
+    return pos === 'sticky' ? tabbar.offsetHeight + 10 : 0;
+  }
+
+  /* 오늘 날짜에 가장 가까운 수업 탭 */
+  var TODAY_RANGES = [
+    [20261207, 20261209, 'm1'],
+    [20261210, 20261213, 'm2'],
+    [20261214, 20261216, 'm3'],
+    [20261217, 20261218, 'm4'],
+    [20261219, 20261220, 'live2'],
+    [20261221, 20261223, 'm5'],
+    [20261224, 20261231, 'm6']
+  ];
+  function dateKey() {
+    var n = new Date();
+    return n.getFullYear() * 10000 + (n.getMonth() + 1) * 100 + n.getDate();
+  }
+  function todayTabId() {
+    var k = dateKey();
+    if (k < TODAY_RANGES[0][0]) return 'live1';
+    for (var i = 0; i < TODAY_RANGES.length; i++) {
+      if (k >= TODAY_RANGES[i][0] && k <= TODAY_RANGES[i][1]) return TODAY_RANGES[i][2];
+    }
+    return 'm6';
+  }
+
+  /* 하단 고정 4버튼 바 — 지금 탭이면 다시 눌렀을 때 그 탭 맨 위로 */
+  var dockBtns = Array.prototype.slice.call(document.querySelectorAll('.bd-btn'));
+  function syncDock() {
+    var tId = todayTabId();
+    dockBtns.forEach(function (b) {
+      var key = b.getAttribute('data-dock');
+      var on = (key === 'today') ? (currentTab === tId) : (key === currentTab);
+      b.classList.toggle('active', on);
+      if (on) { b.setAttribute('aria-current', 'page'); } else { b.removeAttribute('aria-current'); }
+    });
+  }
+  function dockGo(key) {
+    var id = (key === 'today') ? todayTabId() : key;
+    if (!panels[id]) id = 'all';
+    showTab(id, { scroll: true });
+  }
 
   function showTab(id, opts) {
     opts = opts || {};
@@ -3365,6 +3484,7 @@
         tabbar.scrollTo({ left: Math.max(left, 0), behavior: 'smooth' });
       }
     }
+    syncDock();
   }
 
   function goTab(id) { showTab(id, { scroll: true }); }
@@ -3933,8 +4053,9 @@
 
   /* ---------- 8. 플로팅 독 ---------- */
   function toggleBigFont(btn) {
-    document.documentElement.classList.toggle('big-font');
-    btn.classList.toggle('active');
+    var on = document.documentElement.classList.toggle('big-font');
+    btn.classList.toggle('active', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
   }
 
   /* ---------- 9. 시작 ---------- */
@@ -3956,6 +4077,7 @@
   buildBoard();
   buildSearchIndex();
   renderGrowth();
+  syncDock();
 
   var revealObserver = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry) { if (entry.isIntersecting) entry.target.classList.add('visible'); });
