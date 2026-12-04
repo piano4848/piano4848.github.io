@@ -27,7 +27,10 @@
   }
   f.src = './index.html?pv=' + Date.now();
   f.onload = function () {
-    if (dark) { try { f.contentDocument.documentElement.classList.add('dark-mode'); } catch (e) {} }
+    try {
+      if (dark) { f.contentDocument.documentElement.classList.add('dark-mode'); }
+      if (q.get('big') === '1') { f.contentDocument.documentElement.classList.add('big-font'); }
+    } catch (e) {}
   };
   document.body.appendChild(f);
 </script>
