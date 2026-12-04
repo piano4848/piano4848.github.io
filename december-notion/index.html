@@ -113,28 +113,38 @@
   }
   .ticker-countdown { font-size: 0.82rem; color: #FFE082; white-space: nowrap; }
 
-  /* 상단 시그니처 파노라마 커버 — 원본 비율(1440×720) 그대로, 위아래 절대 잘리지 않게 */
-  .hero-cover-wrap {
-    width: 100%;
-    background: radial-gradient(130% 150% at 50% 0%, #17553C 0%, #0C3B29 58%, #082B1D 100%);
-    padding: 12px 0 0;
+  /* 상단 슬림 에디토리얼 헤더 — 투명 일러스트를 오른쪽에 작게, 배경·박스 없이 */
+  .hero-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 268px;
+    align-items: end;
+    column-gap: 28px;
+    padding: 30px 0 18px;
     position: relative;
   }
-  /* 배너 자리도 본문과 같은 폭 상자 안에서 시작·끝나도록 */
-  .hero-cover-inner {
-    max-width: var(--page-max);
-    margin: 0 auto;
-    padding: 0 var(--page-pad);
+  .hero-copy { min-width: 0; }
+  .hero-eyebrow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 13px;
   }
-  .hero-bg-cover {
+  .hero-art {
+    justify-self: end;
+    align-self: end;
+    width: 268px;
+    max-width: 100%;
+    line-height: 0;
+    margin-bottom: -4px;
+  }
+  .hero-art img {
     display: block;
     width: 100%;
-    max-width: 100%;
     height: auto;
-    margin: 0;
-    border-radius: 0 0 18px 18px;
-    background: #FFFFFF;
-    box-shadow: 0 14px 34px rgba(6,32,22,0.28);
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-user-drag: none;
   }
 
   .container {
@@ -145,17 +155,22 @@
     position: relative;
   }
 
+  /* 배지 아이콘 — 제목 위 배지 줄에 작게 붙여 '떠 있는' 느낌 없이 통합 */
   .brand-stamp-icon {
-    width: 78px; height: 78px;
+    width: 38px; height: 38px;
     background: var(--surface);
-    border-radius: 22px;
-    border: 2px solid var(--mint-border);
-    margin-top: -39px;
-    margin-bottom: 16px;
+    border-radius: 11px;
+    border: 1px solid var(--brand-line);
+    margin: 0;
     display: flex; align-items: center; justify-content: center;
-    font-size: 40px;
-    box-shadow: 0 8px 24px rgba(12,59,41,0.16);
-    position: relative; z-index: 10;
+    font-size: 20px;
+    box-shadow: 0 2px 7px rgba(12,59,41,0.10);
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+  .brand-stamp-icon img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
   }
 
   .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
@@ -195,15 +210,16 @@
 
   h1 {
     font-family: var(--font-bithumb);
-    font-size: 1.8rem;
-    margin: 0 0 8px;
+    font-size: 1.92rem;
+    margin: 0 0 9px;
     color: var(--green-d);
-    line-height: 1.3;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
     word-break: keep-all;
   }
   /* 좁은 화면에서만 쓰는 줄바꿈 위치 (PC는 한 줄) */
   .br-mo { display: none; }
-  .meta-desc { font-size: 0.94rem; color: var(--text-sub); margin-bottom: 6px; }
+  .meta-desc { font-size: 0.94rem; color: var(--text-sub); margin: 0; }
   .tab-hint { font-size: 0.86rem; color: var(--brand-2); font-weight: 700; margin: 0 0 14px; }
 
   /* 2. 날짜별 탭 바 (구글 독스식) */
@@ -420,7 +436,6 @@
   .cal-btn:active { transform: scale(0.96); }
   .cal-btn.small { padding: 7px 12px; font-size: 0.8rem; }
   html.dark-mode .cal-btn { background: #2C7A57; color: #FFFFFF; box-shadow: none; }
-  html.dark-mode .hero-bg-cover { filter: brightness(0.82) saturate(0.95); }
   html.dark-mode .tab.active { background: #2C7A57; border-color: #3E9C71; }
   html.dark-mode .agenda-date { background: #1F5A41; color: #F2FBF6; }
   html.dark-mode .agenda-item.live .agenda-date { background: #A8452F; }
@@ -1174,13 +1189,19 @@
   }
   .stamp-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+  @media (min-width: 641px) and (max-width: 900px) {
+    .hero-head { grid-template-columns: minmax(0, 1fr) 206px; column-gap: 18px; padding: 24px 0 16px; }
+    .hero-art { width: 206px; }
+    h1 { font-size: 1.62rem; }
+  }
   @media (max-width: 640px) {
     .container { padding: 0 16px calc(180px + env(safe-area-inset-bottom, 0px)); }
     h1 { font-size: 1.42rem; }
-    .hero-cover-wrap { padding: 8px 0 0; }
-    .hero-cover-inner { padding: 0 16px; }
+    /* 모바일: 그림은 우측 상단에 작게, 제목·부제는 폭을 다 쓰도록 */
+    .hero-head { display: block; padding: 14px 0 12px; }
+    .hero-art { position: absolute; top: 12px; right: 0; width: 106px; margin: 0; }
+    .hero-eyebrow { padding-right: 114px; min-height: 54px; margin-bottom: 11px; }
     .br-mo { display: inline; }
-    .hero-bg-cover { border-radius: 0 0 14px 14px; }
     .tabbar { margin: 0 -16px 12px; padding: 9px 16px; }
     .tab { padding: 8px 11px; font-size: 0.84rem; }
     .grid { grid-template-columns: 1fr; }
@@ -1244,26 +1265,26 @@
   <div class="ticker-countdown" id="liveCountdown">⏳ 계산 중...</div>
 </div>
 
-<!-- 상단 시그니처 파노라마 커버 -->
-<div class="hero-cover-wrap">
-  <div class="hero-cover-inner">
-    <img src="./hero.jpg" class="hero-bg-cover" alt="생각아트 시그니처 AI 비서 일러스트">
-  </div>
-</div>
-
 <main class="container">
-  <div class="brand-stamp-icon" style="padding:0;overflow:hidden;"><img src="./app-icon.png" alt="생각아트 피클 비서" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
+  <!-- 상단 슬림 에디토리얼 헤더 -->
+  <header class="hero-head">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="brand-stamp-icon"><img src="./app-icon.png" alt="생각아트 피클 비서"></span>
+        <span class="tag">
+          <span>생각아트</span>
+          <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>
+        </span>
+        <span class="tag tag-live">● 12월 멤버십 공식 스마트 자료실</span>
+      </div>
+      <h1>★[공식] 써먹는 AI 루틴 <br class="br-mo">스마트 자료실★</h1>
+      <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
+    </div>
+    <div class="hero-art">
+      <img src="./hero-nobg.png" width="820" height="411" alt="생각아트 시그니처 AI 비서 일러스트">
+    </div>
+  </header>
 
-  <div class="tag-row">
-    <span class="tag">
-      <span>생각아트</span>
-      <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>
-    </span>
-    <span class="tag tag-live">● 12월 멤버십 공식 스마트 자료실</span>
-  </div>
-
-  <h1>★[공식] 써먹는 AI 루틴 <br class="br-mo">스마트 자료실★</h1>
-  <p class="meta-desc">12월 5일(토) ~ 12월 24일(목) · 라이브 2회, 큰 실습 6회 완주 가이드</p>
   <p class="tab-hint">👇 오늘 볼 자료는 아래 <strong>날짜 탭</strong>을 누르면 바로 열립니다</p>
 
   <!-- 날짜별 탭 바 -->
