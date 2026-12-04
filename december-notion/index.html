@@ -3891,7 +3891,11 @@
       }
       searchResults.innerHTML = head + body;
     }
+    var firstShow = !searchResults.classList.contains('on');
     searchResults.classList.add('on');
+    if (firstShow) {
+      setTimeout(function () { scrollToEl(document.getElementById('searchHub')); }, 40);
+    }
   }
 
   function goResult(i) {
