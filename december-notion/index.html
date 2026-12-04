@@ -3049,7 +3049,7 @@
       <div class="mhero-chips">
         <span class="mhero-chip">미션 60 + 보너스 40</span>
         <span class="mhero-chip">원터치 복사</span>
-        <span class="mhero-chip">해봤어요 도장</span>
+        <span class="mhero-chip">도장은 미션 탭에서</span>
       </div>
     </div>
 
@@ -3603,7 +3603,8 @@
     BOARD_GROUPS.forEach(function (g) {
       html += '<div class="board-group"><div class="bg-h"><span aria-hidden="true">' + g.em + '</span><span>' + g.label + '</span><span class="bg-n">' + g.slots.length + '칸</span></div><div class="bg-slots">';
       g.slots.forEach(function (s) {
-        html += '<button class="board-slot" type="button" data-stamp-on="' + s[0] + '" data-label-name="' + escHtml(g.label + ' ' + s[1]) + '" onclick="toggleStamp(this)" aria-pressed="false">' +
+        var full = (g.label === '미션 완주') ? (s[1] + ' 완주') : (g.label + ' ' + s[1]);
+        html += '<button class="board-slot" type="button" data-stamp-on="' + s[0] + '" data-label-name="' + escHtml(full) + '" onclick="toggleStamp(this)" aria-pressed="false">' +
           '<span class="bs-em" aria-hidden="true">💮</span><span class="bs-t">' + escHtml(s[1]) + '</span></button>';
       });
       html += '</div></div>';
