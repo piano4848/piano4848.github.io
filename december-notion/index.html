@@ -871,6 +871,31 @@
   }
   .mhero-chip.gold { background: rgba(246,182,43,0.22); border-color: rgba(246,182,43,0.5); color: #FFE7AE; }
 
+  /* 12/5 — 탭별 배너 색상 구분 (라이브=딥 코랄, 미션=남색 기본, 주문서 100선=크림 노랑) */
+  .mhero.live-hero {
+    background: linear-gradient(135deg, #9E3422 0%, #B8422D 55%, #C9533B 100%);
+    box-shadow: 0 14px 30px rgba(158,52,34,0.22);
+  }
+  .mhero.live-hero p { color: #FDECE8; }
+  .mhero.order-hero {
+    background: linear-gradient(135deg, #FFF5D6 0%, #FDEAB5 60%, #FBE098 100%);
+    border: 1.5px solid #E8C568;
+    color: var(--navy-d);
+    box-shadow: 0 12px 26px rgba(180,130,20,0.14);
+  }
+  .mhero.order-hero .kicker {
+    background: rgba(20,43,99,0.08);
+    border-color: rgba(20,43,99,0.18);
+    color: var(--navy-d);
+  }
+  .mhero.order-hero h2 { color: var(--navy-d); }
+  .mhero.order-hero p { color: #4A3D18; }
+  .mhero.order-hero .mhero-chip {
+    color: var(--navy-d);
+    background: rgba(255,255,255,0.72);
+    border-color: rgba(20,43,99,0.18);
+  }
+
   /* 단계별 진행 */
   .steps { margin: 6px 0 0; }
   .step {
@@ -2745,7 +2770,7 @@
 
   <!-- ================= 1차 라이브 ================= -->
   <section class="panel" id="panel-live1" data-panel="live1" role="tabpanel" aria-labelledby="tab-live1">
-    <div class="mhero searchable" data-keys="1차 라이브 12월 5일 토요일 밤 9시 줌 첫 단추 OT 홈 화면 세팅 피클 맛보기 안심 보안 8가지 중 핵심 3가지 1주차 실습">
+    <div class="mhero live-hero searchable" data-keys="1차 라이브 12월 5일 토요일 밤 9시 줌 첫 단추 OT 홈 화면 세팅 피클 맛보기 안심 보안 8가지 중 핵심 3가지 1주차 실습">
       <span class="kicker">🎬 1차 라이브 · 12월 5일(토) 밤 9시 · 줌</span>
       <h2>첫 단추 OT &amp; 안심 보안 8가지 중 핵심 3가지</h2>
       <p>라이브 당일, 이 순서로 1번부터 끝까지 따라오시면 됩니다.</p>
@@ -3488,7 +3513,7 @@
 
   <!-- ================= 2차 라이브 ================= -->
   <section class="panel" id="panel-live2" data-panel="live2" role="tabpanel" aria-labelledby="tab-live2">
-    <div class="mhero searchable" data-keys="2차 라이브 12월 19일 토요일 밤 9시 중간 점검 미니앱 만들기 디자인 대리 전화">
+    <div class="mhero live-hero searchable" data-keys="2차 라이브 12월 19일 토요일 밤 9시 중간 점검 미니앱 만들기 디자인 대리 전화">
       <span class="kicker">🎬 2차 라이브 · 12월 19일(토) 밤 9시 · 줌</span>
       <h2>중간 점검 · 나만의 미니앱 만들기 &amp; 디자인 · 대리 전화</h2>
       <p>한 주 동안 막힌 곳을 함께 풀고, 미니앱과 전화까지 이어 갑니다.</p>
@@ -3929,7 +3954,7 @@
 
   <!-- ================= 주문서 100선 ================= -->
   <section class="panel" id="panel-order" data-panel="order" role="tabpanel" aria-labelledby="tab-order">
-    <div class="mhero searchable" data-keys="심부름 주문서 100선 주문서 앱 복사 도장 홈화면">
+    <div class="mhero order-hero searchable" data-keys="심부름 주문서 100선 주문서 앱 복사 도장 홈화면">
       <span class="kicker">📋 12월 내내 쓰는 주문서</span>
       <h2>심부름 주문서 100선</h2>
       <p>오늘 할 일 하나를 골라 복사하고, 피클에게 붙여넣으면 끝. 다른 화면으로 나가지 않아도 됩니다.</p>
