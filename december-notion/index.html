@@ -142,7 +142,6 @@
     padding: 22px 22px 22px 26px;
     border-radius: 22px;
     background:
-      radial-gradient(118% 132% at 94% -6%, rgba(246,182,43,0.24) 0%, rgba(246,182,43,0) 54%),
       radial-gradient(86% 120% at 2% 112%, rgba(120,170,255,0.22) 0%, rgba(120,170,255,0) 60%),
       linear-gradient(135deg, #0F2042 0%, #173162 55%, #1F4280 100%);
     box-shadow: 0 16px 36px rgba(15,32,66,0.26), inset 0 1px 0 rgba(255,255,255,0.16);
@@ -836,14 +835,8 @@
     margin: 4px 0 18px;
     box-shadow: 0 14px 30px rgba(15,32,66,0.22);
   }
-  .mhero::after {
-    content: "";
-    position: absolute;
-    right: -40px; top: -50px;
-    width: 190px; height: 190px;
-    background: radial-gradient(circle, rgba(246,182,43,0.28), transparent 70%);
-    pointer-events: none;
-  }
+  /* 12/5 — 오른쪽 위 주황빛 얼룩 제거(민영 님 지시) */
+  .mhero::after { content: none; display: none; }
   .mhero .kicker {
     display: inline-flex; align-items: center; gap: 6px;
     background: rgba(255,255,255,0.16);
@@ -1359,9 +1352,7 @@
   /* ---- 내 비서 이름표 (개인 홈페이지) ---- */
   .name-card {
     position: relative;
-    background:
-      radial-gradient(120% 140% at 100% 0%, rgba(246,182,43,0.18) 0%, rgba(246,182,43,0) 58%),
-      linear-gradient(160deg, #FFFDF7 0%, #F2F6FF 100%);
+    background: linear-gradient(160deg, #FFFDF7 0%, #F2F6FF 100%);
     border: 2px solid #E6B23A;
     border-radius: 20px;
     padding: 17px 18px 16px;
@@ -2195,13 +2186,13 @@
     white-space: nowrap;
     letter-spacing: -0.01em;
   }
-  .fold-pill::before { content: "❔ 자세히 보기 ▿"; }
+  .fold-pill::before { content: "❔ 자세히 보기 ▿"; color: #D97706; }
   details[open] > summary .fold-pill {
     background: var(--navy);
     border-color: var(--navy-d);
     color: #FFFFFF;
   }
-  details[open] > summary .fold-pill::before { content: "❔ 자세히 접기 ▴"; }
+  details[open] > summary .fold-pill::before { content: "❔ 자세히 접기 ▴"; color: #FFC24B; }
   .fold-box { margin-bottom: 16px; }
   .fold-box > summary { border-bottom: 1px solid transparent; }
   .fold-box[open] > summary { border-bottom-color: var(--line); }
