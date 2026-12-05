@@ -2230,6 +2230,11 @@
   .howto-link .hl-em { flex: 0 0 auto; font-size: 1.1rem; line-height: 1; }
   .howto-link .hl-t { flex: 1 1 auto; word-break: keep-all; }
   .howto-link .hl-go { flex: 0 0 auto; color: var(--navy); font-weight: 800; }
+  /* 폰에서는 알약이 제목을 짓누르지 않게 — 제목 아래 오른쪽에 한 줄 더 (터치 영역은 제목 줄 전체) */
+  @media (max-width: 640px) {
+    summary { flex-wrap: wrap; }
+    summary > .fold-pill { margin-top: 6px; }
+  }
   .fold-sub {
     margin: 16px 2px 6px;
     font-family: var(--font-bithumb);
