@@ -10,6 +10,18 @@
   <link rel="manifest" href="./manifest.webmanifest" />
 
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<script>
+  /* 글자 크기 — 폰은 큰 글씨, PC는 보통 글씨가 기본. 고른 값은 이 기기에 저장해서 먼저 붙입니다(첫 화면 깜빡임 방지) */
+  (function () {
+    try {
+      var saved = localStorage.getItem('december_font');
+      var big = saved === 'big' ? true
+              : saved === 'normal' ? false
+              : window.matchMedia('(max-width: 900px)').matches;
+      if (big) document.documentElement.classList.add('big-font');
+    } catch (e) {}
+  })();
+</script>
 <style>
   @font-face {
     font-family: 'BithumbGothicOriginal';
@@ -41,8 +53,9 @@
     --page-max: 900px;
     --page-pad: 22px;
   }
-  html { font-size: 16px; transition: font-size 0.2s, background-color 0.3s; scroll-behavior: smooth; scroll-padding-top: 70px; }
-  html.big-font { font-size: 19.5px; }
+  html { font-size: 100%; transition: font-size 0.2s, background-color 0.3s; scroll-behavior: smooth; scroll-padding-top: 70px; }
+  /* 폰의 시스템 글자 크기 설정도 함께 커지도록 px 대신 %로 */
+  html.big-font { font-size: 125%; }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
@@ -57,6 +70,25 @@
     overflow-x: hidden;
     transition: background-color 0.3s, color 0.3s;
   }
+
+  /* ===== 큰 글씨 모드 (폰 기본) =====
+     본문 17~18px · 목록 20px 안팎 · 줄 간격 1.7 · 누르는 버튼 56px 이상
+     html.big-font 는 글자 크기를 125%로 키우므로 rem 값이 그만큼 함께 커집니다. */
+  html.big-font body { line-height: 1.7; }
+  html.big-font .card-p { font-size: 0.9rem; line-height: 1.7; }
+  html.big-font .sec-d { font-size: 0.88rem; line-height: 1.7; }
+  html.big-font .copybox { font-size: 0.9rem; line-height: 1.75; }
+  html.big-font .oc-list li { font-size: 1rem; line-height: 1.7; }
+  html.big-font .copy-btn,
+  html.big-font .btn-primary,
+  html.big-font .btn-ghost,
+  html.big-font .wr-btn,
+  html.big-font .omini-copy,
+  html.big-font .panel-nav button,
+  html.big-font .nc-save { min-height: 2.8rem; }
+  html.big-font .copy-btn { font-size: 0.95rem; }
+  html.big-font .nb-edit,
+  html.big-font .nb-bigfont { min-height: 2.2rem; }
 
   /* 1. 상단 스크롤 리딩 프로그레스 바 */
   .reading-progress {
@@ -1462,6 +1494,8 @@
   }
   @media (max-width: 640px) {
     .container { padding: 0 16px calc(180px + env(safe-area-inset-bottom, 0px)); }
+    /* 글자가 커져도 D-Day 전광판이 화면 밖으로 밀리지 않게 좁은 폰에서는 아랫줄로 */
+    .live-ticker { flex-wrap: wrap; row-gap: 3px; }
     /* 모바일: 딥 네이비 히어로 — 배지 → 제목 → 부제 → 안내, 일러스트는 아래 가운데 */
     .hero-head { display: block; margin: 10px 0 10px; padding: 17px 16px 15px; border-radius: 18px; }
     /* 모바일은 배너가 세로로 길어져 별빛 자리를 따로 잡아 줍니다 (글자·일러스트 위로 올라가지 않게) */
@@ -1808,6 +1842,8 @@
     /* 큰 글씨 모드에서는 인사말이 세로로 짓눌리지 않게 한 줄을 다 쓰고 버튼은 아랫줄로 */
     html.big-font .nb-row { row-gap: 6px; }
     html.big-font .nb-line { flex: 1 1 12em; }
+    /* 큰 글씨 모드에서는 미션 탭 날짜를 아랫줄로 내려 6칸 높이를 맞춥니다 */
+    html.big-font .tab-group.mission .tab .t-d { flex: 0 0 100%; text-align: center; }
     @media (max-width: 379px) {
       .nb-line { flex: 1 1 6.5em; }
     }
@@ -2271,7 +2307,7 @@
         <span class="nb-line" id="ncLine">✨ 내 비서 ‘생각이’</span>
         <span class="nb-lv" id="nbLv">💮 미션 도장 0/6</span>
         <button class="nb-edit" type="button" id="ncEditBtn" onclick="toggleNameForm()" aria-expanded="false" aria-controls="ncForm">✏️ 이름<span class="nb-edit-y"> 설정</span></button>
-        <button class="nb-bigfont" type="button" id="btnBigFont" onclick="toggleBigFont(this)" aria-pressed="false">🔍 큰 글씨</button>
+        <button class="nb-bigfont" type="button" id="btnBigFont" onclick="toggleBigFont(this)" aria-pressed="false" aria-label="큰 글씨로 보기">🔍 큰 글씨로</button>
       </div>
       <div class="nb-form" id="ncForm" hidden>
         <div class="nc-field">
@@ -4912,12 +4948,42 @@
     filterItems();
   }
 
-  /* ---------- 8. 플로팅 독 ---------- */
-  function toggleBigFont(btn) {
-    var on = document.documentElement.classList.toggle('big-font');
-    btn.classList.toggle('active', on);
-    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  /* ---------- 8. 글자 크기 ---------- */
+  /* 폰(900px 이하)은 큰 글씨, PC(900px 초과)는 보통 글씨가 기본.
+     버튼으로 고르면 이 기기에 저장되고, 저장값이 있으면 화면 폭이 바뀌어도 그 선택을 따릅니다. */
+  var FONT_KEY = 'december_font';
+  function savedFontPref() {
+    try {
+      var v = localStorage.getItem(FONT_KEY);
+      return (v === 'big' || v === 'normal') ? v : '';
+    } catch (e) { return ''; }
   }
+  function defaultFontPref() {
+    return window.matchMedia('(max-width: 900px)').matches ? 'big' : 'normal';
+  }
+  function applyFontPref(pref) {
+    var on = pref === 'big';
+    document.documentElement.classList.toggle('big-font', on);
+    var btn = document.getElementById('btnBigFont');
+    if (!btn) return;
+    btn.classList.toggle('active', on);
+    btn.textContent = on ? '🔎 작은 글씨로' : '🔍 큰 글씨로';
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? '보통 크기(작은 글씨)로 보기' : '큰 글씨로 보기');
+  }
+  function toggleBigFont(btn) {
+    var next = document.documentElement.classList.contains('big-font') ? 'normal' : 'big';
+    try { localStorage.setItem(FONT_KEY, next); } catch (e) {}
+    applyFontPref(next);
+  }
+  (function watchFontPref() {
+    applyFontPref(savedFontPref() || defaultFontPref());
+    /* 저장값이 없을 때만 900px 경계를 넘나들며 기본값을 다시 판단 */
+    var mq = window.matchMedia('(max-width: 900px)');
+    var onChange = function () { if (!savedFontPref()) applyFontPref(defaultFontPref()); };
+    if (mq.addEventListener) mq.addEventListener('change', onChange);
+    else if (mq.addListener) mq.addListener(onChange);
+  })();
 
   /* ---------- 9. 시작 ---------- */
   (function migrateOldStamps() {
