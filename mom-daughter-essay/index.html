@@ -508,6 +508,7 @@
     box-shadow:0 10px 30px -12px rgba(30,20,15,.7),0 0 0 1px rgba(217,164,65,.18) inset;
     z-index:70;
   }
+  body.editing{padding-bottom:calc(74px + env(safe-area-inset-bottom));}
   body.editing .editbar{display:flex;}
   .editbar__hint{
     font-family:var(--sans);
@@ -544,8 +545,8 @@
   .toast{
     position:fixed;
     left:50%;
-    bottom:calc(78px + env(safe-area-inset-bottom));
-    transform:translate(-50%,10px);
+    top:calc(14px + env(safe-area-inset-top));
+    transform:translate(-50%,-10px);
     max-width:calc(100% - 56px);
     width:max-content;
     padding:.62rem 1rem;
@@ -838,7 +839,7 @@
     toggle.setAttribute("aria-pressed", on ? "true" : "false");
     toggle.textContent = on ? "✏️ 고치는 중" : "✏️ 문구 고치기";
     if (on) {
-      showToast("아래 문구를 눌러 고칠 수 있습니다. 고친 내용은 이 기기에만 저장됩니다.");
+      showToast("고친 문구는 이 기기에만 저장됩니다.");
       window.setTimeout(function () { window.scrollTo({ top: 0, behavior: "smooth" }); }, 60);
     } else {
       save();
