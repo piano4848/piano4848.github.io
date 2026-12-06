@@ -5062,7 +5062,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('.cal-cell[data-go]'), function (cell) {
       var id = cell.getAttribute('data-go');
       var mark = cell.querySelector('.cal-stamp');
-      if (done[id]) {
+      /* 미션 날짜 칸에만 도장을 남깁니다 (같은 미션으로 이어지는 화·수·금 루틴 칸 제외) */
+      var mDay = MISSION_DATES[id] ? Number(MISSION_DATES[id].split('-')[2]) : 0;
+      var isMissionCell = !!mDay && Number(cell.getAttribute('data-day')) === mDay;
+      if (done[id] && isMissionCell) {
         if (!mark) {
           mark = document.createElement('span');
           mark.className = 'cal-stamp';
