@@ -20,7 +20,9 @@
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --win:clamp(38px,calc((100vw - 108px)/5),88px);
   --pad:clamp(9px,1.1vw,14px);
-  --paper-size:min(calc(100vw - 46px),calc(100dvh - 292px),520px);
+  --paper-size:min(calc(100vw - 46px),calc(100dvh - 292px - var(--st) - var(--sb)),520px);
+  --st:env(safe-area-inset-top,0px);
+  --sb:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;margin:0;padding:0;}
 html{-webkit-text-size-adjust:100%;}
@@ -52,7 +54,7 @@ body::before{
   min-height:100dvh;max-width:1180px;margin:0 auto;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:clamp(6px,1.1vh,11px);
-  padding:clamp(10px,2vh,18px) 12px clamp(12px,2.2vh,20px);
+  padding:calc(clamp(10px,2vh,18px) + var(--st)) 12px calc(clamp(12px,2.2vh,20px) + var(--sb));
 }
 
 /* ---------- top bar ---------- */
@@ -247,6 +249,9 @@ body::before{
 body:not(.editing) .editable{cursor:text;}
 body:not(.editing) .editable:hover{background:rgba(224,172,107,.07);}
 body.editing .editable{outline:1px dashed rgba(224,172,107,.46);outline-offset:3px;background:rgba(224,172,107,.06);}
+body.editing .ctitle{margin-top:6px;}
+body.editing .cdesc{margin-top:9px;}
+body.editing .ptitle{padding:1px 9px;}
 .editable:focus{outline:1px solid rgba(224,172,107,.85);outline-offset:3px;}
 .editable:focus-visible{outline:1px solid rgba(224,172,107,.85);}
 
@@ -332,7 +337,7 @@ body.editing .editable{outline:1px dashed rgba(224,172,107,.46);outline-offset:3
 
 /* ---------- small phones ---------- */
 @media (max-width:360px){
-  :root{--paper-size:min(calc(100vw - 40px),calc(100dvh - 292px),520px);}
+  :root{--paper-size:min(calc(100vw - 40px),calc(100dvh - 292px - var(--st) - var(--sb)),520px);}
   .room{padding:7px 10px 8px;gap:5px;}
   .bar{font-size:8.5px;letter-spacing:.16em;}
   .bar .roll{font-size:8px;letter-spacing:.12em;}
@@ -344,7 +349,7 @@ body.editing .editable{outline:1px dashed rgba(224,172,107,.46);outline-offset:3
   .btn.mini{height:28px;font-size:10px;padding:0 8px;}
 }
 @media (max-height:640px) and (min-width:361px){
-  :root{--paper-size:min(calc(100vw - 46px),calc(100dvh - 246px),480px);}
+  :root{--paper-size:min(calc(100vw - 46px),calc(100dvh - 246px - var(--st) - var(--sb)),480px);}
   .room{gap:6px;padding:8px 12px 10px;}
 }
 @media (prefers-reduced-motion:reduce){
