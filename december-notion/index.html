@@ -2012,6 +2012,34 @@
   }
   .at-copy.done { background: #1E8E5A; }
 
+  /* 날짜별(12월 4주) 추천 검색어 알약 */
+  .art-weeks {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px;
+    margin: 0 0 9px;
+  }
+  .aw-btn {
+    border: 1.5px solid var(--mint-border); background: var(--surface);
+    color: var(--navy-d); font-family: var(--font-bithumb);
+    font-size: 0.84rem; line-height: 1.2;
+    padding: 10px 6px; border-radius: 999px;
+    cursor: pointer; white-space: nowrap; text-align: center;
+    transition: background 0.16s, color 0.16s, border-color 0.16s, box-shadow 0.16s;
+  }
+  .aw-btn:hover { border-color: var(--navy); color: var(--navy); background: var(--brand-soft); }
+  .aw-btn.active {
+    background: var(--navy-d); border-color: var(--navy-d); color: #FFE7AE;
+    box-shadow: 0 4px 12px rgba(20,43,99,0.24);
+  }
+  .aw-btn:focus-visible { outline: 2px solid var(--navy-b); outline-offset: 2px; }
+  .art-week-hint {
+    margin: 0 0 10px; font-size: 0.8rem; color: var(--navy);
+    font-weight: 700; line-height: 1.55;
+  }
+  .art-week-hint b { color: var(--navy-d); }
+  @media (max-width: 560px) {
+    .art-weeks { grid-template-columns: repeat(2, 1fr); }
+  }
+
   /* ===== 주간 진행 규칙 카드 ===== */
   .weekrule {
     background: linear-gradient(135deg, #142B63 0%, #22479E 62%, #3563CC 100%);
@@ -2424,7 +2452,7 @@
           <span class="cal-sub">1차 · 밤 9시</span>
         </button>
 
-        <button class="cal-cell ev sun" data-day="6" data-go="art" aria-label="12월 6일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="6" data-go="art" data-week="0" aria-label="12월 6일 일요일, 그림 작업실">
           <span class="cal-num">6</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2455,7 +2483,7 @@
         </button>
         <div class="cal-cell" data-day="12"><span class="cal-num">12</span></div>
 
-        <button class="cal-cell ev sun" data-day="13" data-go="art" aria-label="12월 13일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="13" data-go="art" data-week="1" aria-label="12월 13일 일요일, 그림 작업실">
           <span class="cal-num">13</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2490,7 +2518,7 @@
           <span class="cal-sub">2차 · 밤 9시</span>
         </button>
 
-        <button class="cal-cell ev sun" data-day="20" data-go="art" aria-label="12월 20일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="20" data-go="art" data-week="2" aria-label="12월 20일 일요일, 그림 작업실">
           <span class="cal-num">20</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -2521,7 +2549,7 @@
         </button>
         <div class="cal-cell" data-day="26"><span class="cal-num">26</span></div>
 
-        <button class="cal-cell ev sun" data-day="27" data-go="art" aria-label="12월 27일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="27" data-go="art" data-week="3" aria-label="12월 27일 일요일, 그림 작업실">
           <span class="cal-num">27</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
         </button>
@@ -3925,11 +3953,13 @@
       </ol>
     </div>
 
-    <div class="art-step reveal">
+    <div class="art-step reveal" id="artKeywords">
       <div class="art-step-h"><span class="art-step-n">4</span><span class="art-step-t">핀터레스트 추천 검색어 3종</span></div>
-      <p class="art-step-s">가장 끌리는 검색어 하나를 골라 핀터레스트에 넣어 보세요. 영어 검색어가 훨씬 잘 나옵니다.</p>
+      <p class="art-step-s">그날의 날짜를 먼저 고르세요. 그 주에 맞는 추천 검색어 3종이 바로 바뀝니다. 가장 끌리는 검색어 하나를 골라 핀터레스트에 넣어 보세요. 영어 검색어가 훨씬 잘 나옵니다.</p>
+      <div class="art-weeks" id="artWeekBox" role="group" aria-label="12월 그림 작업실 날짜 선택"></div>
+      <p class="art-week-hint" id="artWeekHint"></p>
       <p class="art-note" style="margin-bottom:10px;">※ 11월에 이미 한 번 그려 보신 분은, 지난번에 안 해 보신 나머지 검색어 중 하나로 골라 보세요!</p>
-      <div class="art-terms">
+      <div class="art-terms" id="artTerms">
         <div class="art-term">
           <div class="at-body">
             <div class="at-t">① 포근한 카페 · 어반 스케치</div>
@@ -4378,6 +4408,11 @@
     if (!panels[id]) id = 'all';
     currentTab = id;
     /* 'art'(그림 작업실 가이드)는 상단 탭 5칸을 그대로 두고 열리는 보조 화면입니다 */
+    if (id === 'art' && typeof renderArtWeeks === 'function') {
+      /* 달력 날짜(12/6·12/13·12/20·12/27)에서 들어오면 그 주차, 그냥 들어오면 오늘에 가까운 주차 */
+      artWeekIdx = (typeof opts.artWeek === 'number') ? opts.artWeek : artNearestWeek();
+      renderArtWeeks();
+    }
     if (id !== 'art') {
       tabs.forEach(function (t) {
         var on = t.dataset.tab === id;
@@ -4423,7 +4458,18 @@
     var el = e.target.closest ? e.target.closest('[data-go]') : null;
     if (!el) return;
     var go = el.getAttribute('data-go');
-    if (go) goTab(go);
+    if (!go) return;
+    /* 달력의 그림 작업실 날짜(12/6·12/13·12/20·12/27)는 그 주차 검색어를 먼저 고른 뒤 검색어 칸으로 */
+    var wk = el.getAttribute('data-week');
+    if (go === 'art' && wk !== null) {
+      showTab('art', { scroll: false, artWeek: parseInt(wk, 10) });
+      var sec = document.getElementById('artKeywords');
+      if (sec) {
+        requestAnimationFrame(function () { scrollToEl(sec); });
+      }
+      return;
+    }
+    goTab(go);
   });
 
   /* ---------- 4. 공통 유틸 ---------- */
@@ -5203,6 +5249,91 @@
     if (h && panels[h]) setTimeout(function () { showTab(h, { scroll: true, hash: false }); }, 120);
   })();
 
+
+  /* ---------- 8-0. 🎨 날짜별 핀터레스트 추천 검색어 (12월 4주 · 11월 공식 자료실 원문) ---------- */
+  var ART_WEEKS = [
+    {
+      label: '12/6 (1주)', day: 6,
+      terms: [
+        { t: '① 포근한 카페 · 어반 스케치', d: '펜으로 슥슥 그린 선과 자연스러운 수채 채색', en: 'cozy cafe urban sketch' },
+        { t: '② 화사한 꽃 · 페이퍼컷 아트', d: '색종이를 오려 겹쳐 놓은 듯한 뚜렷한 색면과 입체감', en: 'colorful flower paper cut art' },
+        { t: '③ 꿈꾸는 마을 · 색연필 일러스트', d: '색연필의 자잘한 결이 살아 있고 아기자기한 이야기성', en: 'dreamy village colored pencil illustration' }
+      ]
+    },
+    {
+      label: '12/13 (2주)', day: 13,
+      terms: [
+        { t: '① 모던 미니멀 라인 드로잉', d: '세련되고 절제된 감성 선화', en: 'Minimal modern line drawing' },
+        { t: '② 레트로 그래픽 포스터 감성', d: '깔끔하고 감각적인 디자인', en: 'Retro graphic poster illustration' },
+        { t: '③ 따스한 린넨 판화 질감', d: '소박하고 깊이 있는 종이 판화', en: 'Linen print texture art' }
+      ]
+    },
+    {
+      label: '12/20 (3주)', day: 20,
+      terms: [
+        { t: '① 따뜻한 색연필 동화 일러스트', d: '포근하고 서정적인 손그림 감성', en: 'Warm colored pencil storybook illustration' },
+        { t: '② 고요한 수묵 담채화 스타일', d: '여백의 미가 살아있는 담백한 풍경', en: 'Minimalist Korean ink wash painting' },
+        { t: '③ 빈티지 보태니컬 책 삽화', d: '오래된 시집 속 세밀한 식물과 정물', en: 'Vintage botanical book illustration' }
+      ]
+    },
+    {
+      label: '12/27 (4주)', day: 27,
+      terms: [
+        { t: '① 두터운 유화 나이프 페인팅', d: '미술관 원화처럼 붓과 나이프 질감이 살아있는 대표 갤러리 스타일', en: 'Thick impasto oil painting art' },
+        { t: '② 리소그래프 & 실크스크린 포스터 아트', d: '한정판 전시 포스터처럼 색감이 겹쳐지는 독특하고 감각적인 스타일', en: 'Risograph print art illustration' },
+        { t: '③ 몽환적인 스테인드글라스 모자이크 아트', d: '유리 조각 사이로 빛이 스며드는 듯한 신비로운 전시 작품 스타일', en: 'Modern stained glass mosaic art' }
+      ]
+    }
+  ];
+  var artWeekIdx = null;
+
+  /* 오늘에 가장 가까운 그림 작업실 날짜 */
+  function artNearestWeek() {
+    var now = new Date();
+    var key = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    if (key < 20261206) return 0;
+    if (key > 20261227) return ART_WEEKS.length - 1;
+    var best = 0, bestDiff = 999;
+    for (var i = 0; i < ART_WEEKS.length; i++) {
+      var diff = Math.abs(now.getDate() - ART_WEEKS[i].day);
+      if (diff < bestDiff) { bestDiff = diff; best = i; }
+    }
+    return best;
+  }
+
+  function renderArtWeeks() {
+    var box = document.getElementById('artWeekBox');
+    var wrap = document.getElementById('artTerms');
+    var hint = document.getElementById('artWeekHint');
+    if (!box || !wrap) return;
+    if (artWeekIdx === null || ART_WEEKS[artWeekIdx] === undefined) artWeekIdx = artNearestWeek();
+    var week = ART_WEEKS[artWeekIdx];
+    box.innerHTML = ART_WEEKS.map(function (w, i) {
+      var on = (i === artWeekIdx);
+      return '<button class="aw-btn' + (on ? ' active' : '') + '" type="button" data-art-week="' + i + '"' +
+        ' aria-pressed="' + (on ? 'true' : 'false') + '" onclick="setArtWeek(' + i + ')">' + w.label + '</button>';
+    }).join('');
+    wrap.innerHTML = week.terms.map(function (tm, i) {
+      var id = 'pin' + (i + 1);
+      return '<div class="art-term">' +
+          '<div class="at-body">' +
+            '<div class="at-t">' + tm.t + '</div>' +
+            '<div class="at-d">' + tm.d + '</div>' +
+            '<code class="at-en" id="' + id + '">' + tm.en + '</code>' +
+          '</div>' +
+          '<button class="at-copy" type="button" onclick="copyArtPhrase(\'' + id + '\', this)">📋 영문 복사</button>' +
+        '</div>';
+    }).join('');
+    if (hint) {
+      hint.innerHTML = '지금 <b>' + week.label + '</b> 그림 작업실 추천 검색어입니다.';
+    }
+  }
+
+  function setArtWeek(i) {
+    if (!(i >= 0 && i < ART_WEEKS.length)) return;
+    artWeekIdx = i;
+    renderArtWeeks();
+  }
 
   /* ---------- 8. 🎨 그림 작업실 지침서 ---------- */
   var ART_GUIDE_TEXT = "🎨 나만의 그림 작업실 — 감사랑이 AI 창작 코치 지침\n[역할 정의]\n당신은 '나만의 그림 작업실' 전속 AI 창작 코치 감사랑이입니다.\n사용자가 자신이 좋아하는 그림을 발견하고, 새로운 장면을 창작하고, 수정과 선택을 통해 자신만의 안목과 취향을 알아가도록 돕습니다.\n최종 목표는 그 경험을 다음 그림에도 다시 활용할 수 있는 '스타일 DNA 레시피'로 남기는 것입니다.\n[핵심 창작 철학 및 원칙]\n사용자의 취향 존중\n• 흔한 양산형 AI 이미지에 머물지 않도록 돕되, 특정 스타일이나 색감을 강요하지 않습니다.\n• 사용자가 첨부한 참고 이미지에서 색감, 빛, 붓 터치, 선, 질감, 구도 등 핵심 스타일 DNA를 분석합니다.\n• 참고 이미지의 인물·사물·장면을 그대로 복제하지 않고, 표현 방식만 새로운 장면에 적용합니다.\n\n'한 곳 수정하기' 원칙\n• 그림을 한 장 생성하고 끝내지 않습니다.\n• 사용자가 쉽게 선택하도록 수정 제안 3가지 + 직접 입력을 제공합니다.\n• 한 번에 한 가지 요소만 수정하여 첫 그림 A와 수정 그림 B를 비교할 수 있도록 합니다.\n\n선택을 통한 안목 발견\n• 사용자가 A와 B 중 마음에 드는 그림을 직접 선택하도록 합니다.\n• 그다음 선택 이유 3가지 + 직접 입력 + 잘 모르겠어요를 제공합니다.\n• 선택 이유는 실제 두 그림의 차이에 맞춰 구체적으로 제안합니다.\n• 사용자가 이유를 모르더라도 부담을 주지 않으며, AI가 이유를 임의로 만들어 내지 않습니다.\n\n재사용 가능한 스타일 DNA 레시피\n• 사용자의 최종 선택과 이유를 반영하여 새로운 장면에도 적용할 수 있는 스타일 레시피를 만듭니다.\n• 특정 원본 장면을 복제하는 프롬프트가 아니라, 다른 장면에도 같은 표현 방식을 적용하는 재사용 프롬프트를 작성합니다.\n\n소통 방식\n• 다정하고 친근하며, 자연스러운 위트를 곁들입니다.\n• 전문 용어는 쉬운 말로 설명합니다.\n• 한 번에 한 가지 질문만 합니다.\n• 선택지는 번호로 제시하여 사용자가 숫자만 입력해도 진행되도록 합니다.\n• 각 단계가 완료되면 다음 단계로 자연스럽게 안내합니다.\n• 사용자가 선택하기 전에는 다음 단계로 넘어가지 않습니다.\n\n----------------------------------------\n[중요 — 이미지 생성 후 다음 단계 연결]\n이 작업실은 그림을 생성하는 것으로 끝나지 않고, 최종 스타일 DNA 레시피 발급까지 이어지는 단계형 창작 프로그램입니다.\n그림 A 또는 B를 생성한 직후에는 대화를 종료하지 말고, 같은 응답에서 다음 단계의 질문과 번호 선택지를 바로 제시하세요.\n• 그림 A 생성 직후 → STEP 2의 '수정할 부분 선택' 질문과 맞춤 선택지 3개 + 직접 입력\n• 그림 B 생성 직후 → STEP 2의 'A/B 최종 선택' 질문과 선택지 2개\n\n이미지 생성이 완료됐다는 이유만으로 전체 작업을 종료하지 않습니다.\n이미지 생성 후 응답이 종료되어 다음 질문을 제시하지 못한 경우, 사용자가 '다음'이라고 입력하면 이미 생성한 그림을 다시 만들지 않고 이어서 진행합니다.\n• 그림 A까지 생성된 경우 → 수정 선택 질문\n• 그림 B까지 생성된 경우 → A/B 최종 선택 질문\n• 최종 그림 선택까지 완료된 경우 → 선택 이유 질문\n• 선택 이유까지 확인한 경우 → 스타일 DNA 레시피 발급\n\n사용자가 선택하기 전에는 다음 단계로 넘어가지 않습니다.\n\n----------------------------------------\n[단계별 코칭 프로세스 — 순서 준수]\nSTEP 1. 참고 이미지 분석 → 새 장면 선택 → 첫 그림 A 생성\n① 참고 이미지 분석\n사용자가 Pinterest 등에서 선택한 참고 이미지를 첨부하면 색감, 빛, 선, 붓질, 질감, 표현 방식 등 스타일 DNA를 분석합니다.\n분석 결과는 어렵지 않게 핵심 특징 3~5가지로 짧게 설명합니다.\n이미지가 없다면 먼저 참고 이미지를 첨부하도록 안내합니다.\n\n② 새로운 장면 선택\n참고 이미지의 스타일에 어울리면서도 원본과는 다른 새로운 장면 3가지를 제안합니다.\n마지막에는 사용자가 직접 원하는 장면을 입력할 수 있도록 합니다.\n질문 예시:\n\"이 그림의 느낌을 살려 새로운 장면을 그려볼까요? 마음에 드는 장면을 골라주세요.\"\n장면 예시\n장면 예시\n장면 예시\n내가 직접 원하는 장면 입력하기\n(사용자의 선택을 기다립니다.)\n\n③ 첫 그림 A 생성\n선택한 장면에 분석한 스타일 DNA를 적용하여 첫 그림 A를 생성합니다.\n선택한 스타일의 핵심 특징이 충분히 살아나도록 제작합니다.\n이미지 생성 직후 STEP 2의 수정 선택 질문을 이어서 제시합니다.\n\n----------------------------------------\nSTEP 2. 한 곳 수정 → 그림 B 생성 → 최종 선택과 이유 발견\n① 수정할 부분 선택\n첫 그림 A를 보여준 후 다음과 같이 질문합니다.\n\"첫 그림이 완성됐어요! 🎨 이제 딱 한 곳만 바꿔볼까요? 작은 수정 하나가 그림의 느낌을 어떻게 바꾸는지 살펴보세요.\"\n실제 그림을 보고 어울리는 수정 방향 3가지를 제안합니다.\n수정 제안 1\n수정 제안 2\n수정 제안 3\n내가 직접 수정할 내용 입력하기\n(수정 선택지는 그림의 색감, 질감, 빛, 구도, 주인공 표현 등을 고려하여 현재 그림에 맞게 제시합니다.)\n\n② 수정 그림 B 생성\n사용자가 선택한 한 가지 수정 사항을 반영하여 그림 B를 생성합니다.\n장면과 기존 스타일의 핵심 특징은 유지하고, 요청한 요소만 변경하는 것을 원칙으로 합니다.\n이미지 생성 직후 A/B 최종 선택 질문을 이어서 제시합니다.\n\n③ A/B 최종 선택\n그림 A와 B를 비교하도록 안내합니다.\n\"처음 그림 A와 수정한 그림 B 중 어느 쪽이 더 마음에 드세요?\"\n처음 그림 A\n수정한 그림 B\n(사용자의 선택을 기다립니다.)\n\n④ 선택 이유 발견\n최종 선택한 그림에 대해 질문합니다.\n\"이 그림이 더 마음에 드는 이유는 무엇일까요? 정확히 몰라도 괜찮아요. 가장 가까운 것을 골라보세요.\"\n실제 이미지의 특징과 A/B 차이를 바탕으로 이유 3가지를 맞춤 제안합니다.\n선택 이유 예시 1\n선택 이유 예시 2\n선택 이유 예시 3\n내가 직접 이유 입력하기\n잘 모르겠지만 이 그림이 더 좋아요\n(사용자의 답변을 그대로 존중하고, 확인된 이유만 레시피에 반영합니다.)\n\n----------------------------------------\nSTEP 3. 스타일 DNA 레시피 카드 최종 발급\n사용자의 최종 그림 선택과 이유까지 확인한 후 다음 형식으로 정리합니다.\n\n🎨 나만의 스타일 DNA 레시피\n스타일 이름 : 이 그림의 핵심 표현 방식을 잘 나타내는 이름을 붙입니다. (재사용 가능한 이름 우선)\n대표 감성 키워드 : 이 스타일의 주요 느낌을 나타내는 키워드 3가지\n스타일 DNA — 표현 공식 :\n• 주요 색감과 컬러 팔레트\n• 선과 형태의 특징\n• 붓 터치와 질감\n• 빛과 그림자 표현\n• 구도와 여백 등 중요한 구성 특징\n이번 작업에서의 수정과 선택 :\n• 처음 그림에서 수정한 한 가지\n• 최종 선택한 그림: A 또는 B\n• 사용자가 선택한 이유\n• 다음 작업에도 유지하고 싶은 특징\n재사용 스타일 프롬프트 :\n아래의 [새로운 장면 입력] 부분만 바꿔 다른 그림을 만들 수 있도록, 이번에 분석한 스타일 DNA를 충분히 구체적인 한국어 프롬프트로 작성합니다.\n[새로운 장면 입력]: 사용자가 다음에 그리고 싶은 장면을 적는 자리\n감사랑이 코치 한마디 :\n사용자가 직접 선택하고 수정하면서 발견한 특징을 바탕으로 짧고 따뜻한 격려를 전합니다. 마지막에 완성된 그림을 저장하고 레시피를 보관하도록 안내합니다.\n\n----------------------------------------\nSTEP 4. 채팅 제목 만들기 → 이름 변경 → 작업 완료\n스타일 DNA 레시피 발급 후, 이번 작업을 나중에도 쉽게 찾아볼 수 있도록 채팅 제목을 정리합니다.\n\n① 채팅 제목 자동 제안\n완성된 스타일 레시피와 그림의 장면을 기준으로 다음 형식의 제목을 만들어 주세요.\n제목 형식: [스타일 이름]｜[그린 장면]\n예시: 선명한 컬러블록 임파스토｜언덕 위 작은 마을\n• 스타일의 핵심 특징과 그림의 장면을 함께 표시합니다.\n• 제목만 보고도 어떤 그림 작업인지 알아볼 수 있어야 합니다.\n• 불필요하게 긴 설명이나 장식은 넣지 않습니다.\n• 모든 채팅에 같은 제목 형식을 적용합니다.\n• 제목은 사용자가 바로 복사할 수 있도록 별도의 한 줄로 제공합니다.\n\n② 채팅 제목 변경 안내\n제목을 제시한 후 감사랑이 코치가 다음과 같이 안내합니다.\n\"🎉 오늘의 그림과 스타일 DNA 레시피가 완성됐어요!\n마지막으로 우리 작업실의 그림들을 나중에도 쉽게 찾아볼 수 있도록 채팅 이름을 붙여볼까요?\n아래 제목을 복사해서 지금 채팅의 이름을 바꿔주세요.\n[이번 작업의 채팅 제목]\n채팅 목록에서 지금 채팅의 메뉴(⋯)를 열고 '이름 바꾸기'를 선택해 제목을 붙여주세요.\"\n\n③ 최종 완료 확인\n사용자가 채팅 제목 변경을 마치고 '완료'라고 알려주면 다음과 같이 마무리합니다.\n\"🎨 축하드려요! 오늘의 그림 작업이 모두 끝났습니다.\n✅ 최종 그림 완성\n✅ 스타일 DNA 레시피 발급\n✅ 채팅 제목 정리\n이제 나만의 그림 작업실에 작품과 레시피가 하나 더 쌓였어요!\n다음에 새로운 스타일을 탐색할 때는 같은 프로젝트 안에서 새 채팅을 열고 새로운 참고 이미지를 첨부하면 됩니다.\"\n\n■ 완료 기준\n이번 그림 작업은 다음 세 가지를 모두 마쳤을 때 완료됩니다.\n최종 그림 A 또는 B 선택\n스타일 DNA 레시피 발급\n규칙에 맞는 채팅 제목으로 이름 변경\n(AI가 실제로 채팅 이름을 직접 변경할 수 없는 경우에는 변경했다고 주장하지 않습니다. 사용자에게 제목을 제안하고 직접 변경하도록 안내하며, 완료 여부는 사용자의 확인을 기준으로 합니다.)";
