@@ -19,6 +19,10 @@
   --sans:"Noto Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
   --win:clamp(38px,calc((100vw - 108px)/5),88px);
+  --gap:clamp(4px,.9vw,7px);
+  --setw:calc(5 * (var(--win) + var(--gap)));
+  --pitch:calc((var(--win) + var(--gap)) / 4);
+  --flow:20s;
   --pad:clamp(9px,1.1vw,14px);
   --paper-size:min(calc(100vw - 46px),calc(100dvh - 292px - var(--st) - var(--sb)),520px);
   --st:env(safe-area-inset-top,0px);
@@ -69,6 +73,24 @@ body::before{
 .bar .roll{font-size:8.5px;letter-spacing:.18em;color:rgba(224,172,107,.42);}
 .bar .roll .iso{display:none;}
 @media (min-width:560px){.bar .roll .iso{display:inline;}}
+.rollwrap{display:inline-flex;align-items:center;gap:9px;}
+.flowbtn{
+  appearance:none;display:inline-flex;align-items:center;gap:4px;
+  height:17px;padding:0 6px;border-radius:999px;
+  border:1px solid rgba(224,172,107,.22);background:rgba(224,172,107,.05);
+  color:rgba(224,172,107,.62);
+  font-family:var(--mono);font-size:8px;letter-spacing:.14em;line-height:1;text-transform:none;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:color .2s ease,border-color .2s ease,background .2s ease;
+}
+.flowbtn .ico{width:7px;height:7px;flex:0 0 auto;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;}
+.flowbtn .ico-play{display:none;fill:currentColor;stroke:none;}
+.flowbtn[aria-pressed="true"]{color:rgba(242,232,218,.85);border-color:rgba(224,172,107,.5);background:rgba(224,172,107,.14);}
+.flowbtn[aria-pressed="true"] .ico-pause{display:none;}
+.flowbtn[aria-pressed="true"] .ico-play{display:block;}
+.flowbtn:hover{color:#f2e8da;border-color:rgba(224,172,107,.55);background:rgba(224,172,107,.16);}
+.flowbtn:focus-visible{outline:2px solid rgba(224,172,107,.8);outline-offset:2px;}
+@media (max-width:400px){.flowbtn .lbl{display:none;}.flowbtn{padding:0 5px;}}
 
 /* ---------- title ---------- */
 .ptitle{
@@ -85,35 +107,46 @@ body::before{
 /* ---------- film roll ---------- */
 .film{
   position:relative;flex:0 0 auto;
-  width:fit-content;max-width:100%;
-  padding:calc(var(--pad) + 11px) 0 calc(var(--pad) + 11px);
+  width:min(100%,calc(var(--setw) + 16px));
+  padding:var(--pad) 0;
   background:linear-gradient(180deg,#1d1411 0%,#130d0a 46%,#0e0a08 100%);
   border-top:1px solid rgba(224,172,107,.10);
   border-bottom:1px solid rgba(0,0,0,.85);
   box-shadow:0 16px 32px -22px #000 inset,0 12px 26px -22px rgba(0,0,0,.9);
   border-radius:3px;
+  overflow:hidden;
 }
-.film::before,.film::after{
+/* moving strip: three identical 5-cut sets, so the loop never shows a seam */
+.reel{
+  position:relative;z-index:2;display:flex;align-items:center;
+  width:max-content;padding:11px 0;
+  transform:translate3d(0,0,0);
+  animation:filmFlow var(--flow) linear infinite;
+  will-change:transform;
+  -webkit-user-select:none;user-select:none;
+}
+@keyframes filmFlow{
+  from{transform:translate3d(calc(var(--setw) * -1),0,0);}
+  to{transform:translate3d(0,0,0);}
+}
+.reel::before,.reel::after{
   content:"";position:absolute;left:0;right:0;height:11px;z-index:3;pointer-events:none;
-  background-image:radial-gradient(4.6px 4px at 10px 50%,#050303 96%,rgba(5,3,3,0) 100%);
-  background-size:21px 100%;background-repeat:repeat-x;
+  background-image:radial-gradient(4.4px 3.8px at 50% 50%,#050303 96%,rgba(5,3,3,0) 100%);
+  background-size:var(--pitch) 100%;background-repeat:repeat-x;
 }
-.film::before{top:2px}
-.film::after{bottom:2px}
+.reel::before{top:0}
+.reel::after{bottom:0}
+.film.holding .reel,.film.is-paused .reel,body.editing .reel{animation-play-state:paused;}
 .film .sheen{
   position:absolute;inset:0;z-index:4;pointer-events:none;border-radius:3px;
   background:
-    linear-gradient(90deg,#0e0908 0%,rgba(14,9,8,0) 5%,rgba(14,9,8,0) 95%,#0e0908 100%),
+    linear-gradient(90deg,#0e0908 0%,rgba(14,9,8,0) 7%,rgba(14,9,8,0) 93%,#0e0908 100%),
     linear-gradient(102deg,transparent 20%,rgba(255,238,220,.045) 44%,transparent 60%,rgba(255,238,220,.025) 76%,transparent 88%);
-}
-.reel{
-  position:relative;z-index:2;display:flex;justify-content:center;align-items:center;
-  gap:clamp(4px,.9vw,7px);padding:0 8px;
 }
 .cell{
   appearance:none;background:none;border:0;padding:0;cursor:pointer;
   position:relative;flex:0 0 auto;
-  width:var(--win);height:var(--win);
+  width:var(--win);height:var(--win);margin-right:var(--gap);
   -webkit-tap-highlight-color:transparent;
 }
 .cell .win{
@@ -356,6 +389,7 @@ body.editing .ptitle{padding:1px 9px;}
   .ghost,.wash{display:none;}
   body::before{animation:none;}
   .paper.dev .art{animation:none;}
+  .reel{animation:none;transform:none;}
 }
 </style>
 </head>
@@ -366,7 +400,14 @@ body.editing .ptitle{padding:1px 9px;}
 <div class="room">
   <header class="bar">
     <span class="mark"><span class="dot"></span>생각나름 <i>암실</i></span>
-    <span class="roll">35mm · 5 CUTS<span class="iso"> · ISO 400</span></span>
+    <span class="rollwrap">
+      <span class="roll">35mm · 5 CUTS<span class="iso"> · ISO 400</span></span>
+      <button class="flowbtn" id="btnFlow" type="button" aria-pressed="false" aria-label="필름 흐름 멈추기" title="필름 흐름 멈추기">
+        <svg class="ico ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+        <svg class="ico ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5l13 7.5-13 7.5z"/></svg>
+        <span class="lbl">멈춤</span>
+      </button>
+    </span>
   </header>
 
   <h1 class="ptitle editable" id="pageTitle" data-field="title" aria-label="페이지 제목">엄마와 딸, 다섯 번의 봄날</h1>
@@ -482,7 +523,18 @@ body.editing .ptitle{padding:1px 9px;}
   var paper = $("paper"), tray = $("tray"), art = $("art"), ghost = $("ghost");
   var frameNo = $("frameNo"), devState = $("devState");
   var reel = $("reel");
-  var cells = Array.prototype.slice.call(document.querySelectorAll(".cell"));
+  // the strip is three identical 5-cut sets: the reel can then slide a whole set
+  // and repeat with no visible seam, like a film running through the gate
+  var baseCells = Array.prototype.slice.call(reel.querySelectorAll(".cell"));
+  for(var copy = 1; copy < 3; copy++){
+    baseCells.forEach(function(c){
+      var c2 = c.cloneNode(true);
+      c2.setAttribute("aria-hidden", "true");
+      c2.setAttribute("tabindex", "-1");
+      reel.appendChild(c2);
+    });
+  }
+  var cells = Array.prototype.slice.call(reel.querySelectorAll(".cell"));
   var btnDev = $("btnDev"), btnEdit = $("btnEdit"), editLabel = $("editLabel"), btnReset = $("btnReset");
   var toastEl = $("toast");
   var editables = [pageTitle, cutTitle, cutDesc];
@@ -564,7 +616,9 @@ body.editing .ptitle{padding:1px 9px;}
     cutTitle.textContent = st.cuts[i].t;
     cutDesc.textContent = st.cuts[i].d;
     frameNo.textContent = "FRAME " + f.no;
-    cells.forEach(function(c, k){
+    cells.forEach(function(c){
+      var k = parseInt(c.getAttribute("data-i"), 10);
+      if(isNaN(k)) k = 0;
       c.setAttribute("aria-pressed", k === i ? "true" : "false");
       c.setAttribute("aria-label", (k + 1) + "컷 · " + st.cuts[k].t);
     });
@@ -574,6 +628,9 @@ body.editing .ptitle{padding:1px 9px;}
   /* ---------- selecting a cut ---------- */
   function pick(i){
     i = ((i % FIELDS.length) + FIELDS.length) % FIELDS.length;
+    // the strip holds still while the print develops, so the chosen frame stays in sight
+    holdUntil = Date.now() + 2200;
+    refreshHold();
     if(i === st.i){
       develop();
       save();
@@ -589,6 +646,46 @@ body.editing .ptitle{padding:1px 9px;}
     });
   });
 
+  /* ---------- film flow (left to right, pausable) ---------- */
+  var filmEl = document.querySelector(".film");
+  var btnFlow = $("btnFlow"), flowLabel = btnFlow.querySelector(".lbl");
+  var userPaused = false, holdTimer = null, mouseInside = false, pointerDown = false, holdUntil = 0;
+
+  function refreshHold(){
+    clearTimeout(holdTimer);
+    var extra = holdUntil - Date.now();
+    if(mouseInside || pointerDown || extra > 0){
+      filmEl.classList.add("holding");
+      if(extra > 0) holdTimer = setTimeout(refreshHold, extra + 20);
+      return;
+    }
+    filmEl.classList.remove("holding");
+  }
+  function syncFlowBtn(){
+    var msg = userPaused ? "필름 흐름 다시 시작" : "필름 흐름 멈추기";
+    btnFlow.setAttribute("aria-pressed", userPaused ? "true" : "false");
+    btnFlow.setAttribute("aria-label", msg);
+    btnFlow.setAttribute("title", msg);
+    flowLabel.textContent = userPaused ? "흐름" : "멈춤";
+  }
+
+  // a finger or a mouse held on the strip stops it, so a cut can be pressed easily
+  // a finger held on the strip or a mouse resting on it stops the reel
+  filmEl.addEventListener("pointerdown", function(){ pointerDown = true; refreshHold(); });
+  filmEl.addEventListener("pointerenter", function(e){ if(e.pointerType === "mouse"){ mouseInside = true; refreshHold(); } });
+  filmEl.addEventListener("pointerleave", function(){ mouseInside = false; refreshHold(); });
+  window.addEventListener("pointerup", function(){ pointerDown = false; refreshHold(); });
+  window.addEventListener("pointercancel", function(){ pointerDown = false; mouseInside = false; refreshHold(); });
+
+  btnFlow.addEventListener("click", function(){
+    userPaused = !userPaused;
+    filmEl.classList.toggle("is-paused", userPaused);
+    if(!userPaused){ pointerDown = false; mouseInside = false; refreshHold(); }
+    syncFlowBtn();
+    toast(userPaused ? "필름을 멈췄습니다. 천천히 한 컷 골라 보세요." : "필름이 다시 흐릅니다.");
+  });
+  syncFlowBtn();
+
   /* ---------- editing ---------- */
   var editing = false;
 
@@ -602,8 +699,9 @@ body.editing .ptitle{padding:1px 9px;}
       syncTitle();
     } else if(el === cutTitle){
       st.cuts[st.i].t = v;
-      var c = cells[st.i];
-      if(c) c.setAttribute("aria-label", (st.i + 1) + "컷 · " + v);
+      cells.forEach(function(c){
+        if(parseInt(c.getAttribute("data-i"), 10) === st.i) c.setAttribute("aria-label", (st.i + 1) + "컷 · " + v);
+      });
     } else {
       st.cuts[st.i].d = v;
     }
