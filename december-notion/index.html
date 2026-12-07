@@ -2001,6 +2001,8 @@
   .omini details > summary::after { font-size: 0.68rem; margin-left: 2px; }
   .omini details .details-content { border-top: none; padding: 4px 0 0; background: transparent; }
   .omini .copybox { font-size: 0.84rem; padding: 10px 11px; }
+  /* 미션 1 주문서 — 한 줄에 한 문장 (문장마다 줄바꿈, 단어 중간은 끊지 않음) */
+  .copybox.copybox-lines { white-space: pre-line; word-break: keep-all; overflow-wrap: break-word; }
 
   @media (max-width: 640px) {
     .name-card { padding: 10px 12px 9px; }
@@ -4808,6 +4810,13 @@
   });
 
   /* ---------- 4. 공통 유틸 ---------- */
+  /* 문장 단위로 나눠 한 줄에 한 문장씩 — m === 1 카드에만 씁니다 */
+  function sentenceLines(t) {
+    var parts = String(t).match(/[^.?!]+[.?!]+/g);
+    if (!parts) return [String(t).trim()];
+    parts = parts.map(function (s) { return s.trim(); }).filter(function (s) { return s; });
+    return parts.length ? parts : [String(t).trim()];
+  }
   function escHtml(s) {
     return String(s).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -4951,7 +4960,8 @@
       '<span class="oc-title">' + escHtml(d.title) + '<span class="oc-meta">' + escHtml(d.meta) + '</span></span></span></summary>' +
       '<div class="details-content">' +
       '<div class="oc-sec"><div class="oc-label">💬 대화형 주문서</div>' +
-      '<div class="copybox" id="copy-' + d.id + '">' + escHtml(d.text) + '</div>' +
+      '<div class="' + (d.m === 1 ? 'copybox copybox-lines' : 'copybox') + '" id="copy-' + d.id + '">' +
+      escHtml(d.m === 1 ? sentenceLines(d.text).join('\n') : d.text) + '</div>' +
       '<div class="copy-actions"><button class="copy-btn" type="button" onclick="copyText(\'copy-' + d.id + '\', this)">📋 주문서 복사하기</button>' +
       '<span class="copy-note">복사한 뒤 피클 채팅창에 붙여넣고 전송</span></div></div>' +
       '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요 (고쳐 시키기 예시)</div><ul>' + tips + '</ul></div>' +
