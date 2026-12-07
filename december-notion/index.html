@@ -779,7 +779,28 @@
     -webkit-box-orient: vertical;
   }
   .cal-sub .nw { white-space: nowrap; }
-  .cal-foot { font-size: 0.78rem; color: var(--text-sub); margin: 10px 8px 0; }
+  .cal-foot {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 14px 8px 0;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-sub);
+  }
+  .cal-foot-row {
+    display: grid;
+    grid-template-columns: 1.4em 1fr;
+    column-gap: 6px;
+    align-items: start;
+    margin: 0;
+  }
+  .cal-foot-ico { line-height: 1.6; text-align: center; }
+  .cal-foot .nw { white-space: nowrap; }
+  .cal-foot-row b { color: var(--brand); font-weight: 800; }
+  @media (max-width: 420px) {
+    .cal-foot { font-size: 0.76rem; }
+  }
 
   /* ====== 일정 리스트 ====== */
   .agenda { display: flex; flex-direction: column; gap: 8px; }
@@ -2679,7 +2700,11 @@
         <div class="cal-cell empty"></div>
         <div class="cal-cell empty"></div>
       </div>
-      <div class="cal-foot">🔸 화·수·금은 폼 제출 없이 10분 루틴(남은 주문서 + 피클 구석구석) · 🏆 12/31(목) 오전 10시 열정 소통상 시상식<br>🎨 그림 작업실은 주말에 가볍게 함께하는 보너스 시간입니다.<br>※ AI·플랫폼 정책 변화 및 진행 상황에 따라 커리큘럼은 일부 변동될 수 있습니다.</div>
+      <div class="cal-foot">
+        <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🔸</span><span><b>화·수·금</b>: 폼 제출 없이 10분 루틴 <span class="nw">(남은 주문서 + 피클 구석구석)</span></span></p>
+        <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🎨</span><span><b>토·일 중 하루</b>: 그림 작업실 <span class="nw">(주 1~2회 보너스 시간)</span></span></p>
+        <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🏆</span><span><b>12/31(목) 오전 10시 · 열정 소통상 시상식</b>: 피클 비서에게 심부름 시킨 이야기를 단톡방에 나누고 서로 댓글 반응이 활발하거나, 제출 소감을 정성껏 적어 주신 분께 12월 말 따뜻한 음료 쿠폰을 드리는 상이에요.</span></p>
+      </div>
     </div>
 
     <!-- 검색 -->
