@@ -1330,33 +1330,65 @@
   .wf b { display: block; font-family: var(--font-bithumb); font-size: 0.84rem; color: #7A5300; margin-bottom: 2px; }
   .wf span { display: block; font-size: 0.79rem; color: var(--text-sub); line-height: 1.5; word-break: keep-all; }
 
-  /* ---- 미션마다 피클 구석구석 써보기 ---- */
+  /* ---- 미션마다 피클 구석구석 써보기 (필수 미션 ② · 캡처 1장) ---- */
   .skill-card {
-    display: flex; gap: 12px; align-items: flex-start;
-    background: linear-gradient(135deg, #FFF9EA 0%, #FFFFFF 62%);
-    border: 1.8px solid #EBC46A;
-    border-radius: 16px;
-    padding: 13px 15px;
+    display: block;
+    background: linear-gradient(180deg, #FFF6EC 0%, #FFECDA 100%);
+    border: 2px solid #F28C38;
+    border-radius: 18px;
     margin: 0 0 16px;
-    box-shadow: 0 6px 16px rgba(230,178,58,0.12);
+    box-shadow: 0 9px 22px rgba(217,98,20,0.17);
+    overflow: hidden;
+  }
+  .skill-card .sk-head {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 13px 12px;
+    background: linear-gradient(135deg, #C2550C 0%, #A34606 100%);
+    border-bottom: 2px solid #8F3A03;
   }
   .skill-card .si {
     flex: 0 0 auto; width: 38px; height: 38px;
     border-radius: 12px;
-    background: #FFF3D0; border: 1px solid #EBC46A;
+    background: #FFF3E2; border: 1.5px solid #FFD7AD;
     display: flex; align-items: center; justify-content: center;
     font-size: 19px; line-height: 1;
   }
-  .skill-card .sk-body { min-width: 0; }
-  .skill-card .sk-k { font-size: 0.72rem; font-weight: 800; color: #8A5A00; }
-  .skill-card .sk-t { font-family: var(--font-bithumb); font-size: 1rem; color: var(--navy-d); line-height: 1.35; margin: 1px 0 4px; }
-  .skill-card .sk-d { margin: 0; font-size: 0.86rem; color: var(--text-sub); line-height: 1.62; }
-  .skill-card .sk-say {
-    display: block; margin-top: 7px;
-    padding: 8px 10px;
-    background: #F7F9FE; border: 1.5px dashed #A9BEE0; border-radius: 10px;
-    font-size: 0.84rem; color: #12213F; line-height: 1.55;
+  .skill-card .sk-head-t { min-width: 0; }
+  .skill-card .sk-flag {
+    display: inline-block; margin-bottom: 4px;
+    padding: 2px 9px 3px;
+    border-radius: 999px;
+    background: #FFF3E2; border: 1px solid #FFD7AD;
+    color: #7A3200;
+    font-family: var(--font-main); font-size: 0.71rem; font-weight: 900;
+    line-height: 1.4; letter-spacing: -0.01em;
+    white-space: nowrap;
   }
+  .skill-card .sk-k {
+    display: block;
+    font-family: var(--font-bithumb); font-size: 1.02rem; font-weight: 800;
+    color: #FFFFFF; line-height: 1.34; letter-spacing: -0.01em;
+    text-shadow: 0 1px 2px rgba(88,32,0,0.32);
+    word-break: keep-all;
+  }
+  .skill-card .sk-body { padding: 12px 14px 13px; min-width: 0; }
+  .skill-card .sk-t { font-family: var(--font-bithumb); font-size: 0.99rem; color: #8A3A00; line-height: 1.38; margin: 0 0 5px; word-break: keep-all; }
+  .skill-card .sk-d { margin: 0; font-size: 0.87rem; color: #4A3320; line-height: 1.62; word-break: keep-all; }
+  .skill-card .sk-d b { color: #7A2F00; }
+  .skill-card .sk-say {
+    display: block; margin-top: 9px;
+    padding: 8px 10px;
+    background: #FFFFFF; border: 1.5px dashed #E2914A; border-radius: 10px;
+    font-size: 0.85rem; color: #12213F; line-height: 1.55;
+  }
+  .skill-card .sk-need {
+    display: block; margin-top: 10px; padding-top: 9px;
+    border-top: 1.5px dashed #EDB684;
+    font-size: 0.79rem; font-weight: 700; color: #7A3200; line-height: 1.5;
+    word-break: keep-all;
+  }
+  .skill-card .sk-need b { color: #A83300; font-weight: 900; }
+  .skill-card .sk-need > span { color: #7A3200; }
 
   .flow5-foot {
     margin: 12px 0 0; padding-top: 11px;
@@ -1626,11 +1658,16 @@
     .flow5-steps li:not(:last-child)::after { content: "↓"; right: 14px; top: auto; bottom: -10px; transform: none; font-size: 0.76rem; }
     .weekflow { grid-template-columns: 1fr; gap: 7px; }
     .wf { padding: 8px 11px; }
-    .skill-card { padding: 12px 13px; gap: 10px; border-radius: 14px; }
+    .skill-card { border-radius: 15px; }
+    .skill-card .sk-head { padding: 10px 12px 11px; gap: 9px; }
     .skill-card .si { width: 34px; height: 34px; font-size: 17px; }
-    .skill-card .sk-t { font-size: 0.96rem; }
-    .skill-card .sk-d { font-size: 0.84rem; }
-    .skill-card .sk-say { font-size: 0.82rem; }
+    .skill-card .sk-flag { font-size: 0.68rem; padding: 2px 8px 3px; }
+    .skill-card .sk-k { font-size: 0.98rem; }
+    .skill-card .sk-body { padding: 11px 12px 12px; }
+    .skill-card .sk-t { font-size: 0.95rem; }
+    .skill-card .sk-d { font-size: 0.9rem; line-height: 1.64; }
+    .skill-card .sk-say { font-size: 0.86rem; }
+    .skill-card .sk-need { font-size: 0.79rem; }
     .talk-ex { padding: 10px 11px; }
     .talk-ex li { font-size: 0.84rem; }
     .name-card { padding: 15px 14px 14px; border-radius: 18px; }
@@ -3183,12 +3220,18 @@
     </div>
     <div class="feature-stamp">
       <div class="skill-card">
-        <span class="si">📷</span>
+        <div class="sk-head">
+          <span class="si">📷</span>
+          <div class="sk-head-t">
+            <span class="sk-flag">📸 필수 미션 ② · 캡처 1장</span>
+            <span class="sk-k">오늘의 피클 구석구석 써보기</span>
+          </div>
+        </div>
         <div class="sk-body">
-          <span class="sk-k">오늘의 피클 구석구석 써보기</span>
           <div class="sk-t">사진·카메라로 보여 주고, 보관함에 모으기</div>
           <p class="sk-d">채팅창의 ＋(첨부) 버튼에서 <b>사진</b>이나 <b>카메라</b>를 골라 보내 보세요. 약봉투·안내문·영수증을 찍어 보여 주면 비서가 글자를 읽고 정리해 줍니다. 주고받은 사진과 파일은 <b>보관함(아카이브)</b>에 날짜별로 모입니다.</p>
           <span class="sk-say">＋ → 사진·카메라 → 약봉투를 찍어 보내며 “이 약봉투에 적힌 먹는 법을 알아보기 쉽게 정리해 줘”</span>
+          <span class="sk-need"><b>📸 낼 것 — 캡처 2장</b><br><span>주문서 화면 1장 + 이 상자 화면 1장</span></span>
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
@@ -3343,12 +3386,18 @@
     </div>
     <div class="feature-stamp">
       <div class="skill-card">
-        <span class="si">⏰</span>
+        <div class="sk-head">
+          <span class="si">⏰</span>
+          <div class="sk-head-t">
+            <span class="sk-flag">📸 필수 미션 ② · 캡처 1장</span>
+            <span class="sk-k">오늘의 피클 구석구석 써보기</span>
+          </div>
+        </div>
         <div class="sk-body">
-          <span class="sk-k">오늘의 피클 구석구석 써보기</span>
           <div class="sk-t">예약한 작업 열어서 확인하기</div>
           <p class="sk-d">채팅 화면 위 내 캐릭터를 누르면 프로필이 열리고, 그 안 <b>예약한 작업</b>에서 걸어 둔 알림을 한눈에 봅니다. 시간·요일이 마음에 안 들면 그 자리에서 바꿔 달라고 말하면 됩니다.</p>
           <span class="sk-say">“예약한 작업 보여 주고, 아침 8시 것을 7시 30분으로 바꿔 줘”</span>
+          <span class="sk-need"><b>📸 낼 것 — 캡처 2장</b><br><span>주문서 화면 1장 + 이 상자 화면 1장</span></span>
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
@@ -3471,12 +3520,18 @@
     </div>
     <div class="feature-stamp">
       <div class="skill-card">
-        <span class="si">🔗</span>
+        <div class="sk-head">
+          <span class="si">🔗</span>
+          <div class="sk-head-t">
+            <span class="sk-flag">📸 필수 미션 ② · 캡처 1장</span>
+            <span class="sk-k">오늘의 피클 구석구석 써보기</span>
+          </div>
+        </div>
         <div class="sk-body">
-          <span class="sk-k">오늘의 피클 구석구석 써보기</span>
           <div class="sk-t">연결된 앱 · 접근 기록 확인하기</div>
           <p class="sk-d"><b>나의 피클 탭 → 연결</b>에서 지금 연결된 앱과 서비스가 무엇인지 보고, <b>접근 기록</b>으로 내 카드·연결이 언제 쓰였는지 확인합니다. 안 쓰는 연결은 그 자리에서 끌 수 있습니다.</p>
           <span class="sk-say">“지금 연결된 앱 중에 안 쓰는 게 있으면 알려 주고, 어떻게 끄는지 순서대로 알려 줘”</span>
+          <span class="sk-need"><b>📸 낼 것 — 캡처 2장</b><br><span>주문서 화면 1장 + 이 상자 화면 1장</span></span>
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
@@ -3603,12 +3658,18 @@
     </div>
     <div class="feature-stamp">
       <div class="skill-card">
-        <span class="si">🔎</span>
+        <div class="sk-head">
+          <span class="si">🔎</span>
+          <div class="sk-head-t">
+            <span class="sk-flag">📸 필수 미션 ② · 캡처 1장</span>
+            <span class="sk-k">오늘의 피클 구석구석 써보기</span>
+          </div>
+        </div>
         <div class="sk-body">
-          <span class="sk-k">오늘의 피클 구석구석 써보기</span>
           <div class="sk-t">≡ 메뉴 검색 · 함께한 추억</div>
           <p class="sk-d">왼쪽 위 <b>≡ 메뉴 → 검색</b>에서 지난 대화를 단어로 찾습니다. “그때 그 병원 어디였지?” 싶으면 검색이 빠릅니다. 비서가 남긴 기억 일기는 <b>캐릭터 → 함께한 추억</b>에서 보고 지울 수 있습니다.</p>
           <span class="sk-say">“지난번에 물어본 약국 이름 찾아 줘” / “이번 주 기억 일기 보여 줘”</span>
+          <span class="sk-need"><b>📸 낼 것 — 캡처 2장</b><br><span>주문서 화면 1장 + 이 상자 화면 1장</span></span>
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
@@ -3827,12 +3888,18 @@
     </div>
     <div class="feature-stamp">
       <div class="skill-card">
-        <span class="si">🎨</span>
+        <div class="sk-head">
+          <span class="si">🎨</span>
+          <div class="sk-head-t">
+            <span class="sk-flag">📸 필수 미션 ② · 캡처 1장</span>
+            <span class="sk-k">오늘의 피클 구석구석 써보기</span>
+          </div>
+        </div>
         <div class="sk-body">
-          <span class="sk-k">오늘의 피클 구석구석 써보기</span>
           <div class="sk-t">미니앱 디자인 · 글씨 수정</div>
           <p class="sk-d">만든 미니앱을 직접 눌러 보고, 고칠 곳을 말로 시키면 됩니다. <b>글씨 크기·색·버튼 이름</b>을 하나씩 바꿔 보세요. 바꾸기 전에 어떻게 달라지는지 먼저 보여 달라고 하면 안전합니다.</p>
           <span class="sk-say">“미니앱 글씨를 두 배로 키우고, 버튼은 진한 초록으로 바꿔 줘. 바꾸기 전에 한 번 보여 줘”</span>
+          <span class="sk-need"><b>📸 낼 것 — 캡처 2장</b><br><span>주문서 화면 1장 + 이 상자 화면 1장</span></span>
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
@@ -3963,12 +4030,18 @@
     </div>
     <div class="feature-stamp">
       <div class="skill-card">
-        <span class="si">🔄</span>
+        <div class="sk-head">
+          <span class="si">🔄</span>
+          <div class="sk-head-t">
+            <span class="sk-flag">📸 필수 미션 ② · 캡처 1장</span>
+            <span class="sk-k">오늘의 피클 구석구석 써보기</span>
+          </div>
+        </div>
         <div class="sk-body">
-          <span class="sk-k">오늘의 피클 구석구석 써보기</span>
           <div class="sk-t">챗GPT × 피클 이어 달리기</div>
           <p class="sk-d">무거운 생각 정리와 뼈대는 <b>챗GPT</b>에서, 저장·정리·블로그 임시저장은 <b>피클</b>이 맡습니다. 챗GPT 답을 복사해 피클에게 붙여넣으면 그대로 이어서 일합니다. 반대로 피클이 정리한 것을 챗GPT에 붙여도 됩니다.</p>
           <span class="sk-say">“챗GPT에서 받은 이 뼈대를 내 말투로 다시 써서 네이버 블로그에 임시저장해 줘”</span>
+          <span class="sk-need"><b>📸 낼 것 — 캡처 2장</b><br><span>주문서 화면 1장 + 이 상자 화면 1장</span></span>
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
