@@ -2518,6 +2518,71 @@
     color: var(--navy-d);
   }
 
+  /* ====== 12/7 — 미션 1 예시 캡처 3장 ====== */
+  .m1-caps {
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 18px;
+    padding: 12px 12px 13px;
+    margin: 0 0 16px;
+    box-shadow: 0 8px 20px rgba(20,43,99,0.06);
+  }
+  .m1c-head {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 0 2px 10px; margin-bottom: 11px;
+    border-bottom: 1.5px dashed var(--line);
+  }
+  .m1c-head .m1c-ico { flex: 0 0 auto; font-size: 1.05rem; line-height: 1.34; }
+  .m1c-head .m1c-t {
+    font-family: var(--font-bithumb);
+    font-size: 1rem; line-height: 1.34; color: var(--navy-d);
+    word-break: keep-all;
+  }
+  .m1c-head .m1c-t b { color: var(--coral); font-weight: 800; }
+  .m1c-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .m1c-card {
+    display: block; min-width: 0;
+    padding: 6px 6px 9px;
+    background: #FBFCFE;
+    border: 1.5px solid var(--line);
+    border-radius: 13px;
+    color: inherit; text-decoration: none;
+    transition: border-color 0.18s, box-shadow 0.18s, transform 0.18s;
+  }
+  .m1c-card:hover { border-color: var(--brand-2); box-shadow: 0 8px 18px rgba(20,43,99,0.12); transform: translateY(-2px); }
+  .m1c-card:focus-visible { outline: 2.5px solid var(--navy); outline-offset: 2px; }
+  .m1c-shot {
+    display: block; width: 100%; height: auto;
+    border: 1px solid #E2E8F5; border-radius: 9px; background: #FFFFFF;
+  }
+  .m1c-cap {
+    display: block; margin-top: 8px; padding: 0 1px;
+    font-size: 0.84rem; font-weight: 700; line-height: 1.45; color: var(--text);
+    word-break: keep-all;
+  }
+  .m1c-cap .m1c-n { color: var(--coral); font-weight: 900; margin-right: 1px; }
+  .m1c-cap .m1c-go { display: none; }
+  .m1c-note {
+    margin: 11px 2px 0; padding-top: 10px;
+    border-top: 1.5px dashed var(--line);
+    font-size: 0.86rem; line-height: 1.6; color: var(--text-sub);
+    word-break: keep-all;
+  }
+  .m1c-note b { color: var(--navy-d); }
+  /* 폰 — 한 장씩 크게 (눌러서 더 크게 볼 수 있게) */
+  @media (max-width: 640px) {
+    .m1-caps { padding: 11px 9px 12px; border-radius: 16px; }
+    .m1c-head { gap: 7px; padding-bottom: 9px; margin-bottom: 11px; }
+    .m1c-grid { grid-template-columns: 1fr; gap: 10px; }
+    .m1c-card { padding: 7px 7px 9px; }
+    .m1c-cap { margin-top: 9px; padding: 0 2px; font-size: 0.95rem; line-height: 1.45; }
+    .m1c-cap .m1c-go {
+      display: block; margin-top: 5px;
+      font-size: 0.8rem; font-weight: 700; color: var(--navy);
+    }
+    .m1c-note { margin-top: 12px; font-size: 0.9rem; }
+  }
+
   /* 움직임을 줄여 달라고 한 기기 — 도장은 애니메이션 없이 바로 (맨 마지막 규칙) */
   @media (prefers-reduced-motion: reduce) {
     .stamp-overlay { transition: none !important; }
@@ -3317,6 +3382,27 @@
         </div>
       </div>
       <p class="fs-note">💮 찍은 도장은 <button class="chip" onclick="goTab('all')" type="button">전체 일정</button> 탭 달력에 💮로 남습니다.</p>
+    </div>
+    <div class="m1-caps searchable" data-keys="미션 1 예시 캡처 3장 주문서 복사 내 말 한 줄 심부름 결과 화면 구석구석 맛보기 보관함 미디어 약봉투 사진 찍는 법 이렇게">
+      <div class="m1c-head">
+        <span class="m1c-ico" aria-hidden="true">📷</span>
+        <span class="m1c-t">이렇게 캡처해서 내세요 <b>(예시 3장)</b></span>
+      </div>
+      <div class="m1c-grid">
+        <a class="m1c-card" href="./m1-examples/01-order-modified.jpg" target="_blank" rel="noopener">
+          <img class="m1c-shot" src="./m1-examples/01-order-modified.jpg" alt="주문서를 복사한 뒤 내 말 한 줄(지금 신가동·주차 편한 곳 2곳)을 덧붙여 시킨 대화 화면" width="1170" height="2532" loading="lazy" decoding="async">
+          <span class="m1c-cap"><span class="m1c-n">①</span> 주문서 복사 + 내 말 한 줄<span class="m1c-go">눌러서 크게 보기 →</span></span>
+        </a>
+        <a class="m1c-card" href="./m1-examples/02-order-result.jpg" target="_blank" rel="noopener">
+          <img class="m1c-shot" src="./m1-examples/02-order-result.jpg" alt="피클이 약국 두 곳의 영업시간·주차·전화번호를 정리해 준 심부름 결과 화면" width="1170" height="2532" loading="lazy" decoding="async">
+          <span class="m1c-cap"><span class="m1c-n">②</span> 피클 심부름 결과 화면<span class="m1c-go">눌러서 크게 보기 →</span></span>
+        </a>
+        <a class="m1c-card" href="./m1-examples/03-guseok-pharmacy.jpg" target="_blank" rel="noopener">
+          <img class="m1c-shot" src="./m1-examples/03-guseok-pharmacy.jpg" alt="보관함 미디어 탭에 약봉투·약 사진이 날짜별로 모여 있는 구석구석 맛보기 화면" width="1170" height="2532" loading="lazy" decoding="async">
+          <span class="m1c-cap"><span class="m1c-n">③</span> 피클 구석구석 맛보기<span class="m1c-go">눌러서 크게 보기 →</span></span>
+        </a>
+      </div>
+      <p class="m1c-note">💡 <b>①·②는 심부름 캡처(둘 중 하나), ③은 구석구석 캡처</b> — 이렇게 2장이면 끝입니다. 사진을 누르면 원본 크기로 크게 볼 수 있어요.</p>
     </div>
     <details class="fold-box submit-box searchable" data-keys="구글 폼 제출 인증 성함 이름 미션 단계 맡기는 감각 캡처 구글 로그인 계정 제출 폼 올리는 법 파일 첨부 마감 수요일 자정">
       <summary>📮 미션 과제 제출 안내 (캡처 2장)</summary>
