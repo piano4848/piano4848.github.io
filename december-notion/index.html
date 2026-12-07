@@ -4916,7 +4916,7 @@
   function copyData(id, btn) {
     var item = ORDER_MAP[id];
     if (!item) return;
-    copyToClipboard(item.text, function () {
+    copyToClipboard(item.m === 1 ? sentenceLines(item.text).join('\n') : item.text, function () {
       flashCopyBtn(btn, '✅ 복사됨');
       showCopyToast();
     });
@@ -5053,7 +5053,8 @@
         '<button class="omini-copy" type="button" onclick="copyData(\'' + d.id + '\', this)">📋 복사</button>' +
         '</div>' +
         '<details><summary>주문서 전문 · 고쳐 시키기 예시</summary>' +
-        '<div class="details-content"><div class="copybox">' + escHtml(d.text) + '</div>' +
+        '<div class="details-content"><div class="' + (d.m === 1 ? 'copybox copybox-lines' : 'copybox') + '">' +
+        escHtml(d.m === 1 ? sentenceLines(d.text).join('\n') : d.text) + '</div>' +
         '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요</div><ul>' + tips + '</ul></div>' +
         examplesHtml(d) +
         '</div></details></div>';
