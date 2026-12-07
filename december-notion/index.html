@@ -2042,89 +2042,79 @@
   .art-back:hover { background: rgba(255,255,255,0.22); }
   .art-hero .mhero-chips { margin-top: 11px; }
 
-  /* ===== 12/7 — 12/6 그림 작업실(보너스 강의) 녹화본 바로 보기 배너 ===== */
-  .art-rec {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(142deg, #0B3A31 0%, #14584A 56%, #0D453A 100%);
-    border: 2px solid #2E7A66;
-    border-left: 6px solid #E2543A;
-    border-radius: 20px;
-    padding: 17px 18px 15px 16px;
-    margin: 4px 0 16px;
-    box-shadow: 0 14px 30px rgba(11,58,49,0.26);
-    color: #FFF7E6;
-  }
-  .art-rec::after {
-    content: "";
-    position: absolute; right: -38px; top: -44px;
-    width: 160px; height: 160px; border-radius: 50%;
-    background: radial-gradient(circle, rgba(246,182,43,0.24) 0%, rgba(246,182,43,0) 70%);
-    pointer-events: none;
-  }
-  .art-rec-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .art-rec-kicker {
-    display: inline-flex; align-items: center;
-    background: #FFF3D6; color: #0B3A31;
-    font-family: var(--font-bithumb); font-size: 0.78rem;
-    padding: 4px 12px; border-radius: 20px;
-    letter-spacing: 0.01em;
-  }
-  .art-rec-kicker .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #E2543A; margin-right: 7px;
-  }
-  .art-rec h3 {
-    position: relative; z-index: 1;
-    margin: 11px 0 7px; padding: 0; border: none;
-    color: #FFFFFF;
-    font-family: var(--font-bithumb);
-    font-size: 1.18rem; line-height: 1.42;
-  }
-  .art-rec p {
-    position: relative; z-index: 1;
-    margin: 0 0 14px;
-    font-size: 0.93rem; line-height: 1.7;
-    color: #DDF0E8;
-  }
-  .art-rec p b { color: #FFE29A; }
-  .art-rec-btn {
-    position: relative; z-index: 1;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    width: 100%;
-    background: linear-gradient(135deg, #FFE29A 0%, #F3B93F 100%);
-    color: #2B1A00;
-    font-family: var(--font-bithumb);
-    font-size: 1.08rem; font-weight: 700;
-    padding: 15px 16px; border-radius: 14px;
-    text-decoration: none;
-    box-shadow: 0 7px 16px rgba(0,0,0,0.2);
+  /* ===== 12/7 — 12/6 그림 작업실(보너스 강의) 녹화본 바로 보기 (슬림 바 버튼) ===== */
+  .art-rec-slim {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; gap: 9px;
+    height: 56px; min-height: 56px;
+    padding: 0 13px;
+    margin: 2px 0 12px;
+    border-radius: 15px;
+    border: 1.5px solid #F3B93F;
+    background: linear-gradient(100deg, #0B3A31 0%, #14584A 60%, #0D443A 100%);
+    color: #FFFFFF; text-decoration: none;
+    box-shadow: 0 8px 20px rgba(11,58,49,0.22);
     transition: transform 0.15s ease, filter 0.15s ease;
   }
-  .art-rec-btn:hover { filter: brightness(1.05); }
-  .art-rec-btn:active { transform: translateY(1px); }
-  .art-rec-note {
-    position: relative; z-index: 1;
-    margin: 10px 0 0 !important;
-    font-size: 0.78rem !important;
-    color: #BFDCD2 !important;
-    text-align: center; line-height: 1.55 !important;
+  .art-rec-slim::after {
+    content: "";
+    position: absolute; right: -26px; top: -46px;
+    width: 130px; height: 130px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(243,185,63,0.30) 0%, rgba(243,185,63,0) 70%);
+    pointer-events: none;
   }
-  .art-rec-jump {
+  .art-rec-slim:hover { filter: brightness(1.07); }
+  .art-rec-slim:active { transform: translateY(1px); }
+  .art-rec-slim:focus-visible { outline: 2.5px solid #F3B93F; outline-offset: 2px; }
+  .ars-tag {
+    flex: 0 0 auto;
     position: relative; z-index: 1;
-    display: block; margin: 6px auto 0;
-    background: transparent; border: none;
-    color: #DDF0E8; font-family: var(--font-main);
-    font-size: 0.8rem; font-weight: 700;
-    text-decoration: underline; text-underline-offset: 3px;
-    padding: 7px 8px; cursor: pointer;
+    display: inline-flex; align-items: center;
+    background: linear-gradient(135deg, #FFEDB4 0%, #F3B93F 100%);
+    color: #0B3A31;
+    font-family: var(--font-bithumb); font-size: 0.7rem; font-weight: 800;
+    letter-spacing: 0.01em; line-height: 1;
+    padding: 5px 8px; border-radius: 20px;
+    white-space: nowrap;
   }
-  .art-rec-jump:hover { color: #FFFFFF; }
+  .ars-txt {
+    position: relative; z-index: 1;
+    flex: 0 1 auto; min-width: 0;
+    font-family: var(--font-bithumb);
+    font-size: 0.94rem; font-weight: 700; letter-spacing: -0.015em;
+    color: #FFFFFF; white-space: nowrap; word-break: keep-all;
+  }
+  .ars-txt .hl { color: #FFE9A8; white-space: nowrap; }
+  .ars-sr {
+    position: absolute; width: 1px; height: 1px;
+    margin: -1px; padding: 0; border: 0;
+    overflow: hidden; clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .ars-arrow {
+    position: relative; z-index: 1;
+    flex: 0 0 auto;
+    color: #F3B93F; font-size: 0.8rem; line-height: 1;
+  }
   @media (max-width: 640px) {
-    .art-rec { padding: 15px 15px 13px 13px; border-radius: 18px; }
-    .art-rec h3 { font-size: 1.1rem; }
-    .art-rec p { font-size: 0.9rem; }
-    .art-rec-btn { font-size: 1.02rem; padding: 14px 12px; }
+    .art-rec-slim { gap: 8px; padding: 0 12px; }
+  }
+  @media (max-width: 374px) {
+    .art-rec-slim { gap: 7px; padding: 0 10px; }
+    .ars-tag { font-size: 0.58rem; padding: 4px 6px; }
+  }
+  /* 큰 글씨 모드 — 한 줄에 안 들어가면 두 줄로 자연스럽게 늘어나게 */
+  html.big-font .art-rec-slim {
+    height: auto; min-height: 56px;
+    padding-top: 9px; padding-bottom: 9px;
+  }
+  html.big-font .ars-txt {
+    font-size: 0.82rem; white-space: normal; line-height: 1.34;
+  }
+  html.big-font .ars-tag { font-size: 0.62rem; }
+  @media (max-width: 374px) {
+    html.big-font .ars-txt { font-size: 0.74rem; }
+    html.big-font .ars-tag { font-size: 0.55rem; padding: 4px 6px; }
   }
 
   .art-step {
@@ -4179,17 +4169,13 @@
 
   <!-- ================= 🎨 GPT 그림 작업실 가이드 ================= -->
   <section class="panel" id="panel-art" data-panel="art" role="tabpanel" aria-label="GPT 그림 작업실 가이드">
-    <!-- 12/7 — 12/6 그림 작업실(보너스 강의) 녹화본 바로 보기 -->
-    <div class="art-rec searchable" id="artRecording" data-keys="녹화본 영상 다시보기 보너스 강의 그림 작업실 12월 6일 일요일 복습 유튜브">
-      <div class="art-rec-top">
-        <span class="art-rec-kicker"><span class="dot"></span>다시 보기 OPEN</span>
-      </div>
-      <h3>🎬 12/6(일) 그림 작업실 보너스 강의 녹화본</h3>
-      <p>12/7 (보너스 강의) - 나만의 그림 작업실 만들기 · 실시간 못 보셨거나 복습하실 분은 바로 눌러 보세요</p>
-      <a class="art-rec-btn" href="https://youtu.be/Z0szF7VmKyY" target="_blank" rel="noopener">▶ 녹화본 영상 바로 보기</a>
-      <p class="art-rec-note">누르면 유튜브 영상이 새 창에서 열립니다</p>
-      <button class="art-rec-jump" type="button" onclick="scrollToEl(document.getElementById('artKeywords'))">↓ 이번 주 추천 검색어 보기</button>
-    </div>
+    <!-- 12/7 — 12/6 그림 작업실(보너스 강의) 녹화본 바로 보기 (슬림 버튼) -->
+    <a class="art-rec-slim searchable" id="artRecording" href="https://youtu.be/Z0szF7VmKyY" target="_blank" rel="noopener" data-title="12/6 그림 작업실 보너스 강의 녹화본" data-keys="녹화본 영상 다시보기 보너스 강의 그림 작업실 12월 6일 일요일 복습 유튜브">
+      <span class="ars-sr">녹화본 다시보기</span>
+      <span class="ars-tag">🎬 12/6</span>
+      <span class="ars-txt">🎨 그림 작업실 <span class="hl">영상부터 보세요</span></span>
+      <span class="ars-arrow" aria-hidden="true">▶</span>
+    </a>
 
     <div class="mhero art-hero searchable" data-keys="그림 작업실 주말 보너스 챗GPT 프로젝트 지침서 감사랑이 핀터레스트 스타일 DNA 레시피 그림 그리기">
       <span class="kicker">🎨 주말 보너스</span>
