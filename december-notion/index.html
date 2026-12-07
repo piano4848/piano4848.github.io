@@ -768,6 +768,7 @@
   .cal-badge.mission { background: #142B63; color: #FFFFFF; }
   .cal-badge.art { background: #FFFFFF; color: var(--brand-2); border: 1px solid var(--brand-line); }
   .cal-badge.routine { background: #FFF3D6; color: #9A5B00; border: 1px solid #F2D28B; }
+  .cal-badge.free { background: #E4F3F1; color: #0E6B62; border: 1px solid #B3DCD6; }
   .cal-badge.award { background: #D97706; color: #FFFFFF; }
   .cal-sub {
     font-size: 0.66rem;
@@ -2207,6 +2208,7 @@
   .wr-b { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); border-radius: 12px; padding: 11px 12px; }
   .wr-b .wr-t { font-family: var(--font-bithumb); font-size: 0.84rem; color: #FFE7AE; line-height: 1.35; }
   .wr-b .wr-t small { display: block; font-family: var(--font-main); font-size: 0.68rem; font-weight: 700; color: #CFDCF4; margin-top: 2px; }
+  .wr-b .wr-t-split { margin-top: 10px; padding-top: 10px; border-top: 1px dashed rgba(255,255,255,0.38); }
   .wr-l { margin: 6px 0 0; padding-left: 14px; font-size: 0.76rem; color: #E7EEFB; line-height: 1.55; }
   .wr-l li + li { margin-top: 3px; }
   .wr-l b { color: #FFFFFF; }
@@ -2563,6 +2565,7 @@
           <span><i>🎬</i> 라이브</span>
           <span><i>📍</i> 미션</span>
           <span><i>🔸</i> 10분 루틴</span>
+          <span><i>✨</i> 자유 심부름</span>
           <span><i>🎨</i> 그림 작업실</span>
           <span><i>🏆</i> 시상식</span>
         </div>
@@ -2612,10 +2615,10 @@
           <span class="cal-badge mission"><span class="em">📍 </span>미션2</span>
           <span class="cal-sub">일상 루틴</span>
         </button>
-        <button class="cal-cell ev" data-day="11" data-go="m2" aria-label="12월 11일 금요일, 10분 루틴 작은 미션">
+        <button class="cal-cell ev" data-day="11" data-go="m2" aria-label="12월 11일 금요일, 자유 심부름 — 단톡방에 결과 나누기">
           <span class="cal-num">11</span>
-          <span class="cal-badge routine"><span class="em">🔸 </span>루틴</span>
-          <span class="cal-sub">10분 미션</span>
+          <span class="cal-badge free"><span class="em">✨ </span>자유</span>
+          <span class="cal-sub">단톡방 공유</span>
         </button>
         <div class="cal-cell" data-day="12"><span class="cal-num">12</span></div>
 
@@ -2643,10 +2646,10 @@
           <span class="cal-badge mission"><span class="em">📍 </span>미션4</span>
           <span class="cal-sub">대청소</span>
         </button>
-        <button class="cal-cell ev" data-day="18" data-go="m4" aria-label="12월 18일 금요일, 10분 루틴 작은 미션">
+        <button class="cal-cell ev" data-day="18" data-go="m4" aria-label="12월 18일 금요일, 자유 심부름 — 단톡방에 결과 나누기">
           <span class="cal-num">18</span>
-          <span class="cal-badge routine"><span class="em">🔸 </span>루틴</span>
-          <span class="cal-sub">10분 미션</span>
+          <span class="cal-badge free"><span class="em">✨ </span>자유</span>
+          <span class="cal-sub">단톡방 공유</span>
         </button>
         <button class="cal-cell ev sat" data-day="19" data-go="live2" aria-label="12월 19일 토요일, 2차 라이브 밤 9시">
           <span class="cal-num">19</span>
@@ -2678,10 +2681,10 @@
           <span class="cal-badge mission"><span class="em">📍 </span>미션6</span>
           <span class="cal-sub">GEO 글</span>
         </button>
-        <button class="cal-cell ev" data-day="25" data-go="m6" aria-label="12월 25일 금요일, 10분 루틴 작은 미션">
+        <button class="cal-cell ev" data-day="25" data-go="m6" aria-label="12월 25일 금요일, 자유 심부름 — 단톡방에 결과 나누기">
           <span class="cal-num">25</span>
-          <span class="cal-badge routine"><span class="em">🔸 </span>루틴</span>
-          <span class="cal-sub">10분 미션</span>
+          <span class="cal-badge free"><span class="em">✨ </span>자유</span>
+          <span class="cal-sub">단톡방 공유</span>
         </button>
         <div class="cal-cell" data-day="26"><span class="cal-num">26</span></div>
 
@@ -2701,7 +2704,8 @@
         <div class="cal-cell empty"></div>
       </div>
       <div class="cal-foot">
-        <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🔸</span><span><b>화·수·금</b>: 폼 제출 없이 10분 루틴 <span class="nw">(남은 주문서 + 피클 구석구석)</span></span></p>
+        <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🔸</span><span><b>화·수</b>: 폼 제출 없이 10분 루틴 <span class="nw">(남은 주문서 + 피클 구석구석)</span></span></p>
+        <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">✨</span><span><b>금</b>: 자유 심부름 <span class="nw">(내가 시키고 싶은 일이나 피클 둘러보기에서 하나)</span> — 해 본 결과는 단톡방에 나누기</span></p>
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🎨</span><span><b>토·일 중 하루</b>: 그림 작업실 <span class="nw">(주 1~2회 보너스 시간)</span></span></p>
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🏆</span><span><b>12/31(목) 오전 10시 · 열정 소통상 시상식</b>: 피클 비서에게 심부름 시킨 이야기를 단톡방에 나누고 서로 댓글 반응이 활발하거나, 제출 소감을 정성껏 적어 주신 분께 12월 말 따뜻한 음료 쿠폰을 드리는 상이에요.</span></p>
       </div>
@@ -2735,27 +2739,32 @@
         <li><span class="fn">⑤</span><b>캡처 2장 제출 &amp; 도장 쾅!</b><span class="fd">심부름 1장 + 구석구석 1장(총 2장)을 제출 폼에 올리고 도장을 누르면 끝!</span></li>
       </ol>
 
-      <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수·금</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
+      <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>✨ <b>금</b> — <b>자유 심부름</b>: 주문서 상관없이 내가 시켜 보고 싶은 일이나 피클 <b>둘러보기</b>에서 하나 골라 해 보고, 단톡방에 결과 나누기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
     </div>
 
     <div class="weekrule reveal">
-      <div class="wr-h">🗓️ 12월 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
+      <div class="wr-h">🗓️ 12월 진행 규칙 <em>월·목 필수 · 화·수 루틴 · 금 자유 · 주말 그림</em></div>
       <div class="wr-grid">
         <div class="wr-b">
           <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
           <ul class="wr-l">
-            <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 <b>2단계·3단계 주문서로 한 번 더</b> 시키고 내 말 얹기</li>
+            <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 같은 방식으로 <b>2·3단계도 2~3개 반복</b>해 시키고 내 말 얹기</li>
             <li><b>피클 구석구석 써보기</b> — 사진·보관함·예약 등 안쪽 메뉴</li>
           </ul>
           <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
         </div>
         <div class="wr-b">
-          <div class="wr-t">화 · 수 · 금<small>같은 루틴 — 폼 제출만 없음</small></div>
+          <div class="wr-t">화 · 수<small>10분 루틴 — 폼 제출만 없음</small></div>
           <ul class="wr-l">
             <li><b>이번 미션에서 아직 안 써 본 주문서 하나</b> 골라 시키기</li>
             <li><b>피클 구석구석 써보기</b> — 채팅 말고 안쪽 메뉴 하나</li>
           </ul>
           <div class="wr-f">제출은 없어요 — 이번 미션 주문서를 하루에 하나씩</div>
+          <div class="wr-t wr-t-split">금<small>자유 심부름 — 단톡방에 결과 나누기</small></div>
+          <ul class="wr-l">
+            <li><b>주문서 상관없이 내가 시켜 보고 싶은 일</b> 하나, 또는 피클 <b>둘러보기</b>에서 하나 골라 해 보기</li>
+            <li>해 본 결과는 <b>단톡방에 나누기</b> — 폼 제출은 없어요</li>
+          </ul>
         </div>
         <div class="wr-b">
           <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
@@ -2963,11 +2972,12 @@
         <li><span class="fn">⑤</span><b>캡처 2장 제출 &amp; 도장 쾅!</b><span class="fd">심부름 1장 + 구석구석 1장(총 2장)을 제출 폼에 올리고 도장을 누르면 끝!</span></li>
       </ol>
       <div class="weekflow">
-        <div class="wf"><b>월·목 — 필수</b><span>이번 미션 주문서 하나를 골라 시키고, 2단계·3단계 주문서로 한 번 더 시키며 내 말 얹기 + 구석구석 써보기 → 캡처 2장 제출</span></div>
-        <div class="wf"><b>화·수·금 — 같은 루틴, 제출 없음</b><span>이번 미션에서 아직 안 써 본 주문서 하나 + 피클 안쪽 메뉴 하나 써보기 (폼 제출은 없음)</span></div>
+        <div class="wf"><b>월·목 — 필수</b><span>이번 미션 주문서 하나를 골라 시키고, 같은 방식으로 2·3단계도 2~3개 반복해 시키며 내 말 얹기 + 구석구석 써보기 → 캡처 2장 제출</span></div>
+        <div class="wf"><b>화·수 — 10분 루틴, 제출 없음</b><span>이번 미션에서 아직 안 써 본 주문서 하나 + 피클 안쪽 메뉴 하나 써보기 (폼 제출은 없음)</span></div>
+        <div class="wf"><b>금 — 자유 심부름</b><span>주문서 상관없이 내가 시켜 보고 싶은 일이나 피클 <strong>둘러보기</strong>에서 하나 골라 해 보고, 단톡방에 결과 나누기 (폼 제출은 없음)</span></div>
         <div class="wf"><b>주말 — 보너스</b><span>GPT 그림 작업실에서 그림 한 장 가볍게</span><button class="wf-btn" type="button" onclick="goTab('art')">🎨 그림 작업실 가이드 보기</button></div>
       </div>
-      <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수·금</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
+      <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>✨ <b>금</b> — <b>자유 심부름</b>: 주문서 상관없이 내가 시켜 보고 싶은 일이나 피클 <b>둘러보기</b>에서 하나 골라 해 보고, 단톡방에 결과 나누기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
     </div>
 
     <div class="replay-card searchable" data-keys="1차 라이브 다시보기 영상 유튜브 일부 공개 복습">
@@ -3137,7 +3147,8 @@
           1주차는 <strong>생활 심부름(12/7)</strong>과 <strong>일상 루틴(12/10)</strong> 두 번입니다. 오늘은 미리 열어만 두고, 월요일부터 하나씩 하면 됩니다.
           <ul>
             <li><strong>월요일 12/7</strong> — 미션 1 주문서로 시키고 내 말 얹기 + 구석구석 써보기 → 캡처 2장 제출</li>
-            <li><strong>화·수·금요일</strong> — 월·목과 같은 루틴을 폼 제출 없이: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기</li>
+            <li><strong>화·수요일</strong> — 월·목과 같은 루틴을 폼 제출 없이: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기</li>
+            <li><strong>금요일 자유 심부름</strong> — 주문서 상관없이 내가 시켜 보고 싶은 일이나 피클 <strong>둘러보기</strong>에서 하나 골라 해 보고, 단톡방에 결과 나누기</li>
             <li><strong>목요일 12/10</strong> — 미션 2 일상 루틴, 예약 1개 걸어 보기</li>
           </ul>
           <div class="step-card">
@@ -3192,7 +3203,7 @@
           <li><span class="fn">④</span><b>피클 구석구석 맛보기 1장</b><span class="fd">그날의 피클 안쪽 기능을 따라 해 보고, 마지막 결과 화면 1장을 캡처합니다.</span></li>
           <li><span class="fn">⑤</span><b>캡처 2장 제출 &amp; 도장 쾅!</b><span class="fd">심부름 1장 + 구석구석 1장(총 2장)을 제출 폼에 올리고 도장을 누르면 끝!</span></li>
         </ol>
-        <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수·금</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
+        <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>✨ <b>금</b> — <b>자유 심부름</b>: 주문서 상관없이 내가 시켜 보고 싶은 일이나 피클 <b>둘러보기</b>에서 하나 골라 해 보고, 단톡방에 결과 나누기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
         <div class="step-card" style="margin-top:14px;">
           <strong>빈칸 채우지 않아도 됩니다</strong> — 주문서에 대괄호로 비워 둔 곳은 없습니다. 병원 이름·날짜처럼 빠진 조건은 피클이 <strong>“부족한 조건은 나한테 하나씩 물어봐 줘”</strong> 방식으로 하나씩 물어보고 진행합니다. 잘 모르겠으면 “네가 알아서 정해 줘”라고 답해도 됩니다.
         </div>
@@ -3309,24 +3320,29 @@
         <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만 골라 <b>예약</b>까지 걸어 봅니다. 예약은 걸어 둘 때가 아니라 실제로 실행될 때 한도가 쓰입니다.</div>
       </div>
       <div class="weekrule reveal">
-        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
-        <div class="wr-week"><span class="wr-c"><b>월</b>12/7<span class="wr-lab">미션1</span></span><span class="wr-c"><b>화</b>12/8<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/9<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/10<span class="wr-lab">미션2</span></span><span class="wr-c"><b>금</b>12/11<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/12<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/13<span class="wr-lab">그림</span></span></div>
+        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수 루틴 · 금 자유 · 주말 그림</em></div>
+        <div class="wr-week"><span class="wr-c"><b>월</b>12/7<span class="wr-lab">미션1</span></span><span class="wr-c"><b>화</b>12/8<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/9<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/10<span class="wr-lab">미션2</span></span><span class="wr-c"><b>금</b>12/11<span class="wr-lab">자유</span></span><span class="wr-c"><b>토</b>12/12<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/13<span class="wr-lab">그림</span></span></div>
         <div class="wr-grid">
           <div class="wr-b">
             <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
             <ul class="wr-l">
-              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 <b>2단계·3단계 주문서로 한 번 더</b> 시키고 내 말 얹기</li>
+              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 같은 방식으로 <b>2·3단계도 2~3개 반복</b>해 시키고 내 말 얹기</li>
               <li><b>피클 구석구석 써보기</b> — 사진·보관함·예약 등 안쪽 메뉴</li>
             </ul>
             <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
           </div>
           <div class="wr-b">
-            <div class="wr-t">화 · 수 · 금<small>같은 루틴 — 폼 제출만 없음</small></div>
+            <div class="wr-t">화 · 수<small>10분 루틴 — 폼 제출만 없음</small></div>
             <ul class="wr-l">
               <li><b>이번 미션에서 아직 안 써 본 주문서 하나</b> 골라 시키기</li>
               <li><b>피클 구석구석 써보기</b> — 채팅 말고 안쪽 메뉴 하나</li>
             </ul>
             <div class="wr-f">제출은 없어요 — 이번 미션 주문서를 하루에 하나씩</div>
+            <div class="wr-t wr-t-split">금<small>자유 심부름 — 단톡방에 결과 나누기</small></div>
+            <ul class="wr-l">
+              <li><b>주문서 상관없이 내가 시켜 보고 싶은 일</b> 하나, 또는 피클 <b>둘러보기</b>에서 하나 골라 해 보기</li>
+              <li>해 본 결과는 <b>단톡방에 나누기</b> — 폼 제출은 없어요</li>
+            </ul>
           </div>
           <div class="wr-b">
             <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
@@ -3447,24 +3463,29 @@
         <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 해지·결제·신청은 <b>찾아 보고 → 내가 승인 → 그다음 실행</b>입니다.</div>
       </div>
       <div class="weekrule reveal">
-        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
-        <div class="wr-week"><span class="wr-c on"><b>월</b>12/14<span class="wr-lab">미션3</span></span><span class="wr-c"><b>화</b>12/15<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/16<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/17<span class="wr-lab">미션4</span></span><span class="wr-c"><b>금</b>12/18<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/19<span class="wr-lab">2차 라이브</span></span><span class="wr-c"><b>일</b>12/20<span class="wr-lab">그림</span></span></div>
+        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수 루틴 · 금 자유 · 주말 그림</em></div>
+        <div class="wr-week"><span class="wr-c on"><b>월</b>12/14<span class="wr-lab">미션3</span></span><span class="wr-c"><b>화</b>12/15<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/16<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/17<span class="wr-lab">미션4</span></span><span class="wr-c"><b>금</b>12/18<span class="wr-lab">자유</span></span><span class="wr-c"><b>토</b>12/19<span class="wr-lab">2차 라이브</span></span><span class="wr-c"><b>일</b>12/20<span class="wr-lab">그림</span></span></div>
         <div class="wr-grid">
           <div class="wr-b">
             <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
             <ul class="wr-l">
-              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 <b>2단계·3단계 주문서로 한 번 더</b> 시키고 내 말 얹기</li>
+              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 같은 방식으로 <b>2·3단계도 2~3개 반복</b>해 시키고 내 말 얹기</li>
               <li><b>피클 구석구석 써보기</b> — 사진·보관함·예약 등 안쪽 메뉴</li>
             </ul>
             <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
           </div>
           <div class="wr-b">
-            <div class="wr-t">화 · 수 · 금<small>같은 루틴 — 폼 제출만 없음</small></div>
+            <div class="wr-t">화 · 수<small>10분 루틴 — 폼 제출만 없음</small></div>
             <ul class="wr-l">
               <li><b>이번 미션에서 아직 안 써 본 주문서 하나</b> 골라 시키기</li>
               <li><b>피클 구석구석 써보기</b> — 채팅 말고 안쪽 메뉴 하나</li>
             </ul>
             <div class="wr-f">제출은 없어요 — 이번 미션 주문서를 하루에 하나씩</div>
+            <div class="wr-t wr-t-split">금<small>자유 심부름 — 단톡방에 결과 나누기</small></div>
+            <ul class="wr-l">
+              <li><b>주문서 상관없이 내가 시켜 보고 싶은 일</b> 하나, 또는 피클 <b>둘러보기</b>에서 하나 골라 해 보기</li>
+              <li>해 본 결과는 <b>단톡방에 나누기</b> — 폼 제출은 없어요</li>
+            </ul>
           </div>
           <div class="wr-b">
             <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
@@ -3581,24 +3602,29 @@
         <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 지우기 전에 <b>목록을 먼저 보고</b> 내가 승인합니다. 지운 메일은 휴지통에서 되살릴 수 있어요.</div>
       </div>
       <div class="weekrule reveal">
-        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
-        <div class="wr-week"><span class="wr-c"><b>월</b>12/14<span class="wr-lab">미션3</span></span><span class="wr-c"><b>화</b>12/15<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/16<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/17<span class="wr-lab">미션4</span></span><span class="wr-c"><b>금</b>12/18<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/19<span class="wr-lab">2차 라이브</span></span><span class="wr-c"><b>일</b>12/20<span class="wr-lab">그림</span></span></div>
+        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수 루틴 · 금 자유 · 주말 그림</em></div>
+        <div class="wr-week"><span class="wr-c"><b>월</b>12/14<span class="wr-lab">미션3</span></span><span class="wr-c"><b>화</b>12/15<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/16<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/17<span class="wr-lab">미션4</span></span><span class="wr-c"><b>금</b>12/18<span class="wr-lab">자유</span></span><span class="wr-c"><b>토</b>12/19<span class="wr-lab">2차 라이브</span></span><span class="wr-c"><b>일</b>12/20<span class="wr-lab">그림</span></span></div>
         <div class="wr-grid">
           <div class="wr-b">
             <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
             <ul class="wr-l">
-              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 <b>2단계·3단계 주문서로 한 번 더</b> 시키고 내 말 얹기</li>
+              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 같은 방식으로 <b>2·3단계도 2~3개 반복</b>해 시키고 내 말 얹기</li>
               <li><b>피클 구석구석 써보기</b> — 사진·보관함·예약 등 안쪽 메뉴</li>
             </ul>
             <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
           </div>
           <div class="wr-b">
-            <div class="wr-t">화 · 수 · 금<small>같은 루틴 — 폼 제출만 없음</small></div>
+            <div class="wr-t">화 · 수<small>10분 루틴 — 폼 제출만 없음</small></div>
             <ul class="wr-l">
               <li><b>이번 미션에서 아직 안 써 본 주문서 하나</b> 골라 시키기</li>
               <li><b>피클 구석구석 써보기</b> — 채팅 말고 안쪽 메뉴 하나</li>
             </ul>
             <div class="wr-f">제출은 없어요 — 이번 미션 주문서를 하루에 하나씩</div>
+            <div class="wr-t wr-t-split">금<small>자유 심부름 — 단톡방에 결과 나누기</small></div>
+            <ul class="wr-l">
+              <li><b>주문서 상관없이 내가 시켜 보고 싶은 일</b> 하나, 또는 피클 <b>둘러보기</b>에서 하나 골라 해 보기</li>
+              <li>해 본 결과는 <b>단톡방에 나누기</b> — 폼 제출은 없어요</li>
+            </ul>
           </div>
           <div class="wr-b">
             <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
@@ -3811,24 +3837,29 @@
         <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 만든 화면을 <b>직접 눌러 보고</b> 고칠 곳만 말합니다. 공유는 내가 확인하고 누릅니다.</div>
       </div>
       <div class="weekrule reveal">
-        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
-        <div class="wr-week"><span class="wr-c on"><b>월</b>12/21<span class="wr-lab">미션5</span></span><span class="wr-c"><b>화</b>12/22<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/23<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/24<span class="wr-lab">미션6</span></span><span class="wr-c"><b>금</b>12/25<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/26<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/27<span class="wr-lab">그림</span></span></div>
+        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수 루틴 · 금 자유 · 주말 그림</em></div>
+        <div class="wr-week"><span class="wr-c on"><b>월</b>12/21<span class="wr-lab">미션5</span></span><span class="wr-c"><b>화</b>12/22<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/23<span class="wr-lab">루틴</span></span><span class="wr-c"><b>목</b>12/24<span class="wr-lab">미션6</span></span><span class="wr-c"><b>금</b>12/25<span class="wr-lab">자유</span></span><span class="wr-c"><b>토</b>12/26<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/27<span class="wr-lab">그림</span></span></div>
         <div class="wr-grid">
           <div class="wr-b">
             <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
             <ul class="wr-l">
-              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 <b>2단계·3단계 주문서로 한 번 더</b> 시키고 내 말 얹기</li>
+              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 같은 방식으로 <b>2·3단계도 2~3개 반복</b>해 시키고 내 말 얹기</li>
               <li><b>피클 구석구석 써보기</b> — 사진·보관함·예약 등 안쪽 메뉴</li>
             </ul>
             <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
           </div>
           <div class="wr-b">
-            <div class="wr-t">화 · 수 · 금<small>같은 루틴 — 폼 제출만 없음</small></div>
+            <div class="wr-t">화 · 수<small>10분 루틴 — 폼 제출만 없음</small></div>
             <ul class="wr-l">
               <li><b>이번 미션에서 아직 안 써 본 주문서 하나</b> 골라 시키기</li>
               <li><b>피클 구석구석 써보기</b> — 채팅 말고 안쪽 메뉴 하나</li>
             </ul>
             <div class="wr-f">제출은 없어요 — 이번 미션 주문서를 하루에 하나씩</div>
+            <div class="wr-t wr-t-split">금<small>자유 심부름 — 단톡방에 결과 나누기</small></div>
+            <ul class="wr-l">
+              <li><b>주문서 상관없이 내가 시켜 보고 싶은 일</b> 하나, 또는 피클 <b>둘러보기</b>에서 하나 골라 해 보기</li>
+              <li>해 본 결과는 <b>단톡방에 나누기</b> — 폼 제출은 없어요</li>
+            </ul>
           </div>
           <div class="wr-b">
             <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
@@ -3949,24 +3980,29 @@
         <div><b>오늘의 규칙</b> — 10장 중 <b>1장</b>만. 글은 <b>임시저장까지</b>, 발행은 내가 읽고 고친 뒤 직접 누릅니다.</div>
       </div>
       <div class="weekrule reveal">
-        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수·금 루틴 · 주말 보너스</em></div>
-        <div class="wr-week"><span class="wr-c"><b>월</b>12/21<span class="wr-lab">미션5</span></span><span class="wr-c"><b>화</b>12/22<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/23<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/24<span class="wr-lab">미션6</span></span><span class="wr-c"><b>금</b>12/25<span class="wr-lab">루틴</span></span><span class="wr-c"><b>토</b>12/26<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/27<span class="wr-lab">그림</span></span></div>
+        <div class="wr-h">🗓️ 이번 주 진행 규칙 <em>월·목 필수 · 화·수 루틴 · 금 자유 · 주말 그림</em></div>
+        <div class="wr-week"><span class="wr-c"><b>월</b>12/21<span class="wr-lab">미션5</span></span><span class="wr-c"><b>화</b>12/22<span class="wr-lab">루틴</span></span><span class="wr-c"><b>수</b>12/23<span class="wr-lab">루틴</span></span><span class="wr-c on"><b>목</b>12/24<span class="wr-lab">미션6</span></span><span class="wr-c"><b>금</b>12/25<span class="wr-lab">자유</span></span><span class="wr-c"><b>토</b>12/26<span class="wr-lab">그림</span></span><span class="wr-c"><b>일</b>12/27<span class="wr-lab">그림</span></span></div>
         <div class="wr-grid">
           <div class="wr-b">
             <div class="wr-t">월 · 목<small>필수 미션 날 — 캡처 2장 제출</small></div>
             <ul class="wr-l">
-              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 <b>2단계·3단계 주문서로 한 번 더</b> 시키고 내 말 얹기</li>
+              <li>이번 미션 <b>주문서 하나를 골라 시키기</b>, 그다음 같은 방식으로 <b>2·3단계도 2~3개 반복</b>해 시키고 내 말 얹기</li>
               <li><b>피클 구석구석 써보기</b> — 사진·보관함·예약 등 안쪽 메뉴</li>
             </ul>
             <div class="wr-f">→ 구글 폼에 <b>캡처 2장</b>(최대 5장) 필수 제출</div>
           </div>
           <div class="wr-b">
-            <div class="wr-t">화 · 수 · 금<small>같은 루틴 — 폼 제출만 없음</small></div>
+            <div class="wr-t">화 · 수<small>10분 루틴 — 폼 제출만 없음</small></div>
             <ul class="wr-l">
               <li><b>이번 미션에서 아직 안 써 본 주문서 하나</b> 골라 시키기</li>
               <li><b>피클 구석구석 써보기</b> — 채팅 말고 안쪽 메뉴 하나</li>
             </ul>
             <div class="wr-f">제출은 없어요 — 이번 미션 주문서를 하루에 하나씩</div>
+            <div class="wr-t wr-t-split">금<small>자유 심부름 — 단톡방에 결과 나누기</small></div>
+            <ul class="wr-l">
+              <li><b>주문서 상관없이 내가 시켜 보고 싶은 일</b> 하나, 또는 피클 <b>둘러보기</b>에서 하나 골라 해 보기</li>
+              <li>해 본 결과는 <b>단톡방에 나누기</b> — 폼 제출은 없어요</li>
+            </ul>
           </div>
           <div class="wr-b">
             <div class="wr-t">토 · 일 중 하루<small>보너스</small></div>
