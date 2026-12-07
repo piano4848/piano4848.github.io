@@ -2042,6 +2042,91 @@
   .art-back:hover { background: rgba(255,255,255,0.22); }
   .art-hero .mhero-chips { margin-top: 11px; }
 
+  /* ===== 12/7 — 12/6 그림 작업실(보너스 강의) 녹화본 바로 보기 배너 ===== */
+  .art-rec {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(142deg, #0B3A31 0%, #14584A 56%, #0D453A 100%);
+    border: 2px solid #2E7A66;
+    border-left: 6px solid #E2543A;
+    border-radius: 20px;
+    padding: 17px 18px 15px 16px;
+    margin: 4px 0 16px;
+    box-shadow: 0 14px 30px rgba(11,58,49,0.26);
+    color: #FFF7E6;
+  }
+  .art-rec::after {
+    content: "";
+    position: absolute; right: -38px; top: -44px;
+    width: 160px; height: 160px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(246,182,43,0.24) 0%, rgba(246,182,43,0) 70%);
+    pointer-events: none;
+  }
+  .art-rec-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .art-rec-kicker {
+    display: inline-flex; align-items: center;
+    background: #FFF3D6; color: #0B3A31;
+    font-family: var(--font-bithumb); font-size: 0.78rem;
+    padding: 4px 12px; border-radius: 20px;
+    letter-spacing: 0.01em;
+  }
+  .art-rec-kicker .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #E2543A; margin-right: 7px;
+  }
+  .art-rec h3 {
+    position: relative; z-index: 1;
+    margin: 11px 0 7px; padding: 0; border: none;
+    color: #FFFFFF;
+    font-family: var(--font-bithumb);
+    font-size: 1.18rem; line-height: 1.42;
+  }
+  .art-rec p {
+    position: relative; z-index: 1;
+    margin: 0 0 14px;
+    font-size: 0.93rem; line-height: 1.7;
+    color: #DDF0E8;
+  }
+  .art-rec p b { color: #FFE29A; }
+  .art-rec-btn {
+    position: relative; z-index: 1;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    background: linear-gradient(135deg, #FFE29A 0%, #F3B93F 100%);
+    color: #2B1A00;
+    font-family: var(--font-bithumb);
+    font-size: 1.08rem; font-weight: 700;
+    padding: 15px 16px; border-radius: 14px;
+    text-decoration: none;
+    box-shadow: 0 7px 16px rgba(0,0,0,0.2);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+  .art-rec-btn:hover { filter: brightness(1.05); }
+  .art-rec-btn:active { transform: translateY(1px); }
+  .art-rec-note {
+    position: relative; z-index: 1;
+    margin: 10px 0 0 !important;
+    font-size: 0.78rem !important;
+    color: #BFDCD2 !important;
+    text-align: center; line-height: 1.55 !important;
+  }
+  .art-rec-jump {
+    position: relative; z-index: 1;
+    display: block; margin: 6px auto 0;
+    background: transparent; border: none;
+    color: #DDF0E8; font-family: var(--font-main);
+    font-size: 0.8rem; font-weight: 700;
+    text-decoration: underline; text-underline-offset: 3px;
+    padding: 7px 8px; cursor: pointer;
+  }
+  .art-rec-jump:hover { color: #FFFFFF; }
+  @media (max-width: 640px) {
+    .art-rec { padding: 15px 15px 13px 13px; border-radius: 18px; }
+    .art-rec h3 { font-size: 1.1rem; }
+    .art-rec p { font-size: 0.9rem; }
+    .art-rec-btn { font-size: 1.02rem; padding: 14px 12px; }
+  }
+
   .art-step {
     background: var(--surface);
     border: 1.5px solid var(--line);
@@ -4094,6 +4179,18 @@
 
   <!-- ================= 🎨 GPT 그림 작업실 가이드 ================= -->
   <section class="panel" id="panel-art" data-panel="art" role="tabpanel" aria-label="GPT 그림 작업실 가이드">
+    <!-- 12/7 — 12/6 그림 작업실(보너스 강의) 녹화본 바로 보기 -->
+    <div class="art-rec searchable" id="artRecording" data-keys="녹화본 영상 다시보기 보너스 강의 그림 작업실 12월 6일 일요일 복습 유튜브">
+      <div class="art-rec-top">
+        <span class="art-rec-kicker"><span class="dot"></span>다시 보기 OPEN</span>
+      </div>
+      <h3>🎬 12/6(일) 그림 작업실 보너스 강의 녹화본</h3>
+      <p>12/7 (보너스 강의) - 나만의 그림 작업실 만들기 · 실시간 못 보셨거나 복습하실 분은 바로 눌러 보세요</p>
+      <a class="art-rec-btn" href="https://youtu.be/Z0szF7VmKyY" target="_blank" rel="noopener">▶ 녹화본 영상 바로 보기</a>
+      <p class="art-rec-note">누르면 유튜브 영상이 새 창에서 열립니다</p>
+      <button class="art-rec-jump" type="button" onclick="scrollToEl(document.getElementById('artKeywords'))">↓ 이번 주 추천 검색어 보기</button>
+    </div>
+
     <div class="mhero art-hero searchable" data-keys="그림 작업실 주말 보너스 챗GPT 프로젝트 지침서 감사랑이 핀터레스트 스타일 DNA 레시피 그림 그리기">
       <span class="kicker">🎨 주말 보너스</span>
       <h2>GPT 나만의 그림 작업실</h2>
@@ -4661,9 +4758,10 @@
     var wk = el.getAttribute('data-week');
     if (go === 'art' && wk !== null) {
       showTab('art', { scroll: false, artWeek: parseInt(wk, 10) });
-      var sec = document.getElementById('artKeywords');
-      if (sec) {
-        requestAnimationFrame(function () { scrollToEl(sec); });
+      /* 12/7 — 12/6(그림 작업실 보너스 강의 녹화본이 올라온 날)은 맨 앞 녹화본 배너부터 보여 줍니다 */
+      var target = (parseInt(wk, 10) === 0) ? document.getElementById('artRecording') : document.getElementById('artKeywords');
+      if (target) {
+        requestAnimationFrame(function () { scrollToEl(target); });
       }
       return;
     }
