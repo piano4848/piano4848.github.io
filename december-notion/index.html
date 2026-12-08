@@ -2497,6 +2497,7 @@
     margin: 0 0 16px;
   }
   .feature-stamp .skill-card { margin: 0; }
+  .feature-stamp[hidden] { display: none; }
   .fs-note { margin: 10px 2px 0; font-size: 0.95rem; color: var(--text-sub); line-height: 1.6; }
 
   /* 7번 — 제출 안내는 접고, 버튼만 크게 */
@@ -3373,7 +3374,7 @@
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
       <button class="btn-ghost" onclick="goTab('order')" type="button">주문서 사용법</button>
     </div>
-    <div class="feature-stamp">
+    <div class="feature-stamp" data-lock-mission="m1">
       <div class="skill-card">
         <div class="sk-head">
           <span class="si">📷</span>
@@ -3519,7 +3520,7 @@
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
       <button class="btn-ghost" onclick="goTab('guide')" type="button">한도 아끼는 법</button>
     </div>
-    <div class="feature-stamp">
+    <div class="feature-stamp" data-lock-mission="m2" hidden>
       <div class="skill-card">
         <div class="sk-head">
           <span class="si">⏰</span>
@@ -3656,7 +3657,7 @@
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
       <button class="btn-ghost" onclick="goTab('order')" type="button">주문서 사용법</button>
     </div>
-    <div class="feature-stamp">
+    <div class="feature-stamp" data-lock-mission="m3" hidden>
       <div class="skill-card">
         <div class="sk-head">
           <span class="si">🔗</span>
@@ -3797,7 +3798,7 @@
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
       <button class="btn-ghost" onclick="goTab('guide')" type="button">한도 아끼는 법</button>
     </div>
-    <div class="feature-stamp">
+    <div class="feature-stamp" data-lock-mission="m4" hidden>
       <div class="skill-card">
         <div class="sk-head">
           <span class="si">🔎</span>
@@ -4030,7 +4031,7 @@
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
       <button class="btn-ghost" onclick="goTab('live2')" type="button">2차 라이브 복습</button>
     </div>
-    <div class="feature-stamp">
+    <div class="feature-stamp" data-lock-mission="m5" hidden>
       <div class="skill-card">
         <div class="sk-head">
           <span class="si">🎨</span>
@@ -4175,7 +4176,7 @@
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
       <button class="btn-ghost" onclick="goTab('guide')" type="button">한도 아끼는 법</button>
     </div>
-    <div class="feature-stamp">
+    <div class="feature-stamp" data-lock-mission="m6" hidden>
       <div class="skill-card">
         <div class="sk-head">
           <span class="si">🔄</span>
@@ -5262,6 +5263,12 @@
   function renderStamps() {
     var done = loadDone();
     var opened = loadFormOpened();
+
+    /* '오늘의 피클 구석구석 써보기' 상자도 그 미션이 열리는 날에 주문서와 함께 열립니다 (미션 2~6은 그날 전까지 숨김) */
+    Array.prototype.forEach.call(document.querySelectorAll('.feature-stamp[data-lock-mission]'), function (box) {
+      var mid = String(box.getAttribute('data-lock-mission') || '').replace(/[^0-9]/g, '');
+      box.hidden = !isMissionOpen(Number(mid));
+    });
 
     Array.prototype.forEach.call(document.querySelectorAll('.mstamp-btn'), function (btn) {
       var id = btn.getAttribute('data-mission');
