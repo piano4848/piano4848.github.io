@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F5F7FC">
+<title>🧪 꿀단지 테스트 시안 — 스크롤 히어로 · 쫀득 카드</title>
+<meta name="description" content="꿀단지에 21st.dev 인터랙션 두 가지를 얹어 본 테스트 화면. 스크롤 확장 히어로와 쫀득한 카드 넘김.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'BithumbGothicOriginal';
+    src: url('https://cdn.jsdelivr.net/gh/fontbee/font@main/Bithumb/BithumbGothicOriginal.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --bg: #F5F7FC;
+    --surface: #FFFFFF;
+    --surface-sub: #EDF1FA;
+    --text: #141E36;
+    --text-sub: #4A5A7D;
+    --line: #DCE3F2;
+    --mint-border: #BCC9E6;
+    --navy-d: #142B63;
+    --navy: #22479E;
+    --coral: #E2543A;
+    --yellow: #F6B62B;
+    --honey: #E8A317;
+    --honey-soft: #FFF6E0;
+    --honey-line: #F0D6A0;
+    --brand: #0F2042;
+    --brand-2: #1F4280;
+    --font-bithumb: 'BithumbGothicOriginal', -apple-system, BlinkMacSystemFont, "Pretendard", sans-serif;
+    --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    --ease-squeeze: cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-main);
+    line-height: 1.62;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; }
+
+  /* ===== 상단 테스트 배지 ===== */
+  .testbar {
+    position: relative;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(180deg, rgba(255,246,224,0.96), rgba(245,247,252,0.9));
+    border-bottom: 1px solid var(--honey-line);
+    text-align: center;
+  }
+  .tb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-bithumb);
+    font-size: 0.76rem;
+    line-height: 1.3;
+    padding: 4px 11px;
+    border-radius: 20px;
+    color: #7A5300;
+    background: #FFFFFF;
+    border: 1px solid var(--honey-line);
+    box-shadow: 0 2px 8px rgba(232,163,23,0.14);
+    white-space: nowrap;
+  }
+  .tb-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--honey);
+    box-shadow: 0 0 0 3px rgba(246,182,43,0.22);
+    animation: tbPulse 2.2s infinite;
+  }
+  @keyframes tbPulse { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+  .tb-txt { font-size: 0.78rem; color: var(--text-sub); letter-spacing: -0.01em; }
+
+  /* =========================================================
+     1. Scroll Expansion Hero
+     ========================================================= */
+  .hero { position: relative; height: 200vh; height: 200svh; }
+  .hero-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    grid-template-rows: auto auto auto;
+    place-content: center;
+    justify-items: center;
+    gap: clamp(8px, 2.4vh, 26px);
+    padding: 0 16px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+  .hero-bg::before {
+    content: "";
+    position: absolute;
+    left: 50%; top: 50%;
+    width: min(78vw, 660px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(246,182,43,0.24) 0%, rgba(246,182,43,0) 68%);
+  }
+  .hero-bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(34,71,158,0.10) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(circle at 50% 46%, transparent 30%, #000 88%);
+            mask-image: radial-gradient(circle at 50% 46%, transparent 30%, #000 88%);
+    opacity: 0.55;
+  }
+  .blob { position: absolute; border-radius: 50%; filter: blur(38px); }
+  .blob.b1 { width: 62vmin; height: 62vmin; left: -14vmin; top: -18vmin; background: rgba(246,182,43,0.28); }
+  .blob.b2 { width: 70vmin; height: 70vmin; right: -20vmin; bottom: -24vmin; background: rgba(53,99,204,0.18); }
+
+  .hero-copy { text-align: center; will-change: transform, opacity; transform-origin: 50% 50%; }
+  .hero-copy-top { padding-bottom: 2px; }
+  .eyebrow {
+    display: inline-flex; align-items: baseline; gap: 5px;
+    margin: 0 0 6px;
+    font-family: var(--font-bithumb);
+    font-size: 0.78rem;
+    color: var(--text-sub);
+  }
+  .logo-with { font-family: 'Dancing Script', cursive; font-size: 1.45em; font-weight: 700; color: var(--coral); }
+  .logo-name { font-weight: 800; color: var(--navy-d); letter-spacing: -0.02em; }
+  .hero-title {
+    font-family: var(--font-bithumb);
+    font-size: clamp(1.95rem, 6.4vw, 3.2rem);
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    color: var(--brand);
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.14em;
+  }
+  .hero-title .jar { font-size: 0.82em; filter: drop-shadow(0 6px 12px rgba(232,163,23,0.28)); }
+  .hero-sub {
+    margin: 0;
+    font-size: clamp(0.92rem, 2.5vw, 1.12rem);
+    font-weight: 700;
+    color: var(--navy-d);
+    letter-spacing: -0.015em;
+  }
+  .hero-hint {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 6px 0 0;
+    font-size: 0.78rem;
+    color: var(--text-sub);
+  }
+  .hero-hint .arrow { display: inline-block; animation: nudge 1.8s ease-in-out infinite; }
+  @keyframes nudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+  .hero-frame {
+    position: relative;
+    width: var(--fw, 260px);
+    height: var(--fh, 476px);
+    border-radius: var(--fr, 22px);
+    overflow: hidden;
+    background: #F8ECD4;               /* 포스터 종이 바탕색 — 넓어져도 이음매가 안 보이게 */
+    box-shadow:
+      0 calc(26px * var(--s, 1)) calc(64px * var(--s, 1)) rgba(15, 32, 66, var(--sh, 0.30)),
+      0 2px 10px rgba(15, 32, 66, 0.16);
+    transform: translateZ(0);
+  }
+  .hero-frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+  /* 뒤판: 넓어져도 빈 곳이 없도록, 포스터 종이 빛과 꿀빛이 은은하게 번지게 */
+  .hero-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(72% 64% at 50% 44%, rgba(246,182,43,0.22) 0%, rgba(246,182,43,0) 70%),
+      radial-gradient(90% 60% at 50% 104%, rgba(226,84,58,0.10) 0%, rgba(226,84,58,0) 70%);
+    opacity: var(--bgop, 0);
+    pointer-events: none;
+  }
+  /* 앞판: 포스터는 잘리지 않게 통째로 */
+  .hero-frame .frame-img {
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+  .hero-frame .frame-edge {
+    position: absolute; inset: 0;
+    border-radius: inherit;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.55);
+    pointer-events: none;
+    opacity: var(--edge, 1);
+  }
+
+  /* ===== 히어로 다음 — 지면이 위로 덮이며 올라옴 ===== */
+  .sheet {
+    position: relative;
+    z-index: 3;
+    margin-top: -1px;
+    background: var(--bg);
+    border-radius: 30px 30px 0 0;
+    box-shadow: 0 -16px 40px rgba(15,32,66,0.16);
+    padding: 26px 0 calc(30px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* =========================================================
+     2. Carousel Squeeze
+     ========================================================= */
+  .deck { max-width: 900px; margin: 0 auto; padding: 0 16px; }
+  .deck-head { text-align: center; margin-bottom: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    font-family: var(--font-bithumb);
+    font-size: 0.74rem;
+    padding: 4px 11px;
+    border-radius: 20px;
+    color: #7A5300;
+    background: var(--honey-soft);
+    border: 1px solid var(--honey-line);
+    margin-bottom: 10px;
+  }
+  .deck-head h2 {
+    font-family: var(--font-bithumb);
+    font-size: clamp(1.25rem, 4.4vw, 1.7rem);
+    color: var(--navy-d);
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+    line-height: 1.3;
+  }
+  .deck-sub {
+    margin: 0 auto;
+    max-width: 30em;
+    font-size: 0.88rem;
+    line-height: 1.66;
+    color: var(--text-sub);
+  }
+
+  .car { --card: min(78vw, 380px); margin-top: 18px; }
+  .car-viewport {
+    overflow: hidden;
+    padding: 14px 0 10px;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .car-viewport:active { cursor: grabbing; }
+  .car-viewport:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; border-radius: 24px; }
+  .car-track {
+    display: flex;
+    align-items: stretch;
+    gap: 16px;
+    padding: 0 calc((100% - var(--card)) / 2);
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
+  }
+  .car-track.anim { transition: transform 0.58s var(--ease-squeeze); }
+
+  .ccard {
+    flex: 0 0 auto;
+    width: var(--card);
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1.5px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(20,43,99,0.10);
+    transform-origin: 50% 50%;
+    transition: transform 0.62s var(--ease-squeeze), border-color 0.25s, box-shadow 0.25s;
+    user-select: none;
+    will-change: transform;
+  }
+  .car-track.dragging .ccard { transition: border-color 0.25s, box-shadow 0.25s; }
+  .ccard.is-active { border-color: var(--mint-border); box-shadow: 0 18px 38px rgba(20,43,99,0.14); }
+
+  .ccard-media {
+    position: relative;
+    height: clamp(196px, 30vh, 286px);
+    flex: 0 0 auto;
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-sub);
+    overflow: hidden;
+  }
+  button.ccard-media { cursor: zoom-in; }
+  button.ccard-media:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
+  .ccard-media .poster {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: 50% 0%;
+    display: block;
+    pointer-events: none;
+  }
+  .zoom-pill {
+    position: absolute;
+    left: 50%; bottom: 10px;
+    transform: translateX(-50%);
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: rgba(15,32,66,0.78);
+    color: #FFF8EA;
+    font-family: var(--font-bithumb);
+    font-size: 0.74rem;
+    line-height: 1.3;
+    backdrop-filter: blur(4px);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .ccard-body { padding: 14px 16px 18px; flex: 1 1 auto; }
+  .ccard-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 9px; }
+  .no {
+    font-family: var(--font-bithumb);
+    font-size: 0.74rem;
+    color: #8A5A00;
+    background: var(--honey-soft);
+    border: 1px solid var(--honey-line);
+    border-radius: 7px;
+    padding: 2px 7px;
+  }
+  .tag {
+    display: inline-flex; align-items: center;
+    font-family: var(--font-bithumb);
+    font-size: 0.74rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--surface-sub);
+    color: var(--navy);
+    border: 1px solid var(--mint-border);
+  }
+  .tag-sample {
+    color: #8A5A00;
+    background: #FFFBF0;
+    border-color: var(--honey-line);
+  }
+  .tag-real {
+    color: #1C6B4B;
+    background: #EFFAF4;
+    border-color: #BFE6D3;
+  }
+  .ccard-title {
+    font-family: var(--font-bithumb);
+    font-size: 1.04rem;
+    line-height: 1.42;
+    color: var(--navy-d);
+    letter-spacing: -0.015em;
+    margin: 0 0 7px;
+  }
+  .ccard-desc { margin: 0; font-size: 0.86rem; line-height: 1.68; color: var(--text-sub); }
+
+  /* 카드 2·3 그림 대신 넣은 미리보기 */
+  .mock { display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .mock-kakao { gap: 8px; background: linear-gradient(160deg, #EFF4FF 0%, #E6EDFA 100%); }
+  .kakao-slice {
+    position: relative;
+    flex: 1 1 0;
+    height: 100%;
+    max-height: 210px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 1px solid #C9D6EE;
+    box-shadow: 0 3px 10px rgba(20,43,99,0.07);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .kakao-slice i { display: block; height: 9px; margin: 9px 8px 0; border-radius: 4px; background: #DCE6F7; }
+  .kakao-slice i.bubble { background: #EAF0FB; height: 22px; margin-top: 12px; }
+  .kakao-slice span {
+    margin-top: auto;
+    display: block;
+    text-align: center;
+    font-family: var(--font-bithumb);
+    font-size: 0.64rem;
+    color: #6C7C9C;
+    padding: 6px 0 8px;
+    border-top: 1px dashed #C9D6EE;
+  }
+  .mock-browser { background: linear-gradient(160deg, #F3F6FC 0%, #E9EEF8 100%); }
+  .browser {
+    width: 100%; max-width: 250px;
+    border-radius: 12px;
+    background: #FFFFFF;
+    border: 1px solid #C9D6EE;
+    box-shadow: 0 6px 18px rgba(20,43,99,0.10);
+    overflow: hidden;
+  }
+  .browser-bar {
+    display: flex; align-items: center; gap: 4px;
+    padding: 7px 9px;
+    background: #EDF2FC;
+    border-bottom: 1px solid #D5E0F2;
+  }
+  .browser-bar b { width: 6px; height: 6px; border-radius: 50%; background: #C3D1E8; }
+  .browser-bar .url {
+    flex: 1 1 auto;
+    margin-left: 5px;
+    height: 12px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    border: 1px solid #DCE5F4;
+  }
+  .browser-body { padding: 12px 11px 14px; display: flex; flex-direction: column; gap: 7px; align-items: center; }
+  .old-line { width: 100%; height: 8px; border-radius: 4px; background: #E3EAF7; }
+  .old-line.w60 { width: 60%; }
+  .old-line.w80 { width: 80%; }
+  .refresh {
+    margin-top: 4px;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #FFF6E0;
+    border: 1.5px solid var(--honey-line);
+    color: #B77A00;
+    font-size: 1.3rem;
+    line-height: 1;
+  }
+
+  /* ===== 넘김 컨트롤 ===== */
+  .car-bar { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 4px; }
+  .car-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--mint-border);
+    background: var(--surface);
+    color: var(--navy-d);
+    font-size: 1.3rem;
+    line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(20,43,99,0.08);
+    transition: background-color 0.18s, border-color 0.18s, transform 0.18s;
+  }
+  .car-btn:hover { background: var(--honey-soft); border-color: var(--honey-line); }
+  .car-btn:active { transform: scale(0.94); }
+  .car-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .car-btn[aria-disabled="true"] { opacity: 0.35; cursor: default; }
+  .car-btn[aria-disabled="true"]:active { transform: none; }
+  .car-dots { display: flex; align-items: center; gap: 8px; }
+  .car-dot {
+    width: 8px; height: 8px;
+    padding: 0;
+    border-radius: 50%;
+    border: none;
+    background: #C6D2E8;
+    cursor: pointer;
+    transition: width 0.25s var(--ease-squeeze), background-color 0.25s;
+  }
+  .car-dot[aria-current="true"] { width: 24px; border-radius: 5px; background: var(--honey); }
+  .car-dot:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+  .car-tip { margin: 12px 0 0; text-align: center; font-size: 0.78rem; color: var(--text-sub); }
+
+  /* ===== 하단 ===== */
+  .site-foot {
+    max-width: 900px;
+    margin: 30px auto 0;
+    padding: 18px 16px 0;
+    border-top: 1.5px solid var(--line);
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    line-height: 1.7;
+  }
+  .foot-brand { display: inline-flex; align-items: baseline; gap: 5px; font-family: var(--font-bithumb); color: var(--navy-d); font-size: 0.88rem; }
+  .foot-brand .logo-with { color: var(--coral); }
+
+  /* ===== 크게 보기 ===== */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background: rgba(8,15,32,0.97);
+    padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    opacity: 0;
+    transition: opacity 0.18s ease;
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox.show { opacity: 1; }
+  .lb-bar {
+    width: 100%; max-width: 1000px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 2px 2px 10px;
+    color: #E7EEFB;
+    font-family: var(--font-bithumb);
+    font-size: 0.86rem;
+    line-height: 1.3;
+  }
+  .lb-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-close {
+    flex: 0 0 auto;
+    margin-left: auto;
+    width: 46px; height: 46px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.32);
+    background: rgba(255,255,255,0.12);
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    cursor: pointer;
+  }
+  .lb-close:hover { background: rgba(255,255,255,0.22); }
+  .lb-close:focus-visible { outline: 3px solid #FFD98A; outline-offset: 2px; }
+  .lb-scroll {
+    flex: 1 1 auto;
+    width: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    text-align: center;
+  }
+  .lb-scroll img { display: block; width: 100%; max-width: 760px; height: auto; margin: 0 auto; border-radius: 10px; background: #FFFDF7; }
+  .lb-foot { flex: 0 0 auto; margin: 8px 0 0; color: #C3D1EA; font-size: 0.76rem; text-align: center; line-height: 1.5; }
+  body.lb-open { overflow: hidden; }
+
+  @media (min-width: 901px) {
+    .hero-sticky {
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-items: center;
+      column-gap: clamp(20px, 3.6vw, 60px);
+      padding: 0 clamp(20px, 4vw, 64px);
+    }
+    .hero-copy { max-width: 360px; }
+    .hero-copy-top { justify-self: end; text-align: right; }
+    .hero-copy-bottom { justify-self: start; text-align: left; }
+    .hero-copy-top .eyebrow { margin-bottom: 10px; }
+    .hero-title { font-size: clamp(2.3rem, 3.7vw, 3.8rem); }
+    .hero-sub { font-size: clamp(1rem, 1.35vw, 1.28rem); line-height: 1.45; }
+    .hero-hint { margin-top: 10px; }
+  }
+
+  @media (max-width: 640px) {
+    .sheet { border-radius: 24px 24px 0 0; padding-top: 20px; }
+    .deck { padding: 0 14px; }
+    .deck-sub { font-size: 0.84rem; }
+    .ccard { border-radius: 20px; }
+    .ccard-body { padding: 13px 14px 16px; }
+    .ccard-desc { font-size: 0.84rem; }
+    .car-btn { width: 42px; height: 42px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tb-dot, .hero-hint .arrow { animation: none; }
+    .car-track.anim { transition-duration: 0.2s; transition-timing-function: ease-out; }
+    .ccard { transition-duration: 0.2s; transition-timing-function: ease-out; }
+  }
+</style>
+</head>
+<body>
+
+<div class="testbar" role="note">
+  <span class="tb-pill"><span class="tb-dot" aria-hidden="true"></span>🧪 테스트 시안</span>
+  <span class="tb-txt">스크롤하고 카드를 밀어 보세요</span>
+</div>
+
+<main>
+
+  <!-- ========== 1. 스크롤 확장 히어로 ========== -->
+  <section class="hero" id="hero" aria-label="스크롤하면 그림이 커지는 히어로 시안">
+    <div class="hero-sticky" id="heroSticky">
+      <div class="hero-bg" aria-hidden="true">
+        <span class="blob b1"></span>
+        <span class="blob b2"></span>
+      </div>
+
+      <div class="hero-copy hero-copy-top" id="copyTop">
+        <p class="eyebrow"><span class="logo-with">with</span><span class="logo-name">생각나름</span></p>
+        <h1 class="hero-title"><span class="jar" aria-hidden="true">🍯</span>꿀단지</h1>
+      </div>
+
+      <div class="hero-frame" id="heroFrame">
+        <img class="frame-img" src="img/01-call-fold.jpg" alt="피클 통화 화면 오른쪽 위 접기 버튼을 누르면 통화는 그대로 두고 채팅창에서 지도·사진·링크를 함께 볼 수 있다는 안내 포스터"
+             width="1024" height="1870" decoding="async">
+        <span class="frame-edge" aria-hidden="true"></span>
+      </div>
+
+      <div class="hero-copy hero-copy-bottom" id="copyBottom">
+        <p class="hero-sub">수업 밖에서 건진 피클 꿀팁 모음</p>
+        <p class="hero-hint" id="scrollHint"><span class="arrow" aria-hidden="true">↓</span> 스크롤하면 그림이 화면을 채워요</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== 2. 쫀득한 카드 넘김 ========== -->
+  <div class="sheet">
+    <section class="deck" aria-labelledby="deckTitle">
+      <div class="deck-head">
+        <span class="chip">🧪 테스트 시안 2</span>
+        <h2 id="deckTitle">쫀득하게 넘어가는 카드</h2>
+        <p class="deck-sub">손가락으로 밀거나 마우스로 끌어 보세요. 미는 속도만큼 카드가 살짝 늘어났다가 스프링처럼 돌아오고, 다음 카드에 착 달라붙습니다.</p>
+      </div>
+
+      <div class="car" id="car">
+        <div class="car-viewport" id="carViewport" role="group" aria-roledescription="캐러셀" aria-label="꿀팁 카드 3장" tabindex="0">
+          <div class="car-track" id="carTrack">
+
+            <!-- 1호 — 실제 포스터 -->
+            <article class="ccard is-active" aria-label="1번 카드, 통화 접기 꿀팁">
+              <button class="ccard-media" type="button"
+                      data-full="img/01-call-fold.jpg"
+                      data-title="통화 끊지 말고 채팅 화면 같이 보세요"
+                      aria-haspopup="dialog"
+                      aria-label="통화 끊지 말고 채팅 화면 같이 보세요 — 포스터 크게 보기">
+                <img class="poster" src="img/01-call-fold.jpg" alt="피클 통화 접기 안내 포스터"
+                     width="1024" height="1870" loading="lazy" decoding="async">
+                <span class="zoom-pill">🔍 눌러서 크게</span>
+              </button>
+              <div class="ccard-body">
+                <div class="ccard-meta">
+                  <span class="no">01</span>
+                  <span class="tag">통화</span>
+                  <span class="tag tag-real">실제 1호</span>
+                </div>
+                <h3 class="ccard-title">통화 끊지 말고 채팅 화면 같이 보세요</h3>
+                <p class="ccard-desc">통화 화면 오른쪽 위 접기 버튼을 누르면 통화는 그대로 두고, 아래 채팅창에서 지도·사진·링크를 같이 볼 수 있어요.</p>
+              </div>
+            </article>
+
+            <!-- 2호 — 샘플 -->
+            <article class="ccard" aria-label="2번 카드, 카톡 장이미지 팁">
+              <div class="ccard-media mock mock-kakao" aria-hidden="true">
+                <div class="kakao-slice"><i class="bubble"></i><i></i><i></i><span>1 / 3</span></div>
+                <div class="kakao-slice"><i class="bubble"></i><i></i><i class="bubble"></i><span>2 / 3</span></div>
+                <div class="kakao-slice"><i class="bubble"></i><i></i><i></i><span>3 / 3</span></div>
+              </div>
+              <div class="ccard-body">
+                <div class="ccard-meta">
+                  <span class="no">02</span>
+                  <span class="tag">카톡</span>
+                  <span class="tag tag-sample">샘플</span>
+                </div>
+                <h3 class="ccard-title">카톡 장이미지, 안 깨지게 보내기</h3>
+                <p class="ccard-desc">긴 캡처를 그대로 보내면 카톡이 줄여 버려요. 2048px 기준으로 세 장으로 나눠 보내면 글씨가 살아 있습니다.</p>
+              </div>
+            </article>
+
+            <!-- 3호 — 샘플 -->
+            <article class="ccard" aria-label="3번 카드, 자료실 새로고침 팁">
+              <div class="ccard-media mock mock-browser" aria-hidden="true">
+                <div class="browser">
+                  <div class="browser-bar"><b></b><b></b><b></b><span class="url"></span></div>
+                  <div class="browser-body">
+                    <span class="old-line w80"></span>
+                    <span class="old-line w60"></span>
+                    <span class="old-line"></span>
+                    <span class="refresh" aria-hidden="true">↻</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ccard-body">
+                <div class="ccard-meta">
+                  <span class="no">03</span>
+                  <span class="tag">자료실</span>
+                  <span class="tag tag-sample">샘플</span>
+                </div>
+                <h3 class="ccard-title">자료실이 예전 화면으로 보일 때</h3>
+                <p class="ccard-desc">새 자료를 올렸는데 옛 화면이 보이면 새로고침 한 번이면 돼요. 그래도 그대로면 브라우저 캐시를 비워 보세요.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="car-bar">
+          <button class="car-btn" id="carPrev" type="button" aria-label="이전 카드" aria-disabled="true">‹</button>
+          <div class="car-dots" id="carDots" aria-label="카드 선택"></div>
+          <button class="car-btn" id="carNext" type="button" aria-label="다음 카드">›</button>
+        </div>
+        <p class="car-tip">💡 1호 카드를 누르면 포스터를 크게 볼 수 있어요</p>
+      </div>
+
+      <footer class="site-foot">
+        <span class="foot-brand">🧪 테스트 시안 <span aria-hidden="true">·</span> <span class="logo-with">with</span> 생각나름</span>
+      </footer>
+    </section>
+  </div>
+</main>
+
+<!-- ===== 크게 보기 ===== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-bar">
+    <span class="lb-t" id="lbTitle">포스터 크게 보기</span>
+    <button class="lb-close" type="button" id="lbClose" aria-label="크게 보기 닫기">✕</button>
+  </div>
+  <div class="lb-scroll" id="lbScroll">
+    <img id="lbImg" alt="">
+  </div>
+  <p class="lb-foot">위아래로 밀면 끝까지 볼 수 있어요 · 두 손가락으로 벌리면 더 크게 · 바깥을 누르면 닫힙니다</p>
+</div>
+
+<script>
+/* =========================================================
+   1. Scroll Expansion Hero
+   ========================================================= */
+(function () {
+  var hero = document.getElementById('hero');
+  var sticky = document.getElementById('heroSticky');
+  var frame = document.getElementById('heroFrame');
+  var copyTop = document.getElementById('copyTop');
+  var copyBottom = document.getElementById('copyBottom');
+  var hint = document.getElementById('scrollHint');
+
+  var RATIO = 1024 / 1870;      // 포스터 세로/가로 비율
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var wide = window.matchMedia('(min-width: 901px)');   // 넓은 화면은 제목이 그림 옆으로
+
+  var vw = 0, vh = 0, baseW = 0, baseH = 0, travel = 1;
+  var target = 0, current = 0, rafId = null, lastPainted = -1, booted = false;
+
+  function measure() {
+    vw = sticky.clientWidth || window.innerWidth;
+    vh = sticky.clientHeight || window.innerHeight;
+
+    /* 처음 카드 크기 — 작은 화면에서도 제목·카드·부제가 한 화면에 들어오게 */
+    if (wide.matches) {
+      baseH = Math.min(vh * 0.74, 660);
+      baseH = Math.min(baseH, (vw * 0.38) / RATIO);
+    } else {
+      baseH = Math.min(vh * 0.56, 540);
+      baseH = Math.min(baseH, (vw * 0.74) / RATIO);
+    }
+    baseH = Math.max(baseH, 180);
+    baseW = baseH * RATIO;
+
+    travel = Math.max(1, hero.offsetHeight - vh);
+
+    target = readProgress();
+    if (!booted || reduce) current = target;
+    booted = true;
+    paint(current, true);
+  }
+
+  function readProgress() {
+    var top = hero.getBoundingClientRect().top;
+    var p = -top / travel;
+    return p < 0 ? 0 : (p > 1 ? 1 : p);
+  }
+
+  function paint(p, force) {
+    if (!force && Math.abs(p - lastPainted) < 0.0006) return;
+    lastPainted = p;
+
+    var w = baseW + (vw - baseW) * p;
+    var h = baseH + (vh - baseH) * p;
+    var s = 1 - p;                       // 그림자·테두리 세기
+
+    frame.style.setProperty('--fw', w.toFixed(1) + 'px');
+    frame.style.setProperty('--fh', h.toFixed(1) + 'px');
+    frame.style.setProperty('--fr', (22 * s).toFixed(1) + 'px');
+    frame.style.setProperty('--s', s.toFixed(3));
+    frame.style.setProperty('--sh', (0.30 * s).toFixed(3));
+    frame.style.setProperty('--edge', (0.55 * s + 0.15).toFixed(3));
+    frame.style.setProperty('--bgop', Math.min(1, p / 0.22).toFixed(3));
+
+    /* 제목이 펼쳐지며 사라짐 — 넓은 화면은 좌우로, 좁은 화면은 위아래로 */
+    var fade = Math.max(0, 1 - p * 2.1);
+    var spread = wide.matches ? p * vw * 0.08 : p * vh * 0.16;
+    var sx = wide.matches ? -spread : 0;
+    var sy = wide.matches ? 0 : -spread;
+    var scale = 1 - p * 0.06;
+    copyTop.style.opacity = fade.toFixed(3);
+    copyBottom.style.opacity = fade.toFixed(3);
+    copyTop.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+    copyBottom.style.transform = 'translate3d(' + (-sx).toFixed(1) + 'px,' + (-sy).toFixed(1) + 'px,0) scale(' + scale.toFixed(3) + ')';
+    hint.style.opacity = Math.max(0, 1 - p * 5).toFixed(3);
+  }
+
+  function tick() {
+    rafId = null;
+    var k = reduce ? 1 : 0.17;
+    current += (target - current) * k;
+    if (Math.abs(target - current) < 0.0004) current = target;
+    paint(current, false);
+    if (current !== target) schedule();
+  }
+
+  function schedule() {
+    if (rafId === null) rafId = requestAnimationFrame(tick);
+  }
+
+  function onScroll() {
+    target = readProgress();
+    schedule();
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('orientationchange', function () { setTimeout(measure, 180); });
+  if (wide.addEventListener) wide.addEventListener('change', measure);
+
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () { measure(); });
+    ro.observe(sticky);
+  } else {
+    window.addEventListener('resize', measure);
+  }
+  window.addEventListener('load', measure);
+  measure();
+  onScroll();
+})();
+
+/* =========================================================
+   2. Carousel Squeeze
+   ========================================================= */
+(function () {
+  var viewport = document.getElementById('carViewport');
+  var track = document.getElementById('carTrack');
+  var cards = Array.prototype.slice.call(track.querySelectorAll('.ccard'));
+  var dotsWrap = document.getElementById('carDots');
+  var prevBtn = document.getElementById('carPrev');
+  var nextBtn = document.getElementById('carNext');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var index = 0, step = 0, pos = 0;
+  var dragging = false, pointerId = null;
+  var startX = 0, startPos = 0, lastX = 0, lastT = 0, vel = 0, movedFar = false;
+  var suppressClick = false, dragRaf = null;
+
+  /* 점 만들기 */
+  cards.forEach(function (card, i) {
+    card.dataset.i = i;
+    var dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'car-dot';
+    dot.setAttribute('aria-label', (i + 1) + '번 카드');
+    dot.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(dot);
+  });
+  var dots = Array.prototype.slice.call(dotsWrap.children);
+
+  function gapSize() {
+    var cs = getComputedStyle(track);
+    var g = parseFloat(cs.columnGap || cs.gap);
+    return isNaN(g) ? 0 : g;
+  }
+
+  function measureCar() {
+    step = cards[0].offsetWidth + gapSize();
+    go(index, false);
+  }
+
+  function applyTransform(animate) {
+    track.classList.toggle('anim', !!animate);
+    track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+  }
+
+  function go(i, animate) {
+    index = Math.min(cards.length - 1, Math.max(0, i));
+    pos = -index * step;
+    applyTransform(animate !== false);
+    syncUI();
+  }
+
+  function syncUI() {
+    cards.forEach(function (c, i) { c.classList.toggle('is-active', i === index); });
+    dots.forEach(function (d, i) { d.setAttribute('aria-current', i === index ? 'true' : 'false'); });
+    prevBtn.setAttribute('aria-disabled', index === 0 ? 'true' : 'false');
+    nextBtn.setAttribute('aria-disabled', index === cards.length - 1 ? 'true' : 'false');
+  }
+
+  /* ----- 쫀득 효과: 미는 속도만큼 가로로 늘고 세로로 눌림 ----- */
+  function squeeze(v) {
+    if (reduce) return;
+    var amt = Math.min(Math.abs(v) * 0.055, 0.105);
+    var active = Math.min(cards.length - 1, Math.max(0, Math.round(-pos / step)));
+    cards.forEach(function (card, i) {
+      if (i === active) {
+        card.style.transform = 'scale(' + (1 + amt).toFixed(3) + ',' + (1 - amt * 0.55).toFixed(3) + ')';
+      } else {
+        card.style.transform = '';
+      }
+    });
+  }
+
+  function relaxCards() {
+    cards.forEach(function (card) { card.style.transform = ''; });
+  }
+
+  function dragLoop() {
+    if (!dragging) { dragRaf = null; return; }
+    vel *= 0.86;              // 손을 멈추면 속도가 잦아들며 카드가 돌아옴
+    squeeze(vel);
+    dragRaf = requestAnimationFrame(dragLoop);
+  }
+
+  function down(e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    dragging = true;
+    pointerId = e.pointerId;
+    startX = e.clientX;
+    startPos = pos;
+    lastX = e.clientX;
+    lastT = performance.now();
+    vel = 0;
+    movedFar = false;
+    track.classList.add('dragging');
+    track.classList.remove('anim');
+    /* 포인터를 붙잡지 않고 창 전체에서 추적 — 그래야 카드의 '눌러서 크게' 클릭이 그대로 살아남 */
+    window.addEventListener('pointermove', move, { passive: false });
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
+    if (!dragRaf) dragRaf = requestAnimationFrame(dragLoop);
+  }
+
+  function move(e) {
+    if (!dragging || e.pointerId !== pointerId) return;
+    var raw = startPos + (e.clientX - startX);
+    var min = -(cards.length - 1) * step;
+    if (raw > 0) raw = raw * 0.34;                                   // 끝에서 고무줄처럼
+    if (raw < min) raw = min + (raw - min) * 0.34;
+    pos = raw;
+
+    var now = performance.now();
+    var dt = now - lastT;
+    if (dt > 0) {
+      var v = (e.clientX - lastX) / dt;                              // px/ms
+      vel = vel * 0.55 + v * 0.45;
+      lastX = e.clientX;
+      lastT = now;
+    }
+    if (Math.abs(e.clientX - startX) > 6) movedFar = true;
+
+    applyTransform(false);
+    squeeze(vel);
+  }
+
+  function up(e) {
+    if (!dragging || (e && e.pointerId !== pointerId)) return;
+    dragging = false;
+    track.classList.remove('dragging');
+    if (dragRaf) { cancelAnimationFrame(dragRaf); dragRaf = null; }
+
+    var dx = pos - startPos;
+    var next = index;
+    if (Math.abs(vel) > 0.42) {
+      next = index + (vel < 0 ? 1 : -1);                             // 튕기듯 밀면 한 장
+    } else if (Math.abs(dx) > step * 0.24) {
+      next = index + (dx < 0 ? 1 : -1);
+    } else {
+      next = Math.round(-pos / step);                                // 가까운 카드에 붙음
+    }
+
+    index = Math.min(cards.length - 1, Math.max(0, next));
+    pos = -index * step;
+    applyTransform(true);
+    relaxCards();
+    syncUI();
+
+    if (movedFar) {
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 320);
+    }
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    pointerId = null;
+  }
+
+  viewport.addEventListener('pointerdown', down);
+
+  /* 드래그 뒤 카드 클릭(포스터 열기)이 함께 실행되지 않게 */
+  viewport.addEventListener('click', function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+  }, true);
+
+  prevBtn.addEventListener('click', function () { if (index > 0) go(index - 1); });
+  nextBtn.addEventListener('click', function () { if (index < cards.length - 1) go(index + 1); });
+
+  viewport.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); if (index > 0) go(index - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); if (index < cards.length - 1) go(index + 1); }
+  });
+
+  window.addEventListener('resize', measureCar);
+  window.addEventListener('load', measureCar);
+  if ('ResizeObserver' in window) {
+    var ro2 = new ResizeObserver(function () { measureCar(); });
+    ro2.observe(track);
+  }
+  measureCar();
+})();
+
+/* =========================================================
+   포스터 크게 보기
+   ========================================================= */
+(function () {
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbClose = document.getElementById('lbClose');
+  var lbScroll = document.getElementById('lbScroll');
+  var lastFocus = null;
+
+  function openLightbox(btn) {
+    var full = btn.getAttribute('data-full');
+    var title = btn.getAttribute('data-title') || '포스터 크게 보기';
+    var thumb = btn.querySelector('img');
+    lbImg.src = full;
+    lbImg.alt = thumb ? thumb.alt : title;
+    lbTitle.textContent = title;
+    lastFocus = btn;
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    lbScroll.scrollTop = 0;
+    requestAnimationFrame(function () { lb.classList.add('show'); });
+    lbClose.focus();
+  }
+
+  function closeLightbox() {
+    lb.classList.remove('show');
+    document.body.classList.remove('lb-open');
+    setTimeout(function () {
+      if (!lb.classList.contains('show')) {
+        lb.hidden = true;
+        lbImg.src = '';
+      }
+    }, 200);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-full]'), function (btn) {
+    btn.addEventListener('click', function () { openLightbox(btn); });
+  });
+  lbClose.addEventListener('click', closeLightbox);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target === lbScroll) closeLightbox();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !lb.hidden) closeLightbox();
+  });
+})();
+</script>
+</body>
+</html>
