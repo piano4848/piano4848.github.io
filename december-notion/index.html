@@ -4649,6 +4649,8 @@
     var pick = null, isToday = false;
     for (var i = 0; i < COUNTDOWN_TARGETS.length; i++) {
       var t = COUNTDOWN_TARGETS[i];
+      /* 보류 중인 미션은 전광판에서도 건너뜁니다 (수강생 화면과 어긋나지 않게) */
+      if (t.mission && MISSION_HOLD && MISSION_HOLD['m' + t.mission]) continue;
       /* 미션은 그 날 하루가 끝날 때까지 '당일' 후보로 남습니다. */
       var end = t.mission
         ? new Date(t.at.getFullYear(), t.at.getMonth(), t.at.getDate() + 1, 0, 0, 0)
