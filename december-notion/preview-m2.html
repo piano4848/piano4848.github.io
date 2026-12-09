@@ -4495,6 +4495,7 @@
 
     <hr class="divider">
 
+    <div class="m-gate" data-gate-mission="5">
     <h2 class="searchable" data-keys="미니앱 제작 공유 가이드 원리 초대 보기 전용">🧩 피클 미니앱 제작 &amp; 공유 가이드</h2>
     <details class="searchable reveal" data-keys="미니앱 원리 차이 저장소 폰 홈화면">
       <summary>미니앱이란? (일반 대화 vs 미니앱 차이)</summary>
@@ -4527,6 +4528,8 @@
         • <strong>공동 놀이터 추천</strong> : ① 전국 방방곡곡 동네 자랑 지도 ② 오늘의 생각 찬반 판결 ③ 우리 반 한 평 미술관 &amp; 제목 지어주기 ④ 다 함께 키우는 산타 피클
       </div>
     </details>
+    </div>
+    <p class="m-gate-note" data-gate-note="5" hidden>🔒 미니앱 만들기와 공유는 <b>미션 5 · 나만의 미니앱 만들기</b> 날(12/21)에 이 자리에서 열립니다.</p>
 
     <hr class="divider">
 
@@ -5299,6 +5302,15 @@
     Array.prototype.forEach.call(document.querySelectorAll('.feature-stamp[data-lock-mission]'), function (box) {
       var mid = String(box.getAttribute('data-lock-mission') || '').replace(/[^0-9]/g, '');
       box.hidden = !isMissionOpen(Number(mid));
+    });
+
+    /* 미션별로만 열리는 안내 묶음 — 그 미션 날 전에는 잠금 안내만 보입니다 */
+    Array.prototype.forEach.call(document.querySelectorAll('.m-gate[data-gate-mission]'), function (g) {
+      var gid = Number(String(g.getAttribute('data-gate-mission') || '').replace(/[^0-9]/g, ''));
+      var gopen = isMissionOpen(gid);
+      g.hidden = !gopen;
+      var gnote = document.querySelector('.m-gate-note[data-gate-note="' + gid + '"]');
+      if (gnote) gnote.hidden = gopen;
     });
 
     Array.prototype.forEach.call(document.querySelectorAll('.mstamp-btn'), function (btn) {
