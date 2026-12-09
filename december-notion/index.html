@@ -3518,7 +3518,7 @@
     </div>
     <div class="btn-row">
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
-      <button class="btn-ghost" onclick="goTab('guide')" type="button">한도 아끼는 법</button>
+      <button class="btn-ghost" onclick="goCredit()" type="button">한도 아끼는 법</button>
     </div>
     <div class="feature-stamp" data-lock-mission="m2" hidden>
       <div class="skill-card">
@@ -3798,7 +3798,7 @@
     </div>
     <div class="btn-row">
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
-      <button class="btn-ghost" onclick="goTab('guide')" type="button">한도 아끼는 법</button>
+      <button class="btn-ghost" onclick="goCredit()" type="button">한도 아끼는 법</button>
     </div>
     <div class="feature-stamp" data-lock-mission="m4" hidden>
       <div class="skill-card">
@@ -4176,7 +4176,7 @@
     </div>
     <div class="btn-row">
       <button class="btn-primary" data-order-cta="1" onclick="goTab('order')" type="button">📋 주문서 100선 열기</button>
-      <button class="btn-ghost" onclick="goTab('guide')" type="button">한도 아끼는 법</button>
+      <button class="btn-ghost" onclick="goCredit()" type="button">한도 아끼는 법</button>
     </div>
     <div class="feature-stamp" data-lock-mission="m6" hidden>
       <div class="skill-card">
@@ -4522,7 +4522,7 @@
       </div>
     </details>
 
-    <h2 class="searchable" data-keys="한도 크레딧 아끼는 3대 원칙 절약">✂️ 한도(사용량) 확 아끼는 3대 원칙</h2>
+    <h2 class="searchable" id="credit-save" data-keys="한도 크레딧 아끼는 3대 원칙 절약">✂️ 한도(사용량) 확 아끼는 3대 원칙</h2>
     <details class="searchable reveal" data-keys="한도 크레딧 아끼는 절약 비법 쪽지 한장 주소 한줄">
       <summary>한도를 아끼는 3가지 습관</summary>
       <div class="details-content">
@@ -4789,6 +4789,16 @@
   }
 
   function goTab(id) { showTab(id, { scroll: true }); }
+  /* 한도 아끼는 법 — 보안·가이드 탭의 해당 칸으로 바로 데려갑니다 (2026-12-10) */
+  function goCredit() {
+    showTab('guide', { scroll: false });
+    setTimeout(function () {
+      var el = document.getElementById('credit-save');
+      if (!el) return;
+      scrollToEl(el);
+      flash(el);
+    }, 80);
+  }
   function onTabClick(id) { showTab(id, { scroll: true }); }
 
   function scrollToEl(el) {
