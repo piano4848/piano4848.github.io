@@ -1436,9 +1436,11 @@
     border-radius: 12px;
     padding: 11px 13px;
   }
-  .talk-ex .tx-t { font-family: var(--font-bithumb); font-size: 0.86rem; color: var(--navy-d); margin-bottom: 5px; }
+  .talk-ex .tx-t { font-family: var(--font-bithumb); font-size: 0.86rem; color: var(--navy-d); margin-bottom: 5px; word-break: keep-all; }
+  .talk-ex .tx-sub { display: block; font-family: var(--font-main); font-size: 0.76rem; font-weight: 600; color: #6E86B8; margin-top: 2px; word-break: keep-all; }
   .talk-ex ul { margin: 0; padding-left: 17px; }
-  .talk-ex li { font-size: 0.87rem; color: var(--text-sub); line-height: 1.66; margin-bottom: 3px; }
+  .talk-ex li { font-size: 0.87rem; color: var(--text-sub); line-height: 1.72; margin-bottom: 7px; word-break: keep-all; }
+  .talk-ex li:last-child { margin-bottom: 0; }
   .talk-ex li:last-child { margin-bottom: 0; }
 
   /* ---- 도장 기록 안내 ---- */
@@ -5000,7 +5002,7 @@
       escHtml(d.m === 1 ? sentenceLines(d.text).join('\n') : d.text) + '</div>' +
       '<div class="copy-actions"><button class="copy-btn" type="button" onclick="copyText(\'copy-' + d.id + '\', this)">📋 주문서 복사하기</button>' +
       '<span class="copy-note">복사한 뒤 피클 채팅창에 붙여넣고 전송</span></div></div>' +
-      '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요 (고쳐 시키기 예시)</div><ul>' + tips + '</ul></div>' +
+      '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요<span class="tx-sub">고쳐 시키는 예시예요</span></div><ul>' + tips + '</ul></div>' +
       info + warn + examplesHtml(d) +
       '</div></details>';
   }
