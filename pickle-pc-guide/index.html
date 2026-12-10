@@ -19,6 +19,12 @@
     --paper: #FFFFFF;
     --stage-max: 1080px;
     --spring: cubic-bezier(0.2, 1.35, 0.35, 1);
+    /* 옆 카드 살짝 보이기 — 카드가 살짝 줄어드는(scale) 만큼을 더해
+       실제로 보이는 폭이 약 20px 이 되게 함 */
+    --peek: calc(3.6% + 18px);
+    --cgap: clamp(10px, 1.6vw, 16px);
+    /* 강조(다음) 버튼 */
+    --cta: #FF6B2B;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }
@@ -102,19 +108,26 @@
     color: var(--sub);
   }
 
-  /* ===== 카드 무대 ===== */
-  .stage {
+  /* ===== 카드 무대 =====
+     카드와 컨트롤 바를 한 덩어리(.deck)로 묶어 화면 가운데에 두고,
+     카드 높이는 그림 비율에 맞춰 JS가 --slot으로 정확히 잡는다.
+     → 카드 아래에 쓸데없는 빈 여백 없이 컨트롤 바가 바로 붙는다. */
+  .deck {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
-    align-items: center;
-    padding: clamp(4px, 1.2vh, 12px) 0;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .stage {
+    flex: 0 0 auto;
+    min-height: 0;
   }
   .car {
     width: 100%;
     max-width: var(--stage-max);
-    height: 100%;
-    max-height: var(--slot, 2000px);
+    height: var(--slot, 320px);
+    max-height: 100%;
     margin: 0 auto;
     padding: 0 clamp(6px, 1.6vw, 18px);
   }
@@ -125,6 +138,8 @@
     touch-action: pan-y;
     cursor: grab;
     border-radius: 26px;
+    /* 그림 아래 그림자와 기울기 여유 */
+    padding-bottom: clamp(6px, 1.4vh, 14px);
   }
   .car-viewport.grabbing { cursor: grabbing; }
   .car-viewport:focus { outline: none; }
@@ -135,18 +150,20 @@
   .car-track {
     display: flex;
     align-items: center;
+    gap: var(--cgap);
     width: 100%;
     height: 100%;
     will-change: transform;
   }
   .card {
-    flex: 0 0 100%;
-    width: 100%;
+    /* 오른쪽에 다음 카드 가장자리가 --peek 만큼 삐져나와 보인다 */
+    flex: 0 0 auto;
+    width: calc(100% - var(--peek) - var(--cgap));
     height: 100%;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
-    padding: 0 clamp(4px, 1.4vw, 16px);
+    padding: 0 clamp(2px, 0.7vw, 6px);
     transform-origin: 50% 50%;
     will-change: transform, opacity;
     user-select: none;
@@ -161,8 +178,8 @@
     border-radius: 16px;
     background: #F2F4F7;
     box-shadow:
-      0 20px 44px rgba(21, 30, 45, 0.16),
-      0 3px 10px rgba(21, 30, 45, 0.08);
+      0 14px 30px rgba(21, 30, 45, 0.15),
+      0 3px 8px rgba(21, 30, 45, 0.07);
     -webkit-user-drag: none;
     user-select: none;
     pointer-events: none;
@@ -171,48 +188,91 @@
   /* ===== 넘김 조작 ===== */
   .panel {
     flex: 0 0 auto;
-    padding: 0 clamp(12px, 4vw, 24px) calc(9px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(8px, 1.5vh, 14px) clamp(12px, 4vw, 24px) 0;
     text-align: center;
   }
   .bar {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(8px, 2.4vw, 18px);
+    gap: clamp(6px, 2vw, 16px);
   }
   .nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    min-height: 48px;
-    padding: 0 clamp(14px, 3.6vw, 22px);
-    border: 1.5px solid var(--line);
+    min-height: 52px;
+    padding: 0 clamp(13px, 3.2vw, 22px);
+    border: 1.6px solid #B3BFCE;
     border-radius: 999px;
     background: var(--paper);
     color: var(--ink);
     font: inherit;
     font-weight: 800;
-    font-size: clamp(0.9rem, 2.9vw, 1rem);
+    font-size: clamp(0.95rem, 3vw, 1.05rem);
     letter-spacing: -0.01em;
-    box-shadow: 0 4px 14px rgba(21, 30, 45, 0.07);
+    box-shadow: 0 3px 10px rgba(21, 30, 45, 0.08);
     cursor: pointer;
     transition: transform 0.16s var(--spring), background-color 0.2s, border-color 0.2s, opacity 0.2s;
   }
   .nav .arw { color: var(--accent-d); font-size: 0.82em; }
   .nav:hover { background: #FFF8F2; border-color: #F6C9A8; }
-  @media (hover: none) {
-    .nav:hover { background: var(--paper); border-color: var(--line); }
-  }
   .nav:active { transform: scale(0.955); }
   .nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .nav[aria-disabled="true"] { opacity: 0.36; cursor: default; }
+  @media (hover: none) {
+    .nav:hover { background: var(--paper); border-color: #B3BFCE; }
+  }
+  .nav[aria-disabled="true"] { opacity: 0.42; cursor: default; box-shadow: none; }
   .nav[aria-disabled="true"]:active { transform: none; }
 
-  .mid { min-width: 4.6em; }
+  /* 다음 단계 — 한눈에 보이는 주황색 큰 버튼 */
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 60px;
+    padding: 0 clamp(18px, 5vw, 34px);
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--cta);
+    background-image: linear-gradient(180deg, #FF853F 0%, #FF6B2B 52%, #EF5A16 100%);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 900;
+    font-size: clamp(1.05rem, 3.6vw, 1.2rem);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    box-shadow:
+      0 12px 24px rgba(239, 90, 22, 0.32),
+      0 3px 8px rgba(239, 90, 22, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    cursor: pointer;
+    transition: transform 0.16s var(--spring), box-shadow 0.2s, filter 0.2s;
+  }
+  .cta .arw { color: #FFFFFF; font-size: 0.84em; }
+  .cta:hover { filter: brightness(1.04); }
+  .cta:active { transform: scale(0.96); }
+  .cta:focus-visible { outline: 3px solid #B23C08; outline-offset: 3px; }
+  @media (hover: none) {
+    .cta:hover { filter: none; }
+  }
+  /* 마지막 장 — 처음으로 돌아가기 */
+  .cta.is-restart {
+    background-color: #3E6FE0;
+    background-image: linear-gradient(180deg, #628FF0 0%, #3E6FE0 55%, #3059C4 100%);
+    box-shadow:
+      0 12px 24px rgba(48, 89, 196, 0.30),
+      0 3px 8px rgba(48, 89, 196, 0.20),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+  .cta.is-restart:focus-visible { outline-color: #20409A; }
+
+  .mid { min-width: 4.2em; }
   .count {
     display: block;
-    font-size: clamp(0.94rem, 3.1vw, 1.05rem);
+    font-size: clamp(1rem, 3.2vw, 1.1rem);
     font-weight: 900;
     font-variant-numeric: tabular-nums;
     letter-spacing: 0.01em;
@@ -263,7 +323,10 @@
   .zoom-hint:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
   .foot {
-    margin: clamp(6px, 1.3vh, 11px) 0 0;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: clamp(6px, 1.2vh, 10px) clamp(12px, 4vw, 24px) calc(10px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
     font-size: clamp(0.72rem, 2.5vw, 0.82rem);
     line-height: 1.6;
     color: var(--sub);
@@ -365,12 +428,13 @@
     .eyebrow { display: none; }
     .lead { font-size: 0.82rem; margin-top: 4px; }
     .zoom-hint { min-height: 34px; margin-top: 6px; padding: 0 12px; font-size: 0.76rem; }
-    .foot { margin-top: 5px; font-size: 0.7rem; }
-    .nav { min-height: 44px; }
+    .foot { font-size: 0.7rem; }
+    .nav { min-height: 46px; }
+    .cta { min-height: 52px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .nav, .dot, .zoom-hint, .lb { transition: none; }
+    .nav, .cta, .dot, .zoom-hint, .lb { transition: none; }
     .card { transition: none; }
   }
 </style>
@@ -381,9 +445,10 @@
   <header class="head">
     <p class="eyebrow">피클 설치 안내</p>
     <h1>피클 PC(윈도우) 설치 가이드</h1>
-    <p class="lead">크롬을 열고, 카드를 옆으로 밀면서 5단계를 차례대로 따라 해 보세요.</p>
+    <p class="lead">아래 [다음] 버튼을 누르거나 카드를 옆으로 밀어 보세요.</p>
   </header>
 
+  <div class="deck">
   <main class="stage">
     <div class="car">
       <div class="car-viewport" id="carViewport" role="group" aria-roledescription="캐러셀"
@@ -434,8 +499,8 @@
         <span class="count" id="carCount" aria-live="polite">1 / 5</span>
         <div class="dots" id="carDots" role="tablist" aria-label="카드 선택"></div>
       </div>
-      <button class="nav" id="carNext" type="button" aria-label="다음 카드">
-        다음 <span class="arw" aria-hidden="true">▶</span>
+      <button class="cta" id="carNext" type="button" aria-label="다음 단계 카드">
+        다음 단계 <span class="arw" aria-hidden="true">▶</span>
       </button>
     </div>
 
@@ -446,12 +511,13 @@
       </svg>
       지금 카드 크게 보기
     </button>
-
-    <p class="foot">
-      맥(Mac)은 <a href="https://pickle.com/download/mac" target="_blank" rel="noopener">pickle.com/download/mac</a>
-      · 도움말 <a href="https://pickle.com/help" target="_blank" rel="noopener">pickle.com/help</a>
-    </p>
   </div>
+  </div>
+
+  <p class="foot">
+    맥(Mac)은 <a href="https://pickle.com/download/mac" target="_blank" rel="noopener">pickle.com/download/mac</a>
+    · 도움말 <a href="https://pickle.com/help" target="_blank" rel="noopener">pickle.com/help</a>
+  </p>
 </div>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
@@ -522,7 +588,7 @@
         'translate3d(' + lean.toFixed(2) + 'px,0,0) rotate(' +
         (Math.max(-1, Math.min(1, off / step)) * 2.6).toFixed(2) +
         'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
-      cards[i].style.opacity = (0.78 + 0.22 * e).toFixed(3);
+      cards[i].style.opacity = (0.86 + 0.14 * e).toFixed(3);
     }
     track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
   }
@@ -561,7 +627,14 @@
   function syncUI() {
     countEl.textContent = (idx + 1) + ' / ' + N;
     prevBtn.setAttribute('aria-disabled', idx === 0 ? 'true' : 'false');
-    nextBtn.setAttribute('aria-disabled', idx === N - 1 ? 'true' : 'false');
+
+    var last = idx === N - 1;
+    nextBtn.classList.toggle('is-restart', last);
+    nextBtn.innerHTML = last
+      ? '처음으로 <span class="arw" aria-hidden="true">↺</span>'
+      : '다음 단계 <span class="arw" aria-hidden="true">▶</span>';
+    nextBtn.setAttribute('aria-label', last ? '처음 카드로 돌아가기' : '다음 단계 카드');
+
     for (var i = 0; i < dots.length; i++) {
       dots[i].setAttribute('aria-current', i === idx ? 'true' : 'false');
       dots[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
@@ -690,7 +763,10 @@
   vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   prevBtn.addEventListener('click', function () { if (idx > 0) go(idx - 1); });
-  nextBtn.addEventListener('click', function () { if (idx < N - 1) go(idx + 1); });
+  nextBtn.addEventListener('click', function () {
+    if (idx < N - 1) go(idx + 1);      /* 다음 단계로 */
+    else go(0);                        /* 마지막 장은 [처음으로] */
+  });
 
   vp.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
@@ -712,14 +788,40 @@
 
   /* ---------- 크기 재기 ---------- */
   var rt = null;
+  var deckEl = document.querySelector('.deck');
+  var panelEl = document.querySelector('.panel');
+
   function measure() {
-    step = vp.clientWidth || 1;
+    var car = vp.parentNode;
+
+    /* 한 칸 = 카드 폭 + 카드 사이 간격(옆 카드가 살짝 보이는 여백) */
+    step = (N > 1 ? (cards[1].offsetLeft - cards[0].offsetLeft) : vp.clientWidth) || 1;
+
+    /* 그림 원본 비율로 카드가 필요한 높이를 구해 가장 큰 카드에 맞춤
+       → 카드 상자에 쓸데없는 상하 빈 여백이 생기지 않는다 */
+    var cs = getComputedStyle(cards[0]);
+    var innerW = cards[0].clientWidth
+      - (parseFloat(cs.paddingLeft) || 0)
+      - (parseFloat(cs.paddingRight) || 0);
+    var need = 0;
+    for (var i = 0; i < N; i++) {
+      var im = cards[i].querySelector('img');
+      if (!im) continue;
+      var nw = im.naturalWidth || parseInt(im.getAttribute('width'), 10) || 1600;
+      var nh = im.naturalHeight || parseInt(im.getAttribute('height'), 10) || 875;
+      need = Math.max(need, innerW * (nh / nw));
+    }
+    var avail = 100000;
+    if (deckEl && panelEl) avail = deckEl.clientHeight - panelEl.offsetHeight;
+    var slot = Math.round(Math.max(120, Math.min(need, avail)));
+
+    if (car && car.style && car.style.getPropertyValue('--slot') !== slot + 'px') {
+      car.style.setProperty('--slot', slot + 'px');
+    }
+
     pos = -idx * step;
     target = pos;
     pv = 0;
-    /* 카드가 들어갈 자리를 가장 세로로 긴 카드(STEP 5) 기준으로 잡아 빈 공간을 줄임 */
-    var car = vp.parentNode;
-    if (car && car.style) car.style.setProperty('--slot', Math.round(step * 0.86) + 'px');
     paint();
   }
   function queueMeasure() {
@@ -729,6 +831,10 @@
   window.addEventListener('resize', queueMeasure);
   window.addEventListener('orientationchange', function () { setTimeout(measure, 220); });
   window.addEventListener('load', measure);
+  for (var ci = 0; ci < N; ci++) {
+    var cimg = cards[ci].querySelector('img');
+    if (cimg) cimg.addEventListener('load', queueMeasure);
+  }
   if ('ResizeObserver' in window) {
     try { new ResizeObserver(queueMeasure).observe(vp); } catch (err) {}
   }
