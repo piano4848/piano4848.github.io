@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F2F4F7">
+<title>피클 PC(윈도우) 설치 가이드</title>
+<meta name="description" content="피클 PC(윈도우) 설치 방법을 5단계 카드로 한 장씩 넘겨 보는 안내 페이지.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ccircle%20cx='50'%20cy='52'%20r='32'%20fill='%23F4661B'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #F2F4F7;
+    --ink: #1B1F27;
+    --sub: #56606F;
+    --line: #DDE3EC;
+    --accent: #F4661B;
+    --accent-d: #CF500F;
+    --paper: #FFFFFF;
+    --stage-max: 1080px;
+    --spring: cubic-bezier(0.2, 1.35, 0.35, 1);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overscroll-behavior-x: none; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    background:
+      radial-gradient(120% 78% at 50% -12%, #FFF2E6 0%, rgba(255,242,230,0) 60%),
+      radial-gradient(95% 65% at 50% 112%, #E7EEF7 0%, rgba(231,238,247,0) 58%),
+      var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+      "맑은 고딕", "Noto Sans KR", "Noto Sans CJK KR", system-ui, sans-serif;
+    line-height: 1.5;
+    word-break: keep-all;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(rgba(70, 90, 120, 0.10) 1px, transparent 1px);
+    background-size: 20px 20px;
+    -webkit-mask-image: radial-gradient(75% 55% at 50% 42%, transparent 42%, #000 92%);
+            mask-image: radial-gradient(75% 55% at 50% 42%, transparent 42%, #000 92%);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ===== 머리말 ===== */
+  .head {
+    flex: 0 0 auto;
+    text-align: center;
+    padding: clamp(10px, 2.4vh, 24px) clamp(14px, 4vw, 28px) 0;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0 0 7px;
+    font-size: clamp(0.72rem, 2.5vw, 0.82rem);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    color: var(--accent-d);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(244, 102, 27, 0.16);
+  }
+  h1 {
+    margin: 0;
+    text-wrap: balance;
+    font-size: clamp(1.3rem, 4.8vw, 2.1rem);
+    line-height: 1.24;
+    letter-spacing: -0.03em;
+    font-weight: 900;
+    color: var(--ink);
+  }
+  .lead {
+    margin: 7px auto 0;
+    text-wrap: balance;
+    max-width: 33em;
+    font-size: clamp(0.85rem, 2.9vw, 1rem);
+    line-height: 1.55;
+    color: var(--sub);
+  }
+
+  /* ===== 카드 무대 ===== */
+  .stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    padding: clamp(4px, 1.2vh, 12px) 0;
+  }
+  .car {
+    width: 100%;
+    max-width: var(--stage-max);
+    height: 100%;
+    max-height: var(--slot, 2000px);
+    margin: 0 auto;
+    padding: 0 clamp(6px, 1.6vw, 18px);
+  }
+  .car-viewport {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    cursor: grab;
+    border-radius: 26px;
+  }
+  .car-viewport.grabbing { cursor: grabbing; }
+  .car-viewport:focus { outline: none; }
+  .car-viewport:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+  }
+  .car-track {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    will-change: transform;
+  }
+  .card {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 clamp(4px, 1.4vw, 16px);
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .card img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    border-radius: 16px;
+    background: #F2F4F7;
+    box-shadow:
+      0 20px 44px rgba(21, 30, 45, 0.16),
+      0 3px 10px rgba(21, 30, 45, 0.08);
+    -webkit-user-drag: none;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  /* ===== 넘김 조작 ===== */
+  .panel {
+    flex: 0 0 auto;
+    padding: 0 clamp(12px, 4vw, 24px) calc(9px + env(safe-area-inset-bottom, 0px));
+    text-align: center;
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(8px, 2.4vw, 18px);
+  }
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 clamp(14px, 3.6vw, 22px);
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 800;
+    font-size: clamp(0.9rem, 2.9vw, 1rem);
+    letter-spacing: -0.01em;
+    box-shadow: 0 4px 14px rgba(21, 30, 45, 0.07);
+    cursor: pointer;
+    transition: transform 0.16s var(--spring), background-color 0.2s, border-color 0.2s, opacity 0.2s;
+  }
+  .nav .arw { color: var(--accent-d); font-size: 0.82em; }
+  .nav:hover { background: #FFF8F2; border-color: #F6C9A8; }
+  @media (hover: none) {
+    .nav:hover { background: var(--paper); border-color: var(--line); }
+  }
+  .nav:active { transform: scale(0.955); }
+  .nav:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  .nav[aria-disabled="true"] { opacity: 0.36; cursor: default; }
+  .nav[aria-disabled="true"]:active { transform: none; }
+
+  .mid { min-width: 4.6em; }
+  .count {
+    display: block;
+    font-size: clamp(0.94rem, 3.1vw, 1.05rem);
+    font-weight: 900;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+  .dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 7px;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: #C4CEDB;
+    cursor: pointer;
+    transition: width 0.32s var(--spring), background-color 0.24s;
+  }
+  .dot[aria-current="true"] { width: 20px; border-radius: 4px; background: var(--accent); }
+  .dot:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+  .zoom-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: clamp(8px, 1.6vh, 13px);
+    min-height: 40px;
+    padding: 0 15px;
+    border: 1.5px dashed #C9D3E0;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--sub);
+    font: inherit;
+    font-weight: 700;
+    font-size: clamp(0.78rem, 2.6vw, 0.88rem);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background-color 0.2s;
+  }
+  .zoom-hint .zi { width: 16px; height: 16px; flex: 0 0 auto; }
+  .zoom-hint:hover { color: var(--accent-d); border-color: #F0B78F; background: #FFF8F2; }
+  @media (hover: none) {
+    .zoom-hint:hover { color: var(--sub); border-color: #C9D3E0; background: rgba(255, 255, 255, 0.7); }
+  }
+  .zoom-hint:active { transform: scale(0.97); }
+  .zoom-hint:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+  .foot {
+    margin: clamp(6px, 1.3vh, 11px) 0 0;
+    font-size: clamp(0.72rem, 2.5vw, 0.82rem);
+    line-height: 1.6;
+    color: var(--sub);
+  }
+  .foot a {
+    color: var(--accent-d);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(207, 80, 15, 0.32);
+  }
+  .foot a:hover { border-bottom-color: var(--accent-d); }
+
+  /* ===== 크게 보기 ===== */
+  .lb {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 8px calc(8px + env(safe-area-inset-bottom, 0px));
+    background: #0B0F16;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .lb[hidden] { display: none; }
+  .lb.show { opacity: 1; }
+  .lb-bar {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 2px 8px;
+    color: #EEF3FA;
+  }
+  .lb-t {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: clamp(0.82rem, 3vw, 0.94rem);
+    font-weight: 800;
+  }
+  .lb-btn {
+    flex: 0 0 auto;
+    min-height: 40px;
+    padding: 0 13px;
+    border: 1.5px solid rgba(255, 255, 255, 0.34);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 800;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .lb-x {
+    flex: 0 0 auto;
+    width: 42px; height: 42px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.34);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    font: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+  }
+  .lb-scroll {
+    flex: 1 1 auto;
+    display: flex;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    text-align: center;
+  }
+  .lb-scroll img {
+    display: block;
+    flex: 0 0 auto;
+    width: 100%;
+    height: auto;
+    margin: auto;
+    border-radius: 10px;
+    background: #F2F4F7;
+  }
+  .lb-scroll.big img { width: 180%; max-width: 1600px; min-width: 660px; }
+  .lb-foot {
+    flex: 0 0 auto;
+    margin: 7px 0 0;
+    text-align: center;
+    font-size: 0.76rem;
+    color: #B9C6DA;
+  }
+  body.lb-open { overflow: hidden; }
+
+  @media (max-height: 640px) {
+    .head { padding-top: 8px; }
+    .eyebrow { display: none; }
+    .lead { font-size: 0.82rem; margin-top: 4px; }
+    .zoom-hint { min-height: 34px; margin-top: 6px; padding: 0 12px; font-size: 0.76rem; }
+    .foot { margin-top: 5px; font-size: 0.7rem; }
+    .nav { min-height: 44px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav, .dot, .zoom-hint, .lb { transition: none; }
+    .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header class="head">
+    <p class="eyebrow">피클 설치 안내</p>
+    <h1>피클 PC(윈도우) 설치 가이드</h1>
+    <p class="lead">크롬을 열고, 카드를 옆으로 밀면서 5단계를 차례대로 따라 해 보세요.</p>
+  </header>
+
+  <main class="stage">
+    <div class="car">
+      <div class="car-viewport" id="carViewport" role="group" aria-roledescription="캐러셀"
+           aria-label="피클 PC 설치 5단계 카드" tabindex="0">
+        <div class="car-track" id="carTrack">
+
+          <article class="card" aria-roledescription="슬라이드" aria-label="1번째, 전체 5장 중">
+            <img src="step1.png" width="1600" height="875" draggable="false" decoding="async"
+                 data-title="STEP 1 · 피클 홈페이지를 엽니다"
+                 alt="STEP 1 피클 홈페이지를 엽니다 — 크롬 주소창에 pickle.com/ko 를 입력하고, 오른쪽 위 검은색 [앱 다운로드] 버튼을 누릅니다.">
+          </article>
+
+          <article class="card" aria-roledescription="슬라이드" aria-label="2번째, 전체 5장 중">
+            <img src="step2.png" width="1600" height="767" draggable="false" decoding="async"
+                 data-title="STEP 2 · 팝업에서 [Windows] 탭을 고릅니다"
+                 alt="STEP 2 팝업에서 [Windows] 탭을 고릅니다 — 처음 열면 [모바일] 탭이 선택되어 QR 코드만 보입니다. [모바일] 옆의 [Windows] 탭을 누릅니다.">
+          </article>
+
+          <article class="card" aria-roledescription="슬라이드" aria-label="3번째, 전체 5장 중">
+            <img src="step3.png" width="1600" height="767" draggable="false" decoding="async"
+                 data-title="STEP 3 · [Windows용 앱 다운로드]를 누릅니다"
+                 alt="STEP 3 [Windows용 앱 다운로드]를 누릅니다 — 설치 파일 Pickle-1.1.1-Installer.msix 가 내려받아집니다. 버튼을 누르면 파일이 받아지고, 아래 문구가 설치 안내입니다.">
+          </article>
+
+          <article class="card" aria-roledescription="슬라이드" aria-label="4번째, 전체 5장 중">
+            <img src="step4.png" width="1600" height="964" draggable="false" decoding="async"
+                 data-title="STEP 4 · 다운로드 폴더에서 설치 파일을 두 번 누릅니다"
+                 alt="STEP 4 다운로드 폴더에서 설치 파일을 두 번 누릅니다 — 탐색기 왼쪽에서 [다운로드]를 누르면 받은 파일이 맨 위에 보입니다. 박스 모양의 [Pickle-1.1.1-Installer] 파일을 두 번 연달아 누릅니다.">
+          </article>
+
+          <article class="card" aria-roledescription="슬라이드" aria-label="5번째, 전체 5장 중">
+            <img src="step5.png" width="1600" height="1362" draggable="false" decoding="async"
+                 data-title="STEP 5 · 설치 창에서 [설치]를 누르고, [시작]으로 실행합니다"
+                 alt="STEP 5 설치 창에서 [설치]를 누르고, [시작]으로 실행합니다 — 설치가 끝나면 창 아래 버튼이 [시작]으로 바뀝니다. 처음 설치할 때는 [설치] 버튼이 먼저 떠요. 설정이 끝나면 [시작]을 누르고, 실행한 뒤에는 휴대폰과 같은 계정으로 로그인하면 됩니다.">
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="panel">
+    <div class="bar">
+      <button class="nav" id="carPrev" type="button" aria-label="이전 카드">
+        <span class="arw" aria-hidden="true">◀</span> 이전
+      </button>
+      <div class="mid">
+        <span class="count" id="carCount" aria-live="polite">1 / 5</span>
+        <div class="dots" id="carDots" role="tablist" aria-label="카드 선택"></div>
+      </div>
+      <button class="nav" id="carNext" type="button" aria-label="다음 카드">
+        다음 <span class="arw" aria-hidden="true">▶</span>
+      </button>
+    </div>
+
+    <button class="zoom-hint" id="zoomHint" type="button">
+      <svg class="zi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="10.6" cy="10.6" r="6.4" fill="none" stroke="currentColor" stroke-width="2.1"/>
+        <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+      지금 카드 크게 보기
+    </button>
+
+    <p class="foot">
+      맥(Mac)은 <a href="https://pickle.com/download/mac" target="_blank" rel="noopener">pickle.com/download/mac</a>
+      · 도움말 <a href="https://pickle.com/help" target="_blank" rel="noopener">pickle.com/help</a>
+    </p>
+  </div>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
+  <div class="lb-bar">
+    <span class="lb-t" id="lbTitle">카드 크게 보기</span>
+    <button class="lb-btn" id="lbZoom" type="button">＋ 더 크게</button>
+    <button class="lb-x" id="lbClose" type="button" aria-label="크게 보기 닫기">
+      <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false">
+        <path d="M5 5 19 19M19 5 5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+  <div class="lb-scroll" id="lbScroll">
+    <img id="lbImg" alt="">
+  </div>
+  <p class="lb-foot">옆으로 밀어서 볼 수 있어요 · 두 손가락으로 벌리면 더 크게</p>
+</div>
+
+<script>
+/* ────────────────────────────────────────────────
+   쫀득한 카드 넘김 — 드래그 늘어남 · 스프링 반동
+   ──────────────────────────────────────────────── */
+(function () {
+  'use strict';
+
+  var vp = document.getElementById('carViewport');
+  var track = document.getElementById('carTrack');
+  var cards = Array.prototype.slice.call(track.children);
+  var dotsWrap = document.getElementById('carDots');
+  var countEl = document.getElementById('carCount');
+  var prevBtn = document.getElementById('carPrev');
+  var nextBtn = document.getElementById('carNext');
+  var zoomBtn = document.getElementById('zoomHint');
+
+  var N = cards.length;
+  var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var reduce = mq.matches;
+
+  /* 변형 세기 — 12/8 테스트(최대 ~10%)보다 두 배 이상 과감하게 */
+  var MAX_SX = 0.24;   /* 드래그 방향으로 최대 +24% 늘어남 */
+  var MAX_SY = 0.16;   /* 눌리며 최대 -16% 납작해짐 */
+  var LEAN = 0.055;    /* 늘어난 만큼 드래그 쪽으로 기우는 폭 */
+
+  var idx = 0;
+  var pos = 0, target = 0, pv = 0;          /* 트랙 위치(px)와 속도(px/프레임) */
+  var def = 0, defV = 0, defDir = 1;        /* 쫀득 변형 0~1 과 스프링 속도 */
+  var step = 1;
+  var dragging = false, pid = null;
+  var startX = 0, startPos = 0, lastX = 0, lastT = 0, fvel = 0, moved = false;
+  var raf = null, lastFrame = 0, suppressClick = false, pressedCard = null;
+
+  /* ---------- 그리기 ---------- */
+  function paint() {
+    for (var i = 0; i < N; i++) {
+      var off = pos + i * step;                       /* 자기 자리에서 벗어난 거리 */
+      var t = Math.min(1, Math.abs(off) / step);
+      var e = (1 - t) * (1 - t);                      /* 제자리 1 → 한 장 옆 0 */
+      var ew = 1 - 0.45 * t;                          /* 변형은 손에 붙은 카드에서 더 크게 */
+      var sc = 0.93 + 0.07 * e;
+      var sx = sc, sy = sc, lean = 0;
+
+      if (Math.abs(def) > 0.0005) {
+        sx = sc * (1 + MAX_SX * def * ew);
+        sy = sc * (1 - MAX_SY * def * ew);
+        lean = def * defDir * LEAN * step * ew;
+      }
+      cards[i].style.transform =
+        'translate3d(' + lean.toFixed(2) + 'px,0,0) rotate(' +
+        (Math.max(-1, Math.min(1, off / step)) * 2.6).toFixed(2) +
+        'deg) scale(' + sx.toFixed(4) + ',' + sy.toFixed(4) + ')';
+      cards[i].style.opacity = (0.55 + 0.45 * e).toFixed(3);
+    }
+    track.style.transform = 'translate3d(' + pos.toFixed(2) + 'px,0,0)';
+  }
+
+  /* ---------- 스프링 ---------- */
+  function loop(now) {
+    raf = null;
+    var dt = lastFrame ? Math.min(3, (now - lastFrame) / 16.667) : 1;
+    lastFrame = now;
+    var moving = false;
+
+    if (!dragging) {
+      pv += ((target - pos) * 0.14 - pv * 0.44) * dt;
+      pos += pv * dt;
+      if (Math.abs(target - pos) < 0.4 && Math.abs(pv) < 0.4) { pos = target; pv = 0; }
+      else moving = true;
+
+      if (def !== 0 || defV !== 0) {
+        defV += ((0 - def) * 0.1 - defV * 0.2) * dt;   /* 살짝 지나쳤다 돌아오는 반동 */
+        def += defV * dt;
+        if (Math.abs(def) < 0.0015 && Math.abs(defV) < 0.0015) { def = 0; defV = 0; }
+        else moving = true;
+      }
+    }
+
+    paint();
+    if (moving) raf = requestAnimationFrame(loop);
+    else lastFrame = 0;
+  }
+
+  function start() {
+    if (raf === null) { lastFrame = 0; raf = requestAnimationFrame(loop); }
+  }
+
+  /* ---------- 상태 ---------- */
+  function syncUI() {
+    countEl.textContent = (idx + 1) + ' / ' + N;
+    prevBtn.setAttribute('aria-disabled', idx === 0 ? 'true' : 'false');
+    nextBtn.setAttribute('aria-disabled', idx === N - 1 ? 'true' : 'false');
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].setAttribute('aria-current', i === idx ? 'true' : 'false');
+      dots[i].setAttribute('aria-selected', i === idx ? 'true' : 'false');
+      dots[i].tabIndex = i === idx ? 0 : -1;
+    }
+  }
+
+  function go(i) {
+    i = Math.max(0, Math.min(N - 1, i));
+    var dir = i > idx ? 1 : (i < idx ? -1 : 0);
+    idx = i;
+    target = -idx * step;
+    syncUI();
+
+    if (reduce) { pos = target; pv = 0; def = 0; defV = 0; paint(); return; }
+    if (dir !== 0) {
+      defDir = -dir;                        /* 앞으로 넘기면 왼쪽으로 늘어남 */
+      def = Math.max(def, 0.42);            /* 버튼으로 넘겨도 한 번 쫀득하게 */
+      defV = 0;
+    }
+    start();
+  }
+
+  /* ---------- 점 만들기 ---------- */
+  var dots = cards.map(function (card, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', (i + 1) + '번째 카드');
+    b.addEventListener('click', function () { go(i); });
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  /* ---------- 끌기 ---------- */
+  function down(e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('a')) return;
+    dragging = true;
+    pid = e.pointerId;
+    pressedCard = e.target && e.target.closest ? e.target.closest('.card') : null;
+    startX = e.clientX;
+    startPos = pos;
+    lastX = e.clientX;
+    lastT = performance.now();
+    fvel = 0;
+    moved = false;
+    pv = 0;
+    defV = 0;
+    lastFrame = 0;
+    if (raf !== null) { cancelAnimationFrame(raf); raf = null; }
+    vp.classList.add('grabbing');
+    try { vp.setPointerCapture(pid); } catch (err) {}
+  }
+
+  function move(e) {
+    if (!dragging || e.pointerId !== pid) return;
+    var dx = e.clientX - startX;
+    var raw = startPos + dx;
+    var min = -(N - 1) * step;
+    var over = 0;
+    if (raw > 0) { over = raw / step; raw = raw * 0.28; }
+    else if (raw < min) { over = (min - raw) / step; raw = min + (raw - min) * 0.28; }
+    pos = raw;
+
+    var now = performance.now();
+    var d = now - lastT;
+    if (d > 0) {
+      var v = (e.clientX - lastX) / d;             /* px/ms */
+      fvel = fvel * 0.62 + v * 0.38;
+      lastX = e.clientX;
+      lastT = now;
+    }
+    if (Math.abs(dx) > 7) moved = true;
+
+    var f = Math.abs(fvel) * 0.5 + Math.abs(dx) / step * 0.95 + over;
+    def = reduce ? 0 : Math.min(1, f);
+    if (dx !== 0) defDir = dx > 0 ? 1 : -1;
+
+    if (e.cancelable) e.preventDefault();
+    paint();
+  }
+
+  function up(e) {
+    if (!dragging) return;
+    if (e && e.pointerId !== pid) return;
+    dragging = false;
+    vp.classList.remove('grabbing');
+    try { vp.releasePointerCapture(pid); } catch (err) {}
+    pid = null;
+
+    var dx = pos - startPos;
+    var next = idx;
+    if (fvel < -0.45) next = idx + 1;
+    else if (fvel > 0.45) next = idx - 1;
+    else if (dx < -step * 0.22) next = idx + 1;
+    else if (dx > step * 0.22) next = idx - 1;
+    else next = Math.round(-pos / step);
+
+    idx = Math.max(0, Math.min(N - 1, next));
+    target = -idx * step;
+    syncUI();
+
+    if (reduce) {
+      pos = target; pv = 0; def = 0; defV = 0; paint();
+      if (moved) { suppressClick = true; setTimeout(function () { suppressClick = false; }, 320); }
+      return;
+    }
+
+    pv = Math.max(-26, Math.min(26, fvel * 14));   /* 손이 준 속도를 이어받아 미끄러짐 */
+    defV = Math.max(-0.08, Math.min(0.08, fvel * 0.012));
+    start();
+
+    if (moved) {
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 320);
+    }
+  }
+
+  vp.addEventListener('pointerdown', down);
+  vp.addEventListener('pointermove', move, { passive: false });
+  vp.addEventListener('pointerup', up);
+  vp.addEventListener('pointercancel', up);
+  vp.addEventListener('lostpointercapture', function () { if (dragging) up(null); });
+  vp.addEventListener('dragstart', function (e) { e.preventDefault(); });
+
+  prevBtn.addEventListener('click', function () { if (idx > 0) go(idx - 1); });
+  nextBtn.addEventListener('click', function () { if (idx < N - 1) go(idx + 1); });
+
+  vp.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'Home') { e.preventDefault(); go(0); }
+    else if (e.key === 'End') { e.preventDefault(); go(N - 1); }
+  });
+
+  /* 트랙패드 가로 밀기 */
+  var wheelLock = 0;
+  vp.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    var now = performance.now();
+    if (now - wheelLock < 260) return;
+    wheelLock = now;
+    go(idx + (e.deltaX > 0 ? 1 : -1));
+  }, { passive: false });
+
+  /* ---------- 크기 재기 ---------- */
+  var rt = null;
+  function measure() {
+    step = vp.clientWidth || 1;
+    pos = -idx * step;
+    target = pos;
+    pv = 0;
+    /* 카드가 들어갈 자리를 가장 세로로 긴 카드(STEP 5) 기준으로 잡아 빈 공간을 줄임 */
+    var car = vp.parentNode;
+    if (car && car.style) car.style.setProperty('--slot', Math.round(step * 0.86) + 'px');
+    paint();
+  }
+  function queueMeasure() {
+    if (rt) cancelAnimationFrame(rt);
+    rt = requestAnimationFrame(function () { rt = null; measure(); });
+  }
+  window.addEventListener('resize', queueMeasure);
+  window.addEventListener('orientationchange', function () { setTimeout(measure, 220); });
+  window.addEventListener('load', measure);
+  if ('ResizeObserver' in window) {
+    try { new ResizeObserver(queueMeasure).observe(vp); } catch (err) {}
+  }
+  if (mq.addEventListener) {
+    mq.addEventListener('change', function (e) {
+      reduce = e.matches;
+      if (reduce) { pos = target; pv = 0; def = 0; defV = 0; paint(); }
+    });
+  }
+
+  /* ---------- 크게 보기 ---------- */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lbImg');
+  var lbTitle = document.getElementById('lbTitle');
+  var lbScroll = document.getElementById('lbScroll');
+  var lbZoom = document.getElementById('lbZoom');
+  var lbClose = document.getElementById('lbClose');
+  var lbIndex = 0, lastFocus = null, big = false;
+
+  function drawLB() {
+    var img = cards[lbIndex].querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt') || '';
+    lbTitle.textContent = img.getAttribute('data-title') || '카드 크게 보기';
+    lbScroll.classList.toggle('big', big);
+    lbZoom.textContent = big ? '－ 전체 보기' : '＋ 더 크게';
+    lbScroll.scrollTop = 0;
+    lbScroll.scrollLeft = 0;
+  }
+
+  function openLB(i) {
+    lbIndex = i;
+    big = window.innerWidth < 900;
+    lbZoom.hidden = window.innerWidth >= 900;   /* 넓은 화면은 이미 크게 보이므로 확대 버튼 생략 */
+    lastFocus = document.activeElement;
+    lb.hidden = false;
+    document.body.classList.add('lb-open');
+    drawLB();
+    requestAnimationFrame(function () { lb.classList.add('show'); });
+    lbClose.focus();
+  }
+
+  function closeLB() {
+    lb.classList.remove('show');
+    document.body.classList.remove('lb-open');
+    setTimeout(function () {
+      if (!lb.classList.contains('show')) { lb.hidden = true; lbImg.removeAttribute('src'); }
+    }, 210);
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  vp.addEventListener('click', function (e) {
+    if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; return; }
+    var card = (e.target && e.target.closest ? e.target.closest('.card') : null) || pressedCard;
+    pressedCard = null;
+    if (card) openLB(cards.indexOf(card));
+  }, true);
+
+  zoomBtn.addEventListener('click', function () { openLB(idx); });
+  lbZoom.addEventListener('click', function () { big = !big; drawLB(); });
+  lbClose.addEventListener('click', closeLB);
+  lb.addEventListener('click', function (e) {
+    if (e.target === lb || e.target === lbScroll) closeLB();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (lb.hidden) return;
+    if (e.key === 'Escape') closeLB();
+    else if (e.key === 'ArrowLeft' && lbIndex > 0) { lbIndex--; drawLB(); }
+    else if (e.key === 'ArrowRight' && lbIndex < N - 1) { lbIndex++; drawLB(); }
+  });
+
+  /* ---------- 시작 ---------- */
+  syncUI();
+  measure();
+})();
+</script>
+</body>
+</html>
