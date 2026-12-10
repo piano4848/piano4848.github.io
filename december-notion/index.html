@@ -2594,6 +2594,33 @@
     .stamp-seal.slam { animation: none !important; }
     .stamp-fx-star { display: none !important; }
   }
+.cal-guide-btn{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:7px 12px;border-radius:9px;border:1px solid #f0b44c;background:#fff;color:#8a5a00;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.cal-guide-btn:active{transform:scale(.98)}
+.cg-modal{position:fixed;inset:0;z-index:9999;background:rgba(12,16,24,.88);display:none;align-items:center;justify-content:center;padding:10px}
+.cg-modal.show{display:flex}
+.cg-wrap{width:100%;max-width:460px;height:min(92dvh,820px);background:#141923;color:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.cg-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px 8px;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.cg-title{font-size:15px;font-weight:800;color:#fff}
+.cg-top-r{display:flex;align-items:center;gap:8px}
+.cg-badge{font-size:12px;font-weight:800;background:#ff6b35;color:#fff;padding:4px 9px;border-radius:999px}
+.cg-close{background:rgba(255,255,255,.12);color:#fff;border:none;width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:700;cursor:pointer}
+.cg-track{height:4px;background:rgba(255,255,255,.12);width:100%;flex-shrink:0}
+.cg-fill{height:100%;background:#ff6b35;width:12.5%;transition:width .25s ease}
+.cg-slides{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cg-slides::-webkit-scrollbar{display:none}
+.cg-slide{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;padding:10px 12px 8px;overflow:hidden}
+.cg-card{background:#1f2735;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:9px 12px;margin-bottom:8px;flex-shrink:0}
+.cg-stitle{font-size:14px;font-weight:800;color:#ffd166;margin-bottom:3px}
+.cg-sdesc{font-size:13px;line-height:1.45;color:#e8edf5}
+.cg-imgbox{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:#0d1118;border-radius:12px;padding:6px;overflow:hidden}
+.cg-imgbox img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:9px}
+.cg-nav{display:flex;align-items:center;justify-content:space-between;padding:9px 14px 12px;gap:8px;border-top:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.cg-btn{background:#2a3447;color:#fff;border:none;border-radius:9px;padding:9px 13px;font-size:13px;font-weight:700;cursor:pointer;min-width:74px}
+.cg-btn.pri{background:#ff6b35}
+.cg-btn:disabled{opacity:.35;cursor:default}
+.cg-dots{display:flex;gap:5px;align-items:center;justify-content:center;flex:1}
+.cg-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:all .2s}
+.cg-dot.active{width:16px;border-radius:4px;background:#ff6b35}
 </style>
 </head>
 <body>
@@ -3452,7 +3479,7 @@
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <p class="mzone-sub" style="margin-top:6px;color:#123A2B;background:#EAF1EC;border:1px solid #C2D8CB;border-radius:10px;padding:9px 12px">💡 <b>시작하기 전에</b> — 예약은 걸어 둘 때가 아니라 <b>실행될 때</b> 한도(크레딧)가 나갑니다. 그래서 매일 받고 싶은 알림은 아침 브리핑에 붙여 두세요. 브리핑은 내 루틴이라 한도가 들지 않습니다.</p>
-      <p class="mzone-sub" style="margin-top:6px;color:#8A5A00;background:#FFF7E6;border:1px solid #FFE0A6;border-radius:10px;padding:9px 12px">🔗 앱 연결은 <b>6번 ‘오늘 챙길 세 가지’만</b> 하면 됩니다(구글 캘린더). 연결은 <b>나의 피클 탭 → 생각이에 연결된 앱 및 서비스</b>에서 켭니다. 나머지 9장은 연결 없이 그대로 됩니다.</p>
+      <p class="mzone-sub" style="margin-top:6px;color:#8A5A00;background:#FFF7E6;border:1px solid #FFE0A6;border-radius:10px;padding:9px 12px">🔗 앱 연결은 <b>6번 ‘오늘 챙길 세 가지’만</b> 하면 됩니다(구글 캘린더). 연결은 <b>나의 피클 탭 → 생각이에 연결된 앱 및 서비스</b>에서 켭니다. 나머지 9장은 연결 없이 그대로 됩니다.<br><button type="button" class="cal-guide-btn" onclick="openCalGuide()">📱 구글 캘린더 연결 그림 설명서 (8장)</button></p>
       <div class="order-list" data-mission="2"></div>
     </div>
     <details class="fold-box">
@@ -4430,6 +4457,7 @@
         <div class="sec-t">연결된 앱 및 서비스</div>
         <div class="sec-d">메일·캘린더·드라이브, 폰의 위치·일정·연락처, 저장한 사이트 로그인을 필요한 것만 켭니다. 끊어도 이미 대화·기억에 남은 내용은 지워지지 않습니다.</div>
         <span class="sec-path">나의 피클 → (내 비서 이름)에 연결된 앱 및 서비스</span>
+        <button type="button" class="cal-guide-btn" onclick="openCalGuide()">📱 구글 캘린더 연결 그림 설명서 (8장)</button>
       </div>
       <div class="sec-card searchable" data-keys="접근 유지 기간 카드 연결 접근 끄기 접근 기록 자물쇠">
         <span class="sec-no">4</span>
@@ -5874,6 +5902,83 @@
     var box = document.getElementById('artGuideBox');
     if (box) box.textContent = ART_GUIDE_TEXT;
   })();
+</script>
+<div class="cg-modal" id="calGuideModal" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)closeCalGuide()">
+  <div class="cg-wrap">
+    <div class="cg-top">
+      <div class="cg-title">📱 구글 캘린더 연결 그림 설명서</div>
+      <div class="cg-top-r">
+        <span class="cg-badge" id="cgCounter">1 / 8</span>
+        <button type="button" class="cg-close" onclick="closeCalGuide()" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="cg-track"><div class="cg-fill" id="cgProgress"></div></div>
+    <div class="cg-slides" id="cgSlides">
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">1단계 · 나의 피클 → 연결된 앱 및 서비스</div><div class="cg-sdesc">오른쪽 아래 사람 아이콘(나의 피클)을 누르고 <b>‘(비서 이름)에 연결된 앱 및 서비스’</b>를 눌러요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-1.jpg" alt="1단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">2단계 · ‘구글’ 검색 후 캘린더 선택</div><div class="cg-sdesc">검색창에 <b>구글</b>을 적고 ‘구글 캘린더’ 오른쪽 <b>+</b>(처음 연결 시) 또는 체크를 눌러요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-2.jpg" alt="2단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">3단계 · 연결하기(계정 추가) 누르기</div><div class="cg-sdesc">처음 연결하시는 분은 파란 버튼 <b>연결하기</b>(또는 <b>계정 추가 +</b>)를 눌러 주세요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-3.jpg" alt="3단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">4단계 · 연결할 구글 계정 선택</div><div class="cg-sdesc">평소 일정을 쓰는 내 구글 계정을 골라 눌러요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-4.jpg" alt="4단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">5단계 · 로그인 확인 [계속] 누르기</div><div class="cg-sdesc">안내 화면이 나오면 오른쪽 아래 <b>계속</b>을 눌러 다음으로 넘어가요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-5.jpg" alt="5단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">6단계 · 액세스 요청 [계속] 누르기</div><div class="cg-sdesc">피클이 일정을 읽을 수 있게 허용하는 화면이에요. 오른쪽 아래 <b>계속</b>을 눌러 완료해요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-6.jpg" alt="6단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">7단계 · 연결 성공 확인하기</div><div class="cg-sdesc">내 계정 오른쪽 스위치가 <b>파란색으로 켜지면 연결 완료!</b></div></div><div class="cg-imgbox"><img src="img/cal-guide/step-7.jpg" alt="7단계" loading="lazy"></div></div>
+      <div class="cg-slide"><div class="cg-card"><div class="cg-stitle">8단계 · 세부 권한 확인하기 (참고)</div><div class="cg-sdesc">아래로 내리면 일정 만들기·삭제 등을 ‘허용’ 또는 ‘먼저 물어보기’로 바꿀 수 있어요.</div></div><div class="cg-imgbox"><img src="img/cal-guide/step-8.jpg" alt="8단계" loading="lazy"></div></div>
+    </div>
+    <div class="cg-nav">
+      <button type="button" class="cg-btn" id="cgPrev" onclick="cgGo(-1)" disabled>◀ 이전</button>
+      <div class="cg-dots" id="cgDots"></div>
+      <button type="button" class="cg-btn pri" id="cgNext" onclick="cgGo(1)">다음 ▶</button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var modal=document.getElementById('calGuideModal'), slides=document.getElementById('cgSlides'),
+      counter=document.getElementById('cgCounter'), prog=document.getElementById('cgProgress'),
+      prev=document.getElementById('cgPrev'), next=document.getElementById('cgNext'),
+      dotsEl=document.getElementById('cgDots'), total=8, cur=0, timer=null;
+  if(!modal||!slides) return;
+  for(var i=0;i<total;i++){
+    (function(idx){
+      var d=document.createElement('div');
+      d.className='cg-dot'+(idx===0?' active':'');
+      d.onclick=function(){ cgGoTo(idx); };
+      dotsEl.appendChild(d);
+    })(i);
+  }
+  function updateUI(idx){
+    cur=idx;
+    counter.textContent=(idx+1)+' / '+total;
+    prog.style.width=((idx+1)/total*100)+'%';
+    prev.disabled=(idx===0);
+    next.disabled=(idx===total-1);
+    next.textContent=(idx===total-1)?'완료 ✓':'다음 ▶';
+    Array.from(dotsEl.children).forEach(function(d,i){ d.classList.toggle('active',i===idx); });
+  }
+  window.cgGoTo=function(idx){
+    idx=Math.max(0,Math.min(total-1,idx));
+    slides.scrollTo({left:idx*slides.clientWidth,behavior:'smooth'});
+    updateUI(idx);
+  };
+  window.cgGo=function(delta){ cgGoTo(cur+delta); };
+  window.openCalGuide=function(){
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    slides.scrollTo({left:0,behavior:'auto'});
+    updateUI(0);
+  };
+  window.closeCalGuide=function(){
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden','true');
+  };
+  slides.addEventListener('scroll',function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      if(!slides.clientWidth) return;
+      var idx=Math.round(slides.scrollLeft/slides.clientWidth);
+      if(idx!==cur) updateUI(idx);
+    },60);
+  });
+})();
 </script>
 </body>
 </html>

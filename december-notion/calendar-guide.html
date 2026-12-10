@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>구글 캘린더 연결 그림 설명서 | 생각아트 12월 자료실</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%;
+    background: #141923;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    overflow: hidden;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    max-width: 480px;
+    margin: 0 auto;
+    background: #141923;
+  }
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .top-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.3px;
+  }
+  .top-badge {
+    font-size: 13px;
+    font-weight: 800;
+    background: #ff6b35;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.12);
+    width: 100%;
+    flex-shrink: 0;
+  }
+  .progress-fill {
+    height: 100%;
+    background: #ff6b35;
+    width: 12.5%;
+    transition: width 0.25s ease;
+  }
+  .slides {
+    flex: 1;
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .slides::-webkit-scrollbar { display: none; }
+  .slide {
+    flex: 0 0 100%;
+    width: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    display: flex;
+    flex-direction: column;
+    padding: 10px 14px 8px;
+    overflow: hidden;
+  }
+  .step-card {
+    background: #1f2735;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .step-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #ffd166;
+    margin-bottom: 4px;
+  }
+  .step-desc {
+    font-size: 13.5px;
+    line-height: 1.45;
+    color: #e8edf5;
+  }
+  .img-box {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0d1118;
+    border-radius: 14px;
+    padding: 6px;
+    overflow: hidden;
+  }
+  .img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+  }
+  .bottom-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px 14px;
+    gap: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+  .nav-btn {
+    background: #2a3447;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    min-width: 78px;
+  }
+  .nav-btn.primary { background: #ff6b35; }
+  .nav-btn:disabled { opacity: 0.35; cursor: default; }
+  .dots {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+  }
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.28);
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .dot.active {
+    width: 18px;
+    border-radius: 4px;
+    background: #ff6b35;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top-bar">
+    <div class="top-title">📱 구글 캘린더 연결 설명서</div>
+    <div class="top-badge" id="counter">1 / 8</div>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+
+  <div class="slides" id="slides">
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">1단계 · 나의 피클 → 연결된 앱 및 서비스</div>
+        <div class="step-desc">오른쪽 아래 사람 아이콘(나의 피클)을 누르고 <b>‘(비서 이름)에 연결된 앱 및 서비스’</b>를 눌러요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-1.jpg" alt="1단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">2단계 · ‘구글’ 검색 후 캘린더 선택</div>
+        <div class="step-desc">검색창에 <b>구글</b>을 적고 ‘구글 캘린더’ 오른쪽 <b>+</b>(처음 연결 시) 또는 체크를 눌러요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-2.jpg" alt="2단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">3단계 · 연결하기(계정 추가) 누르기</div>
+        <div class="step-desc">처음 연결하시는 분은 파란 버튼 <b>연결하기</b>(또는 <b>계정 추가 +</b>)를 눌러 주세요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-3.jpg" alt="3단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">4단계 · 연결할 구글 계정 선택</div>
+        <div class="step-desc">평소 일정을 쓰는 내 구글 계정을 골라 눌러요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-4.jpg" alt="4단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">5단계 · 로그인 확인 [계속] 누르기</div>
+        <div class="step-desc">안내 화면이 나오면 오른쪽 아래 <b>계속</b>을 눌러 다음으로 넘어가요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-5.jpg" alt="5단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">6단계 · 액세스 요청 [계속] 누르기</div>
+        <div class="step-desc">피클이 일정을 읽을 수 있게 허용하는 화면이에요. 오른쪽 아래 <b>계속</b>을 눌러 완료해요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-6.jpg" alt="6단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">7단계 · 연결 성공 확인하기</div>
+        <div class="step-desc">내 계정 오른쪽 스위치가 <b>파란색으로 켜지면 연결 완료!</b></div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-7.jpg" alt="7단계"></div>
+    </div>
+    <div class="slide">
+      <div class="step-card">
+        <div class="step-title">8단계 · 세부 권한 확인하기 (참고)</div>
+        <div class="step-desc">아래로 내리면 일정 만들기·삭제 등을 ‘허용’ 또는 ‘먼저 물어보기’로 바꿀 수 있어요.</div>
+      </div>
+      <div class="img-box"><img src="img/cal-guide/step-8.jpg" alt="8단계"></div>
+    </div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" id="prevBtn" onclick="go(-1)" disabled>◀ 이전</button>
+    <div class="dots" id="dots"></div>
+    <button class="nav-btn primary" id="nextBtn" onclick="go(1)">다음 ▶</button>
+  </div>
+</div>
+
+<script>
+const slides = document.getElementById('slides');
+const counter = document.getElementById('counter');
+const progress = document.getElementById('progress');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const dotsEl = document.getElementById('dots');
+const total = 8;
+let cur = 0;
+
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function updateUI(idx) {
+  cur = idx;
+  counter.textContent = (idx + 1) + ' / ' + total;
+  progress.style.width = ((idx + 1) / total * 100) + '%';
+  prevBtn.disabled = idx === 0;
+  nextBtn.disabled = idx === total - 1;
+  nextBtn.textContent = idx === total - 1 ? '완료 ✓' : '다음 ▶';
+  Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === idx));
+}
+
+function goTo(idx) {
+  idx = Math.max(0, Math.min(total - 1, idx));
+  slides.scrollTo({ left: idx * slides.clientWidth, behavior: 'smooth' });
+  updateUI(idx);
+}
+
+function go(delta) { goTo(cur + delta); }
+
+let t;
+slides.addEventListener('scroll', () => {
+  clearTimeout(t);
+  t = setTimeout(() => {
+    const idx = Math.round(slides.scrollLeft / slides.clientWidth);
+    if (idx !== cur) updateUI(idx);
+  }, 60);
+});
+</script>
+</body>
+</html>
