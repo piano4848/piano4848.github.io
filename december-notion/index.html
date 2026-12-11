@@ -721,11 +721,12 @@
   }
   .cal-head {
     display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    flex-wrap: wrap;
     padding: 2px 8px 12px;
   }
   .cal-title { font-family: var(--font-bithumb); font-size: 1.2rem; color: var(--navy-d); }
   .cal-title small { font-family: var(--font-main); font-size: 0.78rem; color: var(--text-sub); margin-left: 6px; font-weight: 600; }
-  .cal-legend { display: flex; gap: 10px; font-size: 0.72rem; color: var(--text-sub); flex-wrap: wrap; justify-content: flex-end; }
+  .cal-legend { display: flex; gap: 10px; font-size: 0.72rem; color: var(--text-sub); flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
   .cal-legend i { font-style: normal; }
   .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
   .cal-dow { text-align: center; font-size: 0.74rem; font-weight: 800; color: var(--text-sub); padding: 4px 0 6px; }
@@ -776,6 +777,9 @@
   .cal-badge.routine { background: #FFF3D6; color: #9A5B00; border: 1px solid #F2D28B; }
   .cal-badge.free { background: #E4F3F1; color: #0E6B62; border: 1px solid #B3DCD6; }
   .cal-badge.award { background: #D97706; color: #FFFFFF; }
+  /* ⚡ 12/12 토요 번개 줌 */
+  .cal-cell.ev.lightning { background: #F5F3FF; border-color: #C4B5FD; }
+  .cal-badge.lightning { background: #6D28D9; color: #FFFFFF; }
   .cal-sub {
     font-size: 0.66rem;
     line-height: 1.2;
@@ -839,6 +843,9 @@
   }
   .agenda-item.live .agenda-date { background: var(--coral); }
   .agenda-item.bonus .agenda-date { background: var(--brand-2); }
+  .agenda-item.lightning { background: #F5F3FF; border-color: #C4B5FD; }
+  .agenda-item.lightning .agenda-date { background: #6D28D9; color: #FFFFFF; }
+  .agenda-item.lightning:hover { border-color: #6D28D9; }
   .agenda-text { min-width: 0; }
   .agenda-t { font-weight: 800; font-size: 0.95rem; color: var(--text); }
   .agenda-s { font-size: 0.8rem; color: var(--text-sub); }
@@ -1876,6 +1883,85 @@
   }
   .sc-yes:focus-visible, .sc-no:focus-visible { outline: 3px solid #173162; outline-offset: 3px; }
 
+  /* ⚡ 12/12 토요 번개 줌 안내 창 */
+  .lm-modal {
+    position: fixed; inset: 0; z-index: 1600;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px;
+    background: rgba(9,18,40,0.72);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.16s ease;
+  }
+  .lm-modal.show { opacity: 1; pointer-events: auto; }
+  .lm-card {
+    position: relative;
+    width: min(100%, 470px);
+    max-height: calc(100vh - 36px);
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #FFFFFF; border-radius: 20px;
+    border-top: 7px solid #6D28D9;
+    padding: 20px 18px 16px;
+    box-shadow: 0 20px 48px rgba(9,18,40,0.36);
+    text-align: left;
+  }
+  .lm-kicker {
+    display: inline-block;
+    font-family: var(--font-bithumb); font-size: 0.74rem; line-height: 1;
+    color: #FFFFFF; background: #6D28D9;
+    border-radius: 999px; padding: 6px 10px; margin-bottom: 8px;
+  }
+  .lm-title {
+    margin: 0 26px 4px 0;
+    font-family: var(--font-bithumb); font-size: 1.26rem; line-height: 1.35;
+    color: var(--navy-d); word-break: keep-all;
+  }
+  .lm-sub { margin: 0 0 14px; font-size: 0.88rem; font-weight: 700; line-height: 1.4; color: #6D28D9; word-break: keep-all; }
+  .lm-x {
+    position: absolute; top: 12px; right: 12px;
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 1.5px solid var(--line); background: #F5F7FC;
+    color: var(--text-sub); font-size: 1rem; line-height: 1; cursor: pointer;
+  }
+  .lm-when {
+    display: grid; grid-template-columns: 3.1em 1fr; column-gap: 8px;
+    background: #F5F3FF; border: 1.5px solid #C4B5FD; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 14px;
+  }
+  .lm-when-k {
+    font-family: var(--font-bithumb); font-size: 0.8rem; line-height: 1.5;
+    color: #6D28D9;
+  }
+  .lm-when-v { font-size: 0.92rem; font-weight: 800; line-height: 1.5; color: var(--text); word-break: keep-all; }
+  .lm-when-s { display: block; font-size: 0.78rem; font-weight: 600; color: var(--text-sub); word-break: keep-all; }
+  .lm-list { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .lm-list li {
+    display: grid; grid-template-columns: 1.6em 1fr; column-gap: 6px;
+    align-items: start;
+    font-size: 0.9rem; line-height: 1.5; color: var(--text);
+    word-break: keep-all;
+  }
+  .lm-list .lm-n { line-height: 1.5; }
+  .lm-note {
+    margin: 0 0 14px; text-align: center;
+    font-size: 0.82rem; line-height: 1.5; color: var(--text-sub); word-break: keep-all;
+  }
+  .lm-ok {
+    width: 100%; min-height: 54px; padding: 12px 14px;
+    border-radius: 14px; border: 2.5px solid #4C1D95;
+    background: linear-gradient(180deg, #7C3AED 0%, #6D28D9 100%);
+    color: #FFFFFF;
+    font-family: var(--font-bithumb); font-size: 1rem; line-height: 1.3;
+    word-break: keep-all; cursor: pointer;
+    box-shadow: 0 5px 0 #4C1D95;
+  }
+  .lm-ok:active { transform: translateY(3px); box-shadow: 0 2px 0 #4C1D95; }
+  .lm-ok:focus-visible, .lm-x:focus-visible { outline: 3px solid #173162; outline-offset: 3px; }
+  @media (max-width: 420px) {
+    .lm-card { padding: 18px 15px 14px; }
+    .lm-title { font-size: 1.16rem; }
+    .lm-list li { font-size: 0.87rem; }
+  }
+
   /* 달력에 남는 도장 표시 */
   .cal-stamp { position: absolute; top: 2px; right: 3px; font-size: 0.76rem; line-height: 1; }
 
@@ -2746,6 +2832,7 @@
           <span><i>✨</i> 자유 심부름</span>
           <span><i>🎨</i> 그림 작업실</span>
           <span><i>🏆</i> 시상식</span>
+          <span><i>⚡</i> 번개 줌</span>
         </div>
       </div>
       <div class="cal-grid" role="grid" aria-label="2026년 12월 달력">
@@ -2798,7 +2885,11 @@
           <span class="cal-badge free"><span class="em">✨ </span>자유</span>
           <span class="cal-sub">단톡방 공유</span>
         </button>
-        <div class="cal-cell" data-day="12"><span class="cal-num">12</span></div>
+        <button class="cal-cell ev sat lightning" data-day="12" type="button" onclick="openLightningModal()" aria-label="12월 12일 토요일, 번개 줌 밤 9시">
+          <span class="cal-num">12</span>
+          <span class="cal-badge lightning"><span class="em">⚡ </span>번개 줌</span>
+          <span class="cal-sub">밤 9시</span>
+        </button>
 
         <button class="cal-cell ev sun" data-day="13" data-go="art" data-week="1" aria-label="12월 13일 일요일, 그림 작업실">
           <span class="cal-num">13</span>
@@ -3050,6 +3141,11 @@
         <span class="agenda-date">12/10<br>목</span>
         <span class="agenda-text"><span class="agenda-t">미션 2 · 루틴 심부름</span><br><span class="agenda-s">매일·주 1회 루틴 · 건강·자기계발·기록</span></span>
         <span class="agenda-go">열기 →</span>
+      </button>
+      <button class="agenda-item lightning" onclick="openLightningModal()" type="button">
+        <span class="agenda-date">12/12<br>토</span>
+        <span class="agenda-text"><span class="agenda-t">⚡ 속 시원한 토요 번개 줌 · 밤 9시</span><br><span class="agenda-s">자료실·미션·캘린더 연결·보안 설정 즉석 해결 (실전 시연회)</span></span>
+        <span class="agenda-go">안내 →</span>
       </button>
       <button class="agenda-item" onclick="goTab('m3')" type="button">
         <span class="agenda-date">12/14<br>월</span>
@@ -4658,6 +4754,28 @@
 </div>
 <div class="copy-toast" id="copyToast" role="status" aria-live="polite">✅ 복사 완료! 이제 피클 채팅창에 붙여넣기 하세요</div>
 
+<div class="lm-modal" id="lightningModal" role="dialog" aria-modal="true" aria-labelledby="lmTitle" aria-hidden="true" onclick="if (event.target === this) closeLightningModal()">
+  <div class="lm-card">
+    <button type="button" class="lm-x" onclick="closeLightningModal()" aria-label="닫기">✕</button>
+    <span class="lm-kicker">12/12 토 · 밤 9시</span>
+    <h3 class="lm-title" id="lmTitle">⚡ 속 시원한 토요 번개 줌</h3>
+    <p class="lm-sub">내 비서 길들이기 · 실전 시연회</p>
+    <div class="lm-when">
+      <span class="lm-when-k">일시</span>
+      <span class="lm-when-v">12월 12일(토) 밤 9시 · 줌<span class="lm-when-s">링크는 당일 밤 8시 50분 단톡방 공지</span></span>
+    </div>
+    <ul class="lm-list">
+      <li><span class="lm-n">1️⃣</span><span>자료실 쉽게 쓰는 법 &amp; 미션 따라 하기</span></li>
+      <li><span class="lm-n">2️⃣</span><span>주문서 복사해서 시키고 구글 폼에 캡처 2장 올리는 법</span></li>
+      <li><span class="lm-n">3️⃣</span><span>구글 캘린더 연결 &amp; 안전하게 권한 잠그는 법</span></li>
+      <li><span class="lm-n">4️⃣</span><span>1차 라이브 때 못 보여드린 실제 심부름 시연 &amp; 보안 설정 확인</span></li>
+      <li><span class="lm-n">5️⃣</span><span>지금 막히신 부분 즉석에서 같이 해결하기</span></li>
+    </ul>
+    <p class="lm-note">편하게 들으시고, 막히신 곳은 그 자리에서 함께 풀어요.</p>
+    <button type="button" class="lm-ok" onclick="closeLightningModal()">확인했어요</button>
+  </div>
+</div>
+
 <script>
   /* ==========================================================
      12월 자료실 — 12/5 개편 (달력 최상단 · 100선 통합 · 미션 완료 도장)
@@ -4712,6 +4830,7 @@
     { label: '1차 라이브까지', at: new Date(2026, 11, 5, 21, 0, 0), mission: 0 },
     { label: '미션 1까지', at: new Date(2026, 11, 7, 0, 0, 0), mission: 1 },
     { label: '미션 2까지', at: new Date(2026, 11, 10, 0, 0, 0), mission: 2 },
+    { label: '토요 번개 줌까지', at: new Date(2026, 11, 12, 21, 0, 0), mission: 0 },
     { label: '미션 3까지', at: new Date(2026, 11, 14, 0, 0, 0), mission: 3 },
     { label: '미션 4까지', at: new Date(2026, 11, 17, 0, 0, 0), mission: 4 },
     { label: '2차 라이브까지', at: new Date(2026, 11, 19, 21, 0, 0), mission: 0 },
@@ -5508,8 +5627,26 @@
     playStampFx(id);
   }
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' || e.key === 'Esc') closeStampConfirm();
+    if (e.key === 'Escape' || e.key === 'Esc') { closeStampConfirm(); closeLightningModal(); }
   });
+
+  /* ---------- 6-2. ⚡ 12/12 토요 번개 줌 안내 창 ---------- */
+  function openLightningModal() {
+    var modal = document.getElementById('lightningModal');
+    if (!modal) return;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var ok = modal.querySelector('.lm-ok');
+    if (ok) setTimeout(function () { try { ok.focus(); } catch (e) {} }, 40);
+  }
+  function closeLightningModal() {
+    var modal = document.getElementById('lightningModal');
+    if (!modal) return;
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
 
   var stampFxTimer = null;
   function playStampFx(id) {
