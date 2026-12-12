@@ -810,6 +810,14 @@
   .cal-foot-ico { line-height: 1.6; text-align: center; }
   .cal-foot .nw { white-space: nowrap; }
   .cal-foot-row b { color: var(--brand); font-weight: 800; }
+  /* 🎬 녹화본은 각 단톡방 공지 — 달력 아래 강조 안내 */
+  .cal-foot-rec {
+    background: #FFF7E6;
+    border: 1px solid #F2D28B;
+    border-radius: 12px;
+    padding: 8px 11px;
+  }
+  .cal-foot-rec b { color: #9A5B00; }
   @media (max-width: 420px) {
     .cal-foot { font-size: 0.76rem; }
   }
@@ -1149,7 +1157,7 @@
   .replay-badge {
     display: inline-block; margin-left: 6px; vertical-align: middle;
     font-family: var(--font-main); font-size: 0.7rem; font-weight: 800;
-    color: #8A5A00; background: #FFF3D0; border: 1px solid #EBC46A;
+    color: #0E6B62; background: #E4F3F1; border: 1px solid #B3DCD6;
     border-radius: 20px; padding: 1px 8px;
   }
 
@@ -2991,9 +2999,10 @@
           <span class="cal-sub">1차 · 밤 9시</span>
         </button>
 
-        <button class="cal-cell ev sun" data-day="6" data-go="art" data-week="0" aria-label="12월 6일 일요일, 그림 작업실">
+        <button class="cal-cell ev sun" data-day="6" data-go="art" data-week="0" aria-label="12월 6일 일요일, 그림 작업실 추가 라이브">
           <span class="cal-num">6</span>
           <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
+          <span class="cal-sub">추가 라이브</span>
         </button>
         <button class="cal-cell ev" data-day="7" data-go="m1" aria-label="12월 7일 월요일, 미션 1 귀찮은 생활 심부름 맡기기">
           <span class="cal-num">7</span>
@@ -3108,6 +3117,7 @@
         <div class="cal-cell empty"></div>
       </div>
       <div class="cal-foot">
+        <p class="cal-foot-row cal-foot-rec"><span class="cal-foot-ico" aria-hidden="true">🎬</span><span><b>녹화본</b> — 모든 라이브·추가 라이브 녹화본은 <b>자료실이 아닌 각 단톡방 공지</b>에 링크로 올려 드립니다.</span></p>
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🔸</span><span><b>화·수</b>: 폼 제출 없이 10분 루틴 <span class="nw">(남은 주문서 + 피클 구석구석)</span></span></p>
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">✨</span><span><b>금</b>: 자유 심부름 <span class="nw">(내가 시키고 싶은 일이나 피클 둘러보기에서 하나)</span> — 해 본 결과는 단톡방에 나누기</span></p>
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🎨</span><span><b>토·일 중 하루</b>: 그림 작업실 <span class="nw">(주 1~2회 보너스 시간)</span></span></p>
@@ -3197,12 +3207,12 @@
         </div>
         <p class="card-p">도해로 한눈에 보는 12월 라이브와 월·목 미션 로드맵</p>
       </a>
-      <a href="#panel-live1" onclick="event.preventDefault(); goTab('live1');" class="notion-card searchable" data-keys="라이브 녹화본 영상 다시보기 1차 라이브 유튜브">
+      <a href="#panel-live1" onclick="event.preventDefault(); goTab('live1');" class="notion-card searchable" data-keys="라이브 녹화본 영상 다시보기 1차 라이브 단톡방 공지 링크">
         <div class="card-top-row">
           <div class="card-icon">🎬</div>
           <h3 class="card-h">12월 라이브 다시보기</h3>
         </div>
-        <p class="card-p">수업 후 유튜브(일부 공개) 링크가 1차 라이브 탭에 올라옵니다</p>
+        <p class="card-p">모든 라이브·추가 라이브 녹화본은 자료실이 아닌 각 단톡방 공지 링크로 올려 드립니다</p>
       </a>
       <a href="https://piano4848.github.io/partner-dex-1203/" class="notion-card searchable" data-keys="AI 비서 카드 복습 게임 짝맞추기" target="_blank" rel="noopener">
         <div class="card-top-row">
@@ -3358,12 +3368,12 @@
       <p class="flow5-foot">✅ <b>완료 기준</b> — <b>월·목</b>은 폼 제출 1회, 그게 끝입니다. 도장은 제출 뒤 누르는 마무리 표시예요.<br>📅 <b>화·수</b> — 월·목과 <b>같은 루틴을 폼 제출 없이</b>: 이번 미션에서 아직 안 써 본 주문서 하나 + 피클 구석구석 써보기.<br>✨ <b>금</b> — <b>자유 심부름</b>: 주문서 상관없이 내가 시켜 보고 싶은 일이나 피클 <b>둘러보기</b>에서 하나 골라 해 보고, 단톡방에 결과 나누기.<br>📮 <b>제출 주의점</b> — 그날 안에, 성함 그대로. 캡처는 성공 화면이 아니어도 괜찮습니다. 도장은 <b>내 기기</b>에만 남습니다.</p>
     </div>
 
-    <div class="replay-card searchable" data-keys="1차 라이브 다시보기 영상 유튜브 일부 공개 복습">
+    <div class="replay-card searchable" data-keys="1차 라이브 다시보기 영상 녹화본 단톡방 공지 링크 복습">
       <div class="rc-icon">🎬</div>
       <div>
-        <div class="rc-t">1차 라이브 다시보기 영상 (이번 달 두 과정 공통)<span class="replay-badge">수업 후 올라옴</span></div>
-        <div class="rc-d">수업 종료 후 유튜브(일부 공개) 링크가 올라오면 이곳에서 바로 복습하실 수 있어요.</div>
-        <div class="rc-n">11월 녹화본은 여기 없습니다. 11월 다시보기는 단톡방 공지 링크로 보실 수 있어요.</div>
+        <div class="rc-t">라이브·추가 라이브 녹화본 (이번 달 두 과정 공통)<span class="replay-badge">단톡방 공지</span></div>
+        <div class="rc-d">모든 라이브·추가 라이브 녹화본은 자료실이 아니라 각 단톡방 공지 링크로 제공됩니다.</div>
+        <div class="rc-n">11월 다시보기도 같은 방식으로 단톡방 공지 링크에서 보실 수 있어요.</div>
       </div>
     </div>
 
@@ -4912,11 +4922,11 @@
         <button type="button" class="cal-btn small" onclick="goTab('live2')">🎬 2차 라이브 안내 열기</button>
       </div>
     </details>
-    <details class="searchable reveal" data-faq-cat="live" data-keys="라이브 못 들었을 때 녹화본 다시보기 영상관">
+    <details class="searchable reveal" data-faq-cat="live" data-keys="라이브 못 들었을 때 녹화본 다시보기 단톡방 공지 링크">
       <summary>🎬 라이브를 못 들으면 어떡하나요?</summary>
       <div class="details-content">
-        라이브와 미니강의는 <strong>녹화본</strong>으로 남겨 영상관에 올립니다. 놓친 부분은 영상관에서 다시 보시고, 막히는 곳은 단톡방에 남겨 주세요.<br>
-        <button type="button" class="cal-btn small" onclick="goTab('live1')">🎬 1차 라이브 · 녹화본 보기</button>
+        모든 라이브·추가 라이브 녹화본은 이 자료실이 아니라 <strong>각 단톡방 공지</strong>에 링크로 올려 드립니다. 놓친 부분은 단톡방 공지에서 다시 보시고, 막히는 곳은 단톡방에 남겨 주세요.<br>
+        <button type="button" class="cal-btn small" onclick="goTab('live1')">🎬 1차 라이브 안내 보기</button>
       </div>
     </details>
 
