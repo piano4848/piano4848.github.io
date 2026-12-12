@@ -2270,154 +2270,85 @@
     .hs-txt { font-size: 0.8rem; }
   }
 
-  /* ===== 12/12 — 최상단 2열 배너: ✨ 메타 뮤즈 무료 체험 · 💻 피클 PC 버전 =====
-     히어로(딥 네이비) 바로 아래에서 두 혜택을 먼저 보게 하는 카드 · PC 2열 / 폰 세로 2단 */
-  .top-duo {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 0 0 14px;
-  }
-  .td-card {
-    position: relative;
+  /* ===== 12/12 — 최상단 가로 1줄 안내 바: 💻 피클 PC 버전(윈도우·맥) 설치 =====
+     히어로(딥 네이비) 바로 아래에서 링크 하나만 한 줄로 보게 하는 풀폭 카드 · PC 1줄 / 폰 세로 */
+  .pc-bar {
     display: flex;
-    flex-direction: column;
-    min-width: 0;
-    padding: 15px 15px 14px;
-    border-radius: 18px;
-    border: 1.5px solid transparent;
-    overflow: hidden;
-    isolation: isolate;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 16px;
+    margin: 0 0 14px;
+    border-radius: 16px;
+    border: 1.5px solid #EBD9AE;
+    background: linear-gradient(160deg, #FFFDF6 0%, #FFF4DE 100%);
+    box-shadow: 0 8px 20px rgba(120,90,20,0.11), inset 0 1px 0 #FFFFFF;
   }
-  .td-head { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; min-width: 0; }
-  .td-ico {
+  .pcb-ico {
     flex: 0 0 auto;
-    width: 32px; height: 32px;
+    width: 34px; height: 34px;
     display: flex; align-items: center; justify-content: center;
     border-radius: 10px;
-    font-size: 1rem; line-height: 1;
+    background: rgba(15,32,66,0.07);
+    border: 1px solid rgba(15,32,66,0.16);
+    font-size: 1.12rem; line-height: 1;
   }
-  .td-t {
-    margin: 0;
-    padding: 0;
-    border-bottom: 0;
-    display: block;
+  .pcb-txt { flex: 1 1 auto; min-width: 0; }
+  .pcb-t {
+    margin: 0; padding: 0; border-bottom: 0;
     font-family: var(--font-bithumb);
-    font-size: 1.1rem;
-    font-weight: 700;
-    line-height: 1.32;
+    font-size: 1.02rem; font-weight: 700; line-height: 1.32;
     letter-spacing: -0.02em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
+    color: var(--navy-d);
+    text-align: left;
+    word-break: keep-all; overflow-wrap: anywhere;
   }
-  .td-d {
-    margin: 0 0 12px;
-    font-size: 0.88rem;
-    line-height: 1.58;
+  .pcb-d {
+    margin: 3px 0 0;
+    font-size: 0.83rem; line-height: 1.5;
     letter-spacing: -0.01em;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
+    color: #6E6446;
+    text-align: left;
+    word-break: keep-all; overflow-wrap: anywhere;
   }
-  .td-acts { display: flex; flex-direction: column; gap: 8px; margin-top: auto; }
-  .td-btn {
-    display: flex; align-items: center; justify-content: center; gap: 6px;
-    width: 100%;
+  .pcb-d .nw, .pcb-t .nw { white-space: nowrap; }
+  .pcb-d b { color: #8A5A00; font-weight: 800; }
+  .pcb-btn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 46px;
-    padding: 9px 12px;
+    padding: 0 18px;
     border-radius: 13px;
-    border: 1.5px solid transparent;
+    background: linear-gradient(135deg, #0F2042 0%, #22479E 100%);
+    border: 1.5px solid #0F2042;
+    color: #FFF8EA;
     font-family: var(--font-bithumb);
     font-size: 0.9rem; font-weight: 700; line-height: 1.3;
     letter-spacing: -0.015em;
-    text-align: center;
     text-decoration: none;
-    cursor: pointer;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-    transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+    white-space: nowrap;
+    box-shadow: 0 6px 16px rgba(15,32,66,0.26);
+    transition: transform 0.15s ease, filter 0.15s ease;
   }
-  .td-btn:active { transform: translateY(1px); }
-  .td-note {
-    margin: 8px 0 0;
-    font-size: 0.78rem;
-    line-height: 1.45;
-    letter-spacing: -0.01em;
-    text-align: center;
-    word-break: keep-all;
-    overflow-wrap: anywhere;
-  }
-
-  /* 카드 1 — 메타 뮤즈: 히어로와 같은 딥 네이비 + 골드 */
-  .td-muse {
-    background:
-      radial-gradient(90% 130% at 4% 116%, rgba(120,170,255,0.24) 0%, rgba(120,170,255,0) 62%),
-      linear-gradient(135deg, #0F2042 0%, #173162 58%, #22479E 100%);
-    border-color: rgba(255,240,210,0.22);
-    box-shadow: 0 12px 28px rgba(15,32,66,0.24), inset 0 1px 0 rgba(255,255,255,0.14);
-  }
-  .td-muse .td-ico { background: rgba(246,182,43,0.20); border: 1px solid rgba(255,203,92,0.55); }
-  .td-muse .td-t { color: #FFFFFF; text-shadow: 0 2px 12px rgba(6,14,34,0.34); }
-  .td-muse .td-t .td-en { color: #FFD98A; }
-  .td-muse .td-d { color: #D5E1F6; }
-  .td-muse .td-d strong { color: #FFE3A6; font-weight: 800; }
-  .td-muse .td-note { color: #B9C9E6; }
-  .td-btn-muse {
-    background: linear-gradient(100deg, #F6B62B 0%, #FFD06A 58%, #EFA91A 100%);
-    border-color: #E8A317;
-    color: #3A2A00;
-    box-shadow: 0 6px 16px rgba(232,163,23,0.30);
-  }
-  .td-btn-muse:hover { filter: brightness(1.04); }
-  .td-btn-muse:focus-visible { outline: 2.5px solid #FFE3A6; outline-offset: 2px; }
-  .td-btn-code {
-    background: rgba(255,250,240,0.10);
-    border-color: rgba(255,245,225,0.46);
-    color: #FFF8EA;
-  }
-  .td-btn-code:hover { background: rgba(255,250,240,0.18); }
-  .td-btn-code:focus-visible { outline: 2.5px solid #FFF8EA; outline-offset: 2px; }
-  .td-btn-code.done {
-    background: rgba(30,158,96,0.24);
-    border-color: rgba(120,235,176,0.64);
-    color: #D6FFE9;
-  }
-
-  /* 카드 2 — 피클 PC 버전: 크림 바탕 + 딥 네이비 버튼 */
-  .td-pc {
-    background: linear-gradient(160deg, #FFFDF6 0%, #FFF4DE 100%);
-    border-color: #EBD9AE;
-    box-shadow: 0 10px 24px rgba(120,90,20,0.13), inset 0 1px 0 #FFFFFF;
-  }
-  .td-pc .td-ico { background: rgba(15,32,66,0.08); border: 1px solid rgba(15,32,66,0.18); }
-  .td-pc .td-t { color: var(--navy-d); }
-  .td-pc .td-d { color: #5C5540; }
-  .td-pc .td-d strong { color: #0F2042; font-weight: 800; }
-  .td-pc .td-spec { display: block; margin-top: 2px; font-size: 0.94em; }
-  .td-pc .td-note { color: #6E6446; }
-  .td-pc .td-note b { color: #8A5A00; font-weight: 800; }
-  .td-btn-pc {
-    background: linear-gradient(135deg, #0F2042 0%, #22479E 100%);
-    border-color: #0F2042;
-    color: #FFF8EA;
-    box-shadow: 0 6px 16px rgba(15,32,66,0.28);
-  }
-  .td-btn-pc:hover { filter: brightness(1.08); }
-  .td-btn-pc:focus-visible { outline: 2.5px solid #8A5A00; outline-offset: 2px; }
+  .pcb-btn:hover { filter: brightness(1.08); }
+  .pcb-btn:active { transform: translateY(1px); }
+  .pcb-btn:focus-visible { outline: 2.5px solid #8A5A00; outline-offset: 2px; }
 
   @media (max-width: 719px) {
-    .top-duo { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-    .td-card { padding: 14px 14px 13px; border-radius: 16px; }
-    .td-t { font-size: 1rem; }
-    .td-d { font-size: 0.84rem; margin-bottom: 11px; }
+    .pc-bar { flex-wrap: wrap; gap: 4px 11px; padding: 14px 14px 13px; border-radius: 15px; }
+    .pcb-txt { flex: 1 1 200px; }                /* 아이콘 옆에서 제목·설명이 한 덩어리로 */
+    .pcb-ico { align-self: flex-start; margin-top: 2px; }
+    .pcb-btn { flex: 1 1 100%; margin-top: 9px; }
+    .pcb-t { font-size: 0.98rem; }
+    .pcb-d { font-size: 0.8rem; }
   }
   @media (max-width: 374px) {
-    .td-t { font-size: 0.95rem; }
-    .td-btn { font-size: 0.84rem; padding: 8px 10px; }
+    .pcb-t { font-size: 0.94rem; }
+    .pcb-btn { font-size: 0.85rem; padding: 0 14px; }
+    .pcb-d .nw { white-space: normal; }   /* 아주 좁은 폰에서는 한 덩어리만 붙잡지 않고 자연스럽게 줄바꿈 */
   }
   /* 큰 글씨 모드 — 버튼 높이를 함께 키워 손가락으로 누르기 편하게 */
-  html.big-font .td-btn { min-height: 2.9rem; }
-  html.big-font .td-d { font-size: 0.82rem; }
-  html.big-font .td-note { font-size: 0.74rem; }
+  html.big-font .pcb-btn { min-height: 2.9rem; }
+  html.big-font .pcb-d { font-size: 0.8rem; }
 
   .art-step {
     background: var(--surface);
@@ -2916,30 +2847,14 @@
     </div>
   </header>
 
-  <!-- 12/12 — ✨ 메타 뮤즈 무료 체험 · 💻 피클 PC 버전 (히어로 바로 아래 2열 배너) -->
-  <section class="top-duo" aria-label="지금 바로 쓸 수 있는 혜택 — 메타 뮤즈 무료 체험과 피클 PC 버전">
-    <article class="td-card td-muse">
-      <div class="td-head">
-        <span class="td-ico" aria-hidden="true">✨</span>
-        <h2 class="td-t">메타 뮤즈<span class="td-en">(Muse)</span> 무료 체험</h2>
-      </div>
-      <p class="td-d"><strong>12/10 한국 출시</strong> · 가입 후 <strong>48시간 이내</strong> 설정에서 초대 코드 입력 시 <strong>토큰 10억 개</strong> 혜택</p>
-      <div class="td-acts">
-        <a class="td-btn td-btn-muse" href="https://muse.ai/join" target="_blank" rel="noopener">🔗 뮤즈 시작하기</a>
-        <button class="td-btn td-btn-code" type="button" onclick="copyMuseCode(this)">📋 초대코드 27FHFR 복사</button>
-      </div>
-    </article>
-    <article class="td-card td-pc">
-      <div class="td-head">
-        <span class="td-ico" aria-hidden="true">💻</span>
-        <h2 class="td-t">피클 PC 버전(윈도우·맥) 설치</h2>
-      </div>
-      <p class="td-d">컴퓨터에서도 폰과 같은 계정으로 이어 써요 <strong class="td-spec">(윈도우 11 24H2+ · 애플 실리콘 맥 macOS 15+)</strong></p>
-      <div class="td-acts">
-        <a class="td-btn td-btn-pc" href="https://pickle.com" target="_blank" rel="noopener">⬇️ 피클 PC 다운로드</a>
-      </div>
-      <p class="td-note">접속 후 상단 <b>[앱 다운로드]</b>를 눌러 주세요</p>
-    </article>
+  <!-- 12/12 — 💻 피클 PC 버전(윈도우·맥) 설치 (히어로 바로 아래 가로 1줄 안내) -->
+  <section class="pc-bar" aria-label="피클 PC 버전 설치 안내">
+    <span class="pcb-ico" aria-hidden="true">💻</span>
+    <div class="pcb-txt">
+      <h2 class="pcb-t">피클 PC 버전(윈도우·맥) 설치</h2>
+      <p class="pcb-d"><span class="nw">폰과 같은 계정</span> <span class="nw">· 윈도우 11 24H2+</span> <span class="nw">· 애플 실리콘 맥 macOS 15+</span> <span class="nw">· 접속 후 상단</span> <b class="nw">[앱 다운로드]</b> 클릭</p>
+    </div>
+    <a class="pcb-btn" href="https://pickle.com" target="_blank" rel="noopener">⬇️ 피클 PC 다운로드</a>
   </section>
 
   <!-- 12/8 — 🍯 꿀단지(꿀팁 모음 페이지) 바로 가기 -->
@@ -5279,14 +5194,6 @@
     copyToClipboard(el.textContent.trim(), function () {
       flashCopyBtn(btn);
       showCopyToast();
-    });
-  }
-
-  /* 12/12 최상단 배너 — 메타 뮤즈 초대 코드 복사 (27FHFR) */
-  function copyMuseCode(btn) {
-    copyToClipboard('27FHFR', function () {
-      flashCopyBtn(btn, '✅ 27FHFR 복사 완료!');
-      showCopyToast('✅ 초대코드 27FHFR 복사 완료 · 뮤즈 설정 화면에 붙여넣으세요');
     });
   }
 
