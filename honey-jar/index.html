@@ -237,12 +237,6 @@
     font-family: var(--font-bithumb);
     font-size: 0.78rem;
   }
-  .jar-head .jar-note {
-    margin-left: auto;
-    font-size: 0.78rem;
-    color: var(--text-sub);
-    text-align: right;
-  }
 
   /* ===== 호수 목차 칩 ===== */
   .jump {
@@ -348,34 +342,14 @@
     font-variant-numeric: tabular-nums;
   }
   .hc-shot {
-    position: relative;
     display: block;
     width: 100%;
     margin: 0;
-    padding: 0;
-    border: none;
     border-top: 1px solid var(--line);
     background: #FBF6E9;
-    cursor: zoom-in;
     line-height: 0;
   }
   .hc-shot img { display: block; width: 100%; height: auto; }
-  .hc-shot:focus-visible { outline: 3px solid var(--navy); outline-offset: -3px; }
-  /* 포스터를 가리지 않도록 '크게 보기' 안내는 그림 아래 띠로 */
-  .hc-zoom {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 12px;
-    background: var(--honey-soft);
-    border-top: 1px solid var(--honey-line);
-    color: #7A5300;
-    font-family: var(--font-bithumb);
-    font-size: 0.8rem;
-    line-height: 1.3;
-    pointer-events: none;
-  }
   .hc-body { padding: 14px 16px 18px; }
   .hc-title {
     font-family: var(--font-bithumb);
@@ -392,52 +366,6 @@
     color: var(--text-sub);
   }
   html.big-font .hc-desc { font-size: 0.92rem; line-height: 1.7; }
-
-  /* ===== 핵심 요약 (2호) ===== */
-  .sum {
-    list-style: none;
-    margin: 12px 0 0;
-    padding: 6px;
-    border-radius: 14px;
-    background: var(--honey-soft);
-    border: 1px solid var(--honey-line);
-  }
-  .sum li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 9px 9px 9px 8px;
-  }
-  .sum li + li { border-top: 1px dashed rgba(196,150,60,0.34); }
-  .sum .sum-n {
-    flex: 0 0 auto;
-    width: 24px; height: 24px;
-    margin-top: 1px;
-    display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-    background: #FFFFFF;
-    border: 1px solid var(--honey-line);
-    color: #8A5A00;
-    font-family: var(--font-bithumb);
-    font-size: 0.76rem;
-    line-height: 1;
-  }
-  .sum b {
-    display: block;
-    font-family: var(--font-bithumb);
-    font-size: 0.94rem;
-    line-height: 1.4;
-    color: #4A3300;
-    letter-spacing: -0.01em;
-  }
-  .sum span.sum-x {
-    display: block;
-    margin-top: 2px;
-    font-size: 0.84rem;
-    line-height: 1.55;
-    color: #6B5320;
-  }
-  html.big-font .sum span.sum-x { font-size: 0.88rem; }
 
   /* ===== 이전 · 다음 ===== */
   .pager {
@@ -521,76 +449,6 @@
   }
   .site-foot .foot-brand .logo-with { color: var(--coral); }
 
-  /* ===== 크게 보기 (라이트박스) ===== */
-  .lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 1500;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    background: rgba(8,15,32,0.97);
-    padding: 14px 12px calc(14px + env(safe-area-inset-bottom, 0px));
-    opacity: 0;
-    transition: opacity 0.18s ease;
-  }
-  .lightbox[hidden] { display: none; }
-  .lightbox.show { opacity: 1; }
-  .lb-bar {
-    width: 100%;
-    max-width: 1000px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 2px 2px 10px;
-    color: #E7EEFB;
-    font-family: var(--font-bithumb);
-    font-size: 0.86rem;
-    line-height: 1.3;
-  }
-  .lb-bar .lb-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .lb-close {
-    flex: 0 0 auto;
-    margin-left: auto;
-    width: 46px; height: 46px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255,255,255,0.32);
-    background: rgba(255,255,255,0.12);
-    color: #FFFFFF;
-    font-size: 1.2rem;
-    cursor: pointer;
-  }
-  .lb-close:hover { background: rgba(255,255,255,0.22); }
-  .lb-close:focus-visible { outline: 3px solid #FFD98A; outline-offset: 2px; }
-  .lb-scroll {
-    flex: 1 1 auto;
-    width: 100%;
-    overflow: auto;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior: contain;
-    text-align: center;
-  }
-  .lb-scroll img {
-    display: block;
-    width: 100%;
-    max-width: 760px;
-    height: auto;
-    margin: 0 auto;
-    border-radius: 10px;
-    background: #FFFDF7;
-  }
-  .lb-foot {
-    flex: 0 0 auto;
-    margin: 8px 0 0;
-    color: #C3D1EA;
-    font-size: 0.76rem;
-    text-align: center;
-    line-height: 1.5;
-  }
-  body.lb-open { overflow: hidden; }
-
   /* ===== 좁은 화면 ===== */
   @media (min-width: 641px) {
     .hero-comb { display: block; }
@@ -607,7 +465,6 @@
     .hero-hint { margin-top: 10px; padding-top: 9px; font-size: 0.8rem; }
     .jar-head { margin: 20px auto 10px; gap: 8px; }
     .jar-head h2 { font-size: 1.04rem; }
-    .jar-head .jar-note { display: none; }
     .jump { gap: 6px; margin: 0 auto 13px; }
     .jump-chip { min-height: 42px; padding: 6px 12px 6px 7px; font-size: 0.84rem; }
     .hcard { border-radius: 18px; }
@@ -618,7 +475,6 @@
     .pager { gap: 8px; margin-top: 14px; }
     .pg-btn { min-height: 54px; padding: 0 9px; font-size: 0.98rem; border-radius: 14px; }
     .pg-now { min-width: 52px; font-size: 0.92rem; }
-    .lb-scroll img { border-radius: 8px; }
   }
 
   @media (max-width: 380px) {
@@ -684,7 +540,6 @@
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
       <span class="jar-count" id="jarCount" aria-label="꿀팁 2개">2</span>
-      <span class="jar-note">포스터를 누르면 크게 볼 수 있어요</span>
     </div>
 
     <!-- 번호 목차 칩 -->
@@ -706,15 +561,10 @@
           <span class="tag">통화</span>
           <time class="hc-date" datetime="2026-12-07">2026.12.07</time>
         </div>
-        <button class="hc-shot" type="button"
-                data-full="img/01-call-fold.jpg"
-                data-title="통화 끊지 말고 채팅 화면 같이 보세요"
-                aria-haspopup="dialog"
-                aria-label="통화 끊지 말고 채팅 화면 같이 보세요 — 포스터 크게 보기">
+        <div class="hc-shot">
           <img src="img/01-call-fold.jpg" width="1024" height="1870" loading="lazy"
                alt="피클 통화 화면 오른쪽 위 접기 버튼을 누르면 통화는 그대로 두고 채팅창에서 지도·사진·링크를 함께 볼 수 있다는 안내 포스터">
-          <span class="hc-zoom">🔍 크게 보기</span>
-        </button>
+        </div>
         <div class="hc-body">
           <h3 class="hc-title">통화 끊지 말고 채팅 화면 같이 보세요</h3>
           <p class="hc-desc">통화 화면 오른쪽 위 접기 버튼을 누르면 통화는 그대로 두고 아래 채팅창에서 지도·사진·링크를 같이 볼 수 있어요.</p>
@@ -728,36 +578,13 @@
           <span class="tag">루틴</span>
           <time class="hc-date" datetime="2026-12-12">2026.12.12</time>
         </div>
-        <button class="hc-shot" type="button"
-                data-full="img/02-routine-tips.jpg"
-                data-title="루틴 심부름, 이렇게 쓰면 2배 편해요"
-                aria-haspopup="dialog"
-                aria-label="루틴 심부름, 이렇게 쓰면 2배 편해요 — 포스터 크게 보기">
+        <div class="hc-shot">
           <img src="img/02-routine-tips.jpg" width="1320" height="1760" loading="lazy"
                alt="피클 꿀팁 — 루틴 심부름을 2배 편하게 쓰는 4가지 방법(한 번에 묶기·안 받을 날 정해 두기·답해서 기록 남기기·끝난 일정 자동 정리)을 담은 안내 포스터">
-          <span class="hc-zoom">🔍 크게 보기</span>
-        </button>
+        </div>
         <div class="hc-body">
           <h3 class="hc-title">루틴 심부름, 이렇게 쓰면 2배 편해요</h3>
-          <p class="hc-desc">매일 시키는 일이 있다면, 아래 네 가지만 걸어 두세요.</p>
-          <ul class="sum">
-            <li>
-              <span class="sum-n" aria-hidden="true">1</span>
-              <div><b>따로 말고 한 번에 묶기</b><span class="sum-x">아침 브리핑에 날씨·일정·뉴스와 원하는 내용을 한 번에</span></div>
-            </li>
-            <li>
-              <span class="sum-n" aria-hidden="true">2</span>
-              <div><b>안 받을 날 정해 두기</b><span class="sum-x">"주말·공휴일은 빼 줘"처럼 예외를 미리 말해 두기</span></div>
-            </li>
-            <li>
-              <span class="sum-n" aria-hidden="true">3</span>
-              <div><b>답해서 기록 남기기</b><span class="sum-x">알림에 "다 했어"라고 답하면 일주일 기록을 모아 줘요</span></div>
-            </li>
-            <li>
-              <span class="sum-n" aria-hidden="true">4</span>
-              <div><b>끝난 일정 자동 정리</b><span class="sum-x">날짜가 지나면 알림도 알아서 그라고 해 두세요</span></div>
-            </li>
-          </ul>
+          <p class="hc-desc">매일 시키는 일이 있다면, 포스터 속 네 가지만 같이 말해 두세요.</p>
         </div>
       </article>
 
@@ -788,18 +615,6 @@
   </footer>
 </main>
 
-<!-- ===== 크게 보기 ===== -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbTitle" hidden>
-  <div class="lb-bar">
-    <span class="lb-t" id="lbTitle">포스터 크게 보기</span>
-    <button class="lb-close" type="button" id="lbClose" aria-label="크게 보기 닫기">✕</button>
-  </div>
-  <div class="lb-scroll" id="lbScroll">
-    <img id="lbImg" alt="">
-  </div>
-  <p class="lb-foot">위아래로 밀면 끝까지 볼 수 있어요 · 두 손가락으로 벌리면 더 크게 · 바깥을 누르면 닫힙니다</p>
-</div>
-
 <script>
   /* ===== 글씨 크게 ===== */
   var fontBtn = document.getElementById('btnBigFont');
@@ -816,55 +631,6 @@
     syncFontBtn();
   }
   syncFontBtn();
-
-  /* ===== 포스터 크게 보기 ===== */
-  var lb = document.getElementById('lightbox');
-  var lbImg = document.getElementById('lbImg');
-  var lbTitle = document.getElementById('lbTitle');
-  var lbClose = document.getElementById('lbClose');
-  var lbScroll = document.getElementById('lbScroll');
-  var lastFocus = null;
-
-  function openLightbox(btn) {
-    var full = btn.getAttribute('data-full');
-    var title = btn.getAttribute('data-title') || '포스터 크게 보기';
-    var thumb = btn.querySelector('img');
-    lbImg.src = full;
-    lbImg.alt = thumb ? thumb.alt : title;
-    lbTitle.textContent = title;
-    lastFocus = btn;
-    lb.hidden = false;
-    document.body.classList.add('lb-open');
-    lbScroll.scrollTop = 0;
-    requestAnimationFrame(function () { lb.classList.add('show'); });
-    lbClose.focus();
-  }
-  function closeLightbox() {
-    lb.classList.remove('show');
-    document.body.classList.remove('lb-open');
-    setTimeout(function () {
-      if (!lb.classList.contains('show')) {
-        lb.hidden = true;
-        lbImg.src = '';
-      }
-    }, 200);
-    if (lastFocus) lastFocus.focus();
-  }
-
-  Array.prototype.forEach.call(document.querySelectorAll('.hc-shot'), function (btn) {
-    btn.addEventListener('click', function () { openLightbox(btn); });
-  });
-  lbClose.addEventListener('click', closeLightbox);
-  lb.addEventListener('click', function (e) {
-    if (e.target === lb || e.target === lbScroll) closeLightbox();
-  });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !lb.hidden) closeLightbox();
-    if (e.key === 'Tab' && !lb.hidden) {
-      /* 열려 있는 동안 초점이 뒤 화면으로 새지 않게 */
-      if (e.shiftKey && document.activeElement === lbClose) { e.preventDefault(); lbClose.focus(); }
-    }
-  });
 
   /* ===== 한 장씩 넘기기 ===== */
   var views = Array.prototype.slice.call(document.querySelectorAll('#stage .hcard'));
@@ -916,9 +682,8 @@
     c.addEventListener('click', function () { render(parseInt(c.getAttribute('data-go'), 10) || 0, true); });
   });
 
-  /* PC에서는 좌우 화살표로도 넘기기 (크게 보기 중에는 포스터 넘김에 양보) */
+  /* PC에서는 좌우 화살표로도 넘기기 */
   document.addEventListener('keydown', function (e) {
-    if (!lb.hidden) return;
     if (e.key === 'ArrowLeft') { render(current - 1, false); }
     if (e.key === 'ArrowRight') { render(current + 1, false); }
   });
