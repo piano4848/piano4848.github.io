@@ -132,6 +132,23 @@
     50%      { opacity: 0.7; transform: scale(1.12); }
   }
   .hero-copy { position: relative; z-index: 1; min-width: 0; }
+  /* 단독으로 열었을 때 자료실로 돌아가는 버튼 — 자료실 모달 안에서는 숨김 */
+  .back-row { margin: 0 0 10px; }
+  .back-archive {
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 34px; padding: 0 13px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,245,225,0.55);
+    color: #FFF8EA;
+    font-family: var(--font-bithumb); font-size: 0.8rem; line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .back-archive:hover { background: rgba(255,255,255,0.24); border-color: #FFD98A; }
+  .back-archive:focus-visible { outline: 3px solid #FFD98A; outline-offset: 2px; }
+  html.is-embed .back-row { display: none; }
+
   .hero-eyebrow { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 13px; }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 6px;
@@ -470,6 +487,8 @@
   @media (max-width: 640px) {
     .container { padding: 0 16px calc(34px + env(safe-area-inset-bottom, 0px)); }
     .hero-head { margin: 10px 0 12px; padding: 17px 16px 15px; border-radius: 18px; }
+    .back-row { margin-bottom: 9px; }
+    .back-archive { min-height: 33px; padding: 0 11px; font-size: 0.78rem; }
     .hero-eyebrow { gap: 6px; margin-bottom: 11px; }
     .hero-badge { font-size: 0.72rem; padding: 4px 9px; }
     .font-btn { font-size: 0.72rem; padding: 5px 9px; min-height: 30px; }
@@ -503,6 +522,14 @@
     .pg-btn { transition: none; }
   }
 </style>
+<script>
+  /* 자료실 안 큰 창(모달)에서 열렸을 때는 자체 '← 12월 자료실' 버튼을 숨깁니다 */
+  (function () {
+    if (window.self !== window.top || /(?:^|[?&])embed=1(?:&|$)/.test(location.search)) {
+      document.documentElement.className += ' is-embed';
+    }
+  })();
+</script>
 </head>
 <body>
 
@@ -535,6 +562,7 @@
       </svg>
     </div>
     <div class="hero-copy">
+      <p class="back-row"><a class="back-archive" href="https://piano4848.github.io/december-notion/">← 12월 자료실</a></p>
       <div class="hero-eyebrow">
         <span class="hero-badge">
           <span class="brand-with-logo"><span class="logo-with">with</span><span class="logo-saenggak">생각나름</span></span>

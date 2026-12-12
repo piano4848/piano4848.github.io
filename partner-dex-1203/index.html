@@ -43,6 +43,15 @@
   .app{max-width:520px;margin:0 auto;padding:0 18px 0;position:relative}
   .screen{display:none}
   .screen.active{display:block}
+  /* 단독으로 열었을 때 자료실로 돌아가는 버튼 — 자료실 모달 안에서는 숨김 */
+  .back-row{display:flex;margin:0 0 8px}
+  .back-archive{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 12px;border-radius:999px;
+    background:#FFF;border:1.5px solid var(--line);color:var(--ink);
+    font-size:13px;font-weight:900;letter-spacing:-.01em;line-height:1.2;text-decoration:none;white-space:nowrap}
+  .back-archive .ba-arw{color:var(--green);font-weight:900}
+  .back-archive:active{transform:scale(.97)}
+  .back-archive:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+  html.is-embed .back-row{display:none}
   #screen-quiz{padding-bottom:calc(26px + env(safe-area-inset-bottom))}
   #screen-result{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
 
@@ -260,6 +269,14 @@
     *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   }
 </style>
+<script>
+  /* 자료실 안 큰 창(모달)에서 열렸을 때는 자체 '← 12월 자료실' 버튼을 숨깁니다 */
+  (function () {
+    if (window.self !== window.top || /(?:^|[?&])embed=1(?:&|$)/.test(location.search)) {
+      document.documentElement.className += ' is-embed';
+    }
+  })();
+</script>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -269,6 +286,7 @@
 
   <!-- ==================== INTRO ==================== -->
   <section id="screen-intro" class="screen active" aria-labelledby="heroTitle">
+    <div class="back-row"><a class="back-archive" href="https://piano4848.github.io/december-notion/"><span class="ba-arw" aria-hidden="true">←</span> 12월 자료실</a></div>
     <p class="brand">생각나름 · 12/3 무료 미니강의 2탄</p>
     <h1 class="hero-title" id="heroTitle">
       <span>피클</span>
@@ -302,6 +320,7 @@
 
   <!-- ==================== QUIZ ==================== -->
   <section id="screen-quiz" class="screen" aria-labelledby="question">
+    <div class="back-row"><a class="back-archive" href="https://piano4848.github.io/december-notion/"><span class="ba-arw" aria-hidden="true">←</span> 12월 자료실</a></div>
     <div class="hud">
       <div class="hud-row">
         <div class="hud-ava"><img id="hudImg" alt="" /></div>
@@ -338,6 +357,7 @@
 
   <!-- ==================== RESULT ==================== -->
   <section id="screen-result" class="screen">
+    <div class="back-row"><a class="back-archive" href="https://piano4848.github.io/december-notion/"><span class="ba-arw" aria-hidden="true">←</span> 12월 자료실</a></div>
     <div class="result-hero">
       <div class="crown-wrap">
         <svg class="crown" viewBox="0 0 100 74" aria-hidden="true">

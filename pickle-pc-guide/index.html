@@ -69,10 +69,33 @@
 
   /* ===== 머리말 ===== */
   .head {
+    position: relative;
     flex: 0 0 auto;
     text-align: center;
     padding: clamp(10px, 2.4vh, 24px) clamp(14px, 4vw, 28px) 0;
   }
+  /* 단독으로 열었을 때 자료실로 돌아가는 버튼 — 모달 안에서는 숨김.
+     칼럼 높이를 건드리지 않도록 머리말 왼쪽 모서리에만 살짝 놓음 */
+  .back-archive {
+    position: absolute;
+    left: clamp(12px, 3vw, 22px);
+    top: clamp(8px, 2vh, 18px);
+    display: inline-flex; align-items: center; gap: 5px;
+    min-height: 34px; padding: 0 12px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid var(--line);
+    color: var(--ink);
+    font-size: clamp(0.7rem, 2.5vw, 0.8rem); line-height: 1.2; font-weight: 800;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(27, 31, 39, 0.06);
+  }
+  .back-archive .ba-arw { color: var(--accent-d); font-weight: 900; }
+  .back-archive:hover { border-color: var(--accent); color: var(--accent-d); }
+  .back-archive:focus-visible { outline: 3px solid var(--accent-d); outline-offset: 2px; }
+  html.is-embed .back-archive { display: none; }
   .eyebrow {
     display: inline-flex;
     align-items: center;
@@ -486,11 +509,20 @@
     .card { transition: none; }
   }
 </style>
+<script>
+  /* 자료실 안 큰 창(모달)에서 열렸을 때는 자체 '← 12월 자료실' 버튼을 숨깁니다 */
+  (function () {
+    if (window.self !== window.top || /(?:^|[?&])embed=1(?:&|$)/.test(location.search)) {
+      document.documentElement.className += ' is-embed';
+    }
+  })();
+</script>
 </head>
 <body>
 
 <div class="app">
   <header class="head">
+    <a class="back-archive" href="https://piano4848.github.io/december-notion/"><span class="ba-arw" aria-hidden="true">←</span> 12월 자료실</a>
     <p class="eyebrow">피클 설치 안내</p>
     <h1>피클 PC(윈도우) 설치 가이드</h1>
     <p class="lead">아래 [다음] 버튼을 누르거나 카드를 옆으로 밀어 보세요.</p>

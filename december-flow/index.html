@@ -43,6 +43,20 @@
   /* masthead */
   .masthead { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; padding-bottom: 26px; border-bottom: 1px solid var(--rule); }
   .masthead__text { min-width: 0; }
+  /* 단독으로 열었을 때 자료실로 돌아가는 버튼 — 모달 안에서는 숨김 */
+  .back-archive {
+    display: inline-flex; align-items: center; gap: 6px;
+    min-height: 36px; padding: 0 13px; margin-bottom: 16px;
+    border: 1px solid var(--rule); border-radius: 2px;
+    background: var(--paper-2); color: var(--ink);
+    font-family: var(--sans); font-size: 12.5px; font-weight: 600; letter-spacing: 0.01em;
+    text-decoration: none; white-space: nowrap;
+    transition: border-color .18s ease, color .18s ease, background .18s ease;
+  }
+  .back-archive .ba-arw { color: var(--accent); font-weight: 700; }
+  .back-archive:hover { border-color: var(--accent); color: var(--accent); background: var(--tint); }
+  .back-archive:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  html.is-embed .back-archive { display: none; }
   .eyebrow { font-family: var(--sans); font-size: 11.5px; font-weight: 500; letter-spacing: 0.14em; color: var(--muted); }
   h1 { font-family: var(--serif); font-weight: 500; font-size: clamp(28px, 3.4vw, 40px); line-height: 1.28; letter-spacing: -0.02em; color: var(--ink); margin-top: 12px; }
   .subtitle { margin-top: 14px; font-size: 15px; color: var(--muted); }
@@ -152,6 +166,7 @@
     body { font-size: 10pt; }
     .page { max-width: none; padding: 0; }
     .actions, .section-note { display: none; }
+    .back-archive { display: none; }
     .masthead { padding-bottom: 10px; }
     h1 { font-size: 23pt; margin-top: 5px; }
     .subtitle { font-size: 10pt; margin-top: 6px; }
@@ -178,11 +193,20 @@
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
 </style>
+<script>
+  /* 자료실 안 큰 창(모달)에서 열렸을 때는 자체 '← 12월 자료실' 버튼을 숨깁니다 */
+  (function () {
+    if (window.self !== window.top || /(?:^|[?&])embed=1(?:&|$)/.test(location.search)) {
+      document.documentElement.className += ' is-embed';
+    }
+  })();
+</script>
 </head>
 <body>
 <main class="page">
   <header class="masthead">
     <div class="masthead__text">
+      <a class="back-archive" href="https://piano4848.github.io/december-notion/"><span class="ba-arw" aria-hidden="true">←</span> 12월 자료실</a>
       <p class="eyebrow">생각나름 · 2026년 12월</p>
       <h1>12월 한 달 과정 · 8회차 수업 흐름</h1>
       <p class="subtitle">생각나름 써먹는 AI 루틴 클래스 · <span class="nowrap">12/5(토) ~ 12/24(목)</span></p>

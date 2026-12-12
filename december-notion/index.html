@@ -2835,6 +2835,36 @@
 .cg-dots{display:flex;gap:5px;align-items:center;justify-content:center;flex:1}
 .cg-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;transition:all .2s}
 .cg-dot.active{width:16px;border-radius:4px;background:#ff6b35}
+
+/* ===== 12/12 — 자료실 안에서 큰 창(모달)으로 열기 : 꿀단지·PC 설치 5단계·12월 흐름도·카드 복습 게임 ===== */
+.embed-modal{position:fixed;inset:0;z-index:10050;display:none;flex-direction:column;background:#0E1F38}
+.embed-modal.show{display:flex}
+.embed-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;
+  height:58px;padding:0 10px 0 max(14px,env(safe-area-inset-left,0px));
+  background:#162A45;border-bottom:1px solid rgba(255,255,255,.14);box-shadow:0 6px 18px rgba(4,12,28,.3)}
+.embed-title{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:6px;
+  font-family:var(--font-bithumb);font-size:.98rem;line-height:1.2;color:#FFFFFF;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.embed-close{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:0 16px;border:0;border-radius:12px;
+  background:#E2543A;color:#FFFFFF;font-family:var(--font-bithumb);font-size:.95rem;line-height:1.15;
+  letter-spacing:-.01em;white-space:nowrap;cursor:pointer;box-shadow:0 3px 0 #A93722}
+.embed-close:hover{background:#D64A32}
+.embed-close:active{transform:translateY(2px);box-shadow:0 1px 0 #A93722}
+.embed-close:focus-visible{outline:3px solid #FFD98A;outline-offset:2px}
+.embed-body{position:relative;flex:1 1 auto;min-height:0;background:#FFFFFF}
+.embed-body iframe{display:block;width:100%;height:100%;border:0;background:#FFFFFF}
+html.embed-open,body.embed-open{overflow:hidden}
+body.embed-open{position:fixed;left:0;right:0;width:100%}
+@media (max-width:430px){
+  .embed-bar{height:56px;padding:0 8px 0 12px;gap:8px}
+  .embed-title{font-size:.86rem}
+  .embed-close{min-height:42px;padding:0 12px;border-radius:11px;font-size:.83rem}
+}
+@media (max-width:360px){
+  .embed-title{font-size:.8rem}
+  .embed-close{padding:0 10px;font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -6356,6 +6386,99 @@
     </div>
   </div>
 </div>
+<!-- 12/12 — 자료실 안 큰 창(모달). 위 4개 페이지로 나가는 링크는 새 탭 대신 이 안에서 엽니다 -->
+<div class="embed-modal" id="embedModal" role="dialog" aria-modal="true" aria-labelledby="embedTitle" aria-hidden="true">
+  <div class="embed-bar">
+    <span class="embed-title" id="embedTitle">🍯 꿀단지</span>
+    <button type="button" class="embed-close" id="embedClose" onclick="closeEmbed()">✕ 닫고 자료실로 돌아가기</button>
+  </div>
+  <div class="embed-body">
+    <iframe id="embedFrame" title="자료실 안 창" src="about:blank" allow="clipboard-write; fullscreen"></iframe>
+  </div>
+</div>
+
+<script>
+/* 12/12 — 자료실 안 큰 창(모달) 열기·닫기.
+   꿀단지·PC 설치 5단계·12월 흐름도·AI 비서 카드 복습 게임 링크만 붙잡고,
+   구글 폼·유튜브·이미지 등 바깥 링크는 그대로 둡니다. */
+(function () {
+  var PAGES = {
+    'honey-jar': '🍯 꿀단지',
+    'pickle-pc-guide': '📖 PC 설치 5단계',
+    'december-flow': '🗺️ 12월 8회차 전체 흐름도',
+    'partner-dex-1203': '🃏 AI 비서 카드 복습 게임'
+  };
+  var modal = document.getElementById('embedModal');
+  var frame = document.getElementById('embedFrame');
+  var titleEl = document.getElementById('embedTitle');
+  var closeBtn = document.getElementById('embedClose');
+  if (!modal || !frame) return;
+  var savedY = 0, lastFocus = null, isOpen = false;
+
+  function pageKey(href) {
+    try {
+      var u = new URL(href, location.href);
+      if (!/(^|\.)piano4848\.github\.io$/.test(u.hostname)) return null;
+      var seg = u.pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+      return Object.prototype.hasOwnProperty.call(PAGES, seg) ? seg : null;
+    } catch (e) { return null; }
+  }
+  function embedUrl(href) {
+    var u = new URL(href, location.href);
+    u.searchParams.set('embed=1');   /* 주소 뒤에 ?embed=1, 기존 #해시는 그 뒤에 그대로 */
+    return u.href;
+  }
+
+  window.openEmbed = function (key, href, trigger) {
+    lastFocus = trigger || null;
+    titleEl.textContent = PAGES[key];
+    frame.setAttribute('title', PAGES[key] + ' — 자료실 안 창');
+    frame.src = embedUrl(href);
+    savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+    document.documentElement.classList.add('embed-open');
+    document.body.classList.add('embed-open');
+    document.body.style.top = (-savedY) + 'px';
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+    isOpen = true;
+    try { closeBtn.focus({ preventScroll: true }); } catch (e) { try { closeBtn.focus(); } catch (e2) {} }
+  };
+
+  window.closeEmbed = function () {
+    if (!isOpen) return;
+    isOpen = false;
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('embed-open');
+    document.documentElement.classList.remove('embed-open');
+    document.body.style.top = '';
+    var htmlEl = document.documentElement;
+    var prevSB = htmlEl.style.scrollBehavior;
+    htmlEl.style.scrollBehavior = 'auto';     /* 부드러읍 이동 없이 보던 자리로 바로 */
+    window.scrollTo(0, savedY);
+    htmlEl.style.scrollBehavior = prevSB;
+    frame.src = 'about:blank';              /* 안쪽 소리·놀이 멈추기 */
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  };
+
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var key = pageKey(a.getAttribute('href'));
+    if (!key) return;
+    e.preventDefault();
+    openEmbed(key, a.getAttribute('href'), a);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); closeEmbed(); }
+  });
+})();
+</script>
+
 <script>
 (function(){
   var modal=document.getElementById('calGuideModal'), slides=document.getElementById('cgSlides'),
