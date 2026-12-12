@@ -6425,7 +6425,7 @@ body.embed-open{position:fixed;left:0;right:0;width:100%}
   }
   function embedUrl(href) {
     var u = new URL(href, location.href);
-    u.searchParams.set('embed=1');   /* 주소 뒤에 ?embed=1, 기존 #해시는 그 뒤에 그대로 */
+    u.searchParams.set('embed', '1');   /* 주소 뒤에 ?embed=1, 기존 #해시는 그 뒤에 그대로 */
     return u.href;
   }
 
