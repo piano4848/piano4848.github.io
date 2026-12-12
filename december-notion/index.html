@@ -777,7 +777,7 @@
   .cal-badge.routine { background: #FFF3D6; color: #9A5B00; border: 1px solid #F2D28B; }
   .cal-badge.free { background: #E4F3F1; color: #0E6B62; border: 1px solid #B3DCD6; }
   .cal-badge.award { background: #D97706; color: #FFFFFF; }
-  /* ⚡ 12/12 토요 번개 줌 */
+  /* ⚡ 12/6 추가 줌 · 12/12 번개 줌 (같은 보라 박스) */
   .cal-cell.ev.lightning { background: #F5F3FF; border-color: #C4B5FD; }
   .cal-badge.lightning { background: #6D28D9; color: #FFFFFF; }
   .cal-sub {
@@ -2751,17 +2751,17 @@
     white-space: nowrap;
     letter-spacing: -0.01em;
   }
-  .fold-pill::before { content: "❔ 자세히 보기 ▿"; color: #D97706; }
+  .fold-pill::before { content: "📖 자세히 보기 ▿"; color: #D97706; }
   details[open] > summary .fold-pill {
     background: var(--navy);
     border-color: var(--navy-d);
     color: #FFFFFF;
   }
-  details[open] > summary .fold-pill::before { content: "❔ 자세히 접기 ▴"; color: #FFC24B; }
+  details[open] > summary .fold-pill::before { content: "📖 자세히 접기 ▴"; color: #FFC24B; }
   .fold-box { margin-bottom: 16px; }
   .fold-box > summary { border-bottom: 1px solid transparent; }
   .fold-box[open] > summary { border-bottom-color: var(--line); }
-  /* ====== 12/5 — 펼침 표시 통일(❔ 자세히 보기) + 캡처·제출 안내 ====== */
+  /* ====== 12/5 — 펼침 표시 통일(📖 자세히 보기) + 캡처·제출 안내 ====== */
   .howto-wrap { margin: 0 0 12px; }
   .howto-lead { margin: 2px 2px 8px; font-size: 0.95rem; color: var(--text-sub); line-height: 1.55; word-break: keep-all; }
   .fold-box.howto { margin-bottom: 10px; }
@@ -2999,10 +2999,10 @@
           <span class="cal-sub">1차 · 밤 9시</span>
         </button>
 
-        <button class="cal-cell ev sun" data-day="6" data-go="art" data-week="0" aria-label="12월 6일 일요일, 그림 작업실 추가 라이브">
+        <button class="cal-cell ev sun lightning" data-day="6" data-go="art" data-week="0" aria-label="12월 6일 일요일, 그림 작업실 추가 줌">
           <span class="cal-num">6</span>
-          <span class="cal-badge art"><span class="em">🎨 </span>그림</span>
-          <span class="cal-sub">추가 라이브</span>
+          <span class="cal-badge lightning"><span class="em">⚡ </span>추가 줌</span>
+          <span class="cal-sub">그림 작업실</span>
         </button>
         <button class="cal-cell ev" data-day="7" data-go="m1" aria-label="12월 7일 월요일, 미션 1 귀찮은 생활 심부름 맡기기">
           <span class="cal-num">7</span>
@@ -3575,7 +3575,7 @@
           <span class="mhero-chip">문 연 곳 찾기</span>
         </div>
       </div>
-      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>❔ 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
+      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>📖 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <div class="order-list" data-mission="1"></div>
@@ -3686,7 +3686,7 @@
           <span class="mhero-chip gold">기록·결산</span>
         </div>
       </div>
-      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>❔ 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
+      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>📖 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <p class="mzone-sub" style="margin-top:6px;color:#123A2B;background:#EAF1EC;border:1px solid #C2D8CB;border-radius:10px;padding:9px 12px">💡 <b>시작하기 전에</b> — 예약은 걸어 둘 때가 아니라 <b>실행될 때</b> 한도(크레딧)가 나갑니다. 그래서 매일 받고 싶은 알림은 아침 브리핑에 붙여 두세요. 브리핑은 내 루틴이라 한도가 들지 않습니다.</p>
@@ -3836,7 +3836,7 @@
           <span class="mhero-chip">지원금·부가서비스</span>
         </div>
       </div>
-      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>❔ 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
+      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>📖 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <div class="order-list" data-mission="3"></div>
@@ -3988,7 +3988,7 @@
           <span class="mhero-chip gold">용량 확인</span>
         </div>
       </div>
-      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>❔ 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
+      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>📖 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <div class="order-list" data-mission="4"></div>
@@ -4230,7 +4230,7 @@
           <span class="mhero-chip gold">바로 꺼내 쓰기</span>
         </div>
       </div>
-      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>❔ 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
+      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>📖 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <div class="order-list" data-mission="5"></div>
@@ -4376,7 +4376,7 @@
           <span class="mhero-chip gold">AI 검색에 선택받기</span>
         </div>
       </div>
-      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>❔ 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
+      <p class="mzone-tip">👇 회색 제목 줄 오른쪽 <b>📖 자세히 보기</b>를 누르면 열립니다. 필요할 때만 여세요.</p>
       <p class="mzone-lead">내가 시키고 싶은 주문서를 하나 고르세요</p>
       <p class="mzone-sub">🟢 1단계 → 🟡 2단계 → 🔵 3단계, 되는 것부터 하나씩 열면 됩니다.</p>
       <div class="order-list" data-mission="6"></div>
@@ -4749,7 +4749,7 @@
     <hr class="divider">
 
     <h2 class="searchable" data-keys="캡처 스크린샷 제출 폼 올리는 법 파일 첨부 갤럭시 아이폰 마감">📸 캡처 &amp; 제출 안내</h2>
-    <p class="small-note" style="margin-top:-6px;">제출할 때마다 찾게 되는 캡처 방법입니다. 누르면 <b>미션 1 탭</b>의 그 칸이 바로 열립니다. 이 자료실은 설명이 접힌 곳마다 <b>❔ 자세히 보기</b>로 통일해 두었습니다 — 어디서나 같은 뜻이에요.</p>
+    <p class="small-note" style="margin-top:-6px;">제출할 때마다 찾게 되는 캡처 방법입니다. 누르면 <b>미션 1 탭</b>의 그 칸이 바로 열립니다. 이 자료실은 설명이 접힌 곳마다 <b>📖 자세히 보기</b>로 통일해 두었습니다 — 어디서나 같은 뜻이에요.</p>
     <div class="howto-links">
       <button class="howto-link" type="button" onclick="openGuideAt('howCapture')"><span class="hl-em">📸</span><span class="hl-t">캡처하는 법</span><span class="hl-go" aria-hidden="true">▿</span></button>
     </div>
@@ -5478,7 +5478,7 @@
     });
   }
 
-  /* ---------- 5-1. 접기 알약 — 모든 details 제목줄 오른쪽에 "❔ 자세히 보기 / 자세히 접기" ---------- */
+  /* ---------- 5-1. 접기 알약 — 모든 details 제목줄 오른쪽에 "📖 자세히 보기 / 자세히 접기" ---------- */
   function decorateFoldPills() {
     Array.prototype.forEach.call(document.querySelectorAll('details > summary'), function (s) {
       if (s.querySelector('.fold-pill')) return;
