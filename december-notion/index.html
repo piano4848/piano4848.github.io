@@ -2270,49 +2270,81 @@
     .hs-txt { font-size: 0.8rem; }
   }
 
-  /* ===== 12/12 — 최상단 가로 1줄 안내 바: 💻 피클 PC 버전(윈도우·맥) 설치 =====
-     히어로(딥 네이비) 바로 아래에서 링크 하나만 한 줄로 보게 하는 풀폭 카드 · PC 1줄 / 폰 세로 */
+  /* ===== 12/12 v2 — 최상단 카드: 💻 피클 PC 버전(윈도우·맥) 설치 =====
+     히어로(딥 네이비) 바로 아래 풀폭 카드 · PC = 왼쪽 글 / 오른쪽 버튼, 폰 = 세로 적층 */
   .pc-bar {
     display: flex;
     align-items: center;
-    gap: 14px;
-    padding: 13px 16px;
+    gap: 20px;
+    padding: 15px 18px;
     margin: 0 0 14px;
     border-radius: 16px;
     border: 1.5px solid #EBD9AE;
     background: linear-gradient(160deg, #FFFDF6 0%, #FFF4DE 100%);
     box-shadow: 0 8px 20px rgba(120,90,20,0.11), inset 0 1px 0 #FFFFFF;
   }
-  .pcb-ico {
-    flex: 0 0 auto;
-    width: 34px; height: 34px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 10px;
-    background: rgba(15,32,66,0.07);
-    border: 1px solid rgba(15,32,66,0.16);
-    font-size: 1.12rem; line-height: 1;
-  }
   .pcb-txt { flex: 1 1 auto; min-width: 0; }
   .pcb-t {
-    margin: 0; padding: 0; border-bottom: 0;
+    margin: 0 0 8px; padding: 0; border-bottom: 0;
     font-family: var(--font-bithumb);
-    font-size: 1.02rem; font-weight: 700; line-height: 1.32;
+    font-size: 1.02rem; font-weight: 800; line-height: 1.3;
     letter-spacing: -0.02em;
     color: var(--navy-d);
     text-align: left;
     word-break: keep-all; overflow-wrap: anywhere;
   }
-  .pcb-d {
-    margin: 3px 0 0;
+  .pcb-t .nw { white-space: nowrap; }
+  /* 제일 첫 줄 — 가장 눈에 띄는 진한 네이비 강조 배지 */
+  .pcb-lead {
+    margin: 0;
+    padding: 9px 13px;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #16366E 0%, #0B1730 100%);
+    border: 1px solid #0A1329;
+    color: #FFF6E4;
+    font-family: var(--font-bithumb);
+    font-size: 0.86rem; font-weight: 800; line-height: 1.46;
+    letter-spacing: -0.015em;
+    text-align: left;
+    word-break: keep-all; overflow-wrap: anywhere;
+    box-shadow: 0 3px 10px rgba(11,23,48,0.22), inset 0 1px 0 rgba(255,255,255,0.14);
+  }
+  .pcb-lead-sub { color: #FFCE86; font-weight: 800; }
+  .pcb-lead .nw { white-space: nowrap; }
+  /* 안내 줄 — 한 줄에 하나씩 */
+  .pcb-list {
+    margin: 9px 0 0; padding: 0; list-style: none;
+    display: grid; gap: 4px;
+  }
+  .pcb-li {
+    position: relative;
+    padding-left: 13px;
     font-size: 0.83rem; line-height: 1.5;
     letter-spacing: -0.01em;
-    color: #6E6446;
+    color: #635B3D;
     text-align: left;
     word-break: keep-all; overflow-wrap: anywhere;
   }
-  .pcb-d .nw, .pcb-t .nw { white-space: nowrap; }
-  .pcb-d b { color: #8A5A00; font-weight: 800; }
-  .pcb-btn {
+  .pcb-li::before {
+    content: "•";
+    position: absolute; left: 0; top: 0;
+    color: #C08A2E; font-weight: 800;
+  }
+  .pcb-li b { color: #8A5A00; font-weight: 800; white-space: nowrap; }
+  /* 주의 문구 — 붉은 강조 알약 */
+  .pcb-li.pcb-warn {
+    display: inline-block;
+    justify-self: start;
+    padding: 3px 9px 4px 9px;
+    border-radius: 8px;
+    background: #FDECE8;
+    border: 1px solid #F3C4BA;
+    color: #A6271B;
+    font-weight: 800;
+    font-size: 0.81rem;
+  }
+  .pcb-li.pcb-warn::before { content: none; }
+  .pcb-btn { 
     flex: 0 0 auto;
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     min-height: 46px;
@@ -2334,21 +2366,24 @@
   .pcb-btn:focus-visible { outline: 2.5px solid #8A5A00; outline-offset: 2px; }
 
   @media (max-width: 719px) {
-    .pc-bar { flex-wrap: wrap; gap: 4px 11px; padding: 14px 14px 13px; border-radius: 15px; }
-    .pcb-txt { flex: 1 1 200px; }                /* 아이콘 옆에서 제목·설명이 한 덩어리로 */
-    .pcb-ico { align-self: flex-start; margin-top: 2px; }
-    .pcb-btn { flex: 1 1 100%; margin-top: 9px; }
+    .pc-bar { flex-wrap: wrap; align-items: stretch; gap: 0; padding: 14px 14px 13px; border-radius: 15px; }
+    .pcb-txt { flex: 1 1 100%; }
     .pcb-t { font-size: 0.98rem; }
-    .pcb-d { font-size: 0.8rem; }
+    .pcb-lead { font-size: 0.83rem; padding: 8px 11px; }
+    .pcb-li { font-size: 0.79rem; }
+    .pcb-li.pcb-warn { font-size: 0.78rem; }
+    .pcb-btn { flex: 1 1 100%; margin-top: 11px; }
   }
   @media (max-width: 374px) {
     .pcb-t { font-size: 0.94rem; }
     .pcb-btn { font-size: 0.85rem; padding: 0 14px; }
-    .pcb-d .nw { white-space: normal; }   /* 아주 좁은 폰에서는 한 덩어리만 붙잡지 않고 자연스럽게 줄바꿈 */
+    .pcb-lead { font-size: 0.79rem; }
+    .pcb-li { font-size: 0.76rem; }
   }
   /* 큰 글씨 모드 — 버튼 높이를 함께 키워 손가락으로 누르기 편하게 */
   html.big-font .pcb-btn { min-height: 2.9rem; }
-  html.big-font .pcb-d { font-size: 0.8rem; }
+  html.big-font .pcb-lead { font-size: 0.86rem; }
+  html.big-font .pcb-li { font-size: 0.83rem; }
 
   .art-step {
     background: var(--surface);
@@ -2849,10 +2884,14 @@
 
   <!-- 12/12 — 💻 피클 PC 버전(윈도우·맥) 설치 (히어로 바로 아래 가로 1줄 안내) -->
   <section class="pc-bar" aria-label="피클 PC 버전 설치 안내">
-    <span class="pcb-ico" aria-hidden="true">💻</span>
     <div class="pcb-txt">
-      <h2 class="pcb-t">피클 PC 버전(윈도우·맥) 설치</h2>
-      <p class="pcb-d"><span class="nw">폰과 같은 계정</span> <span class="nw">· 윈도우 11 24H2+</span> <span class="nw">· 애플 실리콘 맥 macOS 15+</span> <span class="nw">· 접속 후 상단</span> <b class="nw">[앱 다운로드]</b> 클릭</p>
+      <h2 class="pcb-t">💻 피클 PC 버전(윈도우·맥) 설치</h2>
+      <p class="pcb-lead">👉 컴퓨터(PC)에서 이 자료실을 연 뒤 아래 버튼을 눌러 주세요 <span class="pcb-lead-sub nw">(폰에서는 설치되지 않아요)</span></p>
+      <ul class="pcb-list">
+        <li class="pcb-li">폰과 같은 계정으로 이어 써요&nbsp;· 접속 후 상단 <b>[앱 다운로드]</b> 클릭</li>
+        <li class="pcb-li">지원: 윈도우 11(24H2+)&nbsp;· 애플 실리콘 맥(macOS 15+)</li>
+        <li class="pcb-li pcb-warn">⚠️ 윈도우 10&nbsp;· 구형 인텔 맥에서는 안 돼요</li>
+      </ul>
     </div>
     <a class="pcb-btn" href="https://pickle.com" target="_blank" rel="noopener">⬇️ 피클 PC 다운로드</a>
   </section>
