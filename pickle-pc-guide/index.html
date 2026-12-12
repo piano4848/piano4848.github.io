@@ -322,6 +322,51 @@
   .zoom-hint:active { transform: scale(0.97); }
   .zoom-hint:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+  /* ===== 바로가기 줄 — [지금 카드 크게 보기] + [피클 홈페이지 열기] =====
+     두 알약을 한 줄에 나란히 두어(좁은 화면에서는 두 줄로 접힘)
+     카드 높이를 거의 깎지 않으면서 바로가기를 눈에 띄게 노출 */
+  .quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(6px, 1.4vw, 10px);
+    margin-top: clamp(8px, 1.6vh, 13px);
+  }
+  .quick .zoom-hint { margin-top: 0; }
+
+  .home-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 clamp(13px, 3vw, 17px);
+    border-radius: 999px;
+    background-color: #1B1F27;
+    background-image: linear-gradient(180deg, #2C3342 0%, #1B1F27 58%, #11151C 100%);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 800;
+    font-size: clamp(0.78rem, 2.6vw, 0.88rem);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow:
+      0 7px 16px rgba(21, 30, 45, 0.22),
+      0 2px 5px rgba(21, 30, 45, 0.14),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.16s var(--spring), box-shadow 0.2s, filter 0.2s;
+  }
+  .home-cta .gl { font-size: 1.02em; line-height: 1; }
+  .home-cta .addr { color: #FFC59B; font-weight: 800; letter-spacing: 0; }
+  .home-cta:hover { filter: brightness(1.12); box-shadow: 0 9px 20px rgba(21, 30, 45, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+  .home-cta:active { transform: scale(0.97); }
+  .home-cta:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  @media (hover: none) {
+    .home-cta:hover { filter: none; }
+  }
+
   .foot {
     flex: 0 0 auto;
     margin: 0;
@@ -427,7 +472,10 @@
     .head { padding-top: 8px; }
     .eyebrow { display: none; }
     .lead { font-size: 0.82rem; margin-top: 4px; }
+    .quick { margin-top: 6px; }
     .zoom-hint { min-height: 34px; margin-top: 6px; padding: 0 12px; font-size: 0.76rem; }
+    .quick .zoom-hint { margin-top: 0; }
+    .home-cta { min-height: 34px; padding: 0 12px; font-size: 0.76rem; }
     .foot { font-size: 0.7rem; }
     .nav { min-height: 46px; }
     .cta { min-height: 52px; }
@@ -504,13 +552,19 @@
       </button>
     </div>
 
-    <button class="zoom-hint" id="zoomHint" type="button">
-      <svg class="zi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <circle cx="10.6" cy="10.6" r="6.4" fill="none" stroke="currentColor" stroke-width="2.1"/>
-        <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
-      </svg>
-      지금 카드 크게 보기
-    </button>
+    <div class="quick">
+      <button class="zoom-hint" id="zoomHint" type="button">
+        <svg class="zi" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="10.6" cy="10.6" r="6.4" fill="none" stroke="currentColor" stroke-width="2.1"/>
+          <path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        지금 카드 크게 보기
+      </button>
+      <a class="home-cta" href="https://pickle.com/ko" target="_blank" rel="noopener">
+        <span class="gl" aria-hidden="true">🌐</span> 피클 홈페이지 열기
+        <span class="addr">pickle.com/ko</span>
+      </a>
+    </div>
   </div>
   </div>
 
