@@ -2283,120 +2283,80 @@
     .hs-txt { font-size: 0.8rem; }
   }
 
-  /* ===== 12/12 v2 — 최상단 카드: 💻 피클 PC 버전(윈도우·맥) 설치 =====
-     히어로(딥 네이비) 바로 아래 풀폭 카드 · PC = 왼쪽 글 / 오른쪽 버튼, 폰 = 세로 적층 */
+  /* ===== 12/12 v3 — 최상단 띠: 💻 피클 PC 버전(윈도우·맥) 설치 =====
+     히어로(딥 네이비) 바로 아래 · 🍯 꿀단지 띠와 같은 56px 초슬림 1줄 규격
+     (높이·둥근 모서리·여백 동일) · 색은 꿀빛과 겹치지 않는 딥네이비/스틸블루 */
   .pc-bar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    padding: 15px 18px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; gap: 9px;
+    height: 56px; min-height: 56px;
+    padding: 0 13px;
     margin: 0 0 14px;
-    border-radius: 16px;
-    border: 1.5px solid #EBD9AE;
-    background: linear-gradient(160deg, #FFFDF6 0%, #FFF4DE 100%);
-    box-shadow: 0 8px 20px rgba(120,90,20,0.11), inset 0 1px 0 #FFFFFF;
-  }
-  .pcb-txt { flex: 1 1 auto; min-width: 0; }
-  .pcb-t {
-    margin: 0 0 8px; padding: 0; border-bottom: 0;
-    font-family: var(--font-bithumb);
-    font-size: 1.02rem; font-weight: 800; line-height: 1.3;
-    letter-spacing: -0.02em;
-    color: var(--navy-d);
-    text-align: left;
-    word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .pcb-t .nw { white-space: nowrap; }
-  /* 제일 첫 줄 — 가장 눈에 띄는 진한 네이비 강조 배지 */
-  .pcb-lead {
-    margin: 0;
-    padding: 9px 13px;
-    border-radius: 11px;
-    background: linear-gradient(135deg, #16366E 0%, #0B1730 100%);
-    border: 1px solid #0A1329;
-    color: #FFF6E4;
-    font-family: var(--font-bithumb);
-    font-size: 0.86rem; font-weight: 800; line-height: 1.46;
-    letter-spacing: -0.015em;
-    text-align: left;
-    word-break: keep-all; overflow-wrap: anywhere;
-    box-shadow: 0 3px 10px rgba(11,23,48,0.22), inset 0 1px 0 rgba(255,255,255,0.14);
-  }
-  .pcb-lead-sub { color: #FFCE86; font-weight: 800; }
-  .pcb-lead .nw { white-space: nowrap; }
-  /* 안내 줄 — 한 줄에 하나씩 */
-  .pcb-list {
-    margin: 9px 0 0; padding: 0; list-style: none;
-    display: grid; gap: 4px;
-  }
-  .pcb-li {
-    position: relative;
-    padding-left: 13px;
-    font-size: 0.83rem; line-height: 1.5;
-    letter-spacing: -0.01em;
-    color: #635B3D;
-    text-align: left;
-    word-break: keep-all; overflow-wrap: anywhere;
-  }
-  .pcb-li::before {
-    content: "•";
-    position: absolute; left: 0; top: 0;
-    color: #C08A2E; font-weight: 800;
-  }
-  .pcb-li b { color: #8A5A00; font-weight: 800; white-space: nowrap; }
-  /* 주의 문구 — 붉은 강조 알약 */
-  .pcb-li.pcb-warn {
-    display: inline-block;
-    justify-self: start;
-    padding: 3px 9px 4px 9px;
-    border-radius: 8px;
-    background: #FDECE8;
-    border: 1px solid #F3C4BA;
-    color: #A6271B;
-    font-weight: 800;
-    font-size: 0.81rem;
-  }
-  .pcb-li.pcb-warn::before { content: none; }
-  .pcb-btn { 
-    flex: 0 0 auto;
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 46px;
-    padding: 0 18px;
-    border-radius: 13px;
-    background: linear-gradient(135deg, #0F2042 0%, #22479E 100%);
-    border: 1.5px solid #0F2042;
-    color: #FFF8EA;
-    font-family: var(--font-bithumb);
-    font-size: 0.9rem; font-weight: 700; line-height: 1.3;
-    letter-spacing: -0.015em;
-    text-decoration: none;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(15,32,66,0.26);
+    border-radius: 15px;
+    border: 1.5px solid #12304F;
+    background: linear-gradient(100deg, #1B3554 0%, #284B73 58%, #1B3554 100%);
+    color: #FFFFFF; text-decoration: none;
+    box-shadow: 0 8px 20px rgba(23,45,72,0.26);
     transition: transform 0.15s ease, filter 0.15s ease;
   }
-  .pcb-btn:hover { filter: brightness(1.08); }
-  .pcb-btn:active { transform: translateY(1px); }
-  .pcb-btn:focus-visible { outline: 2.5px solid #8A5A00; outline-offset: 2px; }
-
-  @media (max-width: 719px) {
-    .pc-bar { flex-wrap: wrap; align-items: stretch; gap: 0; padding: 14px 14px 13px; border-radius: 15px; }
-    .pcb-txt { flex: 1 1 100%; }
-    .pcb-t { font-size: 0.98rem; }
-    .pcb-lead { font-size: 0.83rem; padding: 8px 11px; }
-    .pcb-li { font-size: 0.79rem; }
-    .pcb-li.pcb-warn { font-size: 0.78rem; }
-    .pcb-btn { flex: 1 1 100%; margin-top: 11px; }
+  .pc-bar::after {
+    content: "";
+    position: absolute; left: -30px; bottom: -52px;
+    width: 140px; height: 140px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.20) 0%, rgba(255,255,255,0) 70%);
+    pointer-events: none;
+  }
+  .pc-bar:hover { filter: brightness(1.06); }
+  .pc-bar:active { transform: translateY(1px); }
+  .pc-bar:focus-visible { outline: 2.5px solid #FFD06A; outline-offset: 2px; }
+  .pcb-lbl {
+    position: relative; z-index: 1;
+    flex: 0 1 auto; min-width: 0;
+    font-family: var(--font-bithumb);
+    font-size: 0.94rem; font-weight: 700; letter-spacing: -0.015em;
+    color: #FFFFFF; white-space: nowrap;
+  }
+  .pcb-lbl .pcb-os { color: #BFD6F2; font-weight: 700; }
+  .pcb-lbl-sm { display: none; }
+  /* 오른쪽 배지 — 5단계 보기 ▶ */
+  .pcb-badge {
+    position: relative; z-index: 1;
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 5px 10px 6px;
+    border-radius: 9px;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(191,214,242,0.55);
+    color: #F2F7FF;
+    font-family: var(--font-bithumb);
+    font-size: 0.72rem; font-weight: 800; letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .pcb-ar { color: #FFD06A; font-size: 0.62rem; line-height: 1; }
+  @media (max-width: 640px) {
+    .pc-bar { gap: 8px; padding: 0 12px; }
+    .pcb-lbl { font-size: 0.88rem; }
+  }
+  /* 좁은 화면 — '(윈도우·맥)'을 뺀 짧은 문구로 바꿔 1줄 유지 */
+  @media (max-width: 560px) {
+    .pcb-lbl-full { display: none; }
+    .pcb-lbl-sm { display: inline; }
   }
   @media (max-width: 374px) {
-    .pcb-t { font-size: 0.94rem; }
-    .pcb-btn { font-size: 0.85rem; padding: 0 14px; }
-    .pcb-lead { font-size: 0.79rem; }
-    .pcb-li { font-size: 0.76rem; }
+    .pc-bar { gap: 7px; padding: 0 10px; }
+    .pcb-lbl { font-size: 0.82rem; }
+    .pcb-badge { font-size: 0.66rem; padding: 4px 8px 5px; gap: 4px; }
+    .pcb-ar { font-size: 0.56rem; }
   }
-  /* 큰 글씨 모드 — 버튼 높이를 함께 키워 손가락으로 누르기 편하게 */
-  html.big-font .pcb-btn { min-height: 2.9rem; }
-  html.big-font .pcb-lead { font-size: 0.86rem; }
-  html.big-font .pcb-li { font-size: 0.83rem; }
+  /* 큰 글씨 모드 — 한 줄에 안 들어가면 두 줄로 자연스럽게 늘어나게 */
+  html.big-font .pc-bar {
+    height: auto; min-height: 56px;
+    padding-top: 9px; padding-bottom: 9px;
+  }
+  html.big-font .pcb-lbl {
+    font-size: 0.82rem; white-space: normal; line-height: 1.34;
+  }
+  html.big-font .pcb-badge { font-size: 0.68rem; }
 
   .art-step {
     background: var(--surface);
@@ -2924,19 +2884,12 @@ body.embed-open{position:fixed;left:0;right:0;width:100%}
     </div>
   </header>
 
-  <!-- 12/12 — 💻 피클 PC 버전(윈도우·맥) 설치 (히어로 바로 아래 가로 1줄 안내) -->
-  <section class="pc-bar" aria-label="피클 PC 버전 설치 안내">
-    <div class="pcb-txt">
-      <h2 class="pcb-t">💻 피클 PC 버전(윈도우·맥) 설치</h2>
-      <p class="pcb-lead">👉 컴퓨터(PC)에서 설치하세요 · 버튼으로 순서를 보실 수 있어요 <span class="pcb-lead-sub nw">(폰에서는 설치되지 않아요)</span></p>
-      <ul class="pcb-list">
-        <li class="pcb-li">폰과 같은 계정으로 이어 써요&nbsp;· 접속 후 상단 <b>[앱 다운로드]</b> 클릭</li>
-        <li class="pcb-li">지원: 윈도우 11(24H2+)&nbsp;· 애플 실리콘 맥(macOS 15+)</li>
-        <li class="pcb-li pcb-warn">⚠️ 윈도우 10&nbsp;· 구형 인텔 맥에서는 안 돼요</li>
-      </ul>
-    </div>
-    <a class="pcb-btn" href="https://piano4848.github.io/pickle-pc-guide/" target="_blank" rel="noopener">📖 설치 방법 5단계 보기</a>
-  </section>
+  <!-- 12/12 — 💻 피클 PC 버전(윈도우·맥) 설치 (히어로 바로 아래 · 꿀단지 띠와 같은 초슬림 1줄 띠) -->
+  <a class="pc-bar" href="https://piano4848.github.io/pickle-pc-guide/" target="_blank" rel="noopener"
+     aria-label="피클 PC 버전(윈도우·맥) 설치 안내 — 5단계 보기">
+    <span class="pcb-lbl"><span class="pcb-lbl-full">💻 피클 PC 버전 <span class="pcb-os">(윈도우·맥)</span> 설치 안내</span><span class="pcb-lbl-sm" aria-hidden="true">💻 피클 PC 버전 설치 안내</span></span>
+    <span class="pcb-badge">5단계 보기 <span class="pcb-ar" aria-hidden="true">▶</span></span>
+  </a>
 
   <!-- 12/8 — 🍯 꿀단지(꿀팁 모음 페이지) 바로 가기 -->
   <a class="honey-slim" id="honeyJarLink" href="https://piano4848.github.io/honey-jar/" target="_blank" rel="noopener">
