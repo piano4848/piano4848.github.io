@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0F2042">
 <title>🍯 꿀단지 — 피클 쓰면서 알게 된 것들</title>
-<meta name="description" content="피클 쓰면서 알게 된 꿀팁을 캡처 한 장씩 모아 두는 꿀단지. 필요할 때 꺼내 보세요.">
+<meta name="description" content="피클 쓰면서 알게 된 꿀팁을 캡처 한 장씩 모아 두는 꿀단지. 한 장씩 넘겨 보세요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20100%20100'%3E%3Ctext%20y='.9em'%20font-size='90'%3E%F0%9F%8D%AF%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <script>
@@ -53,6 +53,7 @@
     --font-main: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
     --page-max: 900px;
     --page-pad: 22px;
+    --card-max: 620px;
   }
   html { font-size: 100%; transition: font-size 0.2s; scroll-behavior: smooth; }
   html.big-font { font-size: 125%; }
@@ -75,6 +76,12 @@
     max-width: var(--page-max);
     margin: 0 auto;
     padding: 0 var(--page-pad) calc(40px + env(safe-area-inset-bottom, 0px));
+  }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px;
+    margin: -1px; padding: 0; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%);
+    white-space: nowrap; border: 0;
   }
 
   /* ===== 상단 배너 — 12월 자료실과 같은 딥 네이비 + 꿀빛 강조 ===== */
@@ -236,26 +243,74 @@
     text-align: right;
   }
 
-  /* ===== 카드 목록 ===== */
-  .jar-list {
+  /* ===== 호수 목차 칩 ===== */
+  .jump {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 16px;
   }
+  .jump-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 7px 14px 7px 8px;
+    border-radius: 999px;
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    color: var(--text-sub);
+    font-family: var(--font-bithumb);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s;
+  }
+  .jump-chip .jc-no {
+    flex: 0 0 auto;
+    font-size: 0.82em;
+    color: #8A5A00;
+    background: var(--honey-soft);
+    border: 1px solid var(--honey-line);
+    border-radius: 7px;
+    padding: 2px 7px;
+    white-space: nowrap;
+  }
+  .jump-chip .jc-t { min-width: 0; }
+  .jump-chip:hover { border-color: var(--mint-border); color: var(--navy); }
+  .jump-chip[aria-current="true"] {
+    background: var(--navy-d);
+    border-color: var(--navy-d);
+    color: #FFF8EA;
+    box-shadow: 0 8px 18px rgba(15,32,66,0.18);
+  }
+  .jump-chip[aria-current="true"] .jc-no {
+    background: #FFD98A;
+    border-color: #FFD98A;
+    color: #3A2A00;
+  }
+  .jump-chip:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+
+  /* ===== 한 장 무대 ===== */
+  .stage { max-width: var(--card-max); margin: 0 auto; }
+
   .hcard {
-    flex: 1 1 336px;
-    max-width: 430px;
+    width: 100%;
     background: var(--surface);
     border: 1.5px solid var(--line);
     border-radius: 20px;
     overflow: hidden;
     box-shadow: 0 6px 20px rgba(20,43,99,0.06);
-    transition: border-color 0.22s, box-shadow 0.22s, transform 0.22s;
     min-width: 0;
   }
-  .hcard:hover { border-color: var(--mint-border); box-shadow: 0 12px 28px rgba(20,43,99,0.10); }
+  .hcard[hidden] { display: none !important; }
+  .hcard.view { animation: cardIn 0.24s ease both; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: none; }
+  }
   .hc-meta {
     display: flex; align-items: center; gap: 8px;
     padding: 13px 15px 11px;
@@ -336,8 +391,106 @@
   }
   html.big-font .hc-desc { font-size: 0.92rem; line-height: 1.7; }
 
+  /* ===== 핵심 요약 (2호) ===== */
+  .sum {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 6px;
+    border-radius: 14px;
+    background: var(--honey-soft);
+    border: 1px solid var(--honey-line);
+  }
+  .sum li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 9px 9px 9px 8px;
+  }
+  .sum li + li { border-top: 1px dashed rgba(196,150,60,0.34); }
+  .sum .sum-n {
+    flex: 0 0 auto;
+    width: 24px; height: 24px;
+    margin-top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: #FFFFFF;
+    border: 1px solid var(--honey-line);
+    color: #8A5A00;
+    font-family: var(--font-bithumb);
+    font-size: 0.76rem;
+    line-height: 1;
+  }
+  .sum b {
+    display: block;
+    font-family: var(--font-bithumb);
+    font-size: 0.94rem;
+    line-height: 1.4;
+    color: #4A3300;
+    letter-spacing: -0.01em;
+  }
+  .sum span.sum-x {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: #6B5320;
+  }
+  html.big-font .sum span.sum-x { font-size: 0.88rem; }
+
+  /* ===== 이전 · 다음 ===== */
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    max-width: var(--card-max);
+    margin: 18px auto 0;
+  }
+  .pg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 56px;
+    min-width: 0;
+    padding: 0 14px;
+    border-radius: 16px;
+    border: 1.5px solid var(--navy-d);
+    background: var(--navy-d);
+    color: #FFF8EA;
+    font-family: var(--font-bithumb);
+    font-size: 1.05rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(20,43,99,0.20);
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s, transform 0.12s;
+  }
+  .pg-btn:hover:not(:disabled) { background: var(--navy); border-color: var(--navy); }
+  .pg-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 4px 10px rgba(20,43,99,0.18); }
+  .pg-btn:focus-visible { outline: 3px solid #E8A317; outline-offset: 2px; }
+  .pg-btn:disabled {
+    background: var(--surface-sub);
+    border-color: var(--line);
+    color: #9AA7C2;
+    box-shadow: none;
+    cursor: default;
+  }
+  .pg-now {
+    font-family: var(--font-bithumb);
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--text-sub);
+    text-align: center;
+    white-space: nowrap;
+    min-width: 62px;
+    font-variant-numeric: tabular-nums;
+  }
+  .pg-now b { color: var(--navy-d); font-size: 1.24em; }
+
   .jar-more {
-    margin: 16px 2px 0;
+    max-width: var(--card-max);
+    margin: 16px auto 0;
     padding: 13px 15px;
     border-radius: 14px;
     border: 1.5px dashed var(--honey-line);
@@ -453,19 +606,30 @@
     .jar-head { margin: 20px 2px 10px; gap: 8px; }
     .jar-head h2 { font-size: 1.04rem; }
     .jar-head .jar-note { display: none; }
-    .jar-list { gap: 14px; }
+    .jump { gap: 6px; margin-bottom: 13px; }
+    .jump-chip { min-height: 42px; padding: 6px 12px 6px 7px; font-size: 0.84rem; }
     .hcard { border-radius: 18px; }
     .hc-meta { padding: 11px 13px 10px; }
     .hc-body { padding: 13px 14px 16px; }
     .hc-title { font-size: 1rem; }
     .hc-desc { font-size: 0.9rem; }
+    .pager { gap: 8px; margin-top: 14px; }
+    .pg-btn { min-height: 54px; padding: 0 9px; font-size: 0.98rem; border-radius: 14px; }
+    .pg-now { min-width: 52px; font-size: 0.92rem; }
     .lb-scroll img { border-radius: 8px; }
+  }
+
+  @media (max-width: 380px) {
+    .jump-chip { font-size: 0.8rem; padding: 6px 10px 6px 6px; gap: 6px; }
+    .pg-btn { font-size: 0.92rem; padding: 0 6px; gap: 4px; }
+    .pg-now { min-width: 46px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-stars i { animation: none; opacity: 0.4; }
     .hero-badge-honey .dot { animation: none; }
-    .hcard { transition: none; }
+    .hcard.view { animation: none; }
+    .pg-btn { transition: none; }
   }
 </style>
 </head>
@@ -509,22 +673,32 @@
       </div>
       <h1 class="hero-title"><span class="jar" aria-hidden="true">🍯</span>꿀단지</h1>
       <p class="hero-sub">피클 쓰면서 알게 된 것들, 한 군데에</p>
-      <p class="hero-hint">캡처 한 장에 꿀팁 하나. 필요할 때 꺼내 보세요.</p>
+      <p class="hero-hint">캡처 한 장에 꿀팁 하나. <strong>한 장씩 넘겨</strong> 보세요.</p>
     </div>
   </header>
 
-  <!-- ===== 꿀팁 목록 ===== -->
+  <!-- ===== 꿀팁 — 한 장 넘김 ===== -->
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 1개">1</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 2개">2</span>
       <span class="jar-note">포스터를 누르면 크게 볼 수 있어요</span>
     </div>
 
-    <div class="jar-list" id="jarList">
+    <!-- 번호 목차 칩 -->
+    <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
+      <button class="jump-chip" type="button" data-go="0" data-name="통화 중 접기" aria-current="true">
+        <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
+      </button>
+      <button class="jump-chip" type="button" data-go="1" data-name="루틴 심부름 4가지" aria-current="false">
+        <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
+      </button>
+    </nav>
+
+    <div class="stage" id="stage">
 
       <!-- 카드 1호 -->
-      <article class="hcard" id="honey-1">
+      <article class="hcard view" id="honey-1">
         <div class="hc-meta">
           <span class="hc-no">01</span>
           <span class="tag">통화</span>
@@ -545,15 +719,63 @@
         </div>
       </article>
 
+      <!-- 카드 2호 -->
+      <article class="hcard view" id="honey-2" hidden>
+        <div class="hc-meta">
+          <span class="hc-no">02</span>
+          <span class="tag">루틴</span>
+          <time class="hc-date" datetime="2026-12-12">2026.12.12</time>
+        </div>
+        <button class="hc-shot" type="button"
+                data-full="img/02-routine-tips.jpg"
+                data-title="루틴 심부름, 이렇게 쓰면 2배 편해요"
+                aria-haspopup="dialog"
+                aria-label="루틴 심부름, 이렇게 쓰면 2배 편해요 — 포스터 크게 보기">
+          <img src="img/02-routine-tips.jpg" width="1320" height="1760" loading="lazy"
+               alt="피클 꿀팁 — 루틴 심부름을 2배 편하게 쓰는 4가지 방법(한 번에 묶기·안 받을 날 정해 두기·답해서 기록 남기기·끝난 일정 자동 정리)을 담은 안내 포스터">
+          <span class="hc-zoom">🔍 크게 보기</span>
+        </button>
+        <div class="hc-body">
+          <h3 class="hc-title">루틴 심부름, 이렇게 쓰면 2배 편해요</h3>
+          <p class="hc-desc">매일 시키는 일이 있다면, 아래 네 가지만 걸어 두세요.</p>
+          <ul class="sum">
+            <li>
+              <span class="sum-n" aria-hidden="true">1</span>
+              <div><b>따로 말고 한 번에 묶기</b><span class="sum-x">아침 브리핑에 날씨·일정·뉴스와 원하는 내용을 한 번에</span></div>
+            </li>
+            <li>
+              <span class="sum-n" aria-hidden="true">2</span>
+              <div><b>안 받을 날 정해 두기</b><span class="sum-x">"주말·공휴일은 빼 줘"처럼 예외를 미리 말해 두기</span></div>
+            </li>
+            <li>
+              <span class="sum-n" aria-hidden="true">3</span>
+              <div><b>답해서 기록 남기기</b><span class="sum-x">알림에 "다 했어"라고 답하면 일주일 기록을 모아 줘요</span></div>
+            </li>
+            <li>
+              <span class="sum-n" aria-hidden="true">4</span>
+              <div><b>끝난 일정 자동 정리</b><span class="sum-x">날짜가 지나면 알림도 알아서 그라고 해 두세요</span></div>
+            </li>
+          </ul>
+        </div>
+      </article>
+
       <!--
-        다음 카드는 이 주석 아래에 카드 1호와 같은 모양으로 이어 붙이면 됩니다.
-        번호(.hc-no)와 이미지 경로(img/02-....jpg), 태그, 날짜만 바꾸면 돼요.
-        포스터를 img 폴더에 넣고, .hcard 안에
-        hc-meta(번호·태그·날짜) → hc-shot(포스터 버튼) → hc-body(제목·설명)
-        순서로 넣으면 목록이 저절로 두 칸으로 늘어납니다.
+        다음 꿀팁을 담을 때:
+        1) 포스터를 img 폴더에 넣고
+        2) 위 카드 1호와 같은 모양으로 <article class="hcard view" id="honey-3" hidden>을 이 자리에 붙이고
+        3) 맨 위 목차 칩(.jump-chip)을 하나 더 넣으면
+        번호·총 개수·이전/다음이 저절로 맞춰집니다.
       -->
 
     </div>
+
+    <!-- 이전 · 다음 -->
+    <div class="pager">
+      <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">2</span></span>
+      <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
+    </div>
+    <p class="sr-only" id="live" aria-live="polite"></p>
 
     <p class="jar-more">🍯 새 꿀팁이 생기면 이 자리에 하나씩 담깁니다.</p>
   </section>
@@ -642,12 +864,72 @@
     }
   });
 
+  /* ===== 한 장씩 넘기기 ===== */
+  var views = Array.prototype.slice.call(document.querySelectorAll('#stage .hcard'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.jump-chip'));
+  var prevBtn = document.getElementById('prevBtn');
+  var nextBtn = document.getElementById('nextBtn');
+  var nowNo = document.getElementById('nowNo');
+  var totNo = document.getElementById('totNo');
+  var live = document.getElementById('live');
+  var stage = document.getElementById('stage');
+  var current = 0;
+
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  function render(i, scroll) {
+    if (!views.length) return;
+    current = Math.max(0, Math.min(views.length - 1, i));
+    views.forEach(function (v, k) {
+      var on = (k === current);
+      if (v.hidden === on) {
+        v.hidden = !on;
+        /* 다시 나타날 때 살짝 떠오르는 느낌 */
+        v.style.animation = 'none';
+        void v.offsetWidth;
+        v.style.animation = '';
+      }
+    });
+    chips.forEach(function (c, k) {
+      c.setAttribute('aria-current', k === current ? 'true' : 'false');
+    });
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === views.length - 1;
+    nowNo.textContent = String(current + 1);
+    totNo.textContent = String(views.length);
+    var name = chips[current] ? chips[current].getAttribute('data-name') : '';
+    live.textContent = (current + 1) + '호' + (name ? ' · ' + name : '');
+    try {
+      history.replaceState(null, '', current === 0 ? location.pathname + location.search : '#honey-' + (current + 1));
+    } catch (e) {}
+    if (scroll) {
+      var y = stage.getBoundingClientRect().top + window.pageYOffset - 14;
+      if (Math.abs(window.pageYOffset - y) > 24) window.scrollTo({ top: y, behavior: 'smooth' });
+    }
+  }
+
+  prevBtn.addEventListener('click', function () { render(current - 1, false); });
+  nextBtn.addEventListener('click', function () { render(current + 1, false); });
+  chips.forEach(function (c) {
+    c.addEventListener('click', function () { render(parseInt(c.getAttribute('data-go'), 10) || 0, true); });
+  });
+
+  /* PC에서는 좌우 화살표로도 넘기기 (크게 보기 중에는 포스터 넘김에 양보) */
+  document.addEventListener('keydown', function (e) {
+    if (!lb.hidden) return;
+    if (e.key === 'ArrowLeft') { render(current - 1, false); }
+    if (e.key === 'ArrowRight') { render(current + 1, false); }
+  });
+
+  /* #honey-2 같은 주소로 바로 열기 */
+  var m = /^#honey-(\d+)$/.exec(location.hash);
+  render(m ? parseInt(m[1], 10) - 1 : 0, false);
+
   /* 지금 담긴 카드 수 표시 */
-  var count = document.querySelectorAll('#jarList .hcard').length;
   var countEl = document.getElementById('jarCount');
   if (countEl) {
-    countEl.textContent = String(count);
-    countEl.setAttribute('aria-label', '꿀팁 ' + count + '개');
+    countEl.textContent = String(views.length);
+    countEl.setAttribute('aria-label', '꿀팁 ' + views.length + '개');
   }
 </script>
 </body>
