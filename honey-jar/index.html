@@ -366,6 +366,32 @@
     color: var(--text-sub);
   }
   html.big-font .hc-desc { font-size: 0.92rem; line-height: 1.7; }
+  /* 카드 안 보충 목록 — 포스터에 없는 내용만 짧게 */
+  .hc-shops {
+    list-style: none;
+    margin: 11px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .hc-shops li {
+    padding: 8px 12px;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    background: var(--surface-sub);
+    font-size: 0.86rem;
+    line-height: 1.58;
+    color: var(--text);
+  }
+  .hc-shops li.ok { background: #EFFAF4; border-color: #C4E7D6; }
+  .hc-shops li.mid { background: #FFF8E9; border-color: var(--honey-line); }
+  .hc-shops li.stop { background: #FDF1ED; border-color: #F0D2C9; }
+  .hc-shops li .lb { font-weight: 800; color: var(--navy-d); }
+  .hc-shops li .s { white-space: nowrap; }
+  html.big-font .hc-shops li { font-size: 0.9rem; line-height: 1.62; }
+  @media (max-width: 520px) {
+    .hc-shops li .lb { display: block; }
+  }
 
   /* ===== 이전 · 다음 ===== */
   .pager {
@@ -526,7 +552,7 @@
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 2개">2</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 3개">3</span>
     </div>
 
     <!-- 번호 목차 칩 -->
@@ -536,6 +562,9 @@
       </button>
       <button class="jump-chip" type="button" data-go="1" data-name="루틴 심부름 4가지" aria-current="false">
         <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
+      </button>
+      <button class="jump-chip" type="button" data-go="2" data-name="장보기 범위" aria-current="false">
+        <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
       </button>
     </nav>
 
@@ -575,10 +604,32 @@
         </div>
       </article>
 
+      <!-- 카드 3호 -->
+      <article class="hcard view" id="honey-3" hidden>
+        <div class="hc-meta">
+          <span class="hc-no">03</span>
+          <span class="tag">장보기</span>
+          <time class="hc-date" datetime="2026-12-12">2026.12.12</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/03-shopping.jpg" width="1320" height="1760" loading="lazy"
+               alt="피클 장보기 안내 포스터 — 상품 찾고 가격 비교하기, 장바구니에 담기, 결제 전에는 내가 확인하기 세 단계와 '달걀 30구, 배송비까지 비교해 줘'처럼 말하는 예시를 담은 안내판">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">피클 장보기, 어디까지 될까요?</h3>
+          <p class="hc-desc">2026년 12월 12일 기준 · 쇼핑몰마다 되는 범위가 다르고 수시로 바뀔 수 있어요.</p>
+          <ul class="hc-shops">
+            <li class="ok"><b class="lb">🟢 바로 장바구니 OK —</b> <span class="s">11번가</span> <span class="s">· SSG닷컴</span></li>
+            <li class="mid"><b class="lb">🟡 로그인·확인만 풀면 OK —</b> <span class="s">G마켓</span> <span class="s">· 다이소몰</span> <span class="s">· 테무</span></li>
+            <li class="stop"><b class="lb">🔴 직접 접속 차단 —</b> <span class="s">쿠팡</span> <span class="s">· 네이버 쇼핑</span> <span class="s">· 올리브영</span> <span class="s">· 무신사</span> (비교만 시키고 결제는 내가 직접)</li>
+          </ul>
+        </div>
+      </article>
+
       <!--
         다음 꿀팁을 담을 때:
         1) 포스터를 img 폴더에 넣고
-        2) 위 카드 1호와 같은 모양으로 <article class="hcard view" id="honey-3" hidden>을 이 자리에 붙이고
+        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-4" hidden>을 이 자리에 붙이고
         3) 맨 위 목차 칩(.jump-chip)을 하나 더 넣으면
         번호·총 개수·이전/다음이 저절로 맞춰집니다.
       -->
@@ -588,7 +639,7 @@
     <!-- 이전 · 다음 -->
     <div class="pager">
       <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
-      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">2</span></span>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">3</span></span>
       <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
     </div>
     <p class="sr-only" id="live" aria-live="polite"></p>
