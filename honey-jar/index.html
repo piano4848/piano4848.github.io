@@ -580,7 +580,7 @@
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 3개">3</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 4개">4</span>
     </div>
 
     <!-- 번호 목차 칩 -->
@@ -593,6 +593,9 @@
       </button>
       <button class="jump-chip" type="button" data-go="2" data-name="장보기 범위" aria-current="false">
         <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
+      </button>
+      <button class="jump-chip" type="button" data-go="3" data-name="웹 vs 앱" aria-current="false">
+        <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
       </button>
     </nav>
 
@@ -654,10 +657,32 @@
         </div>
       </article>
 
+      <!-- 카드 4호 -->
+      <article class="hcard view" id="honey-4" hidden>
+        <div class="hc-meta">
+          <span class="hc-no">04</span>
+          <span class="tag">웹 vs 앱</span>
+          <time class="hc-date" datetime="2026-12-13">2026.12.13</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/web-vs-app.jpg" width="1440" height="1800" loading="lazy"
+               alt="피클이 일하는 곳, 웹 vs 앱 안내 이미지">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">🌐 피클이 일하는 곳, 웹 vs 앱</h3>
+          <p class="hc-desc"><strong>▶️ [웹 vs 앱] 꼭 알아두세요!</strong><br>
+          피클을 비롯한 AI 비서들(GPT 닷츠 · 클로드 듀엣 · 메타 뮤즈)은 모두 현재까지 스마트폰 보안 때문에 <strong>웹으로만 일하고, 내 폰 안의 앱 속으로는 직접 못 들어간다</strong>고 생각하시면 돼요!</p>
+          <ul class="hc-shops">
+            <li class="mid"><b class="lb">📌 헷갈림 주의!</b> 피클 메뉴의 [앱 및 서비스 연결하기]에 카드사·정부24·구글 캘린더가 보여도 내 폰 앱을 켜는 게 아니라, 그 회사의 인터넷 홈페이지(웹사이트)나 허용된 일정을 연결하는 거예요.</li>
+            <li class="ok">💡 인터넷 창(웹)에서도 열리는 서비스라면 주소를 보내 피클에게 맡겨 보세요!</li>
+          </ul>
+        </div>
+      </article>
+
       <!--
         다음 꿀팁을 담을 때:
         1) 포스터를 img 폴더에 넣고
-        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-4" hidden>을 이 자리에 붙이고
+        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-5" hidden>을 이 자리에 붙이고
         3) 맨 위 목차 칩(.jump-chip)을 하나 더 넣으면
         번호·총 개수·이전/다음이 저절로 맞춰집니다.
       -->
@@ -667,7 +692,7 @@
     <!-- 이전 · 다음 -->
     <div class="pager">
       <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
-      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">3</span></span>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">4</span></span>
       <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
     </div>
     <p class="sr-only" id="live" aria-live="polite"></p>
