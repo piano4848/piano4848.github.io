@@ -1083,6 +1083,14 @@
   }
   .mission-goal .ic { font-size: 26px; line-height: 1.1; }
   .mission-goal b { color: var(--navy-d); }
+  /* 12/14 — 미션 3 '오늘의 규칙'만 네 줄로 나눠 씁니다.
+     🎯를 첫 줄에 붙여 글 폭을 넓혀야 넷째 줄(내가 승인 → 그다음 실행입니다.)이
+     끊기지 않고 한 줄에 들어갑니다. 좁은 폰(360px급)에서는 글씨를 살짝 줄여 네 줄 유지. */
+  .mission-goal.m3-rule { display: block; }
+  .mission-goal.m3-rule .ic-n { font-size: 1.05em; margin-right: 2px; }
+  @media (max-width: 380px) {
+    .mission-goal.m3-rule { font-size: .95rem; }
+  }
   .mini-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
   .mini-item {
     display: flex; gap: 10px; align-items: flex-start;
@@ -3905,9 +3913,8 @@ body.m3-zoom-open { overflow: hidden; }
     </details>
     <div class="mission-info">
       <div class="mi-band">🗓️ 이번 주 규칙 &amp; 이번 미션의 약속</div>
-      <div class="mission-goal">
-        <div class="ic">🎯</div>
-        <div><b>오늘의 규칙</b><br>10장 중 <b>1장</b>만<br>해지 · 결제 · 신청은 <b>찾아 보고</b><br><b>내가 승인 → 그다음 실행</b>입니다.</div>
+      <div class="mission-goal m3-rule">
+        <div><span class="ic-n">🎯</span> <b>오늘의 규칙</b><br>10장 중 <b>1장</b>만<br>해지 · 결제 · 신청은 <b>찾아 보고</b><br><b>내가 승인 → 그다음 실행</b>입니다.</div>
       </div>
       <div class="mi-sub">📌 이번 미션에서 하는 일</div>
       <div class="step-card searchable" data-keys="구독 해지 포인트 환급금 지원금 이벤트 응모 요금 비교 부가서비스 알뜰폰 위약금">
@@ -5537,6 +5544,9 @@ body.m3-zoom-open { overflow: hidden; }
 
       /* ② 열린 미션 — 단계별로 그리고, 아직 안 된 단계는 제목만 남깁니다 */
       var html = '';
+      /* 주문서 번호는 단계가 바뀌어도 1번부터 10번까지 이어집니다 (12/14)
+         예) 미션 3 → 1단계 1~5번 · 2단계 6~7번 · 3단계 8~10번 */
+      var seq = 0;
       [1, 2, 3].forEach(function (st) {
         var group = items.filter(function (d) { return d.stage === st; });
         if (!group.length) return;
@@ -5547,9 +5557,10 @@ body.m3-zoom-open { overflow: hidden; }
           '<span class="st-n">' + group.length + '개</span></div>';
         if (!open) {
           html += '<p class="stage-lock">🔒 ' + missionOpenLabel(m) + '에 열려요 — 그날 이 자리에서 이어서 고를 수 있습니다.</p>';
+          seq += group.length;   /* 잠긴 단계 몫만큼 번호를 비워 둡니다 */
         } else {
           html += '<p class="stage-desc">' + STAGE_DESC[m][st] + '</p>';
-          group.forEach(function (d, i) { html += orderCardHtml(d, i + 1); });
+          group.forEach(function (d) { seq += 1; html += orderCardHtml(d, seq); });
         }
         html += '</div>';
       });
