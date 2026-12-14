@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>probe</title>
+<style>
+  body{margin:0;background:#2a2a2a;color:#fff;font-family:monospace;font-size:12px;padding:10px}
+  .row{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+  .cell{border:1px solid #555;padding:4px}
+  .lbl{font-size:11px;color:#8f8;margin-bottom:4px}
+  iframe{border:0;background:#fff;display:block}
+  pre{white-space:pre-wrap;background:#111;padding:8px;border:1px solid #444;margin-top:10px}
+</style>
+</head>
+<body>
+<div id="root" class="row"></div>
+<pre id="out">measuring…</pre>
+<script>
+var params = new URLSearchParams(location.search);
+var n = parseInt(params.get('n') || '3', 10);
+
+var BASE = [
+  {id:'6', name:'나은이 핸드폰 케이스 (다이소)', price:0, done:false, aisle:'🛒 기타 품목'},
+  {id:'7', name:'상생카드 재발급 (은행)', price:0, done:false, aisle:'🛒 기타 품목'},
+  {id:'8', name:'우유', price:0, done:false, aisle:'🥛 유제품·냉장'}
+];
+var EXTRA = [
+  {id:'9', name:'찌개용 두부 1모', price:1800, done:true, aisle:'🥛 유제품·냉장'},
+  {id:'10', name:'삼겹살 600g', price:15400, done:false, aisle:'🥩 정육·수산'},
+  {id:'11', name:'대파 한 단', price:3200, done:true, aisle:'🥬 채소·과일'},
+  {id:'12', name:'롤휴지 30롤', price:12900, done:false, aisle:'🧻 생활용품'},
+  {id:'13', name:'계란 30구', price:7200, done:false, aisle:'🥛 유제품·냉장'},
+  {id:'14', name:'간장 1.8L', price:8900, done:false, aisle:'🧂 양념·면·가공'}
+];
+var data = BASE.concat(EXTRA).slice(0, n);
+localStorage.setItem('sn_shopping_items_v1', JSON.stringify(data));
+localStorage.setItem('sn_shopping_favs_v1', JSON.stringify(['계란','대파','두부','우유','양파','삼겹살','물티슈','사과']));
+localStorage.setItem('sn_shopping_history_v1', JSON.stringify([
+  {id:'h1', date:'2026.12.12', totalCost:38400, items:['우유','계란','식빵','양파','대파','삼겹살']},
+  {id:'h2', date:'2026.12.05', totalCost:45200, items:['사과','두부','계란','참치캔','라면','세제']}
+]));
+
+var SIZES = [[360,640],[375,667],[390,844],[414,896]];
+var root = document.getElementById('root');
+var results = [];
+
+SIZES.forEach(function(sz, i){
+  var cell = document.createElement('div');
+  cell.className = 'cell';
+  var lbl = document.createElement('div');
+  lbl.className = 'lbl';
+  lbl.textContent = sz[0] + '×' + sz[1];
+  var f = document.createElement('iframe');
+  f.width = sz[0];
+  f.height = sz[1];
+  f.src = './index.html?probe=' + i + '&_=' + Date.now();
+  cell.appendChild(lbl);
+  cell.appendChild(f);
+  root.appendChild(cell);
+
+  f.addEventListener('load', function(){
+    setTimeout(function(){
+      var d = f.contentDocument, w = f.contentWindow;
+      var dh = d.documentElement;
+      var innerW = w.innerWidth, innerH = w.innerHeight;
+      var bad = [];
+      var all = d.querySelectorAll('.app *');
+      for (var k = 0; k < all.length; k++){
+        var el = all[k];
+        var b = el.getBoundingClientRect();
+        if (b.width === 0 && b.height === 0) continue;
+        if (b.right > innerW + 0.5 || b.left < -0.5){
+          bad.push(el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? '.' + String(el.className).split(' ')[0] : '') + '@' + Math.round(b.left) + '..' + Math.round(b.right));
+        }
+      }
+      var list = d.getElementById('list');
+      var rows = list ? list.querySelectorAll('.row').length : 0;
+      var listScrollable = list ? (list.scrollHeight > list.clientHeight + 1) : null;
+      results.push({
+        size: sz[0] + 'x' + sz[1],
+        innerW: innerW, innerH: innerH,
+        docScrollW: dh.scrollWidth, docClientW: dh.clientWidth,
+        bodyScrollW: d.body.scrollWidth,
+        docScrollH: dh.scrollHeight,
+        pageFits: dh.scrollHeight <= innerH + 0.5,
+        hOverflowCount: bad.length,
+        hOverflowSample: bad.slice(0, 6),
+        rowsRendered: rows,
+        listScrolls: listScrollable,
+        barBottom: d.querySelector('.bar') ? Math.round(d.querySelector('.bar').getBoundingClientRect().bottom) : null
+      });
+      document.getElementById('out').textContent = JSON.stringify(results, null, 1);
+    }, 700);
+  });
+});
+</script>
+</body>
+</html>
