@@ -62,6 +62,9 @@
     -webkit-tap-highlight-color: transparent; transition: background .16s, color .16s, border-color .16s;
   }
   .pill[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #FFF8EA; }
+  .pill[hidden] { display: none; }
+  .pill-del { color: #94614A; border-color: #EEDDD3; }
+  .pill-del[aria-selected="true"] { background: #7C4A36; border-color: #7C4A36; color: #FFF3EA; }
   main { padding: 0 16px calc(env(safe-area-inset-bottom) + 30px); }
   .count {
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -122,6 +125,29 @@
     -webkit-tap-highlight-color: transparent;
   }
   .fav[aria-pressed="true"] { color: var(--star); background: #FFF6E2; border-color: #F7DDA8; }
+  .trash {
+    position: absolute; top: 48px; right: 8px; z-index: 2;
+    width: 34px; height: 34px; display: grid; place-items: center;
+    border: 1px solid rgba(80, 55, 25, 0.07); border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95); color: #A8967C;
+    font-size: 14px; line-height: 1; cursor: pointer;
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    box-shadow: 0 2px 6px rgba(70, 45, 20, 0.12); opacity: .92;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .trash:active { background: #FFF3EF; }
+  .restore-wrap { display: none; }
+  .grid.del-mode .restore-wrap { display: block; }
+  .grid.del-mode .fav, .grid.del-mode .trash { display: none; }
+  .grid.del-mode .card { border-color: #E8D3CB; background: #FFFBF8; }
+  .grid.del-mode .thumb img { filter: saturate(.82); }
+  .restore {
+    display: block; width: 100%; border: 0; border-top: 1px solid #EEDDD3;
+    padding: 11px 10px; background: #FFF1EC; color: #9A4B33;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .restore:active { background: #FBE4DC; }
   .empty {
     display: none; padding: 34px 18px 40px; text-align: center;
     background: #FFFFFF; border: 1px dashed var(--line); border-radius: 18px;
@@ -206,15 +232,36 @@
     color: #8A5C1E; font-size: 12.5px; font-weight: 600; text-align: center;
     text-decoration: none;
   }
+  .m-acts { margin: 14px 0 2px; padding-top: 12px; border-top: 1px dashed #E7D9C4; }
+  .m-del, .m-res {
+    display: block; width: 100%; border-radius: 12px; padding: 12px 10px;
+    font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+  }
+  .m-del { border: 1px solid #EDCDC4; background: #FFF5F2; color: #B4472F; }
+  .m-del:active { background: #FDE9E3; }
+  .m-res { border: 1px solid #CBE3C2; background: #F1F8EC; color: #2E6B36; }
+  .m-res:active { background: #E6F2DD; }
+  .m-del[hidden], .m-res[hidden] { display: none; }
   .toast {
     position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 14px); z-index: 80;
     transform: translate(-50%, -14px); opacity: 0; pointer-events: none;
-    max-width: 88vw; padding: 11px 17px; border-radius: 999px;
+    display: flex; align-items: center; gap: 10px; width: max-content;
+    max-width: 92vw; padding: 10px 12px 10px 17px; border-radius: 999px;
     background: #2C2620; color: #FFF8EC; font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
-    text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    text-align: left; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
     transition: opacity .2s, transform .2s;
   }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .toast:not(.has-act) { padding-right: 17px; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .toast-act {
+    flex: 0 0 auto; border: 1px solid rgba(255, 248, 236, 0.42); border-radius: 999px;
+    background: rgba(255, 248, 236, 0.16); color: #FFF8EC; padding: 6px 12px;
+    font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .toast-act[hidden] { display: none; }
+  .toast-act:active { background: rgba(255, 248, 236, 0.3); }
   @media (prefers-reduced-motion: reduce) {
     .sheet { animation: none; } .thumb img, .toast { transition: none; }
   }
@@ -231,6 +278,7 @@
     <button class="pill" type="button" role="tab" aria-selected="false" data-cat="calm">차분·고급</button>
     <button class="pill" type="button" role="tab" aria-selected="false" data-cat="dark">다크·유리</button>
     <button class="pill" type="button" role="tab" aria-selected="false" data-cat="fav">⭐ 찜한 스타일</button>
+    <button class="pill pill-del" type="button" role="tab" aria-selected="false" data-cat="del" hidden>🗑️ 지운 스타일</button>
   </div>
 </header>
 <main>
@@ -246,6 +294,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="1" aria-pressed="false" aria-label="1번 복숭아 냥이 파스텔 찜하기">☆</button>
+        <button class="trash" type="button" data-del="1" aria-label="1번 복숭아 냥이 파스텔 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="1">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="2" data-cat="pop">
         <button class="shot" type="button" data-open="2" aria-label="2번 블루 코랄 일러스트 크게 보기">
@@ -257,6 +307,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="2" aria-pressed="false" aria-label="2번 블루 코랄 일러스트 찜하기">☆</button>
+        <button class="trash" type="button" data-del="2" aria-label="2번 블루 코랄 일러스트 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="2">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="3" data-cat="pop">
         <button class="shot" type="button" data-open="3" aria-label="3번 팝업 네오 브루탈 (옐로우) 크게 보기">
@@ -268,6 +320,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="3" aria-pressed="false" aria-label="3번 팝업 네오 브루탈 (옐로우) 찜하기">☆</button>
+        <button class="trash" type="button" data-del="3" aria-label="3번 팝업 네오 브루탈 (옐로우) 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="3">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="4" data-cat="calm">
         <button class="shot" type="button" data-open="4" aria-label="4번 아트 저널 에디토리얼 크게 보기">
@@ -279,6 +333,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="4" aria-pressed="false" aria-label="4번 아트 저널 에디토리얼 찜하기">☆</button>
+        <button class="trash" type="button" data-del="4" aria-label="4번 아트 저널 에디토리얼 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="4">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="5" data-cat="dark">
         <button class="shot" type="button" data-open="5" aria-label="5번 미드나잇 퍼플 다크 크게 보기">
@@ -290,6 +346,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="5" aria-pressed="false" aria-label="5번 미드나잇 퍼플 다크 찜하기">☆</button>
+        <button class="trash" type="button" data-del="5" aria-label="5번 미드나잇 퍼플 다크 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="5">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="6" data-cat="dark">
         <button class="shot" type="button" data-open="6" aria-label="6번 라벤더 유리 글래스 크게 보기">
@@ -301,6 +359,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="6" aria-pressed="false" aria-label="6번 라벤더 유리 글래스 찜하기">☆</button>
+        <button class="trash" type="button" data-del="6" aria-label="6번 라벤더 유리 글래스 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="6">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="7" data-cat="dark">
         <button class="shot" type="button" data-open="7" aria-label="7번 레트로 픽셀 오락실 크게 보기">
@@ -312,6 +372,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="7" aria-pressed="false" aria-label="7번 레트로 픽셀 오락실 찜하기">☆</button>
+        <button class="trash" type="button" data-del="7" aria-label="7번 레트로 픽셀 오락실 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="7">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="8" data-cat="calm">
         <button class="shot" type="button" data-open="8" aria-label="8번 웜 샌드 갤러리 크게 보기">
@@ -323,6 +385,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="8" aria-pressed="false" aria-label="8번 웜 샌드 갤러리 찜하기">☆</button>
+        <button class="trash" type="button" data-del="8" aria-label="8번 웜 샌드 갤러리 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="8">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="9" data-cat="pop">
         <button class="shot" type="button" data-open="9" aria-label="9번 라벤더·옐로우 아카이브 크게 보기">
@@ -334,6 +398,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="9" aria-pressed="false" aria-label="9번 라벤더·옐로우 아카이브 찜하기">☆</button>
+        <button class="trash" type="button" data-del="9" aria-label="9번 라벤더·옐로우 아카이브 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="9">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="10" data-cat="pop">
         <button class="shot" type="button" data-open="10" aria-label="10번 라임·핫핑크 팝 일러스트 크게 보기">
@@ -345,6 +411,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="10" aria-pressed="false" aria-label="10번 라임·핫핑크 팝 일러스트 찜하기">☆</button>
+        <button class="trash" type="button" data-del="10" aria-label="10번 라임·핫핑크 팝 일러스트 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="10">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="11" data-cat="cute">
         <button class="shot" type="button" data-open="11" aria-label="11번 크림 일러스트 플래너 크게 보기">
@@ -356,6 +424,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="11" aria-pressed="false" aria-label="11번 크림 일러스트 플래너 찜하기">☆</button>
+        <button class="trash" type="button" data-del="11" aria-label="11번 크림 일러스트 플래너 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="11">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="12" data-cat="pop">
         <button class="shot" type="button" data-open="12" aria-label="12번 네온 라임 코믹 카드 크게 보기">
@@ -367,6 +437,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="12" aria-pressed="false" aria-label="12번 네온 라임 코믹 카드 찜하기">☆</button>
+        <button class="trash" type="button" data-del="12" aria-label="12번 네온 라임 코믹 카드 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="12">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="13" data-cat="cute">
         <button class="shot" type="button" data-open="13" aria-label="13번 3D 클레이 듀얼 대시보드 크게 보기">
@@ -378,6 +450,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="13" aria-pressed="false" aria-label="13번 3D 클레이 듀얼 대시보드 찜하기">☆</button>
+        <button class="trash" type="button" data-del="13" aria-label="13번 3D 클레이 듀얼 대시보드 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="13">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="14" data-cat="cute">
         <button class="shot" type="button" data-open="14" aria-label="14번 파스텔 3D 둥근 위젯 크게 보기">
@@ -389,6 +463,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="14" aria-pressed="false" aria-label="14번 파스텔 3D 둥근 위젯 찜하기">☆</button>
+        <button class="trash" type="button" data-del="14" aria-label="14번 파스텔 3D 둥근 위젯 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="14">♻️ 도감으로 복구</button></div>
       </article>
       <article class="card" data-n="15" data-cat="cute">
         <button class="shot" type="button" data-open="15" aria-label="15번 손그림 격자 루틴 수첩 크게 보기">
@@ -400,6 +476,8 @@
           </span>
         </button>
         <button class="fav" type="button" data-fav="15" aria-pressed="false" aria-label="15번 손그림 격자 루틴 수첩 찜하기">☆</button>
+        <button class="trash" type="button" data-del="15" aria-label="15번 손그림 격자 루틴 수첩 도감에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="15">♻️ 도감으로 복구</button></div>
       </article>
   </div>
   <div class="empty" id="empty"><strong>아직 찜한 스타일이 없어요</strong>카드 오른쪽 ☆를 눌러 마음에 드는 스타일을 모아 보세요.</div>
@@ -418,11 +496,15 @@
       <button class="copy" id="copy" type="button">📋 이 스타일로 주문하기 (복사)</button>
       <p class="hint" id="hint">복사한 문구를 피클 채팅에 붙여넣으면 돼요.</p>
       <textarea id="fallback" rows="2" readonly aria-label="복사할 문구"></textarea>
-      
+      <a class="say" href="prompt:내 앱 디자인 도감에서 고른 스타일로 앱을 만들어 줘">💬 복사가 안 되면 피클에게 바로 말하기</a>
+      <div class="m-acts">
+        <button class="m-del" id="m-del" type="button">🗑️ 이 스타일 도감에서 지우기</button>
+        <button class="m-res" id="m-res" type="button" hidden>♻️ 도감으로 되살리기</button>
+      </div>
     </div>
   </div>
 </div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button class="toast-act" id="toast-act" type="button" hidden>되돌리기</button></div>
 <script>
 (function () {
   var IMG = 'https://piano4848.github.io/design-presets/img/';
@@ -440,11 +522,19 @@
   var hint = document.getElementById('hint');
   var fallback = document.getElementById('fallback');
   var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toast-msg');
+  var toastAct = document.getElementById('toast-act');
   var empty = document.getElementById('empty');
   var countEl = document.getElementById('count');
   var pills = Array.prototype.slice.call(document.querySelectorAll('.pill'));
-  var LABEL = { all: '전체', cute: '귀여운·파스텔', pop: '팝·일러스트', calm: '차분·고급', dark: '다크·유리', fav: '⭐ 찜한 스타일' };
+  var pillDel = document.querySelector('.pill-del');
+  var mDel = document.getElementById('m-del');
+  var mRes = document.getElementById('m-res');
+  var LABEL = { all: '전체', cute: '귀여운·파스텔', pop: '팝·일러스트', calm: '차분·고급', dark: '다크·유리', fav: '⭐ 찜한 스타일', del: '🗑️ 지운 스타일' };
+  var TOTAL = P.length;
+  var DEL_KEY = 'sn_design_deleted_v1';
   var fav = {};
+  var del = {};
   var filter = 'all';
   var current = 0;
   var lastFocus = null;
@@ -456,6 +546,28 @@
     fav[n] = v === '1';
   }
 
+  (function loadDel() {
+    var raw = '';
+    try { raw = localStorage.getItem(DEL_KEY) || ''; } catch (e) {}
+    var parts = raw.split(',');
+    for (var j = 0; j < parts.length; j++) {
+      var m = parseInt(parts[j], 10);
+      if (m >= 1 && m <= TOTAL) del[m] = true;
+    }
+  })();
+
+  function delCount() {
+    var c = 0;
+    for (var i = 0; i < P.length; i++) { if (del[P[i].n]) c++; }
+    return c;
+  }
+
+  function saveDel() {
+    var list = [];
+    for (var i = 0; i < P.length; i++) { if (del[P[i].n]) list.push(P[i].n); }
+    try { localStorage.setItem(DEL_KEY, list.join(',')); } catch (e) {}
+  }
+
   function paintFav(n) {
     var b = grid.querySelector('[data-fav="' + n + '"]');
     if (!b) return;
@@ -464,22 +576,52 @@
     b.setAttribute('aria-label', (fav[n] ? '찜 해제: ' : '찜하기: ') + P[n - 1].full);
   }
 
-  function apply(animate) {
+  function apply() {
+    var gone = delCount();
+    if (filter === 'del' && gone === 0) filter = 'all';
     var shown = 0;
     var cards = grid.querySelectorAll('.card');
     for (var i = 0; i < cards.length; i++) {
       var c = cards[i];
       var n = +c.getAttribute('data-n');
-      var ok = filter === 'all' ? true : filter === 'fav' ? !!fav[n] : c.getAttribute('data-cat') === filter;
+      var ok;
+      if (filter === 'del') ok = !!del[n];
+      else if (del[n]) ok = false;
+      else if (filter === 'all') ok = true;
+      else if (filter === 'fav') ok = !!fav[n];
+      else ok = c.getAttribute('data-cat') === filter;
       c.classList.toggle('hide', !ok);
       if (ok) shown++;
     }
+    grid.classList.toggle('del-mode', filter === 'del');
     empty.classList.toggle('show', shown === 0);
-    var txt;
-    if (filter === 'all') txt = '15가지 스타일';
-    else if (filter === 'fav') txt = '찜한 스타일 ' + shown + '가지';
-    else txt = LABEL[filter] + ' ' + shown + '가지';
-    countEl.innerHTML = '<span><b>' + txt + '</b> · 눌러서 크게 봐요</span><span class="tip">' + (filter === 'all' ? '' : '전체 15가지 중') + '</span>';
+    if (shown === 0) {
+      empty.innerHTML = filter === 'fav'
+        ? '<strong>아직 찜한 스타일이 없어요</strong>카드 오른쪽 ☆를 눌러 마음에 드는 스타일을 모아 보세요.'
+        : '<strong>' + LABEL[filter] + '에 맞는 스타일이 없어요</strong>다른 분위기를 골라 보세요.';
+    }
+    var txt, now, tip = '';
+    if (filter === 'all') {
+      txt = gone ? '보이는 스타일 ' + shown + '가지' : TOTAL + '가지 스타일';
+      now = '눌러서 크게 봐요';
+      tip = gone ? '🗑️ ' + gone + '개는 지운 스타일에' : '';
+    } else if (filter === 'fav') {
+      txt = '찜한 스타일 ' + shown + '가지';
+      now = '눌러서 크게 봐요';
+      tip = '전체 ' + TOTAL + '가지 중';
+    } else if (filter === 'del') {
+      txt = '지운 스타일 ' + shown + '가지';
+      now = '복구를 누르면 돌아와요';
+    } else {
+      txt = LABEL[filter] + ' ' + shown + '가지';
+      now = '눌러서 크게 봐요';
+      tip = '전체 ' + TOTAL + '가지 중';
+    }
+    countEl.innerHTML = '<span><b>' + txt + '</b> · ' + now + '</span><span class="tip">' + tip + '</span>';
+    if (pillDel) {
+      pillDel.textContent = '🗑️ 지운 스타일 (' + gone + ')';
+      pillDel.hidden = gone === 0;
+    }
     for (var j = 0; j < pills.length; j++) {
       pills[j].setAttribute('aria-selected', pills[j].getAttribute('data-cat') === filter ? 'true' : 'false');
     }
@@ -497,6 +639,10 @@
   });
 
   grid.addEventListener('click', function (e) {
+    var r = e.target.closest('[data-restore]');
+    if (r) { restore(+r.getAttribute('data-restore')); return; }
+    var d = e.target.closest('[data-del]');
+    if (d) { hideStyle(+d.getAttribute('data-del')); return; }
     var f = e.target.closest('[data-fav]');
     if (f) {
       var n = +f.getAttribute('data-fav');
@@ -529,6 +675,7 @@
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     sheet.scrollTop = 0;
+    syncModalActions(n);
     try { localStorage.setItem('last_pick', d.full); } catch (e) {}
     setTimeout(function () { document.getElementById('close').focus(); }, 60);
   }
@@ -537,7 +684,7 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (lastFocus && lastFocus.focus && lastFocus.offsetParent !== null) lastFocus.focus();
   }
 
   document.getElementById('close').addEventListener('click', close);
@@ -545,6 +692,33 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal.classList.contains('open')) close();
   });
+
+  mDel.addEventListener('click', function () { hideStyle(current); });
+  mRes.addEventListener('click', function () { var n = current; close(); restore(n); });
+
+  function hideStyle(n) {
+    if (!n || del[n]) return;
+    del[n] = true;
+    saveDel();
+    if (modal.classList.contains('open')) close();
+    apply();
+    showToast('도감에서 뺐어요 · ' + n + '번', { label: '되돌리기', onTap: function () { restore(n); } });
+  }
+
+  function restore(n) {
+    if (!del[n]) return;
+    delete del[n];
+    saveDel();
+    apply();
+    showToast('도감으로 되살렸어요 · ' + n + '번');
+  }
+
+  function syncModalActions(n) {
+    var gone = !!del[n];
+    mDel.hidden = gone;
+    mRes.hidden = !gone;
+    mRes.textContent = '♻️ 도감으로 되살리기';
+  }
 
   function legacy(text) {
     try {
@@ -564,12 +738,35 @@
   }
 
   var toastTimer = null;
-  function showToast(msg) {
-    toast.textContent = msg;
+  var pendingUndo = null;
+  function showToast(msg, act) {
+    toastMsg.textContent = msg;
+    if (act) {
+      toastAct.textContent = act.label || '되돌리기';
+      toastAct.hidden = false;
+      toast.classList.add('has-act');
+      pendingUndo = act.onTap;
+    } else {
+      toastAct.hidden = true;
+      toast.classList.remove('has-act');
+      pendingUndo = null;
+    }
     toast.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    toastTimer = setTimeout(function () {
+      toast.classList.remove('show');
+      toast.classList.remove('has-act');
+      pendingUndo = null;
+    }, act ? 4200 : 2200);
   }
+  toastAct.addEventListener('click', function () {
+    var fn = pendingUndo;
+    clearTimeout(toastTimer);
+    toast.classList.remove('show');
+    toast.classList.remove('has-act');
+    pendingUndo = null;
+    if (fn) fn();
+  });
 
   copyBtn.addEventListener('click', function () {
     var d = P[current - 1];
