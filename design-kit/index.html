@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>디자인 부품 20선 · 생각나름</title>
+<meta name="description" content="마우스와 손가락으로 직접 눌러 보고 고르는 디자인 부품 20가지. 마음에 드는 부품의 주문서를 복사해 피클에게 붙여넣으면 내 앱에 그대로 들어갑니다." />
+<meta name="theme-color" content="#FBFAF6" />
+<style>
+:root{
+  --bg:#FBFAF6;
+  --paper:#FFFFFF;
+  --ink:#1C2B23;
+  --ink-2:#42544A;
+  --ink-3:#6B7B71;
+  --line:#E4E7DF;
+  --green:#1F4A38;
+  --green-2:#2A6150;
+  --green-soft:#EAF1EA;
+  --gold:#B9842F;
+  --gold-soft:#FBF2DF;
+  --blue:#3B6E9E;
+  --radius:22px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Segoe UI",sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;color:inherit}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid #2F7D5B;outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ── 머리말 ───────────────────────────────── */
+.site-head{
+  padding:46px 0 30px;
+  background:
+    radial-gradient(115% 95% at 6% -10%, #E7F0E4 0%, rgba(231,240,228,0) 58%),
+    radial-gradient(90% 80% at 96% 0%, #FBF0DC 0%, rgba(251,240,220,0) 52%),
+    var(--bg);
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:14.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--green);background:rgba(255,255,255,.82);
+  border:1px solid #D8E3D6;border-radius:999px;padding:7px 14px;
+}
+.site-head h1{
+  font-size:clamp(31px,5.6vw,50px);
+  line-height:1.18;letter-spacing:-.03em;font-weight:800;
+  margin:16px 0 14px;
+}
+.site-head h1 em{font-style:normal;color:var(--gold);position:relative}
+.site-head h1 em::after{
+  content:"";position:absolute;left:-2%;right:-2%;bottom:6px;height:10px;z-index:-1;
+  background:rgba(185,132,47,.18);border-radius:4px;
+}
+.lead{font-size:17.5px;color:var(--ink-2);max-width:44em;line-height:1.7}
+.lead b{color:var(--green);font-weight:800}
+
+.steps3{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.steps3 div{
+  display:flex;align-items:center;gap:10px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px 9px 9px;font-size:15px;color:var(--ink-2);font-weight:600;
+}
+.steps3 span{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;
+  background:var(--green-soft);color:var(--green);
+  display:grid;place-items:center;font-size:14px;font-weight:800;
+}
+.steps3 b{color:var(--ink);font-weight:800}
+
+/* ── 갈래 고르기 막대 ─────────────────────── */
+.filterbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(251,250,246,.95);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+  padding:11px 0 12px;
+}
+.filters{
+  display:flex;gap:8px;overflow-x:auto;padding:1px 0 3px;
+  scrollbar-width:none;-ms-overflow-style:none;
+}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{
+  flex:0 0 auto;border:1.5px solid var(--line);background:#fff;color:var(--ink-2);
+  border-radius:999px;padding:10px 17px;font-size:15.5px;font-weight:700;
+  white-space:nowrap;transition:background .2s,color .2s,border-color .2s,box-shadow .2s;
+}
+.fbtn:hover{border-color:#BFD1BD;color:var(--green)}
+.fbtn.on{
+  background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 7px 16px rgba(31,74,56,.22);
+}
+
+/* ── 본문 ────────────────────────────────── */
+main{padding:26px 0 56px}
+.countline{
+  display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+  font-size:15px;color:var(--ink-3);margin:0 0 16px 2px;
+}
+.countline b{color:var(--green);font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,332px),1fr));gap:22px}
+
+.card{
+  background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;display:flex;flex-direction:column;gap:14px;
+  box-shadow:0 2px 6px rgba(28,43,35,.045);
+  transition:box-shadow .3s ease,transform .3s ease;
+  animation:cardIn .35s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card:hover{box-shadow:0 16px 34px rgba(28,43,35,.09)}
+.card.hide{display:none}
+
+.card-head{display:flex;gap:12px;align-items:flex-start}
+.num{
+  flex:0 0 auto;width:40px;height:40px;border-radius:13px;
+  background:var(--green-soft);color:var(--green);
+  font-weight:800;font-size:15px;letter-spacing:-.02em;
+  display:grid;place-items:center;
+}
+.card h2{font-size:19.5px;line-height:1.35;letter-spacing:-.02em;font-weight:800;margin-bottom:5px}
+.use{font-size:15px;color:var(--ink-3);line-height:1.55;margin:0}
+
+.lab{
+  background:#F5F7F2;border:1.5px dashed #D2DCD0;border-radius:18px;
+  padding:15px;position:relative;
+}
+.lab-tag{
+  margin:0 0 12px;font-size:15px;font-weight:800;color:#5F8069;letter-spacing:-.01em;
+}
+
+.order{
+  background:#FFFBF0;border:1px solid #F1E2C0;border-radius:17px;
+  padding:15px 16px;
+}
+.order-tag{margin:0 0 7px;font-size:15px;font-weight:800;color:#94651A}
+.order-text{margin:0;font-size:16px;line-height:1.62;color:#3B3327}
+
+.copybtn{
+  margin-top:auto;width:100%;min-height:56px;border:0;border-radius:15px;
+  background:var(--green);color:#fff;
+  font-size:17px;font-weight:800;letter-spacing:-.02em;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  box-shadow:0 8px 20px rgba(31,74,56,.18);
+  transition:background .18s ease,transform .12s ease,box-shadow .18s ease;
+}
+.copybtn:hover{background:#255844;box-shadow:0 10px 24px rgba(31,74,56,.26)}
+.copybtn:active{transform:scale(.985)}
+.copybtn.done{background:#2E7D5B}
+
+/* ── 알림 띠 ─────────────────────────────── */
+.toast{
+  position:fixed;left:50%;bottom:26px;
+  transform:translate(-50%,18px);
+  background:#1B3F30;color:#fff;
+  padding:13px 22px;border-radius:999px;
+  font-size:15.5px;font-weight:700;line-height:1.4;
+  box-shadow:0 14px 34px rgba(15,35,25,.3);
+  opacity:0;pointer-events:none;z-index:200;
+  max-width:calc(100% - 32px);text-align:center;
+  transition:opacity .26s ease,transform .26s ease;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 아래 설명 ───────────────────────────── */
+.site-foot{
+  border-top:1px solid var(--line);
+  padding:30px 0 44px;
+  font-size:15px;color:var(--ink-3);line-height:1.75;
+}
+.site-foot b{color:var(--ink-2)}
+
+@media (max-width:640px){
+  .site-head{padding:30px 0 22px}
+  .lead{font-size:16.5px}
+  .wrap{padding:0 16px}
+  main{padding:20px 0 44px}
+  .grid{gap:18px}
+  .card{padding:17px;border-radius:20px}
+  .lab{padding:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+/* ══════════ 부품별 시험대 공통 ══════════ */
+.dm{font-size:15px}
+.dm-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:0 18px;border-radius:12px;border:1.5px solid var(--green);
+  background:var(--green);color:#fff;font-size:15.5px;font-weight:700;
+  transition:background .18s,transform .12s,border-color .18s;
+}
+.dm-btn:hover{background:#255844}
+.dm-btn:active{transform:scale(.98)}
+.dm-btn.ghost{background:#fff;color:var(--green)}
+.dm-btn.ghost:hover{background:#F2F7F2}
+.dm-btn.sm{min-height:40px;padding:0 14px;font-size:15px}
+.dm-hint{font-size:15px;color:#71857A;line-height:1.55;margin-top:10px}
+
+/* ── #1 알약 탭 ─────────────────────────── */
+#tabs1{position:relative;display:flex;background:#E8EDE4;border-radius:999px;padding:6px;gap:2px}
+#tabs1 .pilltab{
+  position:relative;z-index:2;flex:1 1 0;min-width:0;border:0;background:none;
+  padding:10px 4px;font-size:15px;font-weight:700;color:#4E6558;
+  border-radius:999px;white-space:nowrap;transition:color .3s ease;
+}
+#tabs1 .pilltab[aria-selected="true"]{color:#fff}
+.pillthumb{
+  position:absolute;top:6px;left:0;height:calc(100% - 12px);width:0;
+  background:#1B3A2C;border-radius:999px;z-index:1;
+  transition:transform .42s cubic-bezier(.34,1.2,.4,1),width .42s cubic-bezier(.34,1.2,.4,1);
+  box-shadow:0 4px 10px rgba(27,58,44,.28);
+}
+#panel1{
+  min-height:76px;padding:14px 4px 2px;
+}
+#panel1 h3{font-size:16.5px;font-weight:800;color:#1C2B23;margin-bottom:4px}
+#panel1 p{font-size:15px;color:#6B7B71;line-height:1.55}
+#panel1.swap{animation:swapIn .28s ease}
+@keyframes swapIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* ── #2 세로 단계 ───────────────────────── */
+#steps2{display:flex;flex-direction:column}
+#steps2 .step{
+  position:relative;display:flex;gap:12px;align-items:flex-start;
+  background:none;border:0;padding:0 0 16px;text-align:left;min-height:52px;
+  border-radius:10px;
+}
+#steps2 .step:last-child{padding-bottom:0}
+#steps2 .step::before{
+  content:"";position:absolute;left:15px;top:33px;bottom:1px;width:2px;
+  background:#DCE3DA;transition:background .35s;
+}
+#steps2 .step:last-child::before{display:none}
+#steps2 .step.done::before{background:#8CC3A6}
+#steps2 .dot{
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;z-index:1;
+  display:grid;place-items:center;font-size:14.5px;font-weight:800;
+  border:2px solid #D3DCCC;background:#fff;color:#8A9A8F;
+  transition:background .3s,color .3s,border-color .3s,box-shadow .3s;
+}
+#steps2 .step.done .dot{background:#E2F0E7;border-color:#8CC3A6;color:#1D6B48}
+#steps2 .step.now .dot{background:#1F4A38;border-color:#1F4A38;color:#fff;box-shadow:0 0 0 5px rgba(31,74,56,.12)}
+#steps2 .stxt{display:block;padding-top:3px}
+#steps2 .stxt b{display:block;font-size:16px;font-weight:800;color:#8A9A8F;line-height:1.3;transition:color .3s}
+#steps2 .stxt em{display:block;font-style:normal;font-size:15px;color:#93A399;line-height:1.5;transition:color .3s}
+#steps2 .step.now .stxt b{color:#1C2B23}
+#steps2 .step.now .stxt em{color:#5F7268}
+#steps2 .step.done .stxt b{color:#3E5B4A}
+#stepnote{margin-top:12px;font-size:15px;color:#5C7A66;font-weight:700;line-height:1.55}
+
+/* ── #3 아코디언 ────────────────────────── */
+#acc3{display:flex;flex-direction:column;gap:8px}
+.acc-item{background:#fff;border:1px solid #E1E7DD;border-radius:14px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.acc-item.open{border-color:#B9D0BE;box-shadow:0 6px 16px rgba(31,74,56,.07)}
+.acc-q{
+  width:100%;display:flex;align-items:center;gap:10px;justify-content:space-between;
+  background:none;border:0;padding:14px 15px;font-size:15.5px;font-weight:700;color:#26382E;text-align:left;
+}
+.acc-q .chev{
+  flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#EEF3EC;color:#4E7A5F;
+  display:grid;place-items:center;font-size:13px;transition:transform .35s ease,background .25s;
+}
+.acc-item.open .chev{transform:rotate(180deg);background:#DCEBE0}
+.acc-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.4,0,.2,1)}
+.acc-item.open .acc-body{grid-template-rows:1fr}
+.acc-body > div{overflow:hidden}
+.acc-body p{padding:0 15px 15px;font-size:15px;color:#5E7268;line-height:1.65}
+
+/* ── #4 안내 서랍 ───────────────────────── */
+#phone4{
+  position:relative;height:250px;border-radius:16px;overflow:hidden;background:#FBFCFA;
+  border:1px solid #E2E8DE;
+}
+#phone4 .app-body{padding:16px 16px 0}
+#phone4 .app-top{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+#phone4 .app-dot{width:9px;height:9px;border-radius:50%;background:#C7D6C9}
+#phone4 .app-title{font-size:15px;font-weight:800;color:#3C5446}
+#phone4 .app-card{background:#fff;border:1px solid #E7EDE3;border-radius:12px;padding:13px;box-shadow:0 3px 10px rgba(28,43,35,.05)}
+#phone4 .app-card h4{font-size:15px;font-weight:800;color:#1C2B23;margin:0 0 8px}
+#phone4 .bar{height:8px;border-radius:5px;background:#ECF0E8;margin-bottom:7px}
+#phone4 .bar.s{width:62%}
+#phone4 .app-cta{margin-top:14px}
+.sheet-veil{
+  position:absolute;inset:0;background:rgba(20,34,27,.32);opacity:0;pointer-events:none;
+  transition:opacity .35s ease;z-index:2;
+}
+.sheet{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;
+  background:#fff;border-radius:18px 18px 0 0;
+  padding:10px 16px 18px;
+  transform:translateY(103%);
+  transition:transform .46s cubic-bezier(.22,.8,.28,1);
+  box-shadow:0 -12px 30px rgba(20,34,27,.16);
+}
+#phone4.open .sheet{transform:translateY(0)}
+#phone4.open .sheet-veil{opacity:1;pointer-events:auto}
+.sheet-grip{width:42px;height:5px;border-radius:3px;background:#DCE3DA;margin:0 auto 12px}
+.sheet h4{font-size:16px;font-weight:800;color:#1C2B23;margin:0 0 6px}
+.sheet p{font-size:15px;color:#5E7268;line-height:1.6;margin:0 0 12px}
+.sheet .row{display:flex;gap:8px}
+
+/* ── #5 사진 펼침 갤러리 ─────────────────── */
+#gal5{display:flex;gap:7px;height:250px}
+.g5{
+  position:relative;flex:1 1 0;min-width:0;border-radius:12px;overflow:hidden;
+  border:0;padding:0;background:#223;cursor:pointer;
+  transition:flex-grow .5s cubic-bezier(.4,0,.2,1),box-shadow .4s ease;
+  box-shadow:0 2px 6px rgba(20,30,24,.14);
+}
+.g5.on{flex-grow:4.6;box-shadow:0 10px 22px rgba(20,30,24,.24)}
+.g5::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,16,.62),rgba(10,20,16,0) 58%);opacity:.85}
+.g5 .g5-t{
+  position:absolute;left:0;right:0;bottom:12px;z-index:2;
+  color:#fff;font-size:16px;font-weight:800;letter-spacing:-.02em;
+  white-space:nowrap;padding:0 12px;text-shadow:0 2px 8px rgba(0,0,0,.35);
+  opacity:0;transform:translateY(8px);transition:opacity .35s .08s ease,transform .35s .08s ease;
+}
+.g5.on .g5-t{opacity:1;transform:none}
+.g5 .g5-n{
+  position:absolute;top:9px;left:0;right:0;z-index:2;text-align:center;
+  color:rgba(255,255,255,.8);font-size:13px;font-weight:700;letter-spacing:.06em;
+}
+.g5 .art{position:absolute;inset:0}
+.art-a{background:
+  radial-gradient(circle at 28% 76%, rgba(255,255,255,.22), transparent 42%),
+  linear-gradient(158deg,#0E2E24 0%,#1C5442 42%,#5E9C7C 100%);}
+.art-b{background:
+  radial-gradient(circle at 70% 22%, rgba(255,232,196,.5), transparent 46%),
+  linear-gradient(200deg,#7A3A33 0%,#C47C5D 55%,#EBC6A2 100%);}
+.art-c{background:
+  radial-gradient(circle at 34% 30%, rgba(255,255,255,.3), transparent 44%),
+  linear-gradient(196deg,#1B2A4A 0%,#3F5F94 58%,#A8C2DE 100%);}
+.art-d{background:
+  radial-gradient(circle at 62% 70%, rgba(255,246,214,.55), transparent 46%),
+  linear-gradient(150deg,#4C3A15 0%,#9C7A34 52%,#E8D29A 100%);}
+.art-e{background:
+  radial-gradient(circle at 26% 26%, rgba(255,255,255,.24), transparent 42%),
+  linear-gradient(168deg,#26243A 0%,#4B4568 52%,#A79EC6 100%);}
+.g5 .petal{position:absolute;border-radius:50%;opacity:.5;filter:blur(.3px)}
+
+/* ── #6 3D 뒤집기 카드 ──────────────────── */
+#flip6{perspective:1100px;height:236px;outline:none}
+#flip6 .inner{
+  position:relative;width:100%;height:100%;transform-style:preserve-3d;
+  transition:transform .72s cubic-bezier(.4,.05,.2,1);
+}
+#flip6.on .inner{transform:rotateY(180deg)}
+#flip6 .face{
+  position:absolute;inset:0;border-radius:16px;overflow:hidden;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  box-shadow:0 8px 20px rgba(20,34,27,.14);
+}
+#flip6 .front{display:flex;flex-direction:column;justify-content:flex-end;padding:16px;color:#fff}
+#flip6 .front .art{position:absolute;inset:0;background:
+  radial-gradient(circle at 72% 24%, rgba(255,241,205,.42), transparent 45%),
+  linear-gradient(160deg,#123428 0%,#2C6A4F 55%,#7FB394 100%);}
+#flip6 .front::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(8,22,16,.7),transparent 62%)}
+#flip6 .front h4{position:relative;z-index:2;font-size:19px;font-weight:800;margin:0}
+#flip6 .front span{position:relative;z-index:2;font-size:15px;color:rgba(255,255,255,.85);margin-top:2px}
+#flip6 .back{
+  transform:rotateY(180deg);background:#fff;border:1px solid #E1E7DD;
+  padding:18px;display:flex;flex-direction:column;justify-content:center;gap:8px;
+}
+#flip6 .back h4{font-size:18px;font-weight:800;color:#1C2B23;margin:0}
+#flip6 .back p{font-size:15px;color:#5E7268;line-height:1.6;margin:0}
+#flip6 .back .tag{display:inline-block;align-self:flex-start;background:var(--gold-soft);color:#8A5F17;border-radius:999px;padding:3px 11px;font-size:14.5px;font-weight:700}
+
+/* ── #7 사진첩 넘기기 ───────────────────── */
+#slider7{border-radius:14px;overflow:hidden;position:relative;background:#E9EDE5}
+#slider7 .viewport{overflow:hidden;border-radius:14px}
+#slider7 .track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1);will-change:transform}
+#slider7 .slide{flex:0 0 100%;height:196px;position:relative;display:flex;align-items:flex-end;padding:14px}
+#slider7 .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,20,16,.55),transparent 56%)}
+#slider7 .cap{position:relative;z-index:2;color:#fff;font-size:16px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+#slider7 .cap small{display:block;font-size:14.5px;font-weight:600;opacity:.85;margin-top:2px}
+.s7-ctrl{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}
+.s7-arrow{
+  width:46px;height:46px;border-radius:50%;border:1.5px solid #C9D8CC;background:#fff;
+  color:var(--green);font-size:18px;display:grid;place-items:center;transition:.18s;
+}
+.s7-arrow:hover{background:var(--green);color:#fff;border-color:var(--green)}
+.s7-dots{display:flex;gap:7px;align-items:center}
+.s7-dot{width:9px;height:9px;border-radius:50%;border:0;background:#CBD8CD;padding:0;transition:.25s}
+.s7-dot.on{background:var(--green);width:22px;border-radius:5px}
+
+/* ── #8 떠오르는 액자 ───────────────────── */
+#frame8{
+  border-radius:16px;background:#fff;padding:10px;border:1px solid #E7EDE3;
+  box-shadow:0 5px 14px rgba(20,34,27,.1);cursor:pointer;
+  transition:transform .35s cubic-bezier(.34,1.1,.4,1),box-shadow .35s ease;
+  width:100%;text-align:left;border:1px solid #E7EDE3;display:block;padding:10px;
+}
+#frame8 .pic{height:150px;border-radius:11px;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 74% 26%, rgba(255,244,214,.5), transparent 44%),linear-gradient(160deg,#2A4C6E 0%,#5A85A8 52%,#CFE0EA 100%)}
+#frame8 .pic span{position:absolute;left:12px;bottom:10px;color:#fff;font-size:15px;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.3)}
+#frame8 .under{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 6px 4px}
+#frame8 .under b{font-size:15.5px;color:#243A2E}
+#frame8 .detail{
+  display:inline-flex;align-items:center;gap:5px;background:var(--green);color:#fff;
+  border-radius:999px;padding:7px 13px;font-size:14.5px;font-weight:700;
+  opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease;
+}
+#frame8.on{transform:translateY(-10px) rotate(-.5deg);box-shadow:0 24px 40px rgba(20,34,27,.22)}
+#frame8.on .detail{opacity:1;transform:none}
+@media (hover:hover){
+  #frame8:hover{transform:translateY(-10px) rotate(-.5deg);box-shadow:0 24px 40px rgba(20,34,27,.22)}
+  #frame8:hover .detail{opacity:1;transform:none}
+}
+
+/* ── #9 물결 줄 체크 ───────────────────── */
+#todo9{display:flex;flex-direction:column;gap:9px}
+.todo-row{
+  display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E7EDE3;
+  border-radius:13px;padding:12px 14px;text-align:left;width:100%;
+  transition:background .3s,border-color .3s;
+}
+.todo-row:hover{border-color:#C7D8C9}
+.chk{
+  flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid #C4D2C6;
+  background:#fff;display:grid;place-items:center;transition:background .25s,border-color .25s,transform .2s;
+}
+.chk svg{width:14px;height:14px;opacity:0;transform:scale(.5);transition:opacity .2s,transform .25s}
+.todo-row.done .chk{background:var(--green);border-color:var(--green)}
+.todo-row.done .chk svg{opacity:1;transform:none}
+.todo-txt{position:relative;display:inline-block;font-size:16px;font-weight:600;color:#2C4034;transition:color .4s,opacity .4s}
+.todo-row.done .todo-txt{color:#8A9A8F;opacity:.62}
+.wave{position:absolute;left:-4px;right:-4px;top:50%;height:14px;transform:translateY(-50%);overflow:visible;pointer-events:none}
+.wave path{
+  fill:none;stroke:#2E6A50;stroke-width:2.1;stroke-linecap:round;
+  stroke-dasharray:100;stroke-dashoffset:100;
+  transition:stroke-dashoffset .6s cubic-bezier(.4,0,.2,1);
+}
+.todo-row.done .wave path{stroke-dashoffset:0}
+
+/* ── #10 원형 게이지 ───────────────────── */
+#gauge10{display:flex;flex-direction:column;align-items:center;gap:14px}
+.gauge-wrap{position:relative;width:150px;height:150px}
+.gauge-wrap svg{transform:rotate(-90deg)}
+.gauge-track{stroke:#E3E9EF;stroke-width:13;fill:none}
+.gauge-fill{
+  stroke:#3B6E9E;stroke-width:13;fill:none;stroke-linecap:round;
+  transition:stroke-dashoffset .45s cubic-bezier(.4,0,.2,1);
+}
+.gauge-num{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:32px;font-weight:800;color:#22405A;letter-spacing:-.03em;
+}
+.gauge-num small{font-size:16px;font-weight:700;color:#6B8399;margin-left:1px}
+.gauge-ctrl{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap;justify-content:center}
+#gaugeRange{width:100%;accent-color:#3B6E9E;height:26px}
+.gauge-btns{display:flex;gap:8px}
+
+/* ── #11 파스텔 통계 ───────────────────── */
+#stats11{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{
+  border-radius:14px;padding:14px 12px;transition:transform .25s ease,box-shadow .25s ease;
+}
+.stat:hover{transform:translateY(-4px);box-shadow:0 12px 22px rgba(20,34,27,.12)}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:#22362C}
+.stat b i{font-style:normal;font-size:15px;font-weight:800;margin-left:2px;color:#4A6355}
+.stat span{display:block;font-size:14.5px;color:#54685C;margin-top:2px;line-height:1.45}
+.st1{background:#E9F1FA}
+.st2{background:#FDEFE3}
+.st3{background:#FBEAEE}
+.st4{background:#ECF5E7}
+
+/* ── #12 큰 스위치 ─────────────────────── */
+#switch12{display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:#fff;border:1px solid #E7EDE3;border-radius:16px;padding:14px 16px}
+#switch12 .txt b{display:block;font-size:16.5px;font-weight:800;color:#1C2B23}
+#switch12 .txt span{display:block;font-size:15px;color:#71857A;line-height:1.5;margin-top:1px}
+.bigsw{
+  flex:0 0 auto;width:84px;height:46px;border-radius:999px;border:0;padding:0;
+  background:#CDD6CE;position:relative;transition:background .35s ease;
+}
+.bigsw::after{
+  content:"";position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;
+  background:#fff;box-shadow:0 3px 8px rgba(20,34,27,.22);
+  transition:transform .35s cubic-bezier(.34,1.2,.4,1);
+}
+.bigsw[aria-checked="true"]{background:#2E7D5B}
+.bigsw[aria-checked="true"]::after{transform:translateX(38px)}
+#notice12{margin-top:12px;border-radius:14px;padding:13px 15px;background:#F1F4EE;color:#7C8D82;font-size:15px;font-weight:700;transition:background .35s,color .35s}
+#notice12.on{background:#E6F2E9;color:#1E6B47}
+
+/* ── #13 후기 카드 ─────────────────────── */
+#review13{position:relative;background:#F4F6F2;border:1px solid #E7EDE3;border-radius:16px;padding:18px 18px 16px;overflow:hidden}
+#review13 .qmark{
+  position:absolute;top:-6px;right:14px;font-size:78px;line-height:1;color:rgba(31,74,56,.09);
+  font-family:Georgia,serif;font-weight:700;user-select:none;
+}
+#review13 .who{display:flex;align-items:center;gap:11px;margin-bottom:11px}
+#review13 .avatar{
+  width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(150deg,#3C7A5C,#8FC2A2);color:#fff;font-size:18px;font-weight:800;
+  box-shadow:0 3px 8px rgba(31,74,56,.22);flex:0 0 auto;
+}
+#review13 .who b{display:block;font-size:16px;font-weight:800;color:#1C2B23;line-height:1.3}
+#review13 .who span{display:block;font-size:14.5px;color:#7C8D82}
+#review13 p{position:relative;z-index:1;font-size:15.5px;line-height:1.7;color:#3C5145;margin:0}
+
+/* ── #14 명언 카드 ─────────────────────── */
+#quote14{background:#fff;border:1px solid #E7EDE3;border-radius:16px;padding:18px 18px 12px;position:relative;overflow:hidden}
+#quote14 .row{display:flex;gap:14px;align-items:flex-start;min-height:126px}
+#quote14 .big{
+  flex:0 0 auto;font-size:46px;font-weight:800;line-height:1;color:#E3E9E0;
+  letter-spacing:-.04em;font-family:Georgia,serif;
+}
+#quote14 blockquote{margin:0;font-size:17px;line-height:1.6;font-weight:700;color:#22362C;letter-spacing:-.02em}
+#quote14 cite{display:block;font-style:normal;font-size:15px;color:#7C8D82;margin-top:10px;font-weight:600}
+#quote14 .fade{animation:swapIn .35s ease}
+.q14-foot{display:flex;align-items:center;justify-content:space-between;margin-top:8px;border-top:1px solid #EEF2EA;padding-top:10px}
+.q14-dots{display:flex;gap:6px}
+.q14-dot{width:8px;height:8px;border-radius:50%;border:0;background:#D3DDD2;padding:0;transition:.25s}
+.q14-dot.on{background:#1F4A38;width:20px;border-radius:4px}
+.q14-arrows{display:flex;gap:6px}
+.q14-arrow{width:38px;height:38px;border-radius:50%;border:1.5px solid #D7E2D7;background:#fff;color:#2C5C46;display:grid;place-items:center;font-size:16px;transition:.18s}
+.q14-arrow:hover{background:#1F4A38;color:#fff;border-color:#1F4A38}
+
+/* ── #15 별점 ──────────────────────────── */
+#stars15{background:#fff;border:1px solid #E7EDE3;border-radius:16px;padding:16px;text-align:center}
+.starbtns{display:flex;justify-content:center;gap:4px;margin-bottom:8px}
+.star{
+  border:0;background:none;font-size:34px;line-height:1;padding:4px 2px;
+  color:#DCE2D9;transition:transform .18s ease,color .18s ease;
+}
+.star.on{color:#F2B33D;transform:scale(1.06)}
+.star:active{transform:scale(.92)}
+#starline{font-size:16px;font-weight:800;color:#2C4034;min-height:26px}
+#starline.idle{font-weight:700;color:#93A399;font-size:15px}
+
+/* ── #16 형광펜 ────────────────────────── */
+#mark16{background:#fff;border:1px solid #E7EDE3;border-radius:16px;padding:18px;cursor:pointer}
+#mark16 p{font-size:17px;line-height:1.95;color:#2C4034;margin:0 0 6px;font-weight:600}
+#mark16 p:last-of-type{margin-bottom:0}
+.hl{
+  background-image:linear-gradient(transparent 48%,#FBE08C 48%,#FBE08C 92%,transparent 92%);
+  background-repeat:no-repeat;background-size:0% 100%;
+  transition:background-size .75s cubic-bezier(.4,0,.2,1);
+  padding:0 1px;
+}
+#mark16.on .hl{background-size:100% 100%}
+#mark16.on .hl.d1{transition-delay:.05s}
+#mark16.on .hl.d2{transition-delay:.35s}
+#mark16.on .hl.d3{transition-delay:.65s}
+.mark-actions{display:flex;gap:8px;margin-top:12px}
+
+/* ── #17 확인 팝업 ─────────────────────── */
+#modalResult{margin-top:12px;font-size:15px;font-weight:700;color:#2C6B4C;min-height:22px}
+.modal-veil{
+  position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;
+  background:rgba(16,28,22,.42);opacity:0;pointer-events:none;transition:opacity .28s ease;
+  -webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);
+}
+.modal-veil.open{opacity:1;pointer-events:auto}
+.modal-card{
+  width:100%;max-width:360px;background:#fff;border-radius:20px;overflow:hidden;
+  box-shadow:0 30px 60px rgba(10,22,16,.3);
+  transform:scale(.94) translateY(10px);transition:transform .32s cubic-bezier(.34,1.2,.4,1);
+}
+.modal-veil.open .modal-card{transform:none}
+.modal-top{padding:28px 24px 22px;text-align:center}
+.modal-icon{
+  width:56px;height:56px;border-radius:50%;margin:0 auto 14px;
+  background:#E9EFF7;color:#3B6E9E;display:grid;place-items:center;font-size:26px;
+}
+.modal-top h3{font-size:19px;font-weight:800;color:#1C2B23;margin:0 0 6px}
+.modal-top p{font-size:15.5px;color:#6B7B71;line-height:1.6;margin:0}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #EDF1EA}
+.modal-btns button{height:56px;border:0;background:#fff;font-size:16px;font-weight:800;color:#5E7268;transition:background .18s}
+.modal-btns button:hover{background:#F6F8F4}
+.modal-btns .yes{color:#fff;background:var(--green);border-left:1px solid #EDF1EA}
+.modal-btns .yes:hover{background:#255844}
+
+/* ── #18 흐르는 글씨 띠 ────────────────── */
+#mq18{overflow:hidden;border-radius:14px;background:linear-gradient(90deg,#FFF6E4,#FDF0DD);border:1px solid #F3E5C9;padding:14px 0}
+.mq-track{display:flex;width:max-content;animation:mq 24s linear infinite}
+#mq18.paused .mq-track{animation-play-state:paused}
+.mq-track span{
+  display:inline-block;white-space:nowrap;padding-right:44px;
+  font-size:clamp(26px,7vw,42px);font-weight:800;letter-spacing:-.03em;color:#B9842F;
+}
+.mq-track span i{font-style:normal;color:#D8B67C;font-size:.7em;vertical-align:middle}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (hover:hover){#mq18:hover .mq-track{animation-play-state:paused}}
+
+/* ── #20 D-day ─────────────────────────── */
+#dday20{position:relative;border-radius:16px;padding:18px;color:#fff;overflow:hidden;
+  background:radial-gradient(circle at 82% 18%, rgba(255,226,170,.28), transparent 52%),linear-gradient(155deg,#173A2C 0%,#2A6350 62%,#3F7E64 100%)}
+#dday20::after{
+  content:"";position:absolute;top:-40%;left:-60%;width:60%;height:180%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:rotate(12deg);animation:shine 3.6s ease-in-out infinite;
+}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+#dday20 .badge{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:5px 12px;
+  font-size:14.5px;font-weight:800;letter-spacing:.01em;position:relative;z-index:2;
+}
+#dday20 h4{position:relative;z-index:2;font-size:16.5px;font-weight:800;margin:10px 0 2px;letter-spacing:-.01em}
+#dday20 .dnum{position:relative;z-index:2;font-size:52px;font-weight:800;line-height:1.1;letter-spacing:-.04em;margin:6px 0 2px}
+#dday20 .dnum small{font-size:20px;font-weight:800;margin-left:2px}
+#dday20 .dsub{position:relative;z-index:2;font-size:15px;color:rgba(255,255,255,.82);font-weight:600}
+#dday20 .datepick{position:relative;z-index:2;margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#dday20 .datepick label{font-size:14.5px;color:rgba(255,255,255,.82);font-weight:700}
+#ddayDate{
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;
+  border-radius:9px;padding:7px 10px;font-size:15px;font-family:inherit;font-weight:700;
+}
+#ddayDate::-webkit-calendar-picker-indicator{filter:invert(1) opacity(.85)}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <p class="eyebrow">🎨 12월 19일(토) 2차 라이브 · 미니앱 + 디자인</p>
+    <h1>디자인 부품 <em>20</em>선</h1>
+    <p class="lead">눌러 보면 바로 알 수 있어요. 마음에 드는 부품을 골라 <b>주문서를 복사</b>해 피클에게 붙여넣으면, 내 앱과 자료실에 그대로 들어갑니다.</p>
+    <div class="steps3">
+      <div><span>1</span>마음에 드는 부품을 <b>직접 눌러</b> 봅니다</div>
+      <div><span>2</span><b>주문서 복사하기</b>를 누릅니다</div>
+      <div><span>3</span>피클에게 붙여넣고 <b>"이대로 만들어 줘"</b></div>
+    </div>
+  </div>
+</header>
+
+<nav class="filterbar" aria-label="갈래 고르기">
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="부품 갈래">
+      <button class="fbtn on" type="button" data-cat="all">전체 보기</button>
+      <button class="fbtn" type="button" data-cat="menu">메뉴·길잡이</button>
+      <button class="fbtn" type="button" data-cat="photo">사진·전시·카드</button>
+      <button class="fbtn" type="button" data-cat="check">체크·진행·숫자</button>
+      <button class="fbtn" type="button" data-cat="text">글·후기·명언</button>
+      <button class="fbtn" type="button" data-cat="pop">팝업·알림·강조</button>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap">
+    <p class="countline" id="countline"><b>20가지</b> 부품 · 5가지 갈래 · 모두 손가락으로 직접 움직여 볼 수 있어요</p>
+    <div class="grid" id="grid">
+
+      <!-- ═════════ 01 ═════════ -->
+      <article class="card" data-cat="menu" id="c1">
+        <div class="card-head">
+          <span class="num">01</span>
+          <div>
+            <h2>미끄러지는 알약 탭</h2>
+            <p class="use">어디에 쓰나요? 자료실이나 미니앱 위쪽 메뉴로 쓰면, 누른 항목 자리로 검은 알약이 스르륵 따라갑니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 직접 눌러 보세요</p>
+          <div class="dm">
+            <div id="tabs1" role="tablist" aria-label="자료실 메뉴">
+              <span class="pillthumb" id="thumb1" aria-hidden="true"></span>
+              <button class="pilltab" type="button" role="tab" aria-selected="true" data-tab="0">홈</button>
+              <button class="pilltab" type="button" role="tab" aria-selected="false" data-tab="1">자료실</button>
+              <button class="pilltab" type="button" role="tab" aria-selected="false" data-tab="2">미션</button>
+              <button class="pilltab" type="button" role="tab" aria-selected="false" data-tab="3">후기</button>
+              <button class="pilltab" type="button" role="tab" aria-selected="false" data-tab="4">공지</button>
+            </div>
+            <div id="panel1" role="tabpanel">
+              <h3>홈</h3>
+              <p>이번 달에 함께 그린 그림과 새 소식을 한눈에 모아 봅니다.</p>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order1">내 자료실 위쪽 메뉴를 알약 모양으로 만들어 줘. '홈·자료실·미션·후기·공지' 중 누른 항목 자리로 검은 알약이 스르륵 움직이게 하고, 글씨는 크고 또렷하게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order1">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 02 ═════════ -->
+      <article class="card" data-cat="menu" id="c2">
+        <div class="card-head">
+          <span class="num">02</span>
+          <div>
+            <h2>세로 단계 진행 표시</h2>
+            <p class="use">어디에 쓰나요? 신청 절차나 강의 순서를 1·2·3·4번 동그라미로 세워, 지금 어디쯤인지 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 단계를 눌러 보세요</p>
+          <div class="dm">
+            <div id="steps2">
+              <button class="step now" type="button" data-step="0">
+                <span class="dot">1</span>
+                <span class="stxt"><b>신청서 작성</b><em>이름과 연락처를 적어요</em></span>
+              </button>
+              <button class="step" type="button" data-step="1">
+                <span class="dot">2</span>
+                <span class="stxt"><b>서류 확인</b><em>준비한 사진을 올려요</em></span>
+              </button>
+              <button class="step" type="button" data-step="2">
+                <span class="dot">3</span>
+                <span class="stxt"><b>온라인 면담</b><em>15분 동안 이야기해요</em></span>
+              </button>
+              <button class="step" type="button" data-step="3">
+                <span class="dot">4</span>
+                <span class="stxt"><b>최종 안내</b><em>시작 날짜를 알려 드려요</em></span>
+              </button>
+            </div>
+            <p id="stepnote">지금은 <b>1단계</b>예요. 지난 단계는 체크, 지금 단계는 진한 색으로 보여요.</p>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order2">내 신청 절차를 세로 단계 표시로 만들어 줘. 1번부터 4번까지 동그라미가 세로로 이어지고, 지난 단계는 체크, 지금 단계는 진한 색, 남은 단계는 회색으로 보이게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order2">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 03 ═════════ -->
+      <article class="card" data-cat="menu" id="c3">
+        <div class="card-head">
+          <span class="num">03</span>
+          <div>
+            <h2>접었다 펴는 질문 상자</h2>
+            <p class="use">어디에 쓰나요? 자주 묻는 질문을 접어 두었다가, 궁금한 줄만 눌러 펼쳐 읽게 합니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 질문을 눌러 보세요</p>
+          <div class="dm">
+            <div id="acc3">
+              <div class="acc-item open">
+                <button class="acc-q" type="button" aria-expanded="true">휴대폰만 있어도 들을 수 있나요?<span class="chev">▾</span></button>
+                <div class="acc-body"><div><p>네, 휴대폰만 있으면 됩니다. 따로 프로그램을 설치하지 않아도 되고, 문자로 보내 드린 주소를 눌러 들어오시면 돼요.</p></div></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-q" type="button" aria-expanded="false">수업을 못 들으면 다시 볼 수 있나요?<span class="chev">▾</span></button>
+                <div class="acc-body"><div><p>녹화한 화면을 일주일 동안 열어 드립니다. 급한 일이 생겨도 다시 보시고 따라 하실 수 있어요.</p></div></div>
+              </div>
+              <div class="acc-item">
+                <button class="acc-q" type="button" aria-expanded="false">준비물이 따로 있나요?<span class="chev">▾</span></button>
+                <div class="acc-body"><div><p>없습니다. 충전된 휴대폰과 편한 마음만 있으면 충분해요. 종이와 연필을 옆에 두시면 더 좋습니다.</p></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order3">자주 묻는 질문 상자를 만들어 줘. 질문을 누르면 답이 부드럽게 열리고, 다시 누르면 접히게 해 줘. 한 번에 하나만 열리게 하고 글씨는 크게.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order3">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 04 ═════════ -->
+      <article class="card" data-cat="menu" id="c4">
+        <div class="card-head">
+          <span class="num">04</span>
+          <div>
+            <h2>아래로 스르륵 뜨는 안내 서랍</h2>
+            <p class="use">어디에 쓰나요? 버튼을 누르면 화면 아래에서 이용 안내가 담긴 서랍이 스르륵 올라옵니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 '자세히 보기'를 눌러 보세요</p>
+          <div class="dm">
+            <div id="phone4">
+              <div class="app-body">
+                <div class="app-top"><span class="app-dot"></span><span class="app-dot"></span><span class="app-title">12월 클래스 안내</span></div>
+                <div class="app-card">
+                  <h4>그림으로 시작하는 하루</h4>
+                  <div class="bar"></div>
+                  <div class="bar"></div>
+                  <div class="bar s"></div>
+                </div>
+                <div class="app-cta"><button class="dm-btn sm" type="button" id="openSheet">자세히 보기</button></div>
+              </div>
+              <div class="sheet-veil" id="sheetVeil"></div>
+              <div class="sheet" id="sheet4">
+                <div class="sheet-grip"></div>
+                <h4>이용 안내</h4>
+                <p>수업은 매주 토요일 오전 10시에 시작합니다. 교재는 따로 사지 않으셔도 되고, 녹화 영상은 일주일 동안 다시 보실 수 있어요.</p>
+                <div class="row">
+                  <button class="dm-btn sm" type="button" id="closeSheet">확인했어요</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order4">화면 아래에서 스르륵 올라오는 안내 서랍을 만들어 줘. '자세히 보기'를 누르면 이용 안내가 담긴 서랍이 올라오고, 바깥을 누르면 닫히게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order4">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 05 ═════════ -->
+      <article class="card" data-cat="photo" id="c5">
+        <div class="card-head">
+          <span class="num">05</span>
+          <div>
+            <h2>사진 펼침 갤러리</h2>
+            <p class="use">어디에 쓰나요? 사진첩이나 온라인 전시회에서 다섯 장을 세워 두고, 짚은 사진만 넓게 펼쳐 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 사진을 눌러 보세요</p>
+          <div class="dm">
+            <div id="gal5">
+              <button class="g5 on" type="button" aria-label="푸른 밤 사진 펼치기">
+                <span class="art art-a"></span><span class="g5-n">01</span><span class="g5-t">푸른 밤</span>
+              </button>
+              <button class="g5" type="button" aria-label="달빛 정원 사진 펼치기">
+                <span class="art art-b"></span><span class="g5-n">02</span><span class="g5-t">달빛 정원</span>
+              </button>
+              <button class="g5" type="button" aria-label="고요한 오후 사진 펼치기">
+                <span class="art art-c"></span><span class="g5-n">03</span><span class="g5-t">고요한 오후</span>
+              </button>
+              <button class="g5" type="button" aria-label="겨울 편지 사진 펼치기">
+                <span class="art art-d"></span><span class="g5-n">04</span><span class="g5-t">겨울 편지</span>
+              </button>
+              <button class="g5" type="button" aria-label="새벽빛 사진 펼치기">
+                <span class="art art-e"></span><span class="g5-n">05</span><span class="g5-t">새벽빛</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order5">사진 5장을 세로로 나란히 두고, 손가락으로 누르거나 마우스를 올린 사진만 옆으로 넓게 펼쳐지면서 사진 이름이 흰 글씨로 보이는 갤러리를 만들어 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order5">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 06 ═════════ -->
+      <article class="card" data-cat="photo" id="c6">
+        <div class="card-head">
+          <span class="num">06</span>
+          <div>
+            <h2>앞뒤 뒤집히는 3D 카드</h2>
+            <p class="use">어디에 쓰나요? 작품 카드를 눌렀을 때 180도 돌아가며 작품 설명이 뒷면에 나옵니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 카드를 눌러 보세요</p>
+          <div class="dm">
+            <div id="flip6" role="button" tabindex="0" aria-pressed="false" aria-label="카드를 눌러 앞뒤로 뒤집기">
+              <div class="inner">
+                <div class="face front">
+                  <span class="art"></span>
+                  <h4>달빛 아래 정원</h4>
+                  <span>눌러서 뒷면 보기</span>
+                </div>
+                <div class="face back">
+                  <span class="tag">수채 · 2026</span>
+                  <h4>달빛 아래 정원</h4>
+                  <p>늦여름 밤, 물을 주러 나온 정원에서 만난 빛을 그렸습니다. 크기 30×40cm, 액자 포함.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order6">누르면 180도 돌아가는 카드를 만들어 줘. 앞면에는 그림과 제목, 뒷면에는 설명과 '자세히 보기' 버튼을 넣고, 돌아갈 때 부드럽게 회전하게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order6">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 07 ═════════ -->
+      <article class="card" data-cat="photo" id="c7">
+        <div class="card-head">
+          <span class="num">07</span>
+          <div>
+            <h2>좌우로 넘기는 사진첩</h2>
+            <p class="use">어디에 쓰나요? 작품 여러 장을 한 장씩 넘겨 보게 합니다. 점을 누르거나 손가락으로 쓸어 넘길 수 있어요.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 화살표·점·쓸어 넘기기</p>
+          <div class="dm">
+            <div id="slider7">
+              <div class="viewport">
+                <div class="track" id="track7">
+                  <div class="slide" style="background:radial-gradient(circle at 30% 26%, rgba(255,255,255,.24), transparent 46%),linear-gradient(168deg,#123428,#2E6A50 58%,#7FB394)">
+                    <div class="cap">봄의 기록<small>첫 번째 그림 · 3월</small></div>
+                  </div>
+                  <div class="slide" style="background:radial-gradient(circle at 70% 20%, rgba(255,236,205,.42), transparent 46%),linear-gradient(200deg,#7A3A33,#C47C5D 56%,#EBC6A2)">
+                    <div class="cap">여름의 빛<small>두 번째 그림 · 7월</small></div>
+                  </div>
+                  <div class="slide" style="background:radial-gradient(circle at 34% 30%, rgba(255,255,255,.28), transparent 44%),linear-gradient(196deg,#1B2A4A,#3F5F94 58%,#A8C2DE)">
+                    <div class="cap">가을의 결<small>세 번째 그림 · 10월</small></div>
+                  </div>
+                  <div class="slide" style="background:radial-gradient(circle at 62% 70%, rgba(255,246,214,.5), transparent 46%),linear-gradient(150deg,#4C3A15,#9C7A34 52%,#E8D29A)">
+                    <div class="cap">겨울의 쉼<small>네 번째 그림 · 12월</small></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="s7-ctrl">
+              <button class="s7-arrow" type="button" id="prev7" aria-label="이전 사진">‹</button>
+              <div class="s7-dots" id="dots7">
+                <button class="s7-dot on" type="button" data-d="0" aria-label="1번 사진"></button>
+                <button class="s7-dot" type="button" data-d="1" aria-label="2번 사진"></button>
+                <button class="s7-dot" type="button" data-d="2" aria-label="3번 사진"></button>
+                <button class="s7-dot" type="button" data-d="3" aria-label="4번 사진"></button>
+              </div>
+              <button class="s7-arrow" type="button" id="next7" aria-label="다음 사진">›</button>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order7">사진첩을 좌우로 넘기는 카드로 만들어 줘. 이전·다음 버튼과 아래 점으로 넘길 수 있고, 폰에서는 손가락으로 쓸어 넘길 수 있게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order7">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 08 ═════════ -->
+      <article class="card" data-cat="photo" id="c8">
+        <div class="card-head">
+          <span class="num">08</span>
+          <div>
+            <h2>살짝 떠오르는 입체 액자</h2>
+            <p class="use">어디에 쓰나요? 작품 목록에서 마우스를 올리면 액자가 살짝 떠오르고 '자세히 보기'가 나타납니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 액자를 눌러 보세요</p>
+          <div class="dm">
+            <button id="frame8" type="button" aria-pressed="false">
+              <span class="pic"><span>겨울 정원 · 30×40cm</span></span>
+              <span class="under"><b>겨울 정원</b><span class="detail">자세히 보기 →</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order8">액자 카드를 만들어 줘. 마우스를 올리거나 손가락으로 누르면 그림자가 생기며 살짝 떠오르고, 아래에 '자세히 보기' 버튼이 나타나게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order8">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 09 ═════════ -->
+      <article class="card" data-cat="check" id="c9">
+        <div class="card-head">
+          <span class="num">09</span>
+          <div>
+            <h2>물결 줄 할 일 체크</h2>
+            <p class="use">어디에 쓰나요? 미션 체크리스트로 쓰면, 끝낸 일에 연필로 죽 그은 듯한 줄이 생깁니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 할 일을 눌러 보세요</p>
+          <div class="dm">
+            <div id="todo9">
+              <button class="todo-row" type="button" aria-pressed="false">
+                <span class="chk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="todo-txt">오늘 그림 한 장 그리기
+                  <svg class="wave" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q 6 1 12 7 T 24 7 T 36 7 T 48 7 T 60 7 T 72 7 T 84 7 T 96 7 T 108 7" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+                </span>
+              </button>
+              <button class="todo-row" type="button" aria-pressed="false">
+                <span class="chk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="todo-txt">사진 세 장 골라 두기
+                  <svg class="wave" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q 6 1 12 7 T 24 7 T 36 7 T 48 7 T 60 7 T 72 7 T 84 7 T 96 7 T 108 7" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+                </span>
+              </button>
+              <button class="todo-row" type="button" aria-pressed="false">
+                <span class="chk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <span class="todo-txt">피클에게 인사 남기기
+                  <svg class="wave" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q 6 1 12 7 T 24 7 T 36 7 T 48 7 T 60 7 T 72 7 T 84 7 T 96 7 T 108 7" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order9">할 일 체크 목록을 만들어 줘. 체크하면 연필로 죽 그은 것 같은 물결 줄이 그어지고, 끝난 일은 흐리게 보이게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order9">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 10 ═════════ -->
+      <article class="card" data-cat="check" id="c10">
+        <div class="card-head">
+          <span class="num">10</span>
+          <div>
+            <h2>원형 달성률 게이지</h2>
+            <p class="use">어디에 쓰나요? 목표를 얼마나 채웠는지 동그란 원과 큰 숫자로 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 버튼과 슬라이더를 움직여 보세요</p>
+          <div class="dm">
+            <div id="gauge10">
+              <div class="gauge-wrap">
+                <svg width="150" height="150" viewBox="0 0 150 150" aria-hidden="true">
+                  <circle class="gauge-track" cx="75" cy="75" r="60"></circle>
+                  <circle class="gauge-fill" id="gaugeFill" cx="75" cy="75" r="60"></circle>
+                </svg>
+                <div class="gauge-num"><span id="gaugeNum">40</span><small>%</small></div>
+              </div>
+              <input type="range" id="gaugeRange" min="0" max="100" step="1" value="40" aria-label="달성률 조절" />
+              <div class="gauge-btns">
+                <button class="dm-btn ghost sm" type="button" id="minus10">−20%</button>
+                <button class="dm-btn sm" type="button" id="plus10">+20%</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order10">달성률을 원형 게이지로 보여 줘. 가운데에 숫자가 크게 보이고, 파란 원이 부드럽게 차오르게 해 줘. +20% 버튼과 슬라이더로 숫자를 바꿀 수 있게.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order10">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 11 ═════════ -->
+      <article class="card" data-cat="check" id="c11">
+        <div class="card-head">
+          <span class="num">11</span>
+          <div>
+            <h2>파스텔 숫자 통계 카드</h2>
+            <p class="use">어디에 쓰나요? 전시회나 강의 성과를 연한 색 카드 네 장에 큰 숫자로 담아 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 화면에 나타나면 숫자가 올라가요</p>
+          <div class="dm">
+            <div id="stats11">
+              <div class="stat st1"><b><span class="cnt" data-to="128">0</span><i>장</i></b><span>함께 그린 그림</span></div>
+              <div class="stat st2"><b><span class="cnt" data-to="4">0</span><i>회</i></b><span>함께한 전시</span></div>
+              <div class="stat st3"><b><span class="cnt" data-to="36">0</span><i>시간</i></b><span>그림에 머문 시간</span></div>
+              <div class="stat st4"><b><span class="cnt" data-to="96">0</span><i>개</i></b><span>받은 마음</span></div>
+            </div>
+            <p class="dm-hint">카드에 마우스를 올리면 살짝 떠오릅니다.</p>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order11">숫자 통계 카드를 네 장 만들어 줘. 연한 파스텔 바탕에 큰 숫자와 설명 한 줄을 넣고, 화면에 나타날 때 숫자가 0부터 올라가게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order11">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 12 ═════════ -->
+      <article class="card" data-cat="check" id="c12">
+        <div class="card-head">
+          <span class="num">12</span>
+          <div>
+            <h2>큰 버튼 스위치</h2>
+            <p class="use">어디에 쓰나요? 알림 받기, 신청 여부처럼 켜고 끄는 일을 손가락 하나로 처리합니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 스위치를 눌러 보세요</p>
+          <div class="dm">
+            <div id="switchB12">
+              <div id="switch12">
+                <span class="txt"><b>새 소식 알림</b><span id="swText">켜져 있어요</span></span>
+                <button class="bigsw" type="button" role="switch" aria-checked="true" aria-label="새 소식 알림 켜고 끄기" id="bigsw12"></button>
+              </div>
+              <div id="notice12" class="on">새 글이 올라오면 알림을 보내 드려요.</div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order12">켜고 끄는 큰 스위치를 만들어 줘. 누를 때마다 색과 문구가 부드럽게 바뀌고, 스위치 손잡이가 옆으로 움직이게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order12">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 13 ═════════ -->
+      <article class="card" data-cat="text" id="c13">
+        <div class="card-head">
+          <span class="num">13</span>
+          <div>
+            <h2>후기 카드</h2>
+            <p class="use">어디에 쓰나요? 수강생 후기를 동그란 사진, 이름, 큰따옴표 무늬와 함께 한 장에 담습니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👀 모양을 살펴보세요</p>
+          <div class="dm">
+            <div id="review13">
+              <span class="qmark" aria-hidden="true">“</span>
+              <div class="who">
+                <span class="avatar" aria-hidden="true">지</span>
+                <span><b>한지우</b><span>@jiwoo.draw</span></span>
+              </div>
+              <p>처음엔 컴퓨터가 무서웠는데, 이제는 혼자서 그림첩을 만듭니다. 설명이 하나도 어렵지 않았어요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order13">후기 카드를 만들어 줘. 동그란 사진, 이름, 아이디, 큰따옴표 무늬, 후기 글이 한 카드에 담기고 옅은 회색 바탕이면 좋겠어.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order13">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 14 ═════════ -->
+      <article class="card" data-cat="text" id="c14">
+        <div class="card-head">
+          <span class="num">14</span>
+          <div>
+            <h2>잡지 느낌 명언 카드</h2>
+            <p class="use">어디에 쓰나요? 큰 숫자와 큼직한 글씨로 한 문장을 잡지 한 쪽처럼 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 화살표를 눌러 보세요</p>
+          <div class="dm">
+            <div id="quote14">
+              <div class="row" id="qRow">
+                <div class="big" id="qNum">01</div>
+                <div>
+                  <blockquote id="qText">천천히 걸어도 괜찮아요. 방향만 맞으면 됩니다.</blockquote>
+                  <cite id="qWho">김서연 · 그림 작가</cite>
+                </div>
+              </div>
+              <div class="q14-foot">
+                <div class="q14-dots" id="qDots">
+                  <button class="q14-dot on" type="button" data-q="0" aria-label="1번 명언"></button>
+                  <button class="q14-dot" type="button" data-q="1" aria-label="2번 명언"></button>
+                  <button class="q14-dot" type="button" data-q="2" aria-label="3번 명언"></button>
+                </div>
+                <div class="q14-arrows">
+                  <button class="q14-arrow" type="button" id="qPrev" aria-label="이전 명언">←</button>
+                  <button class="q14-arrow" type="button" id="qNext" aria-label="다음 명언">→</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order14">잡지 느낌 명언 카드를 만들어 줘. 왼쪽에 흐린 큰 숫자 01, 오른쪽에 명언 세 줄, 아래에 점 세 개와 좌우 화살표를 넣고, 화살표를 누르면 다음 명언으로 넘어가게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order14">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 15 ═════════ -->
+      <article class="card" data-cat="text" id="c15">
+        <div class="card-head">
+          <span class="num">15</span>
+          <div>
+            <h2>별점 콕콕 평가 위젯</h2>
+            <p class="use">어디에 쓰나요? 수업이나 작품이 어땠는지 별 다섯 개로 가볍게 남기게 합니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 별을 눌러 보세요</p>
+          <div class="dm">
+            <div id="stars15">
+              <div class="starbtns" id="starBtns">
+                <button class="star" type="button" data-s="1" aria-label="별 1개">★</button>
+                <button class="star" type="button" data-s="2" aria-label="별 2개">★</button>
+                <button class="star" type="button" data-s="3" aria-label="별 3개">★</button>
+                <button class="star" type="button" data-s="4" aria-label="별 4개">★</button>
+                <button class="star" type="button" data-s="5" aria-label="별 5개">★</button>
+              </div>
+              <p id="starline" class="idle">별을 눌러 오늘 수업을 평가해 주세요.</p>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order15">별점 평가 위젯을 만들어 줘. 별 다섯 개 중 누른 개수만큼 노랗게 채워지고, 그 아래에 '정말 좋아요!' 같은 한 줄 평가가 바뀌어 보이게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order15">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 16 ═════════ -->
+      <article class="card" data-cat="text" id="c16">
+        <div class="card-head">
+          <span class="num">16</span>
+          <div>
+            <h2>형광펜 강조 문장 박스</h2>
+            <p class="use">어디에 쓰나요? 꼭 기억해야 할 한 문장 위에 노란 형광펜 줄을 쓱 그어 보여 줍니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 카드를 눌러 보세요</p>
+          <div class="dm">
+            <div id="mark16" role="button" tabindex="0" aria-pressed="false">
+              <p>그림은 잘 그려서 남는 게 아니라, <span class="hl d1">오늘 한 장을 남겨서 쌓입니다.</span></p>
+              <p>그러니 마음이 무거울 때일수록 <span class="hl d2">작은 것부터 하나</span> 시작해 보세요.</p>
+            </div>
+            <div class="mark-actions">
+              <button class="dm-btn ghost sm" type="button" id="markReset">형광펜 지우기</button>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order16">형광펜 강조 카드를 만들어 줘. 마우스를 올리거나 손가락으로 누르면 중요한 문장 위에 노란 형광펜 줄이 쓱 그어지게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order16">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 17 ═════════ -->
+      <article class="card" data-cat="pop" id="c17">
+        <div class="card-head">
+          <span class="num">17</span>
+          <div>
+            <h2>두 칸 확인 팝업</h2>
+            <p class="use">어디에 쓰나요? 신청이나 삭제 전에 "정말 할까요?"를 화면 가운데에서 한 번 더 묻습니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 팝업을 띄워 보세요</p>
+          <div class="dm">
+            <button class="dm-btn" type="button" id="openModal">신청 버튼 눌러 보기</button>
+            <p id="modalResult">아직 아무것도 고르지 않았어요.</p>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order17">확인 팝업을 만들어 줘. 신청 버튼을 누르면 화면 가운데에 '정말 신청할까요?' 카드가 뜨고, 아래 '아니요'와 '네' 두 칸으로 닫히게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order17">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 18 ═════════ -->
+      <article class="card" data-cat="pop" id="c18">
+        <div class="card-head">
+          <span class="num">18</span>
+          <div>
+            <h2>끝없이 흐르는 큰 글씨 띠</h2>
+            <p class="use">어디에 쓰나요? 전시회 제목이나 공지를 큰 글씨로 화면 끝까지 흐르게 합니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 멈추기 버튼을 눌러 보세요</p>
+          <div class="dm">
+            <div id="mq18" aria-label="제2회 푸른 밤의 정원">
+              <div class="mq-track">
+                <span>제2회 푸른 밤의 정원 <i>✦</i> 12월 19일 토요일 <i>✦</i> 함께 걸어요 <i>✦</i> </span>
+                <span>제2회 푸른 밤의 정원 <i>✦</i> 12월 19일 토요일 <i>✦</i> 함께 걸어요 <i>✦</i> </span>
+              </div>
+            </div>
+            <div class="mark-actions">
+              <button class="dm-btn ghost sm" type="button" id="mqPause">잠시 멈추기</button>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order18">'제2회 푸른 밤의 정원' 큰 글씨가 화면을 가로질러 끝없이 흐르는 띠를 만들어 줘. 마우스를 올리면 잠시 멈추고, 폰에서는 멈추기 버튼으로 멈출 수 있게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order18">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 19 ═════════ -->
+      <article class="card" data-cat="pop" id="c19">
+        <div class="card-head">
+          <span class="num">19</span>
+          <div>
+            <h2>톡 뜨는 알림 띠</h2>
+            <p class="use">어디에 쓰나요? 저장이나 신청이 끝났을 때 화면 아래에 짧게 알려 주고 사라집니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 알림을 보내 보세요</p>
+          <div class="dm">
+            <button class="dm-btn" type="button" id="toastDemo">알림 띠 보내기</button>
+            <p class="dm-hint">화면 아래에 2초 동안 떴다가 사라져요.</p>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order19">버튼을 누르면 화면 아래에 '저장했어요!' 같은 알림 띠가 2초 동안 떴다가 사라지게 만들어 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order19">주문서 복사하기</button>
+      </article>
+
+      <!-- ═════════ 20 ═════════ -->
+      <article class="card" data-cat="pop" id="c20">
+        <div class="card-head">
+          <span class="num">20</span>
+          <div>
+            <h2>반짝이는 D-Day 목표 카드</h2>
+            <p class="use">어디에 쓰나요? 전시나 모임이 며칠 남았는지 큰 숫자로 세어 주고, 배지가 은은하게 반짝입니다.</p>
+          </div>
+        </div>
+        <div class="lab">
+          <p class="lab-tag">👆 날짜를 바꿔 보세요</p>
+          <div class="dm">
+            <div id="dday20">
+              <span class="badge">✨ 곧 만나요</span>
+              <h4>제2회 푸른 밤의 정원</h4>
+              <div class="dnum" id="ddayNum">D-5</div>
+              <p class="dsub" id="ddaySub">2026년 12월 19일 토요일</p>
+              <div class="datepick">
+                <label for="ddayDate">목표일</label>
+                <input type="date" id="ddayDate" value="2026-12-19" />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="order">
+          <p class="order-tag">수강생용 피클 주문서</p>
+          <p class="order-text" id="order20">'제2회 푸른 밤의 정원'까지 남은 날을 세는 카드를 만들어 줘. 큰 숫자로 D-5처럼 보이고, '곧 만나요' 같은 배지가 은은하게 반짝이게 해 줘.</p>
+        </div>
+        <button class="copybtn" type="button" data-target="order20">주문서 복사하기</button>
+      </article>
+
+    </div>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p><b>쓰는 법</b> · 마음에 드는 부품의 <b>주문서 복사하기</b>를 누르고, 피클에게 붙여넣은 뒤 "이대로 만들어 줘"라고 말하면 됩니다. 한 번에 한 부분씩 부탁하면 모양이 가장 예쁘게 나옵니다.</p>
+    <p style="margin-top:8px;">생각나름 · 12월 19일(토) 2차 라이브 「미니앱 + 디자인」 함께 보는 화면</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 확인 팝업 -->
+<div class="modal-veil" id="modalVeil" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDesc">
+  <div class="modal-card">
+    <div class="modal-top">
+      <div class="modal-icon" aria-hidden="true">?</div>
+      <h3 id="modalTitle">정말 신청할까요?</h3>
+      <p id="modalDesc">신청하시면 12월 19일 안내 문자를 보내 드립니다.</p>
+    </div>
+    <div class="modal-btns">
+      <button type="button" id="modalNo">아니요</button>
+      <button class="yes" type="button" id="modalYes">네, 신청할게요</button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  /* ── 알림 띠 ───────────────────────────── */
+  var toastEl = $('#toast'), toastTimer = null;
+  function showToast(msg, ms) {
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, ms || 2000);
+  }
+
+  /* ── 복사 ─────────────────────────────── */
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallback(text)); });
+        return;
+      }
+      resolve(fallback(text));
+    });
+  }
+  function fallback(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  $$('.copybtn').forEach(function (btn) {
+    var original = btn.textContent;
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if (!target) return;
+      copyText(target.textContent.replace(/\s+/g, ' ').trim()).then(function (ok) {
+        if (ok) {
+          btn.textContent = '복사되었어요!';
+          btn.classList.add('done');
+          showToast('주문서를 복사했어요. 피클에게 붙여넣어 보세요.');
+        } else {
+          showToast('자동 복사가 안 되었어요. 주문서 글을 길게 눌러 직접 복사해 주세요.', 3000);
+        }
+        setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('done');
+        }, 1900);
+      });
+    });
+  });
+
+  /* ── 갈래 고르기 ───────────────────────── */
+  var fbtns = $$('.fbtn'), cards = $$('.card'), countEl = $('#countline');
+  var catNames = {
+    all: '', menu: '메뉴·길잡이', photo: '사진·전시·카드',
+    check: '체크·진행·숫자', text: '글·후기·명언', pop: '팝업·알림·강조'
+  };
+  function applyFilter(cat) {
+    var shown = 0;
+    cards.forEach(function (c) {
+      var ok = cat === 'all' || c.getAttribute('data-cat') === cat;
+      c.classList.toggle('hide', !ok);
+      if (ok) {
+        shown++;
+        c.style.animation = 'none';
+        void c.offsetWidth;
+        c.style.animation = '';
+      }
+    });
+    fbtns.forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-cat') === cat); });
+    if (countEl) {
+      countEl.innerHTML = cat === 'all'
+        ? '<b>20가지</b> 부품 · 5가지 갈래 · 모두 손가락으로 직접 움직여 볼 수 있어요'
+        : '<b>' + shown + '가지</b> 부품 · ' + catNames[cat];
+    }
+    window.dispatchEvent(new Event('resize'));
+  }
+  fbtns.forEach(function (b) {
+    b.addEventListener('click', function () { applyFilter(b.getAttribute('data-cat')); });
+  });
+
+  /* ── #1 알약 탭 ────────────────────────── */
+  var tabs = $('#tabs1');
+  if (tabs) {
+    var thumb = $('#thumb1'), tabBtns = $$('.pilltab', tabs), panel = $('#panel1');
+    var tabData = [
+      { t: '홈', d: '이번 달에 함께 그린 그림과 새 소식을 한눈에 모아 봅니다.' },
+      { t: '자료실', d: '수업에 쓴 교재와 다시 보기 영상을 모아 두었습니다.' },
+      { t: '미션', d: '이번 주 미션을 확인하고 사진을 올려 제출합니다.' },
+      { t: '후기', d: '먼저 걸어가신 분들의 후기를 읽어 봅니다.' },
+      { t: '공지', d: '일정이 바뀌면 가장 먼저 여기에 알려 드립니다.' }
+    ];
+    var tabCur = 0;
+    function placeThumb(btn) {
+      if (!btn) return;
+      thumb.style.width = btn.offsetWidth + 'px';
+      thumb.style.transform = 'translateX(' + btn.offsetLeft + 'px)';
+    }
+    function selectTab(i) {
+      tabCur = i;
+      tabBtns.forEach(function (b, k) { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); });
+      placeThumb(tabBtns[i]);
+      panel.innerHTML = '<h3>' + tabData[i].t + '</h3><p>' + tabData[i].d + '</p>';
+      panel.classList.remove('swap');
+      void panel.offsetWidth;
+      panel.classList.add('swap');
+    }
+    tabBtns.forEach(function (b, i) { b.addEventListener('click', function () { selectTab(i); }); });
+    requestAnimationFrame(function () { placeThumb(tabBtns[0]); });
+    window.addEventListener('load', function () { placeThumb(tabBtns[tabCur]); });
+    window.addEventListener('resize', function () { placeThumb(tabBtns[tabCur]); });
+  }
+
+  /* ── #2 세로 단계 ──────────────────────── */
+  var stepsEl = $('#steps2');
+  if (stepsEl) {
+    var stepBtns = $$('.step', stepsEl), stepNote = $('#stepnote');
+    function setStep(i) {
+      stepBtns.forEach(function (s, k) {
+        s.classList.toggle('done', k < i);
+        s.classList.toggle('now', k === i);
+        s.querySelector('.dot').textContent = k < i ? '✓' : String(k + 1);
+      });
+      if (stepNote) stepNote.innerHTML = '지금은 <b>' + (i + 1) + '단계</b>예요. 지난 단계는 체크, 지금 단계는 진한 색으로 보여요.';
+    }
+    stepBtns.forEach(function (s, i) { s.addEventListener('click', function () { setStep(i); }); });
+    setStep(0);
+  }
+
+  /* ── #3 질문 상자 ──────────────────────── */
+  var acc = $('#acc3');
+  if (acc) {
+    var accItems = $$('.acc-item', acc);
+    accItems.forEach(function (item) {
+      var q = $('.acc-q', item);
+      q.addEventListener('click', function () {
+        var wasOpen = item.classList.contains('open');
+        accItems.forEach(function (o) {
+          o.classList.remove('open');
+          $('.acc-q', o).setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          item.classList.add('open');
+          q.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
+  /* ── #4 안내 서랍 ──────────────────────── */
+  var phone = $('#phone4');
+  if (phone) {
+    var openSheetBtn = $('#openSheet'), closeSheetBtn = $('#closeSheet'), veil4 = $('#sheetVeil');
+    if (openSheetBtn) openSheetBtn.addEventListener('click', function () { phone.classList.add('open'); });
+    if (closeSheetBtn) closeSheetBtn.addEventListener('click', function () { phone.classList.remove('open'); });
+    if (veil4) veil4.addEventListener('click', function () { phone.classList.remove('open'); });
+  }
+
+  /* ── #5 사진 펼침 갤러리 ───────────────── */
+  var gal = $('#gal5');
+  if (gal) {
+    var gItems = $$('.g5', gal);
+    var activate = function (el) {
+      gItems.forEach(function (it) { it.classList.toggle('on', it === el); });
+    };
+    gItems.forEach(function (it) {
+      it.addEventListener('pointerenter', function () { activate(it); });
+      it.addEventListener('click', function () { activate(it); });
+      it.addEventListener('focus', function () { activate(it); });
+    });
+  }
+
+  /* ── #6 3D 뒤집기 ──────────────────────── */
+  var flip = $('#flip6');
+  if (flip) {
+    var doFlip = function () {
+      var on = flip.classList.toggle('on');
+      flip.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    flip.addEventListener('click', doFlip);
+    flip.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); doFlip(); }
+    });
+  }
+
+  /* ── #7 사진첩 넘기기 ──────────────────── */
+  var track = $('#track7');
+  if (track) {
+    var dots7 = $$('#dots7 .s7-dot'), slideCount = track.children.length, si = 0;
+    function goSlide(n) {
+      si = (n + slideCount) % slideCount;
+      track.style.transform = 'translateX(-' + (si * 100) + '%)';
+      dots7.forEach(function (d, k) { d.classList.toggle('on', k === si); });
+    }
+    $('#prev7').addEventListener('click', function () { goSlide(si - 1); });
+    $('#next7').addEventListener('click', function () { goSlide(si + 1); });
+    dots7.forEach(function (d) { d.addEventListener('click', function () { goSlide(parseInt(d.getAttribute('data-d'), 10)); }); });
+    var sx = null;
+    track.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', function (e) {
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      if (Math.abs(dx) > 40) goSlide(dx < 0 ? si + 1 : si - 1);
+      sx = null;
+    });
+    track.addEventListener('touchcancel', function () { sx = null; });
+  }
+
+  /* ── #8 떠오르는 액자 ──────────────────── */
+  var frame = $('#frame8');
+  if (frame) {
+    frame.addEventListener('click', function () {
+      var on = frame.classList.toggle('on');
+      frame.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  /* ── #9 물결 줄 체크 ───────────────────── */
+  $$('#todo9 .todo-row').forEach(function (row) {
+    row.addEventListener('click', function () {
+      var done = row.classList.toggle('done');
+      row.setAttribute('aria-pressed', done ? 'true' : 'false');
+    });
+  });
+
+  /* ── #10 원형 게이지 ───────────────────── */
+  var gaugeWrap = $('#gauge10');
+  if (gaugeWrap) {
+    var R = 60, C = 2 * Math.PI * R;
+    var fill = $('#gaugeFill'), numEl = $('#gaugeNum'), range = $('#gaugeRange');
+    fill.style.strokeDasharray = C;
+    fill.style.strokeDashoffset = C;
+    var gVal = 0, gRaf = null;
+    function paint(v) {
+      fill.style.strokeDashoffset = C * (1 - v / 100);
+      numEl.textContent = Math.round(v);
+    }
+    function animateTo(target) {
+      var from = gVal, t0 = performance.now(), dur = 420;
+      if (gRaf) cancelAnimationFrame(gRaf);
+      function tick(now) {
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        gVal = from + (target - from) * e;
+        paint(gVal);
+        if (p < 1) { gRaf = requestAnimationFrame(tick); }
+        else { gVal = target; paint(gVal); }
+      }
+      gRaf = requestAnimationFrame(tick);
+    }
+    function setGauge(v) {
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      range.value = v;
+      animateTo(v);
+    }
+    range.addEventListener('input', function () { gVal = parseInt(range.value, 10); paint(gVal); });
+    $('#plus10').addEventListener('click', function () { setGauge(parseInt(range.value, 10) + 20); });
+    $('#minus10').addEventListener('click', function () { setGauge(parseInt(range.value, 10) - 20); });
+    requestAnimationFrame(function () { animateTo(40); });
+  }
+
+  /* ── #11 파스텔 통계 ───────────────────── */
+  var statsEl = $('#stats11');
+  if (statsEl) {
+    var counters = $$('.cnt', statsEl);
+    function countUp() {
+      counters.forEach(function (el) {
+        var to = parseInt(el.getAttribute('data-to'), 10), t0 = performance.now(), dur = 1100;
+        function tick(now) {
+          var p = Math.min(1, (now - t0) / dur);
+          el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { countUp(); io.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      io.observe(statsEl);
+    } else { countUp(); }
+  }
+
+  /* ── #12 큰 스위치 ─────────────────────── */
+  var sw = $('#bigsw12');
+  if (sw) {
+    var swText = $('#swText'), notice = $('#notice12');
+    sw.addEventListener('click', function () {
+      var on = sw.getAttribute('aria-checked') !== 'true';
+      sw.setAttribute('aria-checked', on ? 'true' : 'false');
+      swText.textContent = on ? '켜져 있어요' : '꺼져 있어요';
+      notice.classList.toggle('on', on);
+      notice.textContent = on
+        ? '새 글이 올라오면 알림을 보내 드려요.'
+        : '알림을 잠시 쉬고 있어요. 새 소식은 나중에 직접 확인하세요.';
+    });
+  }
+
+  /* ── #14 명언 카드 ─────────────────────── */
+  var quoteEl = $('#quote14');
+  if (quoteEl) {
+    var quotes = [
+      { n: '01', t: '천천히 걸어도 괜찮아요. 방향만 맞으면 됩니다.', w: '김서연 · 그림 작가' },
+      { n: '02', t: '오늘 한 장의 그림이 십 년 뒤의 나를 바꿉니다.', w: '이도현 · 기록하는 사람' },
+      { n: '03', t: '잘 그리고 못 그리고는 없어요. 그렸느냐가 전부입니다.', w: '박지음 · 클래스 진행자' }
+    ];
+    var qNum = $('#qNum'), qText = $('#qText'), qWho = $('#qWho'), qRow = $('#qRow');
+    var qDots = $$('#qDots .q14-dot'), qi = 0;
+    function goQuote(n) {
+      qi = (n + quotes.length) % quotes.length;
+      qNum.textContent = quotes[qi].n;
+      qText.textContent = quotes[qi].t;
+      qWho.textContent = quotes[qi].w;
+      qDots.forEach(function (d, k) { d.classList.toggle('on', k === qi); });
+      qRow.classList.remove('fade');
+      void qRow.offsetWidth;
+      qRow.classList.add('fade');
+    }
+    $('#qPrev').addEventListener('click', function () { goQuote(qi - 1); });
+    $('#qNext').addEventListener('click', function () { goQuote(qi + 1); });
+    qDots.forEach(function (d) { d.addEventListener('click', function () { goQuote(parseInt(d.getAttribute('data-q'), 10)); }); });
+  }
+
+  /* ── #15 별점 ──────────────────────────── */
+  var starWrap = $('#starBtns');
+  if (starWrap) {
+    var starBtns = $$('.star', starWrap), starLine = $('#starline');
+    var starWords = ['많이 아쉬워요', '조금 아쉬워요', '괜찮아요', '좋아요', '정말 좋아요! 또 듣고 싶어요'];
+    var starCur = 0;
+    function paintStars(n) {
+      starBtns.forEach(function (s, k) { s.classList.toggle('on', k < n); });
+      if (n > 0) {
+        starLine.textContent = starWords[n - 1];
+        starLine.classList.remove('idle');
+      } else {
+        starLine.textContent = '별을 눌러 오늘 수업을 평가해 주세요.';
+        starLine.classList.add('idle');
+      }
+    }
+    starBtns.forEach(function (s) {
+      var n = parseInt(s.getAttribute('data-s'), 10);
+      s.addEventListener('pointerenter', function () { paintStars(n); });
+      s.addEventListener('focus', function () { paintStars(n); });
+      s.addEventListener('click', function () { starCur = n; paintStars(n); });
+    });
+    starWrap.addEventListener('pointerleave', function () { paintStars(starCur); });
+    starWrap.addEventListener('focusout', function () { paintStars(starCur); });
+  }
+
+  /* ── #16 형광펜 ────────────────────────── */
+  var mark = $('#mark16');
+  if (mark) {
+    var setMark = function (v) {
+      mark.classList.toggle('on', v);
+      mark.setAttribute('aria-pressed', v ? 'true' : 'false');
+    };
+    mark.addEventListener('pointerenter', function () { setMark(true); });
+    mark.addEventListener('click', function () { setMark(true); });
+    mark.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setMark(!mark.classList.contains('on')); }
+    });
+    var resetBtn = $('#markReset');
+    if (resetBtn) resetBtn.addEventListener('click', function () { setMark(false); });
+  }
+
+  /* ── #17 확인 팝업 ─────────────────────── */
+  var veil = $('#modalVeil');
+  if (veil) {
+    var modalRes = $('#modalResult'), lastFocus = null;
+    var openModal = function () {
+      lastFocus = document.activeElement;
+      veil.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      $('#modalNo').focus();
+    };
+    var closeModal = function () {
+      veil.classList.remove('open');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    $('#openModal').addEventListener('click', function () {
+      modalRes.textContent = '팝업이 떴어요. 아니요 또는 네를 눌러 보세요.';
+      openModal();
+    });
+    $('#modalNo').addEventListener('click', function () {
+      closeModal();
+      modalRes.textContent = '신청을 그만두었어요. 다음에 다시 하셔도 됩니다.';
+    });
+    $('#modalYes').addEventListener('click', function () {
+      closeModal();
+      modalRes.textContent = '신청을 마쳤어요. 안내 문자를 보내 드릴게요.';
+    });
+    veil.addEventListener('click', function (e) { if (e.target === veil) closeModal(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && veil.classList.contains('open')) closeModal();
+    });
+  }
+
+  /* ── #18 흐르는 글씨 ───────────────────── */
+  var mq = $('#mq18');
+  if (mq) {
+    var mqBtn = $('#mqPause');
+    mqBtn.addEventListener('click', function () {
+      var paused = mq.classList.toggle('paused');
+      mqBtn.textContent = paused ? '다시 흐르게' : '잠시 멈추기';
+    });
+  }
+
+  /* ── #19 알림 띠 ───────────────────────── */
+  var toastDemo = $('#toastDemo');
+  if (toastDemo) {
+    toastDemo.addEventListener('click', function () {
+      showToast('저장했어요! 이렇게 잠깐 떴다가 사라집니다.');
+    });
+  }
+
+  /* ── #20 D-Day ─────────────────────────── */
+  var dday = $('#dday20');
+  if (dday) {
+    var dNum = $('#ddayNum'), dSub = $('#ddaySub'), dBadge = $('.badge', dday), dInput = $('#ddayDate');
+    var weekNames = ['일', '월', '화', '수', '목', '금', '토'];
+    function calcDday() {
+      var v = dInput.value;
+      if (!v) { dNum.textContent = '—'; dSub.textContent = '목표일을 골라 주세요.'; return; }
+      var p = v.split('-').map(Number);
+      var target = new Date(p[0], p[1] - 1, p[2]);
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var diff = Math.round((target - today) / 86400000);
+      if (diff > 0) { dNum.textContent = 'D-' + diff; dBadge.textContent = '✨ 곧 만나요'; }
+      else if (diff === 0) { dNum.textContent = 'D-DAY'; dBadge.textContent = '🎉 오늘이에요'; }
+      else { dNum.textContent = 'D+' + Math.abs(diff); dBadge.textContent = '🌙 지나간 날'; }
+      dSub.textContent = p[0] + '년 ' + p[1] + '월 ' + p[2] + '일 ' + weekNames[target.getDay()] + '요일';
+    }
+    dInput.addEventListener('change', calcDday);
+    dInput.addEventListener('input', calcDday);
+    calcDday();
+  }
+})();
+</script>
+</body>
+</html>
