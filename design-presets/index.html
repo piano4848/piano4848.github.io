@@ -598,7 +598,9 @@
     if (shown === 0) {
       empty.innerHTML = filter === 'fav'
         ? '<strong>아직 찜한 스타일이 없어요</strong>카드 오른쪽 ☆를 눌러 마음에 드는 스타일을 모아 보세요.'
-        : '<strong>' + LABEL[filter] + '에 맞는 스타일이 없어요</strong>다른 분위기를 골라 보세요.';
+        : filter === 'all'
+          ? '<strong>도감이 비었어요</strong>위의 🗑️ 지운 스타일에서 하나씩 되살릴 수 있어요.'
+          : '<strong>' + LABEL[filter] + '에 맞는 스타일이 없어요</strong>다른 분위기를 골라 보세요.';
     }
     var txt, now, tip = '';
     if (filter === 'all') {
