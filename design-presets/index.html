@@ -115,8 +115,8 @@
     position: absolute; top: 8px; right: 8px; z-index: 2;
     width: 34px; height: 34px; display: grid; place-items: center;
     border: 1px solid rgba(80, 55, 25, 0.07); border-radius: 50%;
-    background: rgba(255, 255, 255, 0.93); color: #C3B5A0;
-    font-size: 16px; line-height: 1; cursor: pointer;
+    background: rgba(255, 255, 255, 0.95); color: #A8967C;
+    font-size: 17px; line-height: 1; cursor: pointer;
     -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
     box-shadow: 0 2px 6px rgba(70, 45, 20, 0.12);
     -webkit-tap-highlight-color: transparent;
@@ -206,8 +206,8 @@
     text-decoration: none;
   }
   .toast {
-    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 22px); z-index: 80;
-    transform: translate(-50%, 14px); opacity: 0; pointer-events: none;
+    position: fixed; left: 50%; top: calc(env(safe-area-inset-top) + 14px); z-index: 80;
+    transform: translate(-50%, -14px); opacity: 0; pointer-events: none;
     max-width: 88vw; padding: 11px 17px; border-radius: 999px;
     background: #2C2620; color: #FFF8EC; font-size: 13px; font-weight: 600; letter-spacing: -0.01em;
     text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
