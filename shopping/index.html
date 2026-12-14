@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>장보기 수첩 · 생각나름</title>
+  <style>
+    :root {
+      --bg: #F8FAF9;
+      --card-bg: #FFFFFF;
+      --text: #1E2923;
+      --text-sub: #63736A;
+      --text-muted: #9EADA5;
+      --primary: #2E7D32;
+      --primary-dark: #1B5E20;
+      --primary-light: #E8F5E9;
+      --accent: #E65100;
+      --accent-light: #FFF3E0;
+      --border: #E3ECE7;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 16px rgba(27, 94, 32, 0.06);
+      --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-family);
+      font-size: 16px;
+      line-height: 1.5;
+      padding-bottom: calc(40px + env(safe-area-inset-bottom));
+    }
+
+    .container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* 상단 헤더 */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .header-title-box h1 {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .header-title-box p {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .brand-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    /* 21st.dev 부품 1: 미끄러지는 알약 탭 (Slide Tabs) */
+    .tab-slider-wrap {
+      position: relative;
+      background: #EAEFEA;
+      padding: 4px;
+      border-radius: 30px;
+      display: flex;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      position: relative;
+      flex: 1;
+      padding: 10px 0;
+      border: none;
+      background: transparent;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      z-index: 2;
+      transition: color 0.25s ease;
+      text-align: center;
+      border-radius: 26px;
+    }
+    .tab-btn.active {
+      color: #FFFFFF;
+    }
+    .tab-pill {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: calc(33.333% - 2.66px);
+      height: calc(100% - 8px);
+      background: var(--primary-dark);
+      border-radius: 26px;
+      z-index: 1;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(27, 94, 32, 0.2);
+    }
+
+    /* 21st.dev 부품 2: 원형 게이지 & 예산 카드 (Animated Circular Progress Bar) */
+    .summary-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .circular-progress {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      flex-shrink: 0;
+    }
+    .circular-progress svg {
+      width: 78px;
+      height: 78px;
+      transform: rotate(-90deg);
+    }
+    .circle-bg {
+      fill: none;
+      stroke: #EAEFEA;
+      stroke-width: 7;
+    }
+    .circle-bar {
+      fill: none;
+      stroke: var(--primary);
+      stroke-width: 7;
+      stroke-linecap: round;
+      stroke-dasharray: 220;
+      stroke-dashoffset: 220;
+      transition: stroke-dashoffset 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .progress-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .progress-pct {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+    .progress-sub {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .summary-info {
+      flex: 1;
+    }
+    .summary-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+    .summary-count {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 2px 0 6px;
+    }
+    .summary-count span {
+      color: var(--primary);
+    }
+    .summary-meta {
+      font-size: 12.5px;
+      color: var(--text-sub);
+      display: flex;
+      gap: 12px;
+    }
+    .summary-meta strong {
+      color: var(--accent);
+    }
+
+    /* 입력 상자 */
+    .add-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .add-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--text);
+      background: transparent;
+    }
+    .add-input::placeholder {
+      color: var(--text-muted);
+    }
+    .add-price {
+      width: 80px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 13px;
+      outline: none;
+      text-align: right;
+      font-family: inherit;
+      background: #FAFCFA;
+    }
+    .add-btn {
+      background: var(--primary);
+      color: #FFF;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 16px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.2s;
+    }
+    .add-btn:active {
+      background: var(--primary-dark);
+    }
+
+    /* 칩 목록 (단골 품목 1초 추가) */
+    .quick-chips-section {
+      margin-bottom: 18px;
+    }
+    .quick-chips-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .quick-chips-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .quick-chips-wrap::-webkit-scrollbar {
+      display: none;
+    }
+    .quick-chip {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 6px 13px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.2s;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+    .quick-chip:active {
+      transform: scale(0.96);
+      background: var(--primary-light);
+      border-color: var(--primary);
+    }
+
+    /* 기발한 기능: 마트 코너별 그룹화 */
+    .aisle-group {
+      margin-bottom: 16px;
+    }
+    .aisle-header {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding-left: 4px;
+    }
+    .aisle-count {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: #EAEFEA;
+      padding: 2px 7px;
+      border-radius: 12px;
+    }
+
+    /* 21st.dev 부품 3: 물결 줄 체크 리스트 (Playful Todolist) */
+    .item-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .item-card:active {
+      background: #FAFCFA;
+    }
+    .item-card.done {
+      background: #F4F6F5;
+      border-color: #E2E8E4;
+    }
+
+    /* 커스텀 원형 체크박스 */
+    .custom-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #C4D1C9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.25s ease;
+    }
+    .item-card.done .custom-check {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+    .custom-check svg {
+      width: 14px;
+      height: 14px;
+      fill: none;
+      stroke: #FFF;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s ease;
+    }
+    .item-card.done .custom-check svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 물결 줄(wavy strikethrough) 텍스트 영역 */
+    .item-content {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    .item-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--text);
+      display: inline-block;
+      position: relative;
+      transition: color 0.25s ease;
+    }
+    .item-card.done .item-title {
+      color: var(--text-muted);
+    }
+
+    /* 물결 취소선 SVG */
+    .wavy-line {
+      position: absolute;
+      left: 0;
+      top: 52%;
+      width: 100%;
+      height: 8px;
+      pointer-events: none;
+      opacity: 0;
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+    }
+    .item-card.done .wavy-line {
+      opacity: 0.85;
+      transform: scaleX(1);
+    }
+
+    .item-price {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .item-card.done .item-price {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+    .item-del-btn {
+      border: none;
+      background: transparent;
+      color: #B0BEC5;
+      cursor: pointer;
+      padding: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+    .item-del-btn:hover {
+      color: #E53935;
+      background: #FFEBEE;
+    }
+
+    /* 하단 고정 액션 바 */
+    .cart-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .clear-done-btn {
+      flex: 1;
+      background: #FFF;
+      border: 1px solid var(--border);
+      color: var(--text-sub);
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .finish-btn {
+      flex: 2;
+      background: var(--primary-dark);
+      border: none;
+      color: #FFF;
+      padding: 13px;
+      border-radius: var(--radius-sm);
+      font-size: 15.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(27, 94, 32, 0.25);
+      transition: background 0.2s;
+    }
+    .finish-btn:active {
+      background: #0E3B13;
+    }
+
+    /* 빈 화면 */
+    .empty-state {
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-sub);
+      margin: 16px 0;
+    }
+    .empty-icon {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    /* 21st.dev 부품 4: 파스텔 숫자 통계 카드 (Stats Grid) */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-card {
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-card-1 { background: #E8F5E9; }
+    .stat-card-2 { background: #FFF3E0; }
+    .stat-card-3 { background: #E3F2FD; }
+    .stat-card-4 { background: #F3E5F5; }
+    .stat-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-sub);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stat-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+    .stat-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 장보기 완료 기록 목록 */
+    .history-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #F0F4F2;
+    }
+    .history-date {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+    .history-cost {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .history-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .history-tag {
+      background: #F0F4F2;
+      color: var(--text-sub);
+      font-size: 12.5px;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    /* 21st.dev 부품 5: 확인 팝업 (Confirmation Modal) */
+    .modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      padding: 20px;
+    }
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-box {
+      background: #FFF;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 360px;
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.18);
+      transform: scale(0.92);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .modal-backdrop.show .modal-box {
+      transform: scale(1);
+    }
+    .modal-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+    .modal-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 10px;
+    }
+    .modal-btn-cancel {
+      flex: 1;
+      background: #EAEFEA;
+      border: none;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+    .modal-btn-confirm {
+      flex: 1;
+      background: var(--primary);
+      border: none;
+      padding: 12px 0;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFF;
+      cursor: pointer;
+    }
+
+    /* 토스트 알림 */
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      background: rgba(30, 41, 35, 0.92);
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-size: 13.5px;
+      font-weight: 600;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 헤더 -->
+    <header class="header">
+      <div class="header-title-box">
+        <h1>🛒 똑똑한 장보기</h1>
+        <p>마트 코너별 자동 정리 & 물결 줄 체크</p>
+      </div>
+      <span class="brand-badge">생각나름</span>
+    </header>
+
+    <!-- 21st.dev 부품 1: 미끄러지는 알약 탭 -->
+    <div class="tab-slider-wrap">
+      <div class="tab-pill" id="tabPill"></div>
+      <button class="tab-btn active" onclick="switchTab('today', 0)">🛒 오늘 장보기</button>
+      <button class="tab-btn" onclick="switchTab('favorites', 1)">⭐️ 단골 품목</button>
+      <button class="tab-btn" onclick="switchTab('history', 2)">📊 한 달 결산</button>
+    </div>
+
+    <!-- 탭 1: 오늘 장보기 화면 -->
+    <div id="tabToday">
+      <!-- 21st.dev 부품 2: 원형 진행률 & 예산 요약 카드 -->
+      <div class="summary-card">
+        <div class="circular-progress">
+          <svg>
+            <circle class="circle-bg" cx="39" cy="39" r="35"></circle>
+            <circle class="circle-bar" id="circleBar" cx="39" cy="39" r="35"></circle>
+          </svg>
+          <div class="progress-label">
+            <div class="progress-pct" id="progressPct">0%</div>
+            <div class="progress-sub">담은 비율</div>
+          </div>
+        </div>
+        <div class="summary-info">
+          <div class="summary-title">오늘의 카트 현황</div>
+          <div class="summary-count"><span id="doneCount">0</span> / <span id="totalCount">0</span>개 담음</div>
+          <div class="summary-meta">
+            <div>담은 금액: <strong id="spentCost">0원</strong></div>
+            <div>예상 합계: <span id="totalCost">0원</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 입력창 -->
+      <div class="add-box">
+        <input type="text" id="itemInput" class="add-input" placeholder="살 것을 적어보세요 (예: 사과, 대파, 우유)" onkeydown="if(event.key==='Enter') addItem()">
+        <input type="number" id="priceInput" class="add-price" placeholder="금액(선택)" onkeydown="if(event.key==='Enter') addItem()">
+        <button class="add-btn" onclick="addItem()">+ 담기</button>
+      </div>
+
+      <!-- 단골 품목 1초 추가 칩 -->
+      <div class="quick-chips-section">
+        <div class="quick-chips-title">
+          <span>자주 사는 단골 품목 (누르면 바로 담겨요)</span>
+        </div>
+        <div class="quick-chips-wrap" id="quickChipsWrap">
+          <!-- 스크립트로 렌더링 -->
+        </div>
+      </div>
+
+      <!-- 마트 코너별 그룹화 목록 (기발한 기능) -->
+      <div id="aisleListWrap">
+        <!-- 스크립트로 렌더링 -->
+      </div>
+
+      <!-- 하단 액션 버튼 -->
+      <div class="cart-actions" id="cartActions" style="display: none;">
+        <button class="clear-done-btn" onclick="clearCheckedItems()">다 산 것만 비우기</button>
+        <button class="finish-btn" onclick="openFinishModal()">🎉 장보기 완료 & 기록 저장</button>
+      </div>
+    </div>
+
+    <!-- 탭 2: 단골 품목 관리 화면 -->
+    <div id="tabFavorites" style="display: none;">
+      <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px;">
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--primary-dark); margin-bottom: 6px;">⭐️ 나만의 단골 장바구니</h3>
+        <p style="font-size: 13.5px; color: var(--text-sub); margin-bottom: 14px;">냉장고에 떨어지면 안 되는 기본 식재료를 등록해 두세요. 터치 한 번으로 장바구니에 쏙 담깁니다.</p>
+        <div style="display: flex; gap: 8px;">
+          <input type="text" id="favInput" class="add-input" placeholder="새 단골 품목 (예: 두부, 계란)" style="border: 1px solid var(--border); border-radius: 8px; padding: 10px;" onkeydown="if(event.key==='Enter') addFavorite()">
+          <button class="add-btn" onclick="addFavorite()">추가</button>
+        </div>
+      </div>
+      <div id="favListContainer"></div>
+    </div>
+
+    <!-- 탭 3: 한 달 결산 화면 -->
+    <div id="tabHistory" style="display: none;">
+      <!-- 21st.dev 부품 4: 파스텔 통계 카드 -->
+      <div class="stats-grid">
+        <div class="stat-card stat-card-1">
+          <div class="stat-label">🛒 이번 달 장본 횟수</div>
+          <div class="stat-val" id="statTripCount">0회</div>
+          <div class="stat-sub">알뜰하게 장보기 성공</div>
+        </div>
+        <div class="stat-card stat-card-2">
+          <div class="stat-label">📦 총 구입 품목 수</div>
+          <div class="stat-val" id="statItemCount">0개</div>
+          <div class="stat-sub">장바구니 담은 총합</div>
+        </div>
+        <div class="stat-card stat-card-3">
+          <div class="stat-label">💰 장보기 총 지출액</div>
+          <div class="stat-val" id="statTotalCost">0원</div>
+          <div class="stat-sub">이번 달 누적 금액</div>
+        </div>
+        <div class="stat-card stat-card-4">
+          <div class="stat-label">🥇 가장 자주 산 1위</div>
+          <div class="stat-val" id="statTopItem" style="font-size: 19px;">-</div>
+          <div class="stat-sub" id="statTopCount">단골 구매 1위</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 12px;">🗓️ 날짜별 장보기 기록</h3>
+      <div id="historyListContainer"></div>
+    </div>
+  </div>
+
+  <!-- 21st.dev 부품 5: 확인 팝업 (Confirmation Modal) -->
+  <div class="modal-backdrop" id="finishModal">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <div class="modal-title">오늘 장보기를 마칠까요?</div>
+      <div class="modal-desc" id="modalDesc">
+        카트에 담은 품목을 [한 달 결산]에 저장하고 오늘 목록을 깔끔하게 비웁니다.
+      </div>
+      <div class="modal-btns">
+        <button class="modal-btn-cancel" onclick="closeFinishModal()">계속 볼래요</button>
+        <button class="modal-btn-confirm" onclick="confirmFinishCart()">네, 장보기 완료!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 피드백 -->
+  <div class="toast" id="toast">알림</div>
+
+  <script>
+    // 마트 코너별 키워드 사전 (기발한 자동 분류 기능)
+    const AISLE_RULES = [
+      { name: '🥬 신선 채소·과일', keys: ['사과', '배', '바나나', '포도', '딸기', '토마토', '대파', '양파', '마늘', '감자', '고구마', '당근', '오이', '호박', '상추', '깻잎', '시금치', '버섯', '양배추', '파프리카', '브로콜리', '나물', '과일', '채소'] },
+      { name: '🥩 정육·수산·신선', keys: ['삼겹살', '소고기', '돼지고기', '닭고기', '목살', '양지', '차돌박이', '생선', '고등어', '갈치', '오징어', '새우', '조개', '연어', '고기', '한우', '닭'] },
+      { name: '🥛 유제품·냉장·두부', keys: ['우유', '계란', '달걀', '두부', '치즈', '요거트', '요구르트', '버터', '어묵', '햄', '소시지', '만두', '떡', '냉장'] },
+      { name: '🧂 양념·면·가공식품', keys: ['라면', '간장', '고추장', '된장', '소금', '설탕', '식용유', '참기름', '마요네즈', '케첩', '밀가루', '통조림', '참치', '스팸', '햇반', '쌀', '과자', '커피', '물', '생수', '음료'] },
+      { name: '🧻 생활용품·잡화', keys: ['휴지', '롤휴지', '물티슈', '세제', '섬유유연제', '비누', '샴푸', '린스', '치약', '칫솔', '수세미', '고무장갑', '호일', '랩', '비닐봉투', '종량제'] }
+    ];
+
+    function detectAisle(name) {
+      for (const aisle of AISLE_RULES) {
+        if (aisle.keys.some(k => name.includes(k))) {
+          return aisle.name;
+        }
+      }
+      return '🛒 기타 품목';
+    }
+
+    // 기본 로컬스토리지 키
+    const STORAGE_ITEMS = 'sn_shopping_items_v1';
+    const STORAGE_FAVS = 'sn_shopping_favs_v1';
+    const STORAGE_HISTORY = 'sn_shopping_history_v1';
+
+    // 기본 데이터
+    let items = [];
+    let favorites = ['계란', '대파', '두부', '우유', '양파', '삼겹살', '물티슈', '사과'];
+    let history = [];
+
+    // 초기화
+    function init() {
+      try {
+        const savedItems = localStorage.getItem(STORAGE_ITEMS);
+        if (savedItems) items = JSON.parse(savedItems);
+        else {
+          items = [
+            { id: 1, name: '사과 1봉지', price: 9800, done: false, aisle: '🥬 신선 채소·과일' },
+            { id: 2, name: '신선란 30구', price: 7200, done: true, aisle: '🥛 유제품·냉장·두부' },
+            { id: 3, name: '찌개용 두부 1모', price: 1800, done: true, aisle: '🥛 유제품·냉장·두부' },
+            { id: 4, name: '삼겹살 600g', price: 15400, done: false, aisle: '🥩 정육·수산·신선' },
+            { id: 5, name: '롤휴지 30롤', price: 12900, done: false, aisle: '🧻 생활용품·잡화' }
+          ];
+        }
+
+        const savedFavs = localStorage.getItem(STORAGE_FAVS);
+        if (savedFavs) favorites = JSON.parse(savedFavs);
+
+        const savedHist = localStorage.getItem(STORAGE_HISTORY);
+        if (savedHist) history = JSON.parse(savedHist);
+        else {
+          history = [
+            { id: 101, date: '2026.12.08', totalCost: 38400, items: ['우유', '계란', '식빵', '양파', '대파', '삼겹살'] },
+            { id: 102, date: '2026.12.02', totalCost: 45200, items: ['사과', '두부', '계란', '참치캔', '라면', '세제'] }
+          ];
+        }
+      } catch (e) {
+        console.error(e);
+      }
+
+      renderToday();
+      renderFavorites();
+      renderHistory();
+    }
+
+    function saveItems() {
+      localStorage.setItem(STORAGE_ITEMS, JSON.stringify(items));
+    }
+    function saveFavs() {
+      localStorage.setItem(STORAGE_FAVS, JSON.stringify(favorites));
+    }
+    function saveHistory() {
+      localStorage.setItem(STORAGE_HISTORY, JSON.stringify(history));
+    }
+
+    // 21st.dev 부품 1: 탭 전환 (알약 슬라이드)
+    function switchTab(tabId, index) {
+      document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+        btn.classList.toggle('active', i === index);
+      });
+      const pill = document.getElementById('tabPill');
+      pill.style.transform = `translateX(${index * 100}%)`;
+
+      document.getElementById('tabToday').style.display = tabId === 'today' ? 'block' : 'none';
+      document.getElementById('tabFavorites').style.display = tabId === 'favorites' ? 'block' : 'none';
+      document.getElementById('tabHistory').style.display = tabId === 'history' ? 'block' : 'none';
+
+      if (tabId === 'history') renderHistory();
+    }
+
+    // 오늘 장보기 렌더링
+    function renderToday() {
+      const listWrap = document.getElementById('aisleListWrap');
+      const chipsWrap = document.getElementById('quickChipsWrap');
+      const actions = document.getElementById('cartActions');
+
+      chipsWrap.innerHTML = favorites.map(f => `
+        <button class="quick-chip" onclick="addFromChip('${f}')">+ ${f}</button>
+      `).join('');
+
+      if (items.length === 0) {
+        listWrap.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🛒</div>
+            <div style="font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 4px;">장바구니가 비어 있어요</div>
+            <div style="font-size: 13.5px;">위 입력창이나 단골 품목을 눌러 담아보세요.</div>
+          </div>
+        `;
+        actions.style.display = 'none';
+        updateGauge(0, 0, 0, 0);
+        return;
+      }
+
+      actions.style.display = 'flex';
+
+      const grouped = {};
+      items.forEach(item => {
+        if (!grouped[item.aisle]) grouped[item.aisle] = [];
+        grouped[item.aisle].push(item);
+      });
+
+      let html = '';
+      for (const [aisle, groupItems] of Object.entries(grouped)) {
+        html += `
+          <div class="aisle-group">
+            <div class="aisle-header">
+              <span>${aisle}</span>
+              <span class="aisle-count">${groupItems.filter(i => i.done).length}/${groupItems.length}</span>
+            </div>
+            ${groupItems.map(item => `
+              <div class="item-card ${item.done ? 'done' : ''}" onclick="toggleDone(${item.id})">
+                <div class="custom-check">
+                  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <div class="item-content">
+                  <span class="item-title">
+                    ${item.name}
+                    <!-- 21st.dev 부품 3: 손글씨 느낌 물결 줄 SVG -->
+                    <svg class="wavy-line" viewBox="0 0 100 8" preserveAspectRatio="none">
+                      <path d="M0,4 Q12.5,0 25,4 T50,4 T75,4 T100,4" fill="none" stroke="#E65100" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                  </span>
+                </div>
+                ${item.price ? `<div class="item-price">${item.price.toLocaleString()}원</div>` : ''}
+                <button class="item-del-btn" onclick="event.stopPropagation(); deleteItem(${item.id})">✕</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+      listWrap.innerHTML = html;
+
+      const total = items.length;
+      const done = items.filter(i => i.done).length;
+      const totalCost = items.reduce((sum, i) => sum + (i.price || 0), 0);
+      const spentCost = items.filter(i => i.done).reduce((sum, i) => sum + (i.price || 0), 0);
+      updateGauge(done, total, spentCost, totalCost);
+    }
+
+    // 21st.dev 부품 2: 원형 게이지 업데이트
+    function updateGauge(done, total, spent, totalCost) {
+      document.getElementById('doneCount').innerText = done;
+      document.getElementById('totalCount').innerText = total;
+      document.getElementById('spentCost').innerText = spent.toLocaleString() + '원';
+      document.getElementById('totalCost').innerText = totalCost.toLocaleString() + '원';
+
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+      document.getElementById('progressPct').innerText = pct + '%';
+
+      const circleBar = document.getElementById('circleBar');
+      const offset = 220 - (220 * (pct / 100));
+      circleBar.style.strokeDashoffset = offset;
+    }
+
+    function addItem() {
+      const input = document.getElementById('itemInput');
+      const priceInput = document.getElementById('priceInput');
+      const val = input.value.trim();
+      if (!val) return;
+
+      const price = priceInput.value ? parseInt(priceInput.value, 10) : 0;
+      const aisle = detectAisle(val);
+
+      items.push({
+        id: Date.now(),
+        name: val,
+        price: price,
+        done: false,
+        aisle: aisle
+      });
+
+      saveItems();
+      renderToday();
+
+      input.value = '';
+      priceInput.value = '';
+      input.focus();
+      showToast(`'${val}' 담았습니다 (${aisle})`);
+    }
+
+    function addFromChip(name) {
+      const aisle = detectAisle(name);
+      items.push({
+        id: Date.now(),
+        name: name,
+        price: 0,
+        done: false,
+        aisle: aisle
+      });
+      saveItems();
+      renderToday();
+      showToast(`'${name}' 카트에 쏙 담았습니다!`);
+    }
+
+    function toggleDone(id) {
+      const item = items.find(i => i.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      saveItems();
+      renderToday();
+    }
+
+    function deleteItem(id) {
+      items = items.filter(i => i.id !== id);
+      saveItems();
+      renderToday();
+    }
+
+    function clearCheckedItems() {
+      const doneItems = items.filter(i => i.done);
+      if (doneItems.length === 0) {
+        showToast('체크된 완료 품목이 없습니다.');
+        return;
+      }
+      items = items.filter(i => !i.done);
+      saveItems();
+      renderToday();
+      showToast('다 산 품목을 비웠습니다.');
+    }
+
+    // 21st.dev 부품 5: 장보기 완료 모달
+    function openFinishModal() {
+      const doneCount = items.filter(i => i.done).length;
+      if (doneCount === 0) {
+        showToast('아직 카트에 담은(체크한) 품목이 없어요!');
+        return;
+      }
+      const remainCount = items.length - doneCount;
+      document.getElementById('modalDesc').innerHTML = `
+        체크한 <strong>${doneCount}개</strong> 품목을 [한 달 결산]에 저장합니다.<br>
+        ${remainCount > 0 ? `<span style="color: var(--accent); font-size: 13px;">(남은 ${remainCount}개는 다음 장보기로 유지돼요)</span>` : ''}
+      `;
+      document.getElementById('finishModal').classList.add('show');
+    }
+    function closeFinishModal() {
+      document.getElementById('finishModal').classList.remove('show');
+    }
+    function confirmFinishCart() {
+      const doneItems = items.filter(i => i.done);
+      const remainItems = items.filter(i => !i.done);
+      const totalCost = doneItems.reduce((sum, i) => sum + (i.price || 0), 0);
+
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')}`;
+
+      history.unshift({
+        id: Date.now(),
+        date: dateStr,
+        totalCost: totalCost,
+        items: doneItems.map(i => i.name)
+      });
+      saveHistory();
+
+      items = remainItems;
+      saveItems();
+
+      closeFinishModal();
+      renderToday();
+      renderHistory();
+      showToast('🎉 오늘 장보기를 마쳤습니다! 결산에 기록되었어요.');
+    }
+
+    function renderFavorites() {
+      const cont = document.getElementById('favListContainer');
+      cont.innerHTML = favorites.map((f, idx) => `
+        <div style="background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-weight: 600; font-size: 15px;">⭐️ ${f}</span>
+          <button style="border: none; background: transparent; color: #B0BEC5; font-size: 16px; cursor: pointer;" onclick="deleteFavorite(${idx})">✕</button>
+        </div>
+      `).join('');
+    }
+    function addFavorite() {
+      const inp = document.getElementById('favInput');
+      const val = inp.value.trim();
+      if (!val) return;
+      if (favorites.includes(val)) {
+        showToast('이미 단골 품목에 있습니다.');
+        return;
+      }
+      favorites.push(val);
+      saveFavs();
+      renderFavorites();
+      renderToday();
+      inp.value = '';
+      showToast(`단골 품목에 '${val}' 추가되었습니다.`);
+    }
+    function deleteFavorite(idx) {
+      favorites.splice(idx, 1);
+      saveFavs();
+      renderFavorites();
+      renderToday();
+    }
+
+    function renderHistory() {
+      document.getElementById('statTripCount').innerText = `${history.length}회`;
+
+      const allItems = history.flatMap(h => h.items);
+      document.getElementById('statItemCount').innerText = `${allItems.length}개`;
+
+      const sumCost = history.reduce((sum, h) => sum + h.totalCost, 0);
+      document.getElementById('statTotalCost').innerText = `${sumCost.toLocaleString()}원`;
+
+      const counts = {};
+      allItems.forEach(i => {
+        const cleanName = i.split(' ')[0];
+        counts[cleanName] = (counts[cleanName] || 0) + 1;
+      });
+      let topItem = '-';
+      let maxCount = 0;
+      for (const [name, cnt] of Object.entries(counts)) {
+        if (cnt > maxCount) {
+          maxCount = cnt;
+          topItem = name;
+        }
+      }
+      document.getElementById('statTopItem').innerText = topItem;
+      document.getElementById('statTopCount').innerText = maxCount > 0 ? `누적 ${maxCount}회 구매` : '단골 1위';
+
+      const cont = document.getElementById('historyListContainer');
+      if (history.length === 0) {
+        cont.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <div>아직 장보기 완료 기록이 없습니다.</div>
+          </div>
+        `;
+        return;
+      }
+
+      cont.innerHTML = history.map(h => `
+        <div class="history-card">
+          <div class="history-header">
+            <span class="history-date">🗓️ ${h.date} 장보기</span>
+            <span class="history-cost">${h.totalCost > 0 ? h.totalCost.toLocaleString() + '원' : `${h.items.length}개 구매`}</span>
+          </div>
+          <div class="history-tags">
+            ${h.items.map(it => `<span class="history-tag">✓ ${it}</span>`).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2000);
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
