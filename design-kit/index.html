@@ -439,7 +439,7 @@ main{padding:26px 0 56px}
 .todo-row.done .chk svg{opacity:1;transform:none}
 .todo-txt{position:relative;display:inline-block;font-size:16px;font-weight:600;color:#2C4034;transition:color .4s,opacity .4s}
 .todo-row.done .todo-txt{color:#8A9A8F;opacity:.62}
-.wave{position:absolute;left:-4px;right:-4px;top:50%;height:14px;transform:translateY(-50%);overflow:visible;pointer-events:none}
+.wave{position:absolute;left:-4px;right:-4px;top:50%;height:12px;transform:translateY(-50%);overflow:visible;pointer-events:none}
 .wave path{
   fill:none;stroke:#2E6A50;stroke-width:2.1;stroke-linecap:round;
   stroke-dasharray:100;stroke-dashoffset:100;
@@ -975,19 +975,19 @@ main{padding:26px 0 56px}
               <button class="todo-row" type="button" aria-pressed="false">
                 <span class="chk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="todo-txt">오늘 그림 한 장 그리기
-                  <svg class="wave" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q 6 1 12 7 T 24 7 T 36 7 T 48 7 T 60 7 T 72 7 T 84 7 T 96 7 T 108 7" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+                  <svg class="wave" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 8 1 16 6 T 32 6 T 48 6 T 64 6 T 80 6 T 96 6 T 112 6" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
                 </span>
               </button>
               <button class="todo-row" type="button" aria-pressed="false">
                 <span class="chk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="todo-txt">사진 세 장 골라 두기
-                  <svg class="wave" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q 6 1 12 7 T 24 7 T 36 7 T 48 7 T 60 7 T 72 7 T 84 7 T 96 7 T 108 7" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+                  <svg class="wave" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 8 1 16 6 T 32 6 T 48 6 T 64 6 T 80 6 T 96 6 T 112 6" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
                 </span>
               </button>
               <button class="todo-row" type="button" aria-pressed="false">
                 <span class="chk"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <span class="todo-txt">피클에게 인사 남기기
-                  <svg class="wave" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7 Q 6 1 12 7 T 24 7 T 36 7 T 48 7 T 60 7 T 72 7 T 84 7 T 96 7 T 108 7" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
+                  <svg class="wave" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 8 1 16 6 T 32 6 T 48 6 T 64 6 T 80 6 T 96 6 T 112 6" pathLength="100" vector-effect="non-scaling-stroke"/></svg>
                 </span>
               </button>
             </div>
@@ -1794,9 +1794,16 @@ main{padding:26px 0 56px}
     var weekNames = ['일', '월', '화', '수', '목', '금', '토'];
     function calcDday() {
       var v = dInput.value;
-      if (!v) { dNum.textContent = '—'; dSub.textContent = '목표일을 골라 주세요.'; return; }
-      var p = v.split('-').map(Number);
+      var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(v || '');
+      if (!m) { dNum.textContent = '—'; dSub.textContent = '목표일을 다시 골라 주세요.'; return; }
+      var p = [Number(m[1]), Number(m[2]), Number(m[3])];
       var target = new Date(p[0], p[1] - 1, p[2]);
+      if (p[0] < 1900 || p[0] > 2200 || target.getFullYear() !== p[0] ||
+          target.getMonth() !== p[1] - 1 || target.getDate() !== p[2]) {
+        dNum.textContent = '—';
+        dSub.textContent = '목표일을 다시 골라 주세요.';
+        return;
+      }
       var now = new Date();
       var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       var diff = Math.round((target - today) / 86400000);
