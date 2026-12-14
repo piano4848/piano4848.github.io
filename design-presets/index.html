@@ -35,7 +35,7 @@
   }
   header {
     position: sticky; top: 0; z-index: 30;
-    padding: 14px 16px 0;
+    padding: calc(env(safe-area-inset-top) + 14px) 16px 0;
     background: rgba(255, 253, 248, 0.97);
     border-bottom: 1px solid var(--line);
     -webkit-backdrop-filter: blur(8px);
