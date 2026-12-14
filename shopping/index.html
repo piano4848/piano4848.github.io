@@ -316,20 +316,29 @@
     border-radius:12px;padding:7px 11px;font-size:12.5px;font-weight:800;color:#4E9E7F;
   }
   .fav-note{
-    font-family:'Gaegu',sans-serif;font-size:12.5px;color:var(--ink-sub);
-    padding:0 4px 7px;line-height:1.45;
+    font-family:'Gaegu','Gaegu-Regular','Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-size:13px;font-weight:700;color:#9C8266;
+    padding:0 4px 8px;line-height:1.5;
   }
-  .fav-row{
-    display:flex;align-items:center;gap:8px;justify-content:space-between;
-    background:var(--card);border:1.5px solid var(--line);border-radius:14px;
-    padding:7px 10px;margin-bottom:5px;box-shadow:0 2px 0 rgba(244,229,205,.8);
+  .favgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start;}
+  .favcell{
+    display:flex;align-items:center;justify-content:space-between;gap:4px;
+    border-radius:15px;padding:8px 6px 8px 11px;min-width:0;
+    font-size:13.5px;font-weight:800;letter-spacing:-.3px;
   }
-  .fav-row span{
-    font-size:14px;font-weight:700;color:#54402F;min-width:0;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  .favcell span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .favcell button{
+    flex:0 0 20px;width:20px;height:20px;border-radius:50%;
+    font-size:11px;line-height:1;color:inherit;opacity:.5;
+    display:flex;align-items:center;justify-content:center;
   }
-  .fav-row span em{font-style:normal;color:var(--lemon);margin-right:3px;}
-  .fav-row button{flex:0 0 auto;width:24px;height:24px;border-radius:50%;color:#D6C4AE;font-size:13px;}
+  .favcell button:active{opacity:1;background:rgba(255,255,255,.7);}
+  .favcell.f0{background:#FFF4D2;border:1.5px solid #FFE39C;color:#8A6A22;box-shadow:0 2px 0 #F7E1AB;}
+  .favcell.f1{background:#E6F9F0;border:1.5px solid #C9EEDC;color:#3E8B6E;box-shadow:0 2px 0 #D1EFE0;}
+  .favcell.f2{background:#FFE9DF;border:1.5px solid #FFD4C0;color:#B4593D;box-shadow:0 2px 0 #FBDACA;}
+  .favcell.f3{background:#F1ECFF;border:1.5px solid #DED4F9;color:#6A56AE;box-shadow:0 2px 0 #E3DAF7;}
+  .favcell.f4{background:#E7F4FF;border:1.5px solid #CFE6FA;color:#3D7397;box-shadow:0 2px 0 #D6E9F8;}
+  .favcell.f5{background:#FFEBF1;border:1.5px solid #FFD3E0;color:#B24E6A;box-shadow:0 2px 0 #FBD9E4;}
+  .favgrid .empty{grid-column:1 / -1;}
 
   /* ── 결산 탭 ─────────────────────────── */
   .stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:9px;}
@@ -446,7 +455,7 @@
       <button id="favAddBtn">추가</button>
     </div>
     <p class="fav-note" id="favNote">⭐️ 자주 사는 것만 골라 두면, 오늘 탭에서 한 번에 담겨요</p>
-    <div class="scroll" id="favList"></div>
+    <div class="scroll favgrid" id="favList"></div>
   </section>
 
   <!-- 결산 -->
@@ -496,6 +505,15 @@
   ];
   var AISLE_OTHER = '🛒 기타 품목';
 
+  // 예전에 저장된 코너 이름을 새 이름으로 맞춘다 (같은 코너가 두 줄로 나뉘지 않게)
+  var AISLE_ALIAS = {
+    '🥬 신선 채소·과일':'🥬 채소·과일',
+    '🥩 정육·수산·신선':'🥩 정육·수산',
+    '🥛 유제품·냉장·두부':'🥛 유제품·냉장',
+    '🧂 양념·면·가공식품':'🧂 양념·면·가공',
+    '🧻 생활용품·잡화':'🧻 생활용품'
+  };
+
   function detectAisle(name){
     for (var i=0;i<AISLE_RULES.length;i++){
       var keys = AISLE_RULES[i].keys;
@@ -535,6 +553,7 @@
       if (h){ var vh = JSON.parse(h); if (Array.isArray(vh)) history = vh; }
     }catch(e){}
     items.forEach(function(it){
+      if (it.aisle && AISLE_ALIAS[it.aisle]) it.aisle = AISLE_ALIAS[it.aisle];
       if (!it.aisle) it.aisle = detectAisle(it.name || '');
       if (it.price == null) it.price = 0;
       it.done = !!it.done;
@@ -620,8 +639,15 @@
       '</div>';
     }).join('') + '<div class="lovenote">🛍️ 오늘도 알뜰하게, 하나씩 쏙쏙 ♡</div>';
 
-    var free = list.clientHeight - (list.lastElementChild ? (list.lastElementChild.getBoundingClientRect().bottom - list.getBoundingClientRect().top) : 0);
-    deco.classList.toggle('show', free > 88);
+    var contentH = list.lastElementChild ? (list.lastElementChild.getBoundingClientRect().bottom - list.getBoundingClientRect().top) : 0;
+    var free = list.clientHeight - contentH;
+    if (free > 88){
+      deco.classList.add('show');
+      deco.style.bottom = 'auto';
+      deco.style.top = Math.max(6, Math.round(list.offsetTop + contentH + free / 2 - 33)) + 'px';
+    } else {
+      deco.classList.remove('show');
+    }
   }
 
   function updateHead(){
@@ -741,7 +767,7 @@
       return;
     }
     box.innerHTML = favorites.map(function(f, i){
-      return '<div class="fav-row"><span><em>✦</em>' + esc(f) + '</span>' +
+      return '<div class="favcell f' + (i % 6) + '"><span>' + esc(f) + '</span>' +
         '<button data-favdel="' + i + '" aria-label="삭제">✕</button></div>';
     }).join('');
   }
@@ -852,6 +878,8 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
+
+  window.addEventListener('resize', function(){ renderToday(); });
 })();
 </script>
 </body>
