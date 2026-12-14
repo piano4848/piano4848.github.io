@@ -169,6 +169,8 @@
     overflow-x:auto;overflow-y:hidden;
     padding:1px 1px 3px;
     scrollbar-width:none;-ms-overflow-style:none;
+    -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 16px),transparent 100%);
+    mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 16px),transparent 100%);
   }
   .chips::-webkit-scrollbar{display:none;}
   .chip{
@@ -187,6 +189,19 @@
   .chip.fav-empty{color:var(--ink-mute);background:#FFFBF1;border:1.5px dashed #EBD6B2;box-shadow:none;font-weight:700;}
 
   /* ── 리스트 ─────────────────────────── */
+  #pToday{position:relative;}
+  .scroll{position:relative;z-index:1;}
+  .deco{
+    position:absolute;left:0;right:0;bottom:calc(66px + env(safe-area-inset-bottom));
+    display:none;justify-content:center;pointer-events:none;z-index:0;
+  }
+  .deco.show{display:flex;}
+  .deco i{
+    display:flex;align-items:center;justify-content:center;
+    width:66px;height:66px;border-radius:50%;
+    border:2.5px dashed #EFD8B0;background:rgba(255,255,255,.6);
+    font-size:27px;font-style:normal;transform:rotate(-7deg);
+  }
   .list{padding-bottom:2px;}
   .grp{margin-bottom:7px;}
   .grp-h{
@@ -416,6 +431,7 @@
       <button class="btn-add" id="addBtn" aria-label="담기">+</button>
     </div>
     <div class="chips-wrap"><div class="chips" id="chips"></div></div>
+    <div class="deco" id="deco" aria-hidden="true"><i>🧺</i></div>
     <div class="scroll list" id="list"></div>
     <div class="bar">
       <button class="btn-clear" id="clearBtn">🧹 다 산 것</button>
@@ -579,12 +595,14 @@
 
   function renderList(){
     var list = $('list');
+    var deco = $('deco');
     if (!items.length){
       list.innerHTML = '<div class="empty">' +
         '<div class="em">🧺</div>' +
         '<b>장바구니가 비었어요</b>' +
         '<p>위에 살 것을 적거나<br>단골 칩을 눌러 담아 보세요</p>' +
       '</div>';
+      deco.classList.remove('show');
       return;
     }
     var order = [], map = {};
@@ -601,6 +619,9 @@
         g.map(rowHtml).join('') +
       '</div>';
     }).join('') + '<div class="lovenote">🛍️ 오늘도 알뜰하게, 하나씩 쏙쏙 ♡</div>';
+
+    var free = list.clientHeight - list.scrollHeight;
+    deco.classList.toggle('show', free > 88);
   }
 
   function updateHead(){
