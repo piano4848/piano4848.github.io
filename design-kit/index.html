@@ -457,10 +457,10 @@ main{padding:26px 0 56px}
   transition:stroke-dashoffset .45s cubic-bezier(.4,0,.2,1);
 }
 .gauge-num{
-  position:absolute;inset:0;display:grid;place-items:center;
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:32px;font-weight:800;color:#22405A;letter-spacing:-.03em;
 }
-.gauge-num small{font-size:16px;font-weight:700;color:#6B8399;margin-left:1px}
+.gauge-num small{font-size:16px;font-weight:700;color:#6B8399;margin-left:2px;transform:translateY(4px)}
 .gauge-ctrl{display:flex;align-items:center;gap:8px;width:100%;flex-wrap:wrap;justify-content:center}
 #gaugeRange{width:100%;accent-color:#3B6E9E;height:26px}
 .gauge-btns{display:flex;gap:8px}
@@ -473,7 +473,7 @@ main{padding:26px 0 56px}
 .stat:hover{transform:translateY(-4px);box-shadow:0 12px 22px rgba(20,34,27,.12)}
 .stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:#22362C}
 .stat b i{font-style:normal;font-size:15px;font-weight:800;margin-left:2px;color:#4A6355}
-.stat span{display:block;font-size:14.5px;color:#54685C;margin-top:2px;line-height:1.45}
+.stat > span{display:block;font-size:14.5px;color:#54685C;margin-top:2px;line-height:1.45}
 .st1{background:#E9F1FA}
 .st2{background:#FDEFE3}
 .st3{background:#FBEAEE}
@@ -511,7 +511,8 @@ main{padding:26px 0 56px}
   box-shadow:0 3px 8px rgba(31,74,56,.22);flex:0 0 auto;
 }
 #review13 .who b{display:block;font-size:16px;font-weight:800;color:#1C2B23;line-height:1.3}
-#review13 .who span{display:block;font-size:14.5px;color:#7C8D82}
+#review13 .who .who-txt{display:block}
+#review13 .who .who-txt span{display:block;font-size:14.5px;color:#7C8D82}
 #review13 p{position:relative;z-index:1;font-size:15.5px;line-height:1.7;color:#3C5145;margin:0}
 
 /* ── #14 명언 카드 ─────────────────────── */
@@ -620,6 +621,7 @@ main{padding:26px 0 56px}
 #dday20 .datepick{position:relative;z-index:2;margin-top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 #dday20 .datepick label{font-size:14.5px;color:rgba(255,255,255,.82);font-weight:700}
 #ddayDate{
+  flex:1 1 160px;min-width:150px;
   border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.14);color:#fff;
   border-radius:9px;padding:7px 10px;font-size:15px;font-family:inherit;font-weight:700;
 }
@@ -1105,7 +1107,7 @@ main{padding:26px 0 56px}
               <span class="qmark" aria-hidden="true">“</span>
               <div class="who">
                 <span class="avatar" aria-hidden="true">지</span>
-                <span><b>한지우</b><span>@jiwoo.draw</span></span>
+                <span class="who-txt"><b>한지우</b><span>@jiwoo.draw</span></span>
               </div>
               <p>처음엔 컴퓨터가 무서웠는데, 이제는 혼자서 그림첩을 만듭니다. 설명이 하나도 어렵지 않았어요.</p>
             </div>
