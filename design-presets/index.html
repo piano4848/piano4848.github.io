@@ -218,6 +218,15 @@
     -webkit-tap-highlight-color: transparent;
   }
   .copy:active { transform: translateY(1px); }
+  .dl {
+    display: block; width: 100%; margin-top: 11px;
+    border: 1px solid #E3C8A0; border-radius: 14px; padding: 13px 12px;
+    background: #FFF8EA; color: #8A5C1E;
+    font-family: inherit; font-size: 14px; font-weight: 700; letter-spacing: -0.01em;
+    cursor: pointer; -webkit-tap-highlight-color: transparent;
+    transition: background .16s, transform .12s;
+  }
+  .dl:active { background: #FBE9CE; transform: translateY(1px); }
   .hint { margin: 9px 2px 0; font-size: 11.5px; line-height: 1.55; color: #8A7C6A; text-align: center; }
   #fallback {
     display: none; width: 100%; margin-top: 10px; padding: 10px 12px;
@@ -496,6 +505,7 @@
       <button class="copy" id="copy" type="button">📋 이 스타일로 주문하기 (복사)</button>
       <p class="hint" id="hint">복사한 문구를 피클 채팅에 붙여넣으면 돼요.</p>
       <textarea id="fallback" rows="2" readonly aria-label="복사할 문구"></textarea>
+      <button class="dl" id="dl" type="button">⬇️ 이 디자인 사진 저장하기</button>
       <a class="say" href="prompt:내 앱 디자인 도감에서 고른 스타일로 앱을 만들어 줘">💬 복사가 안 되면 피클에게 바로 말하기</a>
       <div class="m-acts">
         <button class="m-del" id="m-del" type="button">🗑️ 이 스타일 도감에서 지우기</button>
@@ -521,6 +531,7 @@
   var copyBtn = document.getElementById('copy');
   var hint = document.getElementById('hint');
   var fallback = document.getElementById('fallback');
+  var dlBtn = document.getElementById('dl');
   var toast = document.getElementById('toast');
   var toastMsg = document.getElementById('toast-msg');
   var toastAct = document.getElementById('toast-act');
@@ -664,6 +675,7 @@
     lastFocus = fromEl || null;
     mImg.src = IMG + d.img;
     mImg.alt = d.full + ' 화면 예시, 크게 보기';
+    warm(n);
     mKicker.textContent = n + '번째 스타일';
     mTitle.textContent = d.emoji + ' ' + d.name;
     mDesc.textContent = d.desc;
@@ -721,6 +733,100 @@
     mRes.hidden = !gone;
     mRes.textContent = '♻️ 도감으로 되살리기';
   }
+
+  /* 사진 저장 */
+  var dlCache = {};
+
+  function fileName(d) {
+    var num = d.n < 10 ? '0' + d.n : String(d.n);
+    return ('디자인도감-' + num + '-' + d.name + '.jpg').replace(/[\\/:*?"<>|]/g, '');
+  }
+
+  function fireDownload(url, name, revoke) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    try { a.click(); } catch (e) {}
+    setTimeout(function () {
+      if (a.parentNode) a.parentNode.removeChild(a);
+      if (revoke) { try { URL.revokeObjectURL(url); } catch (e) {} }
+    }, 2000);
+  }
+
+  /* 크게 보기를 여는 순간 원본 사진을 미리 받아 둬서, 누르는 그 순간 바로 저장되게 해요. */
+  function warm(n) {
+    if (!n || dlCache[n]) return;
+    var d = P[n - 1];
+    if (!d || typeof fetch !== 'function' || !window.URL || !URL.createObjectURL) return;
+    var req;
+    try { req = fetch(IMG + d.img); } catch (e) { return; }
+    if (!req || !req.then) return;
+    req.then(function (res) {
+      if (!res || !res.ok) throw new Error('fetch');
+      return res.blob();
+    }).then(function (blob) {
+      if (!blob || !blob.size || dlCache[n]) return;
+      try { dlCache[n] = URL.createObjectURL(blob); } catch (e) {}
+    }).catch(function () {});
+  }
+
+  /* fetch가 막힌 곳을 위해, 화면에 이미 뜬 사진을 캔버스에 그려 저장 */
+  function saveFromCanvas(name) {
+    if (!(mImg && mImg.complete && mImg.naturalWidth > 0)) return false;
+    var url = '';
+    try {
+      var w = mImg.naturalWidth, h = mImg.naturalHeight;
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      var ctx = c.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, w, h);
+      ctx.drawImage(mImg, 0, 0, w, h);
+      url = c.toDataURL('image/jpeg', 0.95);
+    } catch (e) { url = ''; }
+    if (!url || url.indexOf('data:image') !== 0) return false;
+    fireDownload(url, name, false);
+    return true;
+  }
+
+  function saveImage() {
+    var d = P[current - 1];
+    if (!d) return;
+    var name = fileName(d);
+    if (dlCache[d.n]) {
+      fireDownload(dlCache[d.n], name, false);
+      showToast('사진 저장 창을 열었어요');
+      return;
+    }
+    if (saveFromCanvas(name)) {
+      showToast('사진 저장 창을 열었어요');
+      return;
+    }
+    if (typeof fetch === 'function') {
+      var req;
+      try { req = fetch(IMG + d.img); } catch (e) { req = null; }
+      if (req && req.then) {
+        req.then(function (res) {
+          if (!res || !res.ok) throw new Error('fetch');
+          return res.blob();
+        }).then(function (blob) {
+          if (!blob || !blob.size) throw new Error('blob');
+          var u = URL.createObjectURL(blob);
+          fireDownload(u, name, true);
+          showToast('사진 저장 창을 열었어요');
+        }).catch(function () {
+          if (saveFromCanvas(name)) showToast('사진 저장 창을 열었어요');
+          else showToast('사진을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요');
+        });
+        return;
+      }
+    }
+    showToast('사진을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요');
+  }
+
+  dlBtn.addEventListener('click', saveImage);
 
   function legacy(text) {
     try {
