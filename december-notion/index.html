@@ -904,6 +904,22 @@
     display: block;
   }
   .mhero p { margin: 0; color: #CBD8F0; font-size: 0.92rem; }
+  /* 12/17 — 미션 4 히어로: 긴 문단 대신 한눈에 들어오는 줄 목록 (민영 님 지시) */
+  .mhero .mhero-list { margin: 2px 0 0; padding: 0; list-style: none; display: grid; gap: 3px; }
+  .mhero .mhero-list li {
+    position: relative; padding-left: 16px;
+    color: #DCE6FB; font-size: 1rem; font-weight: 600;
+    line-height: 1.6; letter-spacing: -0.01em;
+  }
+  .mhero .mhero-list li::before {
+    content: ""; position: absolute; left: 2px; top: 0.68em;
+    width: 5px; height: 5px; border-radius: 50%; background: #9CC0F5;
+  }
+  .mhero .mhero-note {
+    margin: 11px 0 0; padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.18);
+    color: #FFE7AE; font-size: 0.95rem; font-weight: 700; line-height: 1.5;
+  }
   .mhero-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .mhero-chip {
     font-size: 0.76rem;
@@ -1747,6 +1763,9 @@
     .mzone .mhero { padding: 14px 15px; margin-bottom: 8px; }
     .mzone .mhero-chips { display: none; }
     .mzone .mhero h2 { margin-bottom: 4px; }
+    .mhero .mhero-list { gap: 1px; margin-top: 1px; }
+    .mhero .mhero-list li { font-size: 0.95rem; line-height: 1.6; }
+    .mhero .mhero-note { margin-top: 9px; padding-top: 8px; font-size: 0.9rem; }
     .mhero h2 { font-size: 1.24rem; }
     .rhythm-card { padding: 16px 14px 14px; border-radius: 16px; }
     .rhythm-card .rt { font-size: 1rem; }
@@ -4146,8 +4165,15 @@ body.m3-zoom-open { overflow: hidden; }
     <div class="mzone">
       <div class="mzone-band"><span class="mzb-num">미션 4</span><span class="mzb-date">12/17(목)</span></div>
       <div class="mhero searchable" data-keys="미션 4 12월 17일 목요일 디지털 생활 대청소 폰 화면 정리 내 파일 파일 꼬리표 바탕화면 폴더 묶기 저장공간 관리 중복 파일 안 쓰는 앱 휴지통 다운로드 폰 알림 끄기 설정 알림 화면 장바구니 쇼핑 배달앱 묵은 장바구니 정리 지메일 안 읽은 메일 광고 뉴스레터 수신거부 가입 사이트 목록 탈퇴 드라이브 용량 큰 파일 사본 제목 없는">
-        <h2>디지털 생활 대청소</h2>
-        <p>폰에 쌓인 파일과 저장공간, 시끄러운 알림부터 가볍게 정리하고, 쇼핑앱 장바구니와 메일함, 드라이브까지 한 번에 훑습니다. 지우기 전에 목록을 먼저 보여 주고, 삭제와 결제는 내가 승인합니다.</p>
+        <h2>🧹 디지털 생활 대청소</h2>
+        <ul class="mhero-list">
+          <li>폰에 쌓인 파일 · 저장공간</li>
+          <li>시끄러운 폰 알림</li>
+          <li>쇼핑앱 묵은 장바구니</li>
+          <li>지메일 안 읽은 메일 · 광고</li>
+          <li>구글 드라이브 용량 · 사본</li>
+        </ul>
+        <p class="mhero-note">🛡️ 지우기 전 목록을 먼저 보여 주고, 삭제·결제는 내가 승인합니다.</p>
         <div class="mhero-chips">
           <span class="mhero-chip">폰 화면·저장공간</span>
           <span class="mhero-chip">폰 알림 정리</span>
@@ -4980,7 +5006,7 @@ body.m3-zoom-open { overflow: hidden; }
   <!-- ================= ❓ 자주 묻는 질문 ================= -->
   <section class="panel" id="panel-faq" data-panel="faq" role="tabpanel" aria-labelledby="tab-faq">
     <div class="mhero searchable" data-keys="자주 묻는 질문 궁금증 막힐 때 도움말 답변 물어보기">
-      <span class="kicker">❓ 자주 묻는 질문 · 16개</span>
+      <span class="kicker">❓ 자주 묻는 질문 · 17개</span>
       <h2>막힐 때 여기서 1분</h2>
       <p>궁금한 갈래를 먼저 고르고, 질문을 누르면 답이 펼쳐집니다.</p>
     </div>
@@ -4992,7 +5018,7 @@ body.m3-zoom-open { overflow: hidden; }
       <button class="of-chip" type="button" data-f="live" onclick="filterFaq('live', this)">🎬 라이브·녹화</button>
       <button class="of-chip" type="button" data-f="sec" onclick="filterFaq('sec', this)">🔒 보안·연결</button>
     </div>
-    <p class="of-count" id="faqCount">지금 <b>16</b>개 질문 · 눌러서 펼치기</p>
+    <p class="of-count" id="faqCount">지금 <b>17</b>개 질문 · 눌러서 펼치기</p>
 
     <h2 class="faq-cat" data-faq-cat="pick">💬 피클 사용·크레딧</h2>
     <details class="searchable reveal" data-faq-cat="pick" data-keys="한도 사용량 크레딧 새벽 4시 초기화 일일 사용량 한도 초기화 티켓">
@@ -5000,6 +5026,13 @@ body.m3-zoom-open { overflow: hidden; }
       <div class="details-content">
         매일 <strong>새벽 4시</strong>에 100%로 돌아옵니다. 오늘 쓴 양은 피클 앱 <strong>나의 피클</strong> 탭 맨 위 <strong>일일 사용량 한도</strong> 카드에서 확인하시면 됩니다.<br>
         아직 할 일이 남았는데 한도가 먼저 떨어졌다면, <strong>나의 피클 → 사용량</strong>에서 <strong>한도 초기화 티켓</strong>(전체 초기화·절반 초기화)을 쓸 수 있습니다. 티켓은 쓰지 않아도 사라지지 않습니다.
+      </div>
+    </details>
+    <details class="searchable reveal" id="faq-reserve-stop" data-faq-cat="pick" data-keys="예약 알림 심부름 안 울림 실행 안 됨 사용량 100% 다 씀 한도 0% 멈춤 초기화 시각 지난 예약 10~20% 남기기 나의 피클">
+      <summary>🔔 예약해 둔 알림이나 심부름이 시간이 돼도 안 울렸어요.</summary>
+      <div class="details-content">
+        하루 사용량을 <strong>중간에 100% 다 써 버리면</strong> 그 뒤에 예약해 둔 알림·심부름도 <strong>함께 멈춥니다.</strong> 다시 채워진 뒤에도 <strong>지나간 예약은 자동으로 다시 실행되지 않아요.</strong><br>
+        <strong>나의 피클</strong>에서 초기화 시각을 확인하고, 중요한 예약이 남아 있다면 한도를 <strong>10~20% 남겨</strong> 두세요. 놓친 예약은 실행 기록을 보고 다시 걸어 주세요.
       </div>
     </details>
     <details class="searchable reveal" data-faq-cat="pick" data-keys="전화 대행 무제한 하루 횟수 제한 통화 크레딧">
@@ -5598,10 +5631,13 @@ body.m3-zoom-open { overflow: hidden; }
         '</ul></div>';
     }
     var warn = d.warn ? '<div class="oc-warn oc-warn-top"><b>🛡️ 알아둘 주의사항</b><br>' + escHtml(d.warn) + '</div>' : '';
+    /* 12/17 — 그림 안내(extraHtml)가 있는 카드는 펼치자마자 그림부터 보이게 맨 위로 (대화형 주문서·복사 버튼 바로 위) */
+    var extraTop = d.extraHtml || '';
     return '<details class="order-card searchable" id="card-' + d.id + '" data-title="' + escHtml(d.title) + '">' +
       '<summary><span class="oc-head"><span class="oc-no">' + no + '</span>' +
       '<span class="oc-title">' + escHtml(d.title) + '<span class="oc-meta">' + escHtml(d.meta) + '</span></span></span></summary>' +
       '<div class="details-content">' +
+      extraTop +
       warn +
       '<div class="oc-sec"><div class="oc-label">💬 대화형 주문서</div>' +
       '<div class="' + (d.m === 1 ? 'copybox copybox-lines' : 'copybox') + '" id="copy-' + d.id + '">' +
@@ -5609,7 +5645,7 @@ body.m3-zoom-open { overflow: hidden; }
       '<div class="copy-actions"><button class="copy-btn" type="button" onclick="copyText(\'copy-' + d.id + '\', this)">📋 주문서 복사하기</button>' +
       '<span class="copy-note">복사한 뒤 피클 채팅창에 붙여넣고 전송</span></div></div>' +
       '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요<span class="tx-sub">고쳐 시키는 예시예요</span></div><ul>' + tips + '</ul></div>' +
-      info + (d.extraHtml || '') + examplesHtml(d) +
+      info + examplesHtml(d) +
       '</div></details>';
   }
 
