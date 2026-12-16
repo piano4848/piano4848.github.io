@@ -580,32 +580,52 @@
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 5개">5</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 6개">6</span>
     </div>
 
     <!-- 번호 목차 칩 -->
     <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
-      <button class="jump-chip" type="button" data-go="0" data-name="100% 쓰면 예약도 멈춤" aria-current="true">
+      <button class="jump-chip" type="button" data-go="0" data-name="캡처 사진 바로 첨부" aria-current="true">
+        <span class="jc-no">6호</span><span class="jc-t">캡처 사진 바로 첨부</span>
+      </button>
+      <button class="jump-chip" type="button" data-go="1" data-name="100% 쓰면 예약도 멈춤" aria-current="false">
         <span class="jc-no">5호</span><span class="jc-t">100% 쓰면 예약도 멈춤</span>
       </button>
-      <button class="jump-chip" type="button" data-go="1" data-name="웹 vs 앱" aria-current="false">
+      <button class="jump-chip" type="button" data-go="2" data-name="웹 vs 앱" aria-current="false">
         <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
       </button>
-      <button class="jump-chip" type="button" data-go="2" data-name="장보기 범위" aria-current="false">
+      <button class="jump-chip" type="button" data-go="3" data-name="장보기 범위" aria-current="false">
         <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
       </button>
-      <button class="jump-chip" type="button" data-go="3" data-name="루틴 심부름 4가지" aria-current="false">
+      <button class="jump-chip" type="button" data-go="4" data-name="루틴 심부름 4가지" aria-current="false">
         <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
       </button>
-      <button class="jump-chip" type="button" data-go="4" data-name="통화 중 접기" aria-current="false">
+      <button class="jump-chip" type="button" data-go="5" data-name="통화 중 접기" aria-current="false">
         <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
       </button>
     </nav>
 
     <div class="stage" id="stage">
 
-      <!-- 카드 05 — 2026-12-17 (맨 앞 = 가장 최근 꿀팁) -->
-      <article class="hcard view" id="honey-5">
+      <!-- 카드 06 — 2026-12-17 (맨 앞 = 가장 최근 꿀팁) -->
+      <article class="hcard view" id="honey-6">
+        <div class="hc-meta">
+          <span class="hc-no">06</span>
+          <span class="tag">첨부</span>
+          <time class="hc-date" datetime="2026-12-17">2026.12.17</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/quick-share-pickle.jpg" width="1320" height="1760" loading="eager"
+               alt="피클 꿀팁 포스터 — 캡처 직후 화면 맨 아래 공유 버튼을 누르고 공유 앱 목록에서 피클을 누르면 채팅창에 바로 첨부되는 두 단계 안내. 피클이 안 보이면 앱 줄을 왼쪽으로 밀거나 '… 더보기'에서 찾기">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">캡처한 사진, 갤러리 뒤지지 마세요!</h3>
+          <p class="hc-desc">캡처 직후 화면 맨 아래 <strong>공유</strong> 버튼을 누르고, 공유 앱 목록에서 <strong>'피클'</strong>을 누르면 채팅창에 바로 첨부됩니다. 피클이 안 보이면 앱 줄을 왼쪽으로 밀거나 <strong>'… 더보기'</strong>에서 찾아 보세요.</p>
+        </div>
+      </article>
+
+      <!-- 카드 05 — 2026-12-17 -->
+      <article class="hcard view" id="honey-5" hidden>
         <div class="hc-meta">
           <span class="hc-no">05</span>
           <span class="tag">사용량</span>
@@ -706,8 +726,8 @@
       <!--
         다음 꿀팁을 담을 때 (2026-12-17 — 최신이 맨 앞):
         1) 포스터를 img 폴더에 넣고
-        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-6" hidden>을
-           '맨 위(카드 05 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
+        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-7" hidden>을
+           '맨 위(카드 06 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
         3) 맨 위 목차 칩(.jump-chip)도 맨 앞에 하나 더 넣으면
         번호·총 개수·이전/다음이 저절로 맞춰집니다.
       -->
@@ -717,7 +737,7 @@
     <!-- 이전 · 다음 -->
     <div class="pager">
       <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
-      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">5</span></span>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">6</span></span>
       <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
     </div>
     <p class="sr-only" id="live" aria-live="polite"></p>
