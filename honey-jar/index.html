@@ -255,22 +255,27 @@
     font-size: 0.78rem;
   }
 
-  /* ===== 호수 목차 칩 ===== */
-  .jump {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
+  /* ===== 호수 목차 칩 — 빈틈 없는 2칸 칼각 그리드 (2026-12-17) ===== */
+  .jump-wrap {
     max-width: var(--card-max);
     margin: 0 auto 16px;
   }
-  .jump-chip {
-    display: inline-flex;
-    align-items: center;
+  .jump {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
     gap: 8px;
-    min-height: 44px;
-    max-width: 100%;
-    padding: 7px 14px 7px 8px;
-    border-radius: 999px;
+    margin: 0;
+  }
+  .jump-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 7px 11px 7px 8px;
+    border-radius: 13px;
     border: 1.5px solid var(--line);
     background: var(--surface);
     color: var(--text-sub);
@@ -281,17 +286,30 @@
     cursor: pointer;
     transition: background-color 0.18s, border-color 0.18s, color 0.18s, box-shadow 0.18s;
   }
+  .jump-chip[hidden] { display: none; }
   .jump-chip .jc-no {
     flex: 0 0 auto;
-    font-size: 0.82em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8em;
+    line-height: 1.25;
     color: #8A5A00;
     background: var(--honey-soft);
     border: 1px solid var(--honey-line);
     border-radius: 7px;
-    padding: 2px 7px;
+    padding: 3px 6px;
     white-space: nowrap;
   }
-  .jump-chip .jc-t { min-width: 0; }
+  .jump-chip .jc-t {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+  }
   .jump-chip:hover { border-color: var(--mint-border); color: var(--navy); }
   .jump-chip[aria-current="true"] {
     background: var(--navy-d);
@@ -305,6 +323,29 @@
     color: #3A2A00;
   }
   .jump-chip:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  /* 전체 보기 / 접기 — 얇고 깔끔한 토글 */
+  .jump-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 100%;
+    min-height: 40px;
+    margin: 8px 0 0;
+    padding: 5px 12px;
+    border-radius: 12px;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--navy);
+    font-family: var(--font-bithumb);
+    font-size: 0.82rem;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s;
+  }
+  .jump-toggle:hover { background: var(--surface); border-color: var(--mint-border); }
+  .jump-toggle:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+  .jump-toggle[hidden] { display: none; }
 
   /* ===== 한 장 무대 ===== */
   .stage { max-width: var(--card-max); margin: 0 auto; }
@@ -497,8 +538,10 @@
     .hero-hint { margin-top: 10px; padding-top: 9px; font-size: 0.8rem; }
     .jar-head { margin: 20px auto 10px; gap: 8px; }
     .jar-head h2 { font-size: 1.04rem; }
-    .jump { gap: 6px; margin: 0 auto 13px; }
-    .jump-chip { min-height: 42px; padding: 6px 12px 6px 7px; font-size: 0.84rem; }
+    .jump-wrap { margin: 0 auto 13px; }
+    .jump { gap: 7px; }
+    .jump-chip { min-height: 46px; padding: 6px 9px 6px 7px; gap: 6px; font-size: 0.84rem; }
+    .jump-toggle { min-height: 40px; margin-top: 7px; font-size: 0.8rem; }
     .hcard { border-radius: 18px; }
     .hc-meta { padding: 11px 13px 10px; }
     .hc-body { padding: 13px 14px 16px; }
@@ -510,7 +553,7 @@
   }
 
   @media (max-width: 380px) {
-    .jump-chip { font-size: 0.8rem; padding: 6px 10px 6px 6px; gap: 6px; }
+    .jump-chip { font-size: 0.8rem; padding: 5px 7px 5px 6px; gap: 5px; }
     .pg-btn { font-size: 0.92rem; padding: 0 6px; gap: 4px; }
     .pg-now { min-width: 46px; }
   }
@@ -583,27 +626,30 @@
       <span class="jar-count" id="jarCount" aria-label="꿀팁 6개">6</span>
     </div>
 
-    <!-- 번호 목차 칩 -->
-    <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
-      <button class="jump-chip" type="button" data-go="0" data-name="캡처 사진 바로 첨부" aria-current="true">
-        <span class="jc-no">6호</span><span class="jc-t">캡처 사진 바로 첨부</span>
-      </button>
-      <button class="jump-chip" type="button" data-go="1" data-name="100% 쓰면 예약도 멈춤" aria-current="false">
-        <span class="jc-no">5호</span><span class="jc-t">100% 쓰면 예약도 멈춤</span>
-      </button>
-      <button class="jump-chip" type="button" data-go="2" data-name="웹 vs 앱" aria-current="false">
-        <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
-      </button>
-      <button class="jump-chip" type="button" data-go="3" data-name="장보기 범위" aria-current="false">
-        <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
-      </button>
-      <button class="jump-chip" type="button" data-go="4" data-name="루틴 심부름 4가지" aria-current="false">
-        <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
-      </button>
-      <button class="jump-chip" type="button" data-go="5" data-name="통화 중 접기" aria-current="false">
-        <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
-      </button>
-    </nav>
+    <!-- 번호 목차 칩 — 2칸 그리드, 기본은 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 -->
+    <div class="jump-wrap">
+      <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
+        <button class="jump-chip" type="button" data-go="0" data-name="캡처 사진 바로 첨부" aria-current="true">
+          <span class="jc-no">6호</span><span class="jc-t">캡처 사진 바로 첨부</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="1" data-name="100% 쓰면 예약도 멈춤" aria-current="false">
+          <span class="jc-no">5호</span><span class="jc-t">100% 쓰면 예약도 멈춤</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="2" data-name="웹 vs 앱" aria-current="false">
+          <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="3" data-name="장보기 범위" aria-current="false">
+          <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="4" data-name="루틴 심부름 4가지" aria-current="false" hidden>
+          <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="5" data-name="통화 중 접기" aria-current="false" hidden>
+          <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
+        </button>
+      </nav>
+      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 6개 보기 (2개 더) ▾</button>
+    </div>
 
     <div class="stage" id="stage">
 
@@ -730,6 +776,7 @@
            '맨 위(카드 06 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
         3) 맨 위 목차 칩(.jump-chip)도 맨 앞에 하나 더 넣으면
         번호·총 개수·이전/다음이 저절로 맞춰집니다.
+        목차는 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 접히며, 그 글자와 개수도 자동입니다.
       -->
 
     </div>
@@ -775,13 +822,32 @@
   var totNo = document.getElementById('totNo');
   var live = document.getElementById('live');
   var stage = document.getElementById('stage');
+  var jumpToggle = document.getElementById('jumpToggle');
   var current = 0;
+  var MORE_FROM = 4;      /* 목차 기본 노출 — 최신 4개(2줄), 5번째부터는 '전체 보기'로 */
+  var chipsExpanded = false;
 
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* 목차 칩 접기/펼치기 상태와 토글 버튼 글자 맞추기 */
+  function syncChips() {
+    var extra = Math.max(0, chips.length - MORE_FROM);
+    chips.forEach(function (c, k) {
+      c.hidden = !chipsExpanded && k >= MORE_FROM;
+    });
+    if (!jumpToggle) return;
+    jumpToggle.hidden = extra === 0;
+    jumpToggle.setAttribute('aria-expanded', chipsExpanded ? 'true' : 'false');
+    jumpToggle.textContent = chipsExpanded
+      ? '접기 ▴'
+      : '전체 ' + chips.length + '개 보기 (' + extra + '개 더) ▾';
+  }
 
   function render(i, scroll) {
     if (!views.length) return;
     current = Math.max(0, Math.min(views.length - 1, i));
+    /* #honey-1·2호처럼 숨김 쪽 카드가 활성화되면 목차도 함께 펼칩니다 */
+    if (current >= MORE_FROM) chipsExpanded = true;
     views.forEach(function (v, k) {
       var on = (k === current);
       if (v.hidden === on) {
@@ -795,6 +861,7 @@
     chips.forEach(function (c, k) {
       c.setAttribute('aria-current', k === current ? 'true' : 'false');
     });
+    syncChips();
     prevBtn.disabled = current === 0;
     nextBtn.disabled = current === views.length - 1;
     nowNo.textContent = String(current + 1);
@@ -802,7 +869,8 @@
     var name = chips[current] ? chips[current].getAttribute('data-name') : '';
     live.textContent = (current + 1) + '호' + (name ? ' · ' + name : '');
     try {
-      history.replaceState(null, '', current === 0 ? location.pathname + location.search : '#honey-' + (current + 1));
+      /* 해시는 자리 순번이 아니라 카드 번호(#honey-6 · #honey-5 …)로 — 최신이 맨 앞이라 순번과 호수가 다릅니다 */
+      history.replaceState(null, '', current === 0 ? location.pathname + location.search : '#' + views[current].id);
     } catch (e) {}
     if (scroll) {
       var y = stage.getBoundingClientRect().top + window.pageYOffset - 14;
@@ -815,6 +883,17 @@
   chips.forEach(function (c) {
     c.addEventListener('click', function () { render(parseInt(c.getAttribute('data-go'), 10) || 0, true); });
   });
+  if (jumpToggle) {
+    jumpToggle.addEventListener('click', function () {
+      chipsExpanded = !chipsExpanded;
+      /* 접을 때 보고 있던 카드가 숨김 쪽(옛 호수)이면 맨 앞 최신 카드로 올려 목차와 상태를 맞춥니다 */
+      if (!chipsExpanded && current >= MORE_FROM) {
+        render(0, false);
+        return;
+      }
+      syncChips();
+    });
+  }
 
   /* PC에서는 좌우 화살표로도 넘기기 */
   document.addEventListener('keydown', function (e) {
