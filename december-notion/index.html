@@ -5202,7 +5202,7 @@ body.m3-zoom-open { overflow: hidden; }
   /* ---------- 1. 실시간 D-Day ----------
      '가장 가까운 다음 일정' 하나만 셉니다.
      · 미션 6개: 그 미션의 오픈 시각 기준 = 주문서 잠금이 풀리는 시각
-       (기본은 그 날 00:00, 미션 3은 12/14 오전 7시 → MISSION_OPEN_AT)
+       (기본은 그 날 00:00, 미션 3 = 12/14 오전 7시 · 미션 4 = 12/17 아침 8시 → MISSION_OPEN_AT 과 같은 시각으로 맞출 것)
        → 당일(오픈 시각~다음 날 00:00)에는 남은 시간 대신 '미션 N · 오늘'
      · 라이브 2개: 정해진 시각(밤 9시) 기준 → 당일에도 시각 카운트다운
      · 지난 일정은 후보에서 빠지므로, 창을 오래 열어 두어도 1초마다 도는
@@ -5214,7 +5214,7 @@ body.m3-zoom-open { overflow: hidden; }
     { label: '미션 2까지', at: new Date(2026, 11, 10, 0, 0, 0), mission: 2 },
     { label: '토요 번개 줌까지', at: new Date(2026, 11, 12, 21, 0, 0), mission: 0 },
     { label: '미션 3까지', at: new Date(2026, 11, 14, 7, 0, 0), mission: 3 },
-    { label: '미션 4까지', at: new Date(2026, 11, 17, 0, 0, 0), mission: 4 },
+    { label: '미션 4까지', at: new Date(2026, 11, 17, 8, 0, 0), mission: 4 },   /* ① MISSION_OPEN_AT.m4와 같은 시각 — 12/16 민영 님 지시로 08:00 */
     { label: '2차 라이브까지', at: new Date(2026, 11, 19, 21, 0, 0), mission: 0 },
     { label: '미션 5까지', at: new Date(2026, 11, 21, 0, 0, 0), mission: 5 },
     { label: '미션 6까지', at: new Date(2026, 11, 24, 0, 0, 0), mission: 6 }
