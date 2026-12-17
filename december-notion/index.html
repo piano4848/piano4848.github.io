@@ -2891,6 +2891,14 @@
   }
 .cal-guide-btn{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:7px 12px;border-radius:9px;border:1px solid #f0b44c;background:#fff;color:#8a5a00;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .cal-guide-btn:active{transform:scale(.98)}
+  /* 12/17 — 보안 1·2번 카드: 한눈에 따라 하는 3단계 */
+  .sec-steps{margin-top:8px;display:flex;flex-direction:column;gap:5px}
+  .sec-step{display:flex;gap:7px;align-items:flex-start;font-size:.82rem;line-height:1.5;color:var(--navy-d)}
+  .sec-step .n{flex:0 0 auto;width:17px;height:17px;margin-top:2px;border-radius:50%;background:#EBC46A;color:#4A3200;font-size:.68rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+  .sec-step em{font-style:normal;font-weight:800;color:var(--navy-d);background:#FFF3D6;border-radius:4px;padding:0 3px}
+  .sec-tip{margin:6px 0 0;font-size:.76rem;color:#8A5A00;line-height:1.45}
+  html.big-font .sec-step{font-size:.8rem;line-height:1.65}
+  html.big-font .sec-tip{font-size:.76rem;line-height:1.65}
 .cg-modal{position:fixed;inset:0;z-index:9999;background:rgba(12,16,24,.88);display:none;align-items:center;justify-content:center;padding:10px}
 .cg-modal.show{display:flex}
 .cg-wrap{width:100%;max-width:460px;height:min(92dvh,820px);background:#141923;color:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 50px rgba(0,0,0,.55)}
@@ -4914,13 +4922,26 @@ body.m3-zoom-open { overflow: hidden; }
         <span class="sec-no">1</span>
         <div class="sec-t">권한 설정</div>
         <div class="sec-d">비서가 어디까지 알아서 할지 3단계로 정합니다. <strong>중간 자율성</strong>을 권합니다 — 읽는 건 알아서, 전화·결제·해지는 허락을 받습니다.</div>
-        <span class="sec-path">나의 피클 → 권한 설정</span>
+        <div class="sec-steps">
+          <div class="sec-step"><span class="n">1</span><span>화면 맨 아래 <em>나의 피클</em>(사람 아이콘)을 눌러요</span></div>
+          <div class="sec-step"><span class="n">2</span><span><em>권한 설정</em>을 눌러요</span></div>
+          <div class="sec-step"><span class="n">3</span><span>막대를 가운데 <em>중간 자율성</em>에 맞춰요</span></div>
+        </div>
+        <span class="sec-path">나의 피클 → 권한 설정 → 중간 자율성</span>
+        <p class="sec-tip">이미 쓰고 계시면 <strong>막대만 그대로</strong> 두세요.</p>
+        <button type="button" class="cal-guide-btn" onclick="openSecGuide('sec1')">📱 그림으로 따라 하기 (2장)</button>
       </div>
       <div class="sec-card hot searchable" data-keys="피클 개선에 함께하기 학습 AI 학습 차단 12월 8일">
         <span class="sec-no">2</span>
         <div class="sec-t">피클 개선에 함께하기 끄기</div>
         <div class="sec-d"><strong>12/8부터 시행되는 새 개인정보 처리방침</strong>에서는 이 스위치가 켜져 있을 때 그 뒤의 대화·작업 기록을 모델 학습에 쓸 수 있습니다. 끄면 쓰지 않고, 기능은 그대로입니다. 기억 파일·카메라 화면·연결 계정 자료·저장한 카드와 로그인은 이 스위치와 상관없이 학습에 쓰이지 않습니다.</div>
-        <span class="sec-path">나의 피클 → 내 계정 → 피클 개선에 함께하기</span>
+        <div class="sec-steps">
+          <div class="sec-step"><span class="n">1</span><span><em>나의 피클</em>을 열고 <em>맨 아래</em>까지 내려요</span></div>
+          <div class="sec-step"><span class="n">2</span><span><em>내 계정</em>을 눌러요</span></div>
+          <div class="sec-step"><span class="n">3</span><span><em>피클 개선에 함께하기</em> 스위치를 <em>왼쪽(회색)</em>으로 꺼요</span></div>
+        </div>
+        <span class="sec-path">나의 피클 맨 아래 → 내 계정 → 피클 개선에 함께하기 → 스위치 왼쪽(회색)으로 끄기</span>
+        <button type="button" class="cal-guide-btn" onclick="openSecGuide('sec2')">📱 그림으로 따라 하기 (2장)</button>
       </div>
       <div class="sec-card searchable" data-keys="연결된 앱 및 서비스 메일 캘린더 드라이브 위치 연락처">
         <span class="sec-no">3</span>
@@ -6622,7 +6643,7 @@ body.m3-zoom-open { overflow: hidden; }
 <div class="cg-modal" id="calGuideModal" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)closeCalGuide()">
   <div class="cg-wrap">
     <div class="cg-top">
-      <div class="cg-title">📱 구글 캘린더 연결 그림 설명서</div>
+      <div class="cg-title" id="cgTitle">📱 구글 캘린더 연결 그림 설명서</div>
       <div class="cg-top-r">
         <span class="cg-badge" id="cgCounter">1 / 8</span>
         <button type="button" class="cg-close" onclick="closeCalGuide()" aria-label="닫기">✕</button>
@@ -6744,15 +6765,31 @@ body.m3-zoom-open { overflow: hidden; }
   var modal=document.getElementById('calGuideModal'), slides=document.getElementById('cgSlides'),
       counter=document.getElementById('cgCounter'), prog=document.getElementById('cgProgress'),
       prev=document.getElementById('cgPrev'), next=document.getElementById('cgNext'),
-      dotsEl=document.getElementById('cgDots'), total=8, cur=0, timer=null;
+      dotsEl=document.getElementById('cgDots'), titleEl=document.getElementById('cgTitle');
   if(!modal||!slides) return;
-  for(var i=0;i<total;i++){
-    (function(idx){
-      var d=document.createElement('div');
-      d.className='cg-dot'+(idx===0?' active':'');
-      d.onclick=function(){ cgGoTo(idx); };
-      dotsEl.appendChild(d);
-    })(i);
+  /* 12/17 — 보안 1·2번 카드도 같은 창을 씁니다.
+     원래 8장(구글 캘린더)은 그대로 보관해 두고, 카드마다 장수를 바꿔 끼웁니다. */
+  var CAL_HTML=slides.innerHTML;
+  var SETS={
+    cal:{title:'📱 구글 캘린더 연결 그림 설명서', html:null, total:8},
+    sec1:{title:'🛡️ 1번 권한 설정', total:2, html:
+      '<div class="cg-slide"><div class="cg-card"><div class="cg-stitle">1단계 · 나의 피클 → 권한 설정</div><div class="cg-sdesc">화면 <b>맨 아래 오른쪽 사람 아이콘</b>을 눌러 <b>나의 피클</b>을 열고, 목록에서 <b>권한 설정</b>을 눌러요. (그림 속 ① ②)</div></div><div class="cg-imgbox"><img src="img/sec1-step1.png" alt="1단계 · 나의 피클 → 권한 설정"></div></div>'+
+      '<div class="cg-slide"><div class="cg-card"><div class="cg-stitle">2단계 · 막대를 ‘중간 자율성’에</div><div class="cg-sdesc">파란 막대가 가운데 <b>중간 자율성</b>에 와 있으면 그대로 두세요. (그림 속 ③) 이미 쓰고 계시면 <b>막대만 그대로</b> 두시면 됩니다.</div></div><div class="cg-imgbox"><img src="img/sec1-step2.png" alt="2단계 · 중간 자율성"></div></div>'},
+    sec2:{title:'🛡️ 2번 피클 개선에 함께하기 끄기', total:2, html:
+      '<div class="cg-slide"><div class="cg-card"><div class="cg-stitle">1단계 · 나의 피클 맨 아래 ‘내 계정’</div><div class="cg-sdesc"><b>나의 피클</b>을 열고 <b>맨 아래까지</b> 내려 <b>내 계정</b>을 눌러요. (그림 속 ①)</div></div><div class="cg-imgbox"><img src="img/sec2-step1.png" alt="1단계 · 내 계정"></div></div>'+
+      '<div class="cg-slide"><div class="cg-card"><div class="cg-stitle">2단계 · 스위치를 왼쪽(회색)으로</div><div class="cg-sdesc"><b>피클 개선에 함께하기</b> 스위치를 눌러 <b>왼쪽(회색)</b>으로 옮기면 꺼진 거예요. (그림 속 ②)</div></div><div class="cg-imgbox"><img src="img/sec2-step2.png" alt="2단계 · 스위치 끄기"></div></div>'}
+  };
+  var total=8, cur=0, timer=null;
+  function buildDots(n){
+    dotsEl.innerHTML='';
+    for(var i=0;i<n;i++){
+      (function(idx){
+        var d=document.createElement('div');
+        d.className='cg-dot'+(idx===0?' active':'');
+        d.onclick=function(){ cgGoTo(idx); };
+        dotsEl.appendChild(d);
+      })(i);
+    }
   }
   function updateUI(idx){
     cur=idx;
@@ -6763,22 +6800,34 @@ body.m3-zoom-open { overflow: hidden; }
     next.textContent=(idx===total-1)?'완료 ✓':'다음 ▶';
     Array.from(dotsEl.children).forEach(function(d,i){ d.classList.toggle('active',i===idx); });
   }
+  function openSet(key){
+    var set=SETS[key]||SETS.cal;
+    slides.innerHTML=(set.html||CAL_HTML);
+    total=set.total;
+    if(titleEl) titleEl.textContent=set.title;
+    buildDots(total);
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden','false');
+    slides.scrollTo({left:0,behavior:'auto'});
+    updateUI(0);
+  }
   window.cgGoTo=function(idx){
     idx=Math.max(0,Math.min(total-1,idx));
     slides.scrollTo({left:idx*slides.clientWidth,behavior:'smooth'});
     updateUI(idx);
   };
   window.cgGo=function(delta){ cgGoTo(cur+delta); };
-  window.openCalGuide=function(){
-    modal.classList.add('show');
-    modal.setAttribute('aria-hidden','false');
-    slides.scrollTo({left:0,behavior:'auto'});
-    updateUI(0);
-  };
+  window.openCalGuide=function(){ openSet('cal'); };
+  window.openSecGuide=function(key){ openSet(key); };
   window.closeCalGuide=function(){
     modal.classList.remove('show');
     modal.setAttribute('aria-hidden','true');
   };
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Escape'&&e.key!=='Esc') return;
+    if(!modal.classList.contains('show')) return;
+    e.preventDefault(); closeCalGuide();
+  });
   slides.addEventListener('scroll',function(){
     clearTimeout(timer);
     timer=setTimeout(function(){
