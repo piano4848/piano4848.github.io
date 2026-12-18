@@ -623,35 +623,104 @@
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 6개">6</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 9개">9</span>
     </div>
 
     <!-- 번호 목차 칩 — 2칸 그리드, 기본은 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 -->
     <div class="jump-wrap">
       <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
-        <button class="jump-chip" type="button" data-go="0" data-name="캡처 사진 바로 첨부" aria-current="true">
+        <button class="jump-chip" type="button" data-go="0" data-name="보기 전용 링크 찾기" aria-current="true">
+          <span class="jc-no">9호</span><span class="jc-t">보기 전용 링크 찾기</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="1" data-name="앱 공유 3가지" aria-current="false">
+          <span class="jc-no">8호</span><span class="jc-t">앱 공유 3가지</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="2" data-name="전화 중 말로 수정" aria-current="false">
+          <span class="jc-no">7호</span><span class="jc-t">전화 중 말로 수정</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="3" data-name="캡처 사진 바로 첨부" aria-current="false">
           <span class="jc-no">6호</span><span class="jc-t">캡처 사진 바로 첨부</span>
         </button>
-        <button class="jump-chip" type="button" data-go="1" data-name="100% 쓰면 예약도 멈춤" aria-current="false">
+        <button class="jump-chip" type="button" data-go="4" data-name="100% 쓰면 예약도 멈춤" aria-current="false" hidden>
           <span class="jc-no">5호</span><span class="jc-t">100% 쓰면 예약도 멈춤</span>
         </button>
-        <button class="jump-chip" type="button" data-go="2" data-name="웹 vs 앱" aria-current="false">
+        <button class="jump-chip" type="button" data-go="5" data-name="웹 vs 앱" aria-current="false" hidden>
           <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
         </button>
-        <button class="jump-chip" type="button" data-go="3" data-name="장보기 범위" aria-current="false">
+        <button class="jump-chip" type="button" data-go="6" data-name="장보기 범위" aria-current="false" hidden>
           <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
         </button>
-        <button class="jump-chip" type="button" data-go="4" data-name="루틴 심부름 4가지" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="7" data-name="루틴 심부름 4가지" aria-current="false" hidden>
           <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
         </button>
-        <button class="jump-chip" type="button" data-go="5" data-name="통화 중 접기" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="8" data-name="통화 중 접기" aria-current="false" hidden>
           <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
         </button>
       </nav>
-      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 6개 보기 (2개 더) ▾</button>
+      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 9개 보기 (5개 더) ▾</button>
     </div>
 
     <div class="stage" id="stage">
+
+      <!-- 카드 09 — 2026-12-18 (맨 앞 = 가장 최근 꿀팁) -->
+      <article class="hcard view" id="honey-9">
+        <div class="hc-meta">
+          <span class="hc-no">09</span>
+          <span class="tag">공유</span>
+          <time class="hc-date" datetime="2026-12-18">2026.12.18</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/view-only-steps.jpg" width="1080" height="1440" loading="eager"
+               alt="피클 꿀팁 포스터 — 내 피클 앱 '보기 전용 링크' 찾는 두 단계. 1단계는 미니앱 화면 우측 상단 점 3개를 눌러 공유로 들어가기, 2단계는 연락처 목록을 끝까지 내려 보기 전용 링크 스위치를 켜고 링크 복사나 공유 누르기">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">내 피클 앱 '보기 전용 링크', 이렇게 찾으세요!</h3>
+          <p class="hc-desc">미니앱 화면 우측 상단 <strong>점 3개(⋯) → 공유</strong>로 들어가, 연락처 목록을 <strong>끝까지 내려</strong> '보기 전용 링크' 스위치를 켜 보세요. 스위치가 파란색으로 켜지면 <strong>'링크 복사'</strong>나 <strong>'공유'</strong> 버튼이 나타나요. 스위치가 안 보이면 목록을 더 내려 보세요.</p>
+        </div>
+      </article>
+
+      <!-- 카드 08 — 2026-12-18 -->
+      <article class="hcard view" id="honey-8" hidden>
+        <div class="hc-meta">
+          <span class="hc-no">08</span>
+          <span class="tag">공유</span>
+          <time class="hc-date" datetime="2026-12-18">2026.12.18</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/app-share-3ways.jpg" width="864" height="1152" loading="lazy"
+               alt="피클 꿀팁 포스터 — 내가 만든 피클 미니앱을 상황에 맞게 공유하는 세 가지 방법. 1 함께 쓰기는 초대하기(피클 가입·연락처 저장·상대 수락 필요), 2 화면만 보여 주기는 보기 전용 링크, 3 각자 따로 쓰기는 웹페이지 링크(GitHub 연동)">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">내가 만든 앱, 상황 따라 딱 맞게 공유하세요!</h3>
+          <p class="hc-desc">만든 앱을 <strong>같이 쓸지, 화면만 보여 줄지, 각자 따로 쓰게 할지</strong>에 따라 방법이 달라요. 모두 미니앱 화면 위의 <strong>⋯ → 공유</strong>에서 시작해요.</p>
+          <ul class="hc-shops">
+            <li class="ok"><b class="lb">🤝 같이 쓰기 — ① 초대하기</b> 피클 가입 · 연락처 저장 · 상대 수락이 필요해요.</li>
+            <li class="mid"><b class="lb">👀 보여 주기만 — ② 보기 전용 링크</b> 구경만 가능하고, 사용 요청이 오면 수락할 수 있어요.</li>
+            <li><b class="lb">🌐 각자 따로 쓰기 — ③ 웹페이지 링크</b> GitHub 연동 · 비서 버튼은 피클 앱 안에서만 작동해요.</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 카드 07 — 2026-12-18 -->
+      <article class="hcard view" id="honey-7" hidden>
+        <div class="hc-meta">
+          <span class="hc-no">07</span>
+          <span class="tag">통화</span>
+          <time class="hc-date" datetime="2026-12-18">2026.12.18</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/live-call-steer.jpg" width="864" height="1152" loading="lazy"
+               alt="피클 꿀팁 포스터 — 비서가 대신 전화하는 중에 말로 바로 고치기. 통화 중 내 채팅창에서 '아니, 월요일로 바꿔 줘!'라고 보내면 상대방에게 바로 전달되고, 할 말이 남았다면 전화를 끊기 전에 한 문장에 묶어 보내기">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">비서가 대신 전화할 때, 중간에 말로 바로 고치세요!</h3>
+          <p class="hc-desc">비서가 대신 전화하는 <strong>통화 중에도 채팅창은 열려 있어요.</strong> 바꿀 말이 생기면 채팅으로 한마디 보내면 상대방에게 바로 다시 여쭤봐요.</p>
+          <ul class="hc-shops">
+            <li class="mid"><b class="lb">📝 할 말이 남았다면</b> 전화를 끊기 전에 한 문장에 묶어 보내 보세요. 예: '오늘은 안 된다고 전하고 미안하다고도 해 줘!'</li>
+            <li class="ok"><b class="lb">🗂️ 실제 통화 기록은</b> ≡ 메뉴 → 다른 채팅에서 다시 볼 수 있어요.</li>
+          </ul>
+        </div>
+      </article>
 
       <!-- 카드 06 — 2026-12-17 (맨 앞 = 가장 최근 꿀팁) -->
       <article class="hcard view" id="honey-6">
@@ -772,8 +841,8 @@
       <!--
         다음 꿀팁을 담을 때 (2026-12-17 — 최신이 맨 앞):
         1) 포스터를 img 폴더에 넣고
-        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-7" hidden>을
-           '맨 위(카드 06 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
+        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-10" hidden>을
+           '맨 위(카드 09 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
         3) 맨 위 목차 칩(.jump-chip)도 맨 앞에 하나 더 넣으면
         번호·총 개수·이전/다음이 저절로 맞춰집니다.
         목차는 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 접히며, 그 글자와 개수도 자동입니다.
@@ -784,7 +853,7 @@
     <!-- 이전 · 다음 -->
     <div class="pager">
       <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
-      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">6</span></span>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">9</span></span>
       <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
     </div>
     <p class="sr-only" id="live" aria-live="polite"></p>
