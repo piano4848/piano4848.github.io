@@ -1545,6 +1545,71 @@
     word-break: keep-all;
   }
   .skill-card .sk-need b { color: #A83300; font-weight: 900; }
+
+  /* ---- 피클 구석구석 모아보기 버튼 & 모달 ---- */
+  .sk-vault-bar {
+    margin: 12px 0 14px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #FFF5EB 0%, #FFE4CA 100%);
+    border: 2px solid #F28C38;
+    box-shadow: 0 6px 16px rgba(217,98,20,0.12);
+  }
+  .sk-vault-txt { min-width: 0; flex: 1 1 210px; }
+  .sk-vault-txt b { display: block; font-family: var(--font-bithumb); font-size: 0.96rem; color: #7A3200; line-height: 1.35; }
+  .sk-vault-txt span { display: block; font-size: 0.8rem; color: #5C3A1E; margin-top: 2px; line-height: 1.4; }
+  .sk-vault-btn {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 15px; border-radius: 12px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #E86A14 0%, #C2550C 100%);
+    color: #fff; font-family: var(--font-main); font-size: 0.88rem; font-weight: 900;
+    box-shadow: 0 4px 12px rgba(194,85,12,0.28);
+  }
+  .sk-vault-btn:hover { filter: brightness(1.06); }
+  .sk-modal-backdrop {
+    position: fixed; inset: 0; z-index: 9500;
+    background: rgba(15, 23, 42, 0.62);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  .sk-modal-backdrop.show { display: flex; }
+  .sk-modal {
+    width: 100%; max-width: 680px; max-height: 88vh;
+    background: #FFFDF9; border-radius: 22px; border: 2px solid #F28C38;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .sk-modal-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 15px 18px; background: linear-gradient(135deg, #C2550C 0%, #A34606 100%); color: #fff;
+  }
+  .sk-modal-head h3 { margin: 0; font-family: var(--font-bithumb); font-size: 1.06rem; }
+  .sk-modal-close {
+    border: 0; background: rgba(255,255,255,0.2); color: #fff;
+    width: 32px; height: 32px; border-radius: 999px; font-size: 1rem; font-weight: 900; cursor: pointer;
+  }
+  .sk-modal-body { padding: 16px; overflow-y: auto; }
+  .sk-vault-item { margin-bottom: 18px; }
+  .sk-vault-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 7px;
+  }
+  .sk-vault-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: #FFF0DF; border: 1px solid #F28C38; color: #8A3A00;
+    font-size: 0.78rem; font-weight: 900;
+  }
+  .sk-vault-go {
+    border: 1px solid #E08A3C; background: #fff; color: #9A4204;
+    padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; cursor: pointer;
+  }
+  .sk-vault-lock {
+    padding: 14px 16px; border-radius: 16px;
+    background: #F4F6FA; border: 1.5px dashed #CBD5E1; color: #475569;
+    font-size: 0.86rem; line-height: 1.5;
+  }
+  .sk-vault-lock b { color: #1E293B; }
   .skill-card .sk-need > span { color: #7A3200; }
   /* 12/17 — 미션 4 '구석구석 써보기' 함께한 추억 도해 */
   .skill-card .md-fig { margin: 12px 0 0; }
@@ -3151,6 +3216,14 @@ body.m3-zoom-open { overflow: hidden; }
         </div>
       </div>
       <p class="nc-note">💡 <b>도장 기록 주의점</b> — 도장은 이 기기에만 저장돼요. 카톡 말고 <b>크롬·삼성 인터넷</b>으로 여세요.</p>
+    </div>
+
+    <div class="sk-vault-bar">
+      <div class="sk-vault-txt">
+        <b>🍊 피클 구석구석 모아보기</b>
+        <span>미션마다 흩어진 피클 안쪽 기능만 한 번에 모아 봐요 (미션 1~4 오픈 · 5~6 예정)</span>
+      </div>
+      <button type="button" class="sk-vault-btn" onclick="openSkillVaultModal()">🍊 한눈에 보기 →</button>
     </div>
 
     <div class="cal-card searchable reveal" data-keys="달력 일정 12월 라이브 미션 날짜 클릭">
@@ -6964,6 +7037,65 @@ body.m3-zoom-open { overflow: hidden; }
     var dy = e.changedTouches[0].clientY - sy;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.6) m3ZoomGo(dx < 0 ? 1 : -1);
   }, { passive: true });
+})();
+</script>
+
+<div class="sk-modal-backdrop" id="skVaultModal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="피클 구석구석 모아보기">
+  <div class="sk-modal">
+    <div class="sk-modal-head">
+      <h3>🍊 피클 구석구석 모아보기</h3>
+      <button type="button" class="sk-modal-close" onclick="closeSkillVaultModal()" aria-label="닫기">✕</button>
+    </div>
+    <div class="sk-modal-body" id="skVaultBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DATES = { 1: '12/7', 2: '12/10', 3: '12/14', 4: '12/17', 5: '12/21', 6: '12/24' };
+  window.openSkillVaultModal = function () {
+    var modal = document.getElementById('skVaultModal');
+    var body = document.getElementById('skVaultBody');
+    if (!modal || !body) return;
+    var html = '';
+    for (var m = 1; m <= 6; m++) {
+      var open = (typeof isMissionOpen === 'function') ? isMissionOpen(m) : (m <= 4);
+      if (!open) {
+        html += '<div class="sk-vault-item"><div class="sk-vault-lock">🔒 <b>미션 ' + m + ' (' + DATES[m] + ' 오픈 예정)</b><br>아직 공개 전이라 당일 날짜에 자동으로 열립니다.</div></div>';
+        continue;
+      }
+      var panel = document.getElementById('panel-m' + m);
+      var card = panel ? panel.querySelector('.skill-card') : null;
+      if (!card) continue;
+      var clone = card.cloneNode(true);
+      clone.style.margin = '0';
+      html += '<div class="sk-vault-item">'
+        + '<div class="sk-vault-meta">'
+        + '<span class="sk-vault-badge">📍 미션 ' + m + ' (' + DATES[m] + ')</span>'
+        + '<button type="button" class="sk-vault-go" onclick="closeSkillVaultModal(); goTab(\'m' + m + '\')">미션 ' + m + ' 열기 →</button>'
+        + '</div>'
+        + clone.outerHTML
+        + '</div>';
+    }
+    body.innerHTML = html;
+    modal.classList.add('show');
+    modal.setAttribute('aria-hidden', 'false');
+  };
+  window.closeSkillVaultModal = function () {
+    var modal = document.getElementById('skVaultModal');
+    if (!modal) return;
+    modal.classList.remove('show');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+  var modalEl = document.getElementById('skVaultModal');
+  if (modalEl) {
+    modalEl.addEventListener('click', function (e) {
+      if (e.target === modalEl) closeSkillVaultModal();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeSkillVaultModal();
+  });
 })();
 </script>
 </body>
