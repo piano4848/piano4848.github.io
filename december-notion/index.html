@@ -3078,8 +3078,8 @@
     padding: 8px; text-align: center; cursor: pointer;
   }
   .share-shot-card img {
-    width: 100%; height: 220px; object-fit: cover; object-position: top;
-    border-radius: 8px; display: block;
+    width: 100%; height: auto; max-height: 320px; object-fit: contain;
+    background: #F6F7F6; border-radius: 8px; display: block;
   }
   .share-shot-cap {
     margin-top: 6px; font-size: 0.78rem; font-weight: 800; color: var(--text);
@@ -4721,31 +4721,28 @@ body.m3-zoom-open { overflow: hidden; }
         </div>
 
         <div class="live2-practice-box">
-          <h4>2️⃣ 내 앱 디자인 고르기 &amp; 입히기 (쉬운 순서대로 4단계)</h4>
+          <h4>2️⃣ 내 앱 디자인 고르기 &amp; 입히기</h4>
+          <p style="margin:4px 0 8px;font-size:0.88rem;color:var(--text-sub);line-height:1.5;">
+            아래 사이트에서 마음에 드는 스타일 카드를 눌러 <b>복사</b>한 뒤 피클에 붙여 넣거나, 원하는 디자인 사진 1장을 올리고 <b>“이 스타일로 바꿔 줘”</b> 말하시면 됩니다!
+          </p>
           <a class="live2-link-btn" href="https://piano4848.github.io/design-presets/?v=1219-5" target="_blank" rel="noopener">🎨 내 앱 디자인 24선 보러 가기 →</a>
-          <div class="live2-summary" style="margin-top:8px;margin-bottom:8px;">
-            <strong>① 핀터레스트에서 직접 골라 바꾸기</strong><br>
-            핀터레스트에서 <code>앱 디자인</code> 또는 영어로 <code>app UI</code>, <code>mobile app UI design</code>을 검색해 마음에 드는 화면을 저장(캡처)하세요. 피클 채팅창에 사진을 올리고 <b>“다른 건 그대로 두고, 방금 만든 앱을 이 스타일로 디자인해 줘”</b>라고 말하면 됩니다.<br><br>
-            <strong>② 찾는 것도 귀찮을 땐 → ‘내 앱 디자인 24선’ 바로 쓰기</strong><br>
-            위 [내 앱 디자인 24선] 사이트도 똑같이 그렇게 골라 모아 만든 거예요! 마음에 드는 스타일 카드를 <b>클릭</b>한 뒤, 아래에 나오는 <b>‘📋 복사’ 버튼</b>을 눌러 피클 채팅창에 그대로 붙여 넣으세요. <i>(이미 만든 앱을 바꿀 땐 맨 앞에 “방금 만든 앱을 이 스타일로 바꿔 줘” 한 줄만 보태세요!)</i><br><br>
-            <strong>③ 나만의 ‘앱 디자인 보관함’ 만들어 두기</strong><br>
-            핀터레스트에서 마음에 드는 디자인 사진들을 한 번에 모아 피클에 올리고 <b>“필요할 때마다 꺼내 쓸 수 있는 나만의 앱 디자인 보관함 앱을 만들어 줘”</b>라고 시키면 나만의 디자인 창고가 만들어집니다.<br><br>
-            <strong>④ 쓰면서 내 손에 맞게 계속 다듬기</strong><br>
-            만드는 건 금방이지만, 진짜 실력은 여기서부터예요! 내가 실제로 사용해 보면서 <b>필요한 기능을 넣고 불필요한 건 빼면서 내 손에 맞게 다듬어 갑니다.</b>
-          </div>
-          <div class="live2-copy-card" style="margin-top:8px;">
-            <pre class="live2-copy-pre" id="live2DesignPrompt">방금 만든 '내 피클 단골 주문서' 앱에서 기능과 내용은 그대로 두고, 디자인과 색감·분위기만 내가 첨부한 이 사진(또는 고른 스타일)으로 바꿔 줘.</pre>
-            <button type="button" class="live2-copy-btn" onclick="copyText('live2DesignPrompt', this)">📋 디자인 바꾸기 한 줄 주문서 복사</button>
-          </div>
-          <div class="live2-summary" style="margin-top:8px;margin-bottom:0;background:#FFFDF5;border-color:#F0D990;">
-            <strong>💡 참고사항 — 디자인은 어디까지 따라 될까요?</strong><br>
-            사진을 올려도 100% 똑같이 복제되지는 않고, 주로 <b>색감·카드 모양·전체 배치 분위기</b> 위주로 참고가 됩니다.<br>
-            만약 사진 속 꽃·캐릭터 같은 <b>그림 요소까지 비슷하게 살리고 싶다면</b>, 아래 한 마디를 더 붙여 주세요! <i>(※ 그림 생성 사용량이 조금 더 들어 최애 앱에만 추천해요)</i>
-            <div class="live2-copy-card" style="margin-top:6px;">
-              <pre class="live2-copy-pre" id="live2IllustTipPrompt">이 사진에 들어간 그림 요소 느낌도 살리고 싶어요. 어울리는 포인트 일러스트 1장만 새로 그려서 배경은 투명하게 지운 뒤, 글자랑 겹치지 않게 자연스럽게 넣어 줘.</pre>
-              <button type="button" class="live2-copy-btn" onclick="copyText('live2IllustTipPrompt', this)">📋 그림 요소까지 살리는 한 줄 복사</button>
+          <details class="reveal" style="margin-top:6px;">
+            <summary>📖 핀터레스트·디자인 보관함 &amp; 그림 요소 살리는 팁 펼쳐 보기</summary>
+            <div class="details-content" style="font-size:0.86rem;line-height:1.55;">
+              <strong>① 핀터레스트에서 직접 골라 바꾸기</strong><br>
+              핀터레스트에서 <code>앱 디자인</code> 또는 <code>app UI</code>를 검색해 마음에 드는 화면을 저장한 뒤, 피클에 올리고 <b>“다른 건 그대로 두고, 이 스타일로 디자인해 줘”</b>라고 말하세요.<br><br>
+              <strong>② 나만의 ‘앱 디자인 보관함’ 만들어 두기</strong><br>
+              마음에 드는 디자인 사진들을 한 번에 피클에 올리고 <b>“필요할 때마다 꺼내 쓸 수 있는 나만의 앱 디자인 보관함 앱을 만들어 줘”</b>라고 시키면 나만의 창고가 만들어집니다.<br><br>
+              <strong>③ 쓰면서 내 손에 맞게 다듬기</strong><br>
+              만드는 건 금방이지만, 내가 직접 써 보면서 필요한 기능을 넣고 빼면서 내 손에 맞게 다듬어 가는 게 진짜 실력입니다.<br><br>
+              <strong>💡 참고 — 그림(꽃·캐릭터) 요소까지 살리고 싶을 때</strong><br>
+              사진만 올리면 주로 색감·배치 위주로 참고됩니다. 그림 요소까지 살리고 싶을 땐 아래 문장을 함께 보내세요. <i>(※ 최애 앱에만 추천)</i>
+              <div class="polish-card" style="margin-top:6px;">
+                <pre class="polish-pre" id="live2IllustTipPrompt">이 사진에 들어간 그림 요소 느낌도 살리고 싶어요. 어울리는 포인트 일러스트 1장만 새로 그려서 배경은 투명하게 지운 뒤, 글자랑 겹치지 않게 자연스럽게 넣어 줘.</pre>
+                <button type="button" class="polish-mini-btn" onclick="copyText('live2IllustTipPrompt', this)">📋 복사</button>
+              </div>
             </div>
-          </div>
+          </details>
         </div>
 
         <div class="live2-practice-box">
@@ -4810,10 +4807,10 @@ body.m3-zoom-open { overflow: hidden; }
           </div>
           <div class="share-step-box">
             <strong>③ 웹페이지 링크 (누구나 쓰는 무료 인터넷 주소·홈 화면 앱으로 줄 때)</strong><br>
-            이 방법은 무료 온라인 전시장인 <b>GitHub(깃허브)</b> 계정이 피클에 먼저 연결되어 있어야 합니다. 연결한 뒤 아래 한 줄만 붙여 넣으세요!
-            <div class="live2-copy-card" style="margin-top:6px;">
-              <pre class="live2-copy-pre" id="live2GithubShare">방금 만든 이 미니앱을 GitHub 웹페이지 주소로 올려서 누구나 열 수 있게 링크 만들어 줘.</pre>
-              <button type="button" class="live2-copy-btn" onclick="copyText('live2GithubShare', this)">📋 GitHub 웹페이지 올리기 복사</button>
+            무료 온라인 전시장인 <b>GitHub(깃허브)</b> 계정이 피클에 먼저 연결되어 있어야 합니다. 연결한 뒤 아래 한 줄만 시키세요!
+            <div class="polish-card" style="margin-top:6px;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;">
+              <pre class="polish-pre" id="live2GithubShare" style="flex:1;">방금 만든 이 미니앱을 GitHub 웹페이지 주소로 올려서 누구나 열 수 있게 링크 만들어 줘.</pre>
+              <button type="button" class="polish-mini-btn" onclick="copyText('live2GithubShare', this)" style="align-self:center;white-space:nowrap;">📋 복사</button>
             </div>
           </div>
         </div>
