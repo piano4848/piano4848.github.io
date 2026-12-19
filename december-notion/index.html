@@ -433,7 +433,8 @@
   /* 좁은 화면 전용 짧은 이름 */
   .t-mo { display: none; }
   @media (min-width: 641px) {
-    .tab-group.core .tab, .tab-group.mission .tab { flex: 1 1 0; }
+    .tab-group.core, .tab-group.mission { flex-wrap: wrap; }
+    .tab-group.core .tab, .tab-group.mission .tab { flex: 1 1 auto; min-width: fit-content; padding: 9px 10px; }
   }
 
   /* 3. 실시간 원터치 키워드 검색 허브 */
