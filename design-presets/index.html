@@ -78,10 +78,10 @@
   }
   .count b { color: var(--gold); font-weight: 700; }
   .count .tip { font-size: 11.5px; opacity: .85; }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; } }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (min-width: 560px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; } }
   @media (min-width: 840px) {
-    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; }
     header, main { padding-left: 22px; padding-right: 22px; }
     .pills { margin-left: -22px; margin-right: -22px; padding-left: 22px; padding-right: 22px; }
   }
@@ -97,11 +97,30 @@
     -webkit-tap-highlight-color: transparent;
   }
   .shot:active .thumb img { transform: scale(1.02); }
-  .thumb { display: block; aspect-ratio: 4 / 5; background: #F6F1E7; overflow: hidden; }
+  .thumb {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    aspect-ratio: 4 / 5; padding: 14px;
+    background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #EFECE4 100%);
+    overflow: hidden;
+  }
+  .thumb::before {
+    content: ""; position: absolute; inset: -16px;
+    background: inherit; filter: blur(18px); opacity: .75; z-index: 0;
+  }
   .thumb img {
+    position: relative; z-index: 1;
     display: block; width: 100%; height: 100%;
-    object-fit: cover; object-position: 50% 34%;
+    object-fit: contain; border-radius: 12px;
+    filter: drop-shadow(0 8px 18px rgba(30,25,20,0.12));
     transition: transform .3s ease;
+  }
+  .big-no {
+    position: absolute; top: 10px; left: 10px; z-index: 3;
+    min-width: 36px; height: 32px; padding: 0 9px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 10px; background: #1A1D22; color: #FFD43B;
+    font-family: Pretendard, sans-serif; font-weight: 900; font-size: 16px;
+    letter-spacing: -0.02em; box-shadow: 0 4px 10px rgba(0,0,0,0.22);
   }
   .meta { display: block; padding: 9px 11px 12px; }
   .ttl {
@@ -110,7 +129,7 @@
     font-size: 14px; line-height: 1.34; letter-spacing: -0.01em; color: #26201A;
     word-break: keep-all; overflow-wrap: anywhere;
   }
-  .ttl .no { font-family: Pretendard, sans-serif; font-weight: 800; font-size: 12px; color: var(--gold); margin-right: 1px; }
+  .ttl .no { font-family: Pretendard, sans-serif; font-weight: 900; font-size: 15px; color: #B45309; margin-right: 3px; }
   .feat {
     display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
     margin-top: 5px; font-size: 11.5px; line-height: 1.45; color: #7C7061; letter-spacing: -0.01em;
@@ -342,6 +361,7 @@
   <div class="grid" id="grid">
       <article class="card" data-n="1" data-cat="cute">
         <button class="shot" type="button" data-open="1" aria-label="1번 복숭아 냥이 파스텔 크게 보기">
+          <span class="big-no">01</span>
           <span class="thumb"><img src="img/01.jpg" alt="1번 복숭아 냥이 파스텔 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
             <span class="ttl"><span class="no">1.</span> 🍑 복숭아 냥이 파스텔</span>
@@ -355,6 +375,7 @@
       </article>
       <article class="card" data-n="2" data-cat="cute">
         <button class="shot" type="button" data-open="2" aria-label="2번 크림 일러스트 플래너 크게 보기">
+          <span class="big-no">02</span>
           <span class="thumb"><img src="img/02.jpg" alt="2번 크림 일러스트 플래너 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
             <span class="ttl"><span class="no">2.</span> 🌼 크림 일러스트 플래너</span>
@@ -367,23 +388,11 @@
         <div class="restore-wrap"><button class="restore" type="button" data-restore="2">♻️ 목록으로 복구</button></div>
       </article>
       <article class="card" data-n="3" data-cat="cute">
-        <button class="shot" type="button" data-open="3" aria-label="3번 손그림 격자 루틴 수첩 크게 보기">
-          <span class="thumb"><img src="img/03.jpg" alt="3번 손그림 격자 루틴 수첩 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">3.</span> 🗓️ 손그림 격자 루틴 수첩</span>
-            <span class="feat">격자 칸마다 손그림 아이콘, 초록 요일 체크 칩</span>
-            <span class="chips"><i style="background:#FBFBF9"></i><i style="background:#CEE1E8"></i><i style="background:#8FCB5E"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="3" aria-pressed="false" aria-label="3번 손그림 격자 루틴 수첩 찜하기">☆</button>
-        <button class="trash" type="button" data-del="3" aria-label="3번 손그림 격자 루틴 수첩 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="3">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="4" data-cat="cute">
         <button class="shot" type="button" data-open="4" aria-label="4번 몽환 일러스트 그라데이션 크게 보기">
+          <span class="big-no">03</span>
           <span class="thumb"><img src="img/04.jpg" alt="4번 몽환 일러스트 그라데이션 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
-            <span class="ttl"><span class="no">4.</span> 🌅 몽환 일러스트 그라데이션</span>
+            <span class="ttl"><span class="no">3.</span> 🌅 몽환 일러스트 그라데이션</span>
             <span class="feat">몽환적인 파스텔 풍경 일러스트, 그라데이션 뮤직 플레이어</span>
             <span class="chips"><i style="background:#D8E5EB"></i><i style="background:#60A2B4"></i><i style="background:#EEB5CC"></i></span>
           </span>
@@ -392,76 +401,12 @@
         <button class="trash" type="button" data-del="4" aria-label="4번 몽환 일러스트 그라데이션 목록에서 지우기">🗑️</button>
         <div class="restore-wrap"><button class="restore" type="button" data-restore="4">♻️ 목록으로 복구</button></div>
       </article>
-      <article class="card" data-n="5" data-cat="cute">
-        <button class="shot" type="button" data-open="5" aria-label="5번 코랄 곡선 웰니스 크게 보기">
-          <span class="thumb"><img src="img/05.jpg" alt="5번 코랄 곡선 웰니스 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">5.</span> 🧘 코랄 곡선 웰니스</span>
-            <span class="feat">흰 바탕에 코랄 물결 곡선, 손그림 인물과 둥근 검정 버튼</span>
-            <span class="chips"><i style="background:#F4F4F3"></i><i style="background:#F9A799"></i><i style="background:#252525"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="5" aria-pressed="false" aria-label="5번 코랄 곡선 웰니스 찜하기">☆</button>
-        <button class="trash" type="button" data-del="5" aria-label="5번 코랄 곡선 웰니스 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="5">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="6" data-cat="cute">
-        <button class="shot" type="button" data-open="6" aria-label="6번 파스텔 풍경 일러스트 위젯 크게 보기">
-          <span class="thumb"><img src="img/06.jpg" alt="6번 파스텔 풍경 일러스트 위젯 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">6.</span> 🏞️ 파스텔 풍경 일러스트 위젯</span>
-            <span class="feat">분홍빛 바탕에 파스텔 산·나무 일러스트 카드 여덟 장</span>
-            <span class="chips"><i style="background:#F2E5E0"></i><i style="background:#D4AAAC"></i><i style="background:#2B314E"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="6" aria-pressed="false" aria-label="6번 파스텔 풍경 일러스트 위젯 찜하기">☆</button>
-        <button class="trash" type="button" data-del="6" aria-label="6번 파스텔 풍경 일러스트 위젯 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="6">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="7" data-cat="pop">
-        <button class="shot" type="button" data-open="7" aria-label="7번 블루 코랄 일러스트 크게 보기">
-          <span class="thumb"><img src="img/07.jpg" alt="7번 블루 코랄 일러스트 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">7.</span> 🎨 블루 코랄 일러스트</span>
-            <span class="feat">코발트 프레임 위 피치 카드, 손그림 선과 옐로우 포인트</span>
-            <span class="chips"><i style="background:#2A3AA0"></i><i style="background:#F7D9CF"></i><i style="background:#F5C542"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="7" aria-pressed="false" aria-label="7번 블루 코랄 일러스트 찜하기">☆</button>
-        <button class="trash" type="button" data-del="7" aria-label="7번 블루 코랄 일러스트 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="7">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="8" data-cat="pop">
-        <button class="shot" type="button" data-open="8" aria-label="8번 팝업 네오 브루탈 (옐로우) 크게 보기">
-          <span class="thumb"><img src="img/08.jpg" alt="8번 팝업 네오 브루탈 (옐로우) 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">8.</span> ⚡ 팝업 네오 브루탈 (옐로우)</span>
-            <span class="feat">굵은 검은 테두리·입체 그림자, 원색 폴더 탭</span>
-            <span class="chips"><i style="background:#FFD11A"></i><i style="background:#F0417E"></i><i style="background:#7B5CE0"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="8" aria-pressed="false" aria-label="8번 팝업 네오 브루탈 (옐로우) 찜하기">☆</button>
-        <button class="trash" type="button" data-del="8" aria-label="8번 팝업 네오 브루탈 (옐로우) 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="8">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="9" data-cat="pop">
-        <button class="shot" type="button" data-open="9" aria-label="9번 라임·핫핑크 팝 일러스트 크게 보기">
-          <span class="thumb"><img src="img/09.jpg" alt="9번 라임·핫핑크 팝 일러스트 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">9.</span> 🍋 라임·핫핑크 팝 일러스트</span>
-            <span class="feat">형광 라임·핫핑크 바탕, 굵은 영문 타이포</span>
-            <span class="chips"><i style="background:#D9F24B"></i><i style="background:#F23A7B"></i><i style="background:#314405"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="9" aria-pressed="false" aria-label="9번 라임·핫핑크 팝 일러스트 찜하기">☆</button>
-        <button class="trash" type="button" data-del="9" aria-label="9번 라임·핫핑크 팝 일러스트 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="9">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="10" data-cat="pop">
+      <article class="card" data-n="4" data-cat="pop">
         <button class="shot" type="button" data-open="10" aria-label="10번 블루·옐로우 아트 팝 크게 보기">
+          <span class="big-no">04</span>
           <span class="thumb"><img src="img/10.jpg" alt="10번 블루·옐로우 아트 팝 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
-            <span class="ttl"><span class="no">10.</span> 🟦 블루·옐로우 아트 팝</span>
+            <span class="ttl"><span class="no">4.</span> 🟦 블루·옐로우 아트 팝</span>
             <span class="feat">코발트 블루·버터 옐로우 원색 대비, 팝아트 인물과 꽃</span>
             <span class="chips"><i style="background:#304DC4"></i><i style="background:#FBE18F"></i><i style="background:#1E1919"></i></span>
           </span>
@@ -470,8 +415,93 @@
         <button class="trash" type="button" data-del="10" aria-label="10번 블루·옐로우 아트 팝 목록에서 지우기">🗑️</button>
         <div class="restore-wrap"><button class="restore" type="button" data-restore="10">♻️ 목록으로 복구</button></div>
       </article>
+      <article class="card" data-n="5" data-cat="calm">
+        <button class="shot" type="button" data-open="13" aria-label="13번 웜 샌드 갤러리 크게 보기">
+          <span class="big-no">05</span>
+          <span class="thumb"><img src="img/13.jpg" alt="13번 웜 샌드 갤러리 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">5.</span> 🏺 웜 샌드 갤러리</span>
+            <span class="feat">모래·베이지·딥 브라운, 여백 넉넉한 미니멀</span>
+            <span class="chips"><i style="background:#EFE7DD"></i><i style="background:#A59385"></i><i style="background:#64594F"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="13" aria-pressed="false" aria-label="13번 웜 샌드 갤러리 찜하기">☆</button>
+        <button class="trash" type="button" data-del="13" aria-label="13번 웜 샌드 갤러리 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="13">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="6" data-cat="calm">
+        <button class="shot" type="button" data-open="17" aria-label="17번 레드 세리프 매거진 크게 보기">
+          <span class="big-no">06</span>
+          <span class="thumb"><img src="img/17.jpg" alt="17번 레드 세리프 매거진 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">6.</span> 📰 레드 세리프 매거진</span>
+            <span class="feat">베이지 바탕에 큰 빨강 세리프 제목, 사진을 겹친 매거진 표지</span>
+            <span class="chips"><i style="background:#D8D4C9"></i><i style="background:#D94635"></i><i style="background:#1C1C1B"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="17" aria-pressed="false" aria-label="17번 레드 세리프 매거진 찜하기">☆</button>
+        <button class="trash" type="button" data-del="17" aria-label="17번 레드 세리프 매거진 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="17">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="7" data-cat="calm">
+        <button class="shot" type="button" data-open="18" aria-label="18번 사막 블러 글래스모피즘 크게 보기">
+          <span class="big-no">07</span>
+          <span class="thumb"><img src="img/18.jpg" alt="18번 사막 블러 글래스모피즘 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">7.</span> 🏜️ 사막 블러 글래스모피즘</span>
+            <span class="feat">붉은 사막 사진 위에 뿌옇게 번진 유리 카드</span>
+            <span class="chips"><i style="background:#F0E0DB"></i><i style="background:#C08A80"></i><i style="background:#5E342E"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="18" aria-pressed="false" aria-label="18번 사막 블러 글래스모피즘 찜하기">☆</button>
+        <button class="trash" type="button" data-del="18" aria-label="18번 사막 블러 글래스모피즘 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="18">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="8" data-cat="dark">
+        <button class="shot" type="button" data-open="21" aria-label="21번 라벤더 유리 글래스 크게 보기">
+          <span class="big-no">08</span>
+          <span class="thumb"><img src="img/21.jpg" alt="21번 라벤더 유리 글래스 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">8.</span> 🫧 라벤더 유리 글래스</span>
+            <span class="feat">반투명 유리 질감, 연보라·하늘 그라데이션</span>
+            <span class="chips"><i style="background:#CFD6F3"></i><i style="background:#A9C4EE"></i><i style="background:#6F79C0"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="21" aria-pressed="false" aria-label="21번 라벤더 유리 글래스 찜하기">☆</button>
+        <button class="trash" type="button" data-del="21" aria-label="21번 라벤더 유리 글래스 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="21">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="9" data-cat="pop">
+        <button class="shot" type="button" data-open="7" aria-label="7번 블루 코랄 일러스트 크게 보기">
+          <span class="big-no">09</span>
+          <span class="thumb"><img src="img/07.jpg" alt="7번 블루 코랄 일러스트 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">9.</span> 🎨 블루 코랄 일러스트</span>
+            <span class="feat">코발트 프레임 위 피치 카드, 손그림 선과 옐로우 포인트</span>
+            <span class="chips"><i style="background:#2A3AA0"></i><i style="background:#F7D9CF"></i><i style="background:#F5C542"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="7" aria-pressed="false" aria-label="7번 블루 코랄 일러스트 찜하기">☆</button>
+        <button class="trash" type="button" data-del="7" aria-label="7번 블루 코랄 일러스트 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="7">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="10" data-cat="pop">
+        <button class="shot" type="button" data-open="9" aria-label="9번 라임·핫핑크 팝 일러스트 크게 보기">
+          <span class="big-no">10</span>
+          <span class="thumb"><img src="img/09.jpg" alt="9번 라임·핫핑크 팝 일러스트 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">10.</span> 🍋 라임·핫핑크 팝 일러스트</span>
+            <span class="feat">형광 라임·핫핑크 바탕, 굵은 영문 타이포</span>
+            <span class="chips"><i style="background:#D9F24B"></i><i style="background:#F23A7B"></i><i style="background:#314405"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="9" aria-pressed="false" aria-label="9번 라임·핫핑크 팝 일러스트 찜하기">☆</button>
+        <button class="trash" type="button" data-del="9" aria-label="9번 라임·핫핑크 팝 일러스트 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="9">♻️ 목록으로 복구</button></div>
+      </article>
       <article class="card" data-n="11" data-cat="pop">
         <button class="shot" type="button" data-open="11" aria-label="11번 하비가나이즈 네오 브루탈 크게 보기">
+          <span class="big-no">11</span>
           <span class="thumb"><img src="img/11.jpg" alt="11번 하비가나이즈 네오 브루탈 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
             <span class="ttl"><span class="no">11.</span> 🧩 하비가나이즈 네오 브루탈</span>
@@ -483,141 +513,12 @@
         <button class="trash" type="button" data-del="11" aria-label="11번 하비가나이즈 네오 브루탈 목록에서 지우기">🗑️</button>
         <div class="restore-wrap"><button class="restore" type="button" data-restore="11">♻️ 목록으로 복구</button></div>
       </article>
-      <article class="card" data-n="12" data-cat="calm">
-        <button class="shot" type="button" data-open="12" aria-label="12번 아트 저널 에디토리얼 크게 보기">
-          <span class="thumb"><img src="img/12.jpg" alt="12번 아트 저널 에디토리얼 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">12.</span> 🏛️ 아트 저널 에디토리얼</span>
-            <span class="feat">종이 질감에 세리프 큰 제목, 갤러리 잡지 같은 여백</span>
-            <span class="chips"><i style="background:#F2EDE6"></i><i style="background:#2E2A24"></i><i style="background:#9A8F80"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="12" aria-pressed="false" aria-label="12번 아트 저널 에디토리얼 찜하기">☆</button>
-        <button class="trash" type="button" data-del="12" aria-label="12번 아트 저널 에디토리얼 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="12">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="13" data-cat="calm">
-        <button class="shot" type="button" data-open="13" aria-label="13번 웜 샌드 갤러리 크게 보기">
-          <span class="thumb"><img src="img/13.jpg" alt="13번 웜 샌드 갤러리 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">13.</span> 🏺 웜 샌드 갤러리</span>
-            <span class="feat">모래·베이지·딥 브라운, 여백 넉넉한 미니멀</span>
-            <span class="chips"><i style="background:#EFE7DD"></i><i style="background:#A59385"></i><i style="background:#64594F"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="13" aria-pressed="false" aria-label="13번 웜 샌드 갤러리 찜하기">☆</button>
-        <button class="trash" type="button" data-del="13" aria-label="13번 웜 샌드 갤러리 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="13">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="14" data-cat="calm">
-        <button class="shot" type="button" data-open="14" aria-label="14번 블룸 종이 인덱스 저널 크게 보기">
-          <span class="thumb"><img src="img/14.jpg" alt="14번 블룸 종이 인덱스 저널 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">14.</span> 🗂️ 블룸 종이 인덱스 저널</span>
-            <span class="feat">크림 종이 질감에 핑크 'bloom' 로고, 탭을 넘기는 커피 저널</span>
-            <span class="chips"><i style="background:#EFEBE5"></i><i style="background:#E86497"></i><i style="background:#6F8F77"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="14" aria-pressed="false" aria-label="14번 블룸 종이 인덱스 저널 찜하기">☆</button>
-        <button class="trash" type="button" data-del="14" aria-label="14번 블룸 종이 인덱스 저널 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="14">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="15" data-cat="calm">
-        <button class="shot" type="button" data-open="15" aria-label="15번 MAROVA 클래식 명화 갤러리 크게 보기">
-          <span class="thumb"><img src="img/15.jpg" alt="15번 MAROVA 클래식 명화 갤러리 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">15.</span> 🖼️ MAROVA 클래식 명화 갤러리</span>
-            <span class="feat">아이보리 바탕에 명화 작품 카드, 올리브 빛 버튼의 미술관 앱</span>
-            <span class="chips"><i style="background:#F8F8EE"></i><i style="background:#83827D"></i><i style="background:#565033"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="15" aria-pressed="false" aria-label="15번 MAROVA 클래식 명화 갤러리 찜하기">☆</button>
-        <button class="trash" type="button" data-del="15" aria-label="15번 MAROVA 클래식 명화 갤러리 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="15">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="16" data-cat="calm">
-        <button class="shot" type="button" data-open="16" aria-label="16번 레드·블랙 판화 에디토리얼 크게 보기">
-          <span class="thumb"><img src="img/16.jpg" alt="16번 레드·블랙 판화 에디토리얼 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">16.</span> 🌊 레드·블랙 판화 에디토리얼</span>
-            <span class="feat">빨강·검정 판화 물결에 점 묘사, 책 읽는 화면</span>
-            <span class="chips"><i style="background:#EDEADF"></i><i style="background:#E42128"></i><i style="background:#151313"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="16" aria-pressed="false" aria-label="16번 레드·블랙 판화 에디토리얼 찜하기">☆</button>
-        <button class="trash" type="button" data-del="16" aria-label="16번 레드·블랙 판화 에디토리얼 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="16">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="17" data-cat="calm">
-        <button class="shot" type="button" data-open="17" aria-label="17번 레드 세리프 매거진 크게 보기">
-          <span class="thumb"><img src="img/17.jpg" alt="17번 레드 세리프 매거진 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">17.</span> 📰 레드 세리프 매거진</span>
-            <span class="feat">베이지 바탕에 큰 빨강 세리프 제목, 사진을 겹친 매거진 표지</span>
-            <span class="chips"><i style="background:#D8D4C9"></i><i style="background:#D94635"></i><i style="background:#1C1C1B"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="17" aria-pressed="false" aria-label="17번 레드 세리프 매거진 찜하기">☆</button>
-        <button class="trash" type="button" data-del="17" aria-label="17번 레드 세리프 매거진 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="17">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="18" data-cat="calm">
-        <button class="shot" type="button" data-open="18" aria-label="18번 사막 블러 글래스모피즘 크게 보기">
-          <span class="thumb"><img src="img/18.jpg" alt="18번 사막 블러 글래스모피즘 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">18.</span> 🏜️ 사막 블러 글래스모피즘</span>
-            <span class="feat">붉은 사막 사진 위에 뿌옇게 번진 유리 카드</span>
-            <span class="chips"><i style="background:#F0E0DB"></i><i style="background:#C08A80"></i><i style="background:#5E342E"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="18" aria-pressed="false" aria-label="18번 사막 블러 글래스모피즘 찜하기">☆</button>
-        <button class="trash" type="button" data-del="18" aria-label="18번 사막 블러 글래스모피즘 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="18">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="19" data-cat="calm">
-        <button class="shot" type="button" data-open="19" aria-label="19번 소프트 뉴모피즘 차트 크게 보기">
-          <span class="thumb"><img src="img/19.jpg" alt="19번 소프트 뉴모피즘 차트 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">19.</span> 📊 소프트 뉴모피즘 차트</span>
-            <span class="feat">하늘 빛 바탕에 말랑하게 도드라진 카드, 핑크·오렌지 차트</span>
-            <span class="chips"><i style="background:#E4EDF7"></i><i style="background:#F3769D"></i><i style="background:#F58D6C"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="19" aria-pressed="false" aria-label="19번 소프트 뉴모피즘 차트 찜하기">☆</button>
-        <button class="trash" type="button" data-del="19" aria-label="19번 소프트 뉴모피즘 차트 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="19">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="20" data-cat="dark">
-        <button class="shot" type="button" data-open="20" aria-label="20번 미드나잇 퍼플 다크 크게 보기">
-          <span class="thumb"><img src="img/20.jpg" alt="20번 미드나잇 퍼플 다크 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">20.</span> 🌙 미드나잇 퍼플 다크</span>
-            <span class="feat">밤하늘 다크 배경에 은은한 보라 네온</span>
-            <span class="chips"><i style="background:#101322"></i><i style="background:#2B2540"></i><i style="background:#9C8BD8"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="20" aria-pressed="false" aria-label="20번 미드나잇 퍼플 다크 찜하기">☆</button>
-        <button class="trash" type="button" data-del="20" aria-label="20번 미드나잇 퍼플 다크 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="20">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="21" data-cat="dark">
-        <button class="shot" type="button" data-open="21" aria-label="21번 라벤더 유리 글래스 크게 보기">
-          <span class="thumb"><img src="img/21.jpg" alt="21번 라벤더 유리 글래스 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
-          <span class="meta">
-            <span class="ttl"><span class="no">21.</span> 🫧 라벤더 유리 글래스</span>
-            <span class="feat">반투명 유리 질감, 연보라·하늘 그라데이션</span>
-            <span class="chips"><i style="background:#CFD6F3"></i><i style="background:#A9C4EE"></i><i style="background:#6F79C0"></i></span>
-          </span>
-        </button>
-        <button class="fav" type="button" data-fav="21" aria-pressed="false" aria-label="21번 라벤더 유리 글래스 찜하기">☆</button>
-        <button class="trash" type="button" data-del="21" aria-label="21번 라벤더 유리 글래스 목록에서 지우기">🗑️</button>
-        <div class="restore-wrap"><button class="restore" type="button" data-restore="21">♻️ 목록으로 복구</button></div>
-      </article>
-      <article class="card" data-n="22" data-cat="dark">
+      <article class="card" data-n="12" data-cat="dark">
         <button class="shot" type="button" data-open="22" aria-label="22번 레트로 픽셀 오락실 크게 보기">
+          <span class="big-no">12</span>
           <span class="thumb"><img src="img/22.jpg" alt="22번 레트로 픽셀 오락실 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
-            <span class="ttl"><span class="no">22.</span> 👾 레트로 픽셀 오락실</span>
+            <span class="ttl"><span class="no">12.</span> 👾 레트로 픽셀 오락실</span>
             <span class="feat">도트 픽셀 아이콘, 다크 퍼플에 형광 라임</span>
             <span class="chips"><i style="background:#221A50"></i><i style="background:#B9E33F"></i><i style="background:#F1E5D3"></i></span>
           </span>
@@ -626,8 +527,149 @@
         <button class="trash" type="button" data-del="22" aria-label="22번 레트로 픽셀 오락실 목록에서 지우기">🗑️</button>
         <div class="restore-wrap"><button class="restore" type="button" data-restore="22">♻️ 목록으로 복구</button></div>
       </article>
+      <article class="card" data-n="13" data-cat="cute">
+        <button class="shot" type="button" data-open="5" aria-label="5번 코랄 곡선 웰니스 크게 보기">
+          <span class="big-no">13</span>
+          <span class="thumb"><img src="img/05.jpg" alt="5번 코랄 곡선 웰니스 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">13.</span> 🧘 코랄 곡선 웰니스</span>
+            <span class="feat">흰 바탕에 코랄 물결 곡선, 손그림 인물과 둥근 검정 버튼</span>
+            <span class="chips"><i style="background:#F4F4F3"></i><i style="background:#F9A799"></i><i style="background:#252525"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="5" aria-pressed="false" aria-label="5번 코랄 곡선 웰니스 찜하기">☆</button>
+        <button class="trash" type="button" data-del="5" aria-label="5번 코랄 곡선 웰니스 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="5">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="14" data-cat="calm">
+        <button class="shot" type="button" data-open="15" aria-label="15번 MAROVA 클래식 명화 갤러리 크게 보기">
+          <span class="big-no">14</span>
+          <span class="thumb"><img src="img/15.jpg" alt="15번 MAROVA 클래식 명화 갤러리 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">14.</span> 🖼️ MAROVA 클래식 명화 갤러리</span>
+            <span class="feat">아이보리 바탕에 명화 작품 카드, 올리브 빛 버튼의 미술관 앱</span>
+            <span class="chips"><i style="background:#F8F8EE"></i><i style="background:#83827D"></i><i style="background:#565033"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="15" aria-pressed="false" aria-label="15번 MAROVA 클래식 명화 갤러리 찜하기">☆</button>
+        <button class="trash" type="button" data-del="15" aria-label="15번 MAROVA 클래식 명화 갤러리 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="15">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="15" data-cat="calm">
+        <button class="shot" type="button" data-open="16" aria-label="16번 레드·블랙 판화 에디토리얼 크게 보기">
+          <span class="big-no">15</span>
+          <span class="thumb"><img src="img/16.jpg" alt="16번 레드·블랙 판화 에디토리얼 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">15.</span> 🌊 레드·블랙 판화 에디토리얼</span>
+            <span class="feat">빨강·검정 판화 물결에 점 묘사, 책 읽는 화면</span>
+            <span class="chips"><i style="background:#EDEADF"></i><i style="background:#E42128"></i><i style="background:#151313"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="16" aria-pressed="false" aria-label="16번 레드·블랙 판화 에디토리얼 찜하기">☆</button>
+        <button class="trash" type="button" data-del="16" aria-label="16번 레드·블랙 판화 에디토리얼 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="16">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="16" data-cat="dark">
+        <button class="shot" type="button" data-open="20" aria-label="20번 미드나잇 퍼플 다크 크게 보기">
+          <span class="big-no">16</span>
+          <span class="thumb"><img src="img/20.jpg" alt="20번 미드나잇 퍼플 다크 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">16.</span> 🌙 미드나잇 퍼플 다크</span>
+            <span class="feat">밤하늘 다크 배경에 은은한 보라 네온</span>
+            <span class="chips"><i style="background:#101322"></i><i style="background:#2B2540"></i><i style="background:#9C8BD8"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="20" aria-pressed="false" aria-label="20번 미드나잇 퍼플 다크 찜하기">☆</button>
+        <button class="trash" type="button" data-del="20" aria-label="20번 미드나잇 퍼플 다크 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="20">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="17" data-cat="cute">
+        <button class="shot" type="button" data-open="3" aria-label="3번 손그림 격자 루틴 수첩 크게 보기">
+          <span class="big-no">17</span>
+          <span class="thumb"><img src="img/03.jpg" alt="3번 손그림 격자 루틴 수첩 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">17.</span> 🗓️ 손그림 격자 루틴 수첩</span>
+            <span class="feat">격자 칸마다 손그림 아이콘, 초록 요일 체크 칩</span>
+            <span class="chips"><i style="background:#FBFBF9"></i><i style="background:#CEE1E8"></i><i style="background:#8FCB5E"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="3" aria-pressed="false" aria-label="3번 손그림 격자 루틴 수첩 찜하기">☆</button>
+        <button class="trash" type="button" data-del="3" aria-label="3번 손그림 격자 루틴 수첩 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="3">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="18" data-cat="pop">
+        <button class="shot" type="button" data-open="8" aria-label="8번 팝업 네오 브루탈 (옐로우) 크게 보기">
+          <span class="big-no">18</span>
+          <span class="thumb"><img src="img/08.jpg" alt="8번 팝업 네오 브루탈 (옐로우) 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">18.</span> ⚡ 팝업 네오 브루탈 (옐로우)</span>
+            <span class="feat">굵은 검은 테두리·입체 그림자, 원색 폴더 탭</span>
+            <span class="chips"><i style="background:#FFD11A"></i><i style="background:#F0417E"></i><i style="background:#7B5CE0"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="8" aria-pressed="false" aria-label="8번 팝업 네오 브루탈 (옐로우) 찜하기">☆</button>
+        <button class="trash" type="button" data-del="8" aria-label="8번 팝업 네오 브루탈 (옐로우) 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="8">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="19" data-cat="calm">
+        <button class="shot" type="button" data-open="12" aria-label="12번 아트 저널 에디토리얼 크게 보기">
+          <span class="big-no">19</span>
+          <span class="thumb"><img src="img/12.jpg" alt="12번 아트 저널 에디토리얼 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">19.</span> 🏛️ 아트 저널 에디토리얼</span>
+            <span class="feat">종이 질감에 세리프 큰 제목, 갤러리 잡지 같은 여백</span>
+            <span class="chips"><i style="background:#F2EDE6"></i><i style="background:#2E2A24"></i><i style="background:#9A8F80"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="12" aria-pressed="false" aria-label="12번 아트 저널 에디토리얼 찜하기">☆</button>
+        <button class="trash" type="button" data-del="12" aria-label="12번 아트 저널 에디토리얼 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="12">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="20" data-cat="calm">
+        <button class="shot" type="button" data-open="14" aria-label="14번 블룸 종이 인덱스 저널 크게 보기">
+          <span class="big-no">20</span>
+          <span class="thumb"><img src="img/14.jpg" alt="14번 블룸 종이 인덱스 저널 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">20.</span> 🗂️ 블룸 종이 인덱스 저널</span>
+            <span class="feat">크림 종이 질감에 핑크 'bloom' 로고, 탭을 넘기는 커피 저널</span>
+            <span class="chips"><i style="background:#EFEBE5"></i><i style="background:#E86497"></i><i style="background:#6F8F77"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="14" aria-pressed="false" aria-label="14번 블룸 종이 인덱스 저널 찜하기">☆</button>
+        <button class="trash" type="button" data-del="14" aria-label="14번 블룸 종이 인덱스 저널 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="14">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="21" data-cat="cute">
+        <button class="shot" type="button" data-open="6" aria-label="6번 파스텔 풍경 일러스트 위젯 크게 보기">
+          <span class="big-no">21</span>
+          <span class="thumb"><img src="img/06.jpg" alt="6번 파스텔 풍경 일러스트 위젯 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">21.</span> 🏞️ 파스텔 풍경 일러스트 위젯</span>
+            <span class="feat">분홍빛 바탕에 파스텔 산·나무 일러스트 카드 여덟 장</span>
+            <span class="chips"><i style="background:#F2E5E0"></i><i style="background:#D4AAAC"></i><i style="background:#2B314E"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="6" aria-pressed="false" aria-label="6번 파스텔 풍경 일러스트 위젯 찜하기">☆</button>
+        <button class="trash" type="button" data-del="6" aria-label="6번 파스텔 풍경 일러스트 위젯 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="6">♻️ 목록으로 복구</button></div>
+      </article>
+      <article class="card" data-n="22" data-cat="calm">
+        <button class="shot" type="button" data-open="19" aria-label="19번 소프트 뉴모피즘 차트 크게 보기">
+          <span class="big-no">22</span>
+          <span class="thumb"><img src="img/19.jpg" alt="19번 소프트 뉴모피즘 차트 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
+          <span class="meta">
+            <span class="ttl"><span class="no">22.</span> 📊 소프트 뉴모피즘 차트</span>
+            <span class="feat">하늘 빛 바탕에 말랑하게 도드라진 카드, 핑크·오렌지 차트</span>
+            <span class="chips"><i style="background:#E4EDF7"></i><i style="background:#F3769D"></i><i style="background:#F58D6C"></i></span>
+          </span>
+        </button>
+        <button class="fav" type="button" data-fav="19" aria-pressed="false" aria-label="19번 소프트 뉴모피즘 차트 찜하기">☆</button>
+        <button class="trash" type="button" data-del="19" aria-label="19번 소프트 뉴모피즘 차트 목록에서 지우기">🗑️</button>
+        <div class="restore-wrap"><button class="restore" type="button" data-restore="19">♻️ 목록으로 복구</button></div>
+      </article>
       <article class="card" data-n="23" data-cat="dark">
         <button class="shot" type="button" data-open="23" aria-label="23번 럭셔리 다크 인테리어 크게 보기">
+          <span class="big-no">23</span>
           <span class="thumb"><img src="img/23.jpg" alt="23번 럭셔리 다크 인테리어 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
             <span class="ttl"><span class="no">23.</span> 🛋️ 럭셔리 다크 인테리어</span>
@@ -641,6 +683,7 @@
       </article>
       <article class="card" data-n="24" data-cat="dark">
         <button class="shot" type="button" data-open="24" aria-label="24번 보랏빛 신비 일러스트 카드 크게 보기">
+          <span class="big-no">24</span>
           <span class="thumb"><img src="img/24.jpg" alt="24번 보랏빛 신비 일러스트 카드 화면 예시" loading="lazy" decoding="async" width="720" height="900"></span>
           <span class="meta">
             <span class="ttl"><span class="no">24.</span> 🔮 보랏빛 신비 일러스트 카드</span>
