@@ -2993,16 +2993,26 @@
   }
   .live2-copy-pre {
     margin: 0; white-space: pre-wrap; word-break: keep-all;
-    font-family: var(--font-main); font-size: 0.9rem; line-height: 1.65;
-    color: var(--ink); font-weight: 700;
+    font-family: inherit; font-size: 0.92rem; line-height: 1.65;
+    color: var(--text); font-weight: 700;
   }
   .live2-copy-btn {
-    margin-top: 10px; width: 100%; padding: 12px 16px;
+    margin-top: 10px; width: 100%; padding: 13px 16px;
     border-radius: 12px; border: 0; cursor: pointer;
-    background: var(--green); color: #fff;
-    font-family: var(--font-main); font-size: 0.94rem; font-weight: 900;
+    background: linear-gradient(135deg, #1E6F50 0%, #144D37 100%);
+    color: #FFFFFF !important;
+    font-family: inherit; font-size: 0.96rem; font-weight: 900;
+    box-shadow: 0 4px 12px rgba(20,77,55,0.22);
   }
-  .live2-copy-btn:hover { filter: brightness(1.06); }
+  .live2-copy-btn:hover { filter: brightness(1.07); }
+  .live2-link-btn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    width: 100%; padding: 12px 16px; margin-bottom: 10px;
+    border-radius: 12px; border: 2px solid #D97706;
+    background: #FFFBEB; color: #92400E !important;
+    text-decoration: none; font-size: 0.95rem; font-weight: 900;
+  }
+  .live2-link-btn:hover { background: #FEF3C7; }
   .live2-sec-big {
     display: flex; align-items: center; justify-content: center; gap: 8px;
     width: 100%; padding: 15px 18px; margin-bottom: 12px;
@@ -4608,19 +4618,40 @@ body.m3-zoom-open { overflow: hidden; }
         </p>
 
         <div class="live2-practice-box">
-          <h4>🛠️ 다듬을 때 바로 써먹는 만능 주문서 5가지</h4>
+          <h4>1️⃣ 처음 앱 만들기 — ‘내 피클 단골 주문서’ 복붙 주문서</h4>
+          <div class="live2-copy-card" style="margin-top:8px;">
+            <pre class="live2-copy-pre" id="live2MakeAppPrompt">내가 자주 쓰는 피클 주문서를 상황별로 모아 두고 바로 복사해 쓰는 '내 피클 단골 주문서' 미니앱을 만들어 줘. 아래 4가지가 꼭 들어가게 짜 줘.
+1) 상황별 분류 4가지(길들이기·실수막기 / 똑똑하게 기억시키기 / 크레딧 아끼기 / 자주 쓰는 일상 심부름)
+2) 내가 '새 주문서 추가'에 문구 한 줄만 적으면, 제목과 분류는 네가 알아서 정해 저장해 주기
+3) 각 카드마다 버튼 하나로 문구가 바로 복사되게 하기
+4) 글씨는 크고 여백은 넉넉하게, 어르신도 눈이 편하게 만들기</pre>
+            <button type="button" class="live2-copy-btn" onclick="copyText('live2MakeAppPrompt', this)">📋 앱 만들기 주문서 복사하기</button>
+          </div>
+        </div>
+
+        <div class="live2-practice-box">
+          <h4>2️⃣ 내 앱 디자인 고르기 &amp; 입히기</h4>
+          <a class="live2-link-btn" href="https://piano4848.github.io/design-presets/?v=1218" target="_blank" rel="noopener">🎨 내 앱 디자인 24선 보러 가기 →</a>
+          <div class="live2-copy-card" style="margin-top:8px;">
+            <pre class="live2-copy-pre" id="live2DesignPrompt">방금 만든 '내 피클 단골 주문서' 앱에서 기능과 내용은 그대로 두고, 디자인과 색감·분위기만 내가 고른 [OO번] 스타일로 바꿔 줘.</pre>
+            <button type="button" class="live2-copy-btn" onclick="copyText('live2DesignPrompt', this)">📋 디자인 바꾸기 주문서 복사하기</button>
+          </div>
+        </div>
+
+        <div class="live2-practice-box">
+          <h4>3️⃣ 내 손에 맞게 다듬기 — 만능 다듬기 주문서 5가지</h4>
           <div class="live2-copy-card" style="margin-top:8px;">
             <pre class="live2-copy-pre" id="live2PolishPrompt">1) 글씨가 작고 답답해요. 어르신도 눈이 편하게 글씨 크고 여백 넉넉하게 고쳐 줘.
 2) 다른 건 그대로 두고, [고칠 부분]만 [바꿀 내용]으로 바꿔 줘.
 3) 버튼을 꾹 누를 때 손맛 나게 색깔과 반응도 넣어 줘.
 4) 내가 직접 문구를 추가하고 지울 수 있게 바꿔 줘.
 5) 지금 화면에서 빠진 거나 어색한 부분 없는지 한 번 점검해 줘.</pre>
-            <button type="button" class="live2-copy-btn" onclick="copyText('live2PolishPrompt', this)">📋 만능 다듬기 주문서 5가지 복사</button>
+            <button type="button" class="live2-copy-btn" onclick="copyText('live2PolishPrompt', this)">📋 만능 다듬기 주문서 5가지 복사하기</button>
           </div>
         </div>
 
         <div class="live2-practice-box">
-          <h4>🔗 다 만든 미니앱, 누구에게 어떻게 나눠 줄까요?</h4>
+          <h4>4️⃣ 다 만든 미니앱, 누구에게 어떻게 나눠 줄까요?</h4>
           <div class="live2-ppt-wrap" style="margin-bottom:6px;">
             <img src="./assets/live2/ppt-share-3ways.png" alt="미니앱 공유 3가지 완벽 구별법">
           </div>
