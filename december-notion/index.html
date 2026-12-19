@@ -1000,12 +1000,18 @@
   .sec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 10px; margin-top: 10px; }
   .sec-card {
     position: relative;
+    display: flex;
+    flex-direction: column;
     border: 1.5px solid var(--line);
     border-radius: 14px;
     padding: 12px 14px 12px;
     background: var(--surface);
   }
+  .sec-card .sec-path { margin-bottom: 10px; }
+  .sec-card .cal-guide-btn { margin-top: auto; width: 100%; justify-content: center; }
   .sec-card.hot { border-color: #EBC46A; background: linear-gradient(180deg, #FFF9EA 0%, var(--surface) 70%); }
+  .sec-card.live2-focus { border: 2px solid #1E6F50; background: linear-gradient(180deg, #E8F6EF 0%, #FFFFFF 75%); }
+  .sec-live-badge { display: inline-block; align-self: flex-start; margin-bottom: 6px; padding: 3px 8px; border-radius: 99px; background: #1E6F50; color: #fff; font-size: 0.72rem; font-weight: 800; }
   .sec-no {
     position: absolute; top: 11px; right: 12px;
     font-family: var(--font-bithumb);
@@ -5251,8 +5257,9 @@ body.m3-zoom-open { overflow: hidden; }
         <span class="sec-path">나의 피클 → 연결된 결제 수단</span>
         <button type="button" class="cal-guide-btn" onclick="openSecGuide('sec5')">📱 그림으로 따라 하기 (1장)</button>
       </div>
-      <div class="sec-card searchable" data-keys="정보 공개 범위 설정 누구에게도 말하지 않는 것 4단계">
+      <div class="sec-card live2-focus searchable" data-keys="정보 공개 범위 설정 누구에게도 말하지 않는 것 4단계">
         <span class="sec-no">6</span>
+        <span class="sec-live-badge">🔥 오늘 2차 실습</span>
         <div class="sec-t">6. 정보 공개 범위 설정</div>
         <div class="sec-d">세 겹으로 막습니다. ① 누구에게도 말하지 않는 것 ② 서비스별 ‘말하지 않음’ ③ 사람별 4단계. 사람에게 말하는 범위를 정하는 설정입니다.</div>
         <span class="sec-path">나의 피클 → 정보 공개 범위 설정</span>
