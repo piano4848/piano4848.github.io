@@ -1,0 +1,20 @@
+{
+  "name": "내 앱 디자인 24선 · 생각나름",
+  "short_name": "디자인24선",
+  "start_url": "/design-presets/",
+  "display": "standalone",
+  "background_color": "#FFFDF8",
+  "theme_color": "#FFFDF8",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
