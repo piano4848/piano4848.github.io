@@ -432,9 +432,14 @@
   .tab-group.mission .tab.active .t-num { color: #FFD98A; }
   /* 좁은 화면 전용 짧은 이름 */
   .t-mo { display: none; }
-  @media (min-width: 641px) {
-    .tab-group.core, .tab-group.mission { flex-wrap: wrap; }
-    .tab-group.core .tab, .tab-group.mission .tab { flex: 1 1 auto; min-width: fit-content; padding: 9px 10px; }
+  @media (min-width: 641px) and (max-width: 920px) {
+    .t-pc { display: none; }
+    .t-mo { display: inline; }
+    .tab-group.core, .tab-group.mission { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+    .tab-group.core .tab, .tab-group.mission .tab { padding: 8px 4px; font-size: 0.78rem; }
+  }
+  @media (min-width: 921px) {
+    .tab-group.core .tab, .tab-group.mission .tab { flex: 1 1 0; }
   }
 
   /* 3. 실시간 원터치 키워드 검색 허브 */
