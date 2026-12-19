@@ -7315,5 +7315,32 @@ body.m3-zoom-open { overflow: hidden; }
   })();
 })();
 </script>
+<div class="ppt-zoom-modal" id="pptZoomModal" aria-hidden="true">
+  <button type="button" class="ppt-zoom-close" id="pptZoomClose">✕ 닫기</button>
+  <img id="pptZoomImg" src="" alt="확대 보기">
+</div>
+<script>
+  (function () {
+    var modal = document.getElementById('pptZoomModal');
+    var zoomImg = document.getElementById('pptZoomImg');
+    var closeBtn = document.getElementById('pptZoomClose');
+    if (!modal || !zoomImg) return;
+    document.querySelectorAll('.live2-ppt-wrap img').forEach(function (img) {
+      img.addEventListener('click', function () {
+        zoomImg.src = img.src;
+        zoomImg.alt = img.alt || '확대 보기';
+        modal.classList.add('show');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    });
+    function closeZoom() {
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+    if (closeBtn) closeBtn.addEventListener('click', closeZoom);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeZoom(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
+  })();
+</script>
 </body>
 </html>
