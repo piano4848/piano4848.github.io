@@ -1548,26 +1548,17 @@
 
   /* ---- 피클 구석구석 모아보기 버튼 & 모달 ---- */
   .sk-vault-bar {
-    margin: 12px 0 14px;
-    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-    padding: 12px 14px;
-    border-radius: 16px;
-    background: linear-gradient(135deg, #FFF5EB 0%, #FFE4CA 100%);
-    border: 2px solid #F28C38;
-    box-shadow: 0 6px 16px rgba(217,98,20,0.12);
+    margin: 10px 0 14px;
   }
-  .sk-vault-txt { min-width: 0; flex: 1 1 210px; }
-  .sk-vault-txt b { display: block; font-family: var(--font-bithumb); font-size: 0.96rem; color: #7A3200; line-height: 1.35; }
-  .sk-vault-txt span { display: block; font-size: 0.8rem; color: #5C3A1E; margin-top: 2px; line-height: 1.4; }
   .sk-vault-btn {
-    flex: 0 0 auto;
-    display: inline-flex; align-items: center; gap: 6px;
-    padding: 10px 15px; border-radius: 12px; border: 0; cursor: pointer;
-    background: linear-gradient(135deg, #E86A14 0%, #C2550C 100%);
-    color: #fff; font-family: var(--font-main); font-size: 0.88rem; font-weight: 900;
-    box-shadow: 0 4px 12px rgba(194,85,12,0.28);
+    width: 100%;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 16px; border-radius: 14px; border: 2px solid #F28C38; cursor: pointer;
+    background: linear-gradient(135deg, #FFF5EB 0%, #FFE4CA 100%);
+    color: #9A4204; font-family: var(--font-bithumb); font-size: 0.94rem; font-weight: 900;
+    box-shadow: 0 4px 12px rgba(217,98,20,0.12);
   }
-  .sk-vault-btn:hover { filter: brightness(1.06); }
+  .sk-vault-btn:hover { filter: brightness(0.98); }
   .sk-modal-backdrop {
     position: fixed; inset: 0; z-index: 9500;
     background: rgba(15, 23, 42, 0.62);
@@ -3192,40 +3183,6 @@ body.m3-zoom-open { overflow: hidden; }
 
   <!-- ================= 전체 일정 & 달력 ================= -->
   <section class="panel active" id="panel-all" data-panel="all" role="tabpanel" aria-labelledby="tab-all">
-    <!-- ===== 내 비서 한 줄 인사 바 ===== -->
-    <div class="name-card" id="nameCard">
-      <div class="nb-row">
-        <span class="nb-avatar" id="ncAvatar"><img src="./pickle-avatar.png" alt="피클 비서 캐릭터"></span>
-        <span class="nb-line" id="ncLine">✨ 내 비서 ‘생각이’</span>
-        <span class="nb-lv" id="nbLv">💮 미션 도장 0/6</span>
-        <button class="nb-edit" type="button" id="ncEditBtn" onclick="toggleNameForm()" aria-expanded="false" aria-controls="ncForm">✏️ 이름<span class="nb-edit-y"> 설정</span></button>
-        <button class="nb-bigfont" type="button" id="btnBigFont" onclick="toggleBigFont(this)" aria-pressed="false" aria-label="큰 글씨로 보기">🔍 큰 글씨로</button>
-      </div>
-      <div class="nb-form" id="ncForm" hidden>
-        <div class="nc-field">
-          <label for="myNameInput">내 이름</label>
-          <input id="myNameInput" type="text" maxlength="12" placeholder="예: 민영" autocomplete="nickname">
-        </div>
-        <div class="nc-field">
-          <label for="botNameInput">내 피클 비서 이름</label>
-          <input id="botNameInput" type="text" maxlength="12" placeholder="예: 생각이" autocomplete="off">
-        </div>
-        <div class="nb-form-foot">
-          <button class="nc-save" type="button" id="ncSaveBtn" onclick="saveNames()">💾 이름 저장</button>
-          <span class="nc-status" id="ncStatus">이 기기에만 저장됩니다</span>
-        </div>
-      </div>
-      <p class="nc-note">💡 <b>도장 기록 주의점</b> — 도장은 이 기기에만 저장돼요. 카톡 말고 <b>크롬·삼성 인터넷</b>으로 여세요.</p>
-    </div>
-
-    <div class="sk-vault-bar">
-      <div class="sk-vault-txt">
-        <b>🍊 피클 구석구석 모아보기</b>
-        <span>미션마다 흩어진 피클 안쪽 기능만 한 번에 모아 봐요 (미션 1~4 오픈 · 5~6 예정)</span>
-      </div>
-      <button type="button" class="sk-vault-btn" onclick="openSkillVaultModal()">🍊 한눈에 보기 →</button>
-    </div>
-
     <div class="cal-card searchable reveal" data-keys="달력 일정 12월 라이브 미션 날짜 클릭">
       <div class="cal-head">
         <div class="cal-title">📅 2026년 12월 한눈에 보는 달력 <small>색 칸을 누르면 그날 자료로 이동</small></div>
@@ -3384,6 +3341,36 @@ body.m3-zoom-open { overflow: hidden; }
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🎨</span><span><b>토·일 중 하루</b>: 그림 작업실 <span class="nw">(주 1~2회 보너스 시간)</span></span></p>
         <p class="cal-foot-row"><span class="cal-foot-ico" aria-hidden="true">🏆</span><span><b>12/31(목) 오전 10시 · 열정 소통상 시상식</b>: 피클 비서에게 심부름 시킨 이야기를 단톡방에 나누고 서로 댓글 반응이 활발하거나, 제출 소감을 정성껏 적어 주신 분께 12월 말 따뜻한 음료 쿠폰을 드리는 상이에요.</span></p>
       </div>
+    </div>
+
+    <!-- ===== 내 비서 한 줄 인사 바 ===== -->
+    <div class="name-card" id="nameCard">
+      <div class="nb-row">
+        <span class="nb-avatar" id="ncAvatar"><img src="./pickle-avatar.png" alt="피클 비서 캐릭터"></span>
+        <span class="nb-line" id="ncLine">✨ 내 비서 ‘생각이’</span>
+        <span class="nb-lv" id="nbLv">💮 미션 도장 0/6</span>
+        <button class="nb-edit" type="button" id="ncEditBtn" onclick="toggleNameForm()" aria-expanded="false" aria-controls="ncForm">✏️ 이름<span class="nb-edit-y"> 설정</span></button>
+        <button class="nb-bigfont" type="button" id="btnBigFont" onclick="toggleBigFont(this)" aria-pressed="false" aria-label="큰 글씨로 보기">🔍 큰 글씨로</button>
+      </div>
+      <div class="nb-form" id="ncForm" hidden>
+        <div class="nc-field">
+          <label for="myNameInput">내 이름</label>
+          <input id="myNameInput" type="text" maxlength="12" placeholder="예: 민영" autocomplete="nickname">
+        </div>
+        <div class="nc-field">
+          <label for="botNameInput">내 피클 비서 이름</label>
+          <input id="botNameInput" type="text" maxlength="12" placeholder="예: 생각이" autocomplete="off">
+        </div>
+        <div class="nb-form-foot">
+          <button class="nc-save" type="button" id="ncSaveBtn" onclick="saveNames()">💾 이름 저장</button>
+          <span class="nc-status" id="ncStatus">이 기기에만 저장됩니다</span>
+        </div>
+      </div>
+      <p class="nc-note">💡 <b>도장 기록 주의점</b> — 도장은 이 기기에만 저장돼요. 카톡 말고 <b>크롬·삼성 인터넷</b>으로 여세요.</p>
+    </div>
+
+    <div class="sk-vault-bar">
+      <button type="button" class="sk-vault-btn" onclick="openSkillVaultModal()">🍊 피클 구석구석 모아보기 (미션 1~4) →</button>
     </div>
 
     <!-- 검색 -->
