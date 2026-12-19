@@ -731,7 +731,6 @@
       <p class="hint" id="hint">복사한 문구를 피클 채팅에 붙여넣으면 돼요.</p>
       <textarea id="fallback" rows="2" readonly aria-label="복사할 문구"></textarea>
       <button class="dl" id="dl" type="button">⬇️ 이 디자인 사진 저장하기</button>
-      <a class="say" id="saveImgBtn" href="#" download="style.jpg" style="display:block;text-align:center;text-decoration:none">🖼️ 이 디자인 사진 내 폰에 저장하기</a>
       <div class="m-acts">
         <button class="m-del" id="m-del" type="button">🗑️ 이 스타일 목록에서 지우기</button>
         <button class="m-res" id="m-res" type="button" hidden>♻️ 목록으로 되살리기</button>
@@ -778,6 +777,7 @@
   var del = {};
   var filter = 'all';
   var current = 0;
+  var currentDisplayNo = 0;
   var lastFocus = null;
   var TOPIC_APPS = {
     med: '매일 약 챙기기 체크리스트',
@@ -920,7 +920,7 @@
       ? '아래 스타일 DNA를 적용해서 \'' + app + '\' 앱을 만들어 줘!'
       : '아래 스타일 DNA를 적용해서 새 앱을 만들어 줘!';
     return head
-      + '\n- 스타일: ' + d.full
+      + '\n- 스타일: ' + (currentDisplayNo || d.n) + '. ' + d.emoji + ' ' + d.name
       + '\n- 대표 색상: ' + d.chips.join(', ')
       + '\n- 분위기·질감·배치: ' + d.desc;
   }
@@ -958,11 +958,13 @@
   function open(n, fromEl) {
     var d = P[n - 1];
     current = n;
+    var cardEl = fromEl && fromEl.closest ? fromEl.closest('.card') : null;
+    currentDisplayNo = cardEl ? +(cardEl.getAttribute('data-n') || n) : n;
     lastFocus = fromEl || null;
     mImg.src = IMG + d.img;
     mImg.alt = d.full + ' 화면 예시, 크게 보기';
     warm(n);
-    mKicker.textContent = n + '번째 스타일';
+    mKicker.textContent = currentDisplayNo + '번째 스타일';
     mTitle.textContent = d.emoji + ' ' + d.name;
     mDesc.textContent = d.desc;
     var pal = '<span>대표 색</span>';
