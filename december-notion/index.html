@@ -6428,10 +6428,11 @@ body.m3-zoom-open { overflow: hidden; }
       box.hidden = !isMissionOpen(Number(mid));
     });
 
-    /* 미션별로만 열리는 안내 묶음 — 그 미션 날 전에는 잠금 안내만 보입니다 */
+    /* 미션별로만 열리는 안내 묶음 — 그 미션 날 전에는 잠금 안내만 보입니다 (?preview=live2 때는 보안·가이드 탭의 미니앱 가이드도 미리보기) */
+    var isLive2Preview = window.location.search.indexOf('preview=live2') !== -1;
     Array.prototype.forEach.call(document.querySelectorAll('.m-gate[data-gate-mission]'), function (g) {
       var gid = Number(String(g.getAttribute('data-gate-mission') || '').replace(/[^0-9]/g, ''));
-      var gopen = isMissionOpen(gid);
+      var gopen = isMissionOpen(gid) || (isLive2Preview && gid === 5 && g.closest && g.closest('#panel-guide'));
       g.hidden = !gopen;
       var gnote = document.querySelector('.m-gate-note[data-gate-note="' + gid + '"]');
       if (gnote) gnote.hidden = gopen;
