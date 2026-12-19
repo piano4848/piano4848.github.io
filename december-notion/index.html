@@ -1012,6 +1012,35 @@
   .sec-card.hot { border-color: #EBC46A; background: linear-gradient(180deg, #FFF9EA 0%, var(--surface) 70%); }
   .sec-card.live2-focus { border: 3px solid #1E6F50; box-shadow: 0 0 0 3px rgba(30, 111, 80, 0.16); background: linear-gradient(180deg, #E8F6EF 0%, #FFFFFF 75%); }
   .sec-live-badge { display: inline-block; align-self: flex-start; margin-bottom: 6px; padding: 3px 8px; border-radius: 99px; background: #1E6F50; color: #fff; font-size: 0.72rem; font-weight: 800; }
+  /* 보안 8칸 자가 점검표 (직접 체크 + 질문/경로 시각 분리) */
+  .sec-chk-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+  .sec-chk-prog { font-size: 0.88rem; font-weight: 800; color: #1E6F50; background: #E8F6EF; border: 1px solid #B7E2CB; padding: 4px 11px; border-radius: 99px; }
+  .sec-chk-list { display: flex; flex-direction: column; gap: 8px; }
+  .sec-chk-item {
+    display: flex; align-items: flex-start; gap: 11px; width: 100%; text-align: left;
+    padding: 11px 13px; border-radius: 13px; border: 1.5px solid var(--line);
+    background: #FFFFFF; cursor: pointer; font-family: var(--font-main);
+    transition: background .15s, border-color .15s, transform .1s;
+  }
+  .sec-chk-item:active { transform: scale(0.99); }
+  .sec-chk-item.done { background: #F0FAF5; border-color: #1E6F50; }
+  .sec-chk-box {
+    flex: 0 0 auto; width: 24px; height: 24px; margin-top: 2px; border-radius: 7px;
+    border: 2px solid #94A3B8; background: #FFF; color: #FFF;
+    display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900;
+  }
+  .sec-chk-item.done .sec-chk-box { background: #1E6F50; border-color: #1E6F50; }
+  .sec-chk-body { flex: 1; min-width: 0; }
+  .sec-chk-q {
+    display: inline-block; padding: 3px 9px; border-radius: 8px;
+    background: #F4F6FA; border: 1px solid #DCE3F0;
+    font-size: 0.94rem; font-weight: 800; color: var(--ink); line-height: 1.45; word-break: keep-all;
+  }
+  .sec-chk-item.done .sec-chk-q { background: #DCF2E6; border-color: #A7DEC0; color: #134A34; text-decoration: line-through; }
+  .sec-chk-p {
+    display: block; margin-top: 5px; font-size: 0.82rem; font-weight: 600;
+    color: var(--text-sub); line-height: 1.45; word-break: keep-all;
+  }
   .sec-no {
     position: absolute; top: 11px; right: 12px;
     font-family: var(--font-bithumb);
@@ -5288,16 +5317,43 @@ body.m3-zoom-open { overflow: hidden; }
       </div>
     </div>
 
-    <h2>✅ 보안 8칸 자가 점검표</h2>
-    <div class="step-card">
-      ☐ 권한 설정이 <strong>중간 자율성</strong>인가 → 나의 피클 → 권한 설정<br>
-      ☐ <strong>피클 개선에 함께하기</strong>가 꺼져 있는가 → 나의 피클 → 내 계정<br>
-      ☐ 연결된 앱이 지금 필요한 것만인가 → 나의 피클 → (내 비서 이름)에 연결된 앱 및 서비스<br>
-      ☐ 접근 유지 기간을 정했는가 → 접근 기록 → 설정<br>
-      ☐ 저장한 카드가 맞고, 안 쓰는 카드는 지웠는가 → 연결된 결제 수단<br>
-      ☐ <strong>누구에게도 말하지 않는 것</strong>을 적었는가 → 정보 공개 범위 설정<br>
-      ☐ 가족·지인 공개 범위와 당부 사항을 정했는가 → 연락처 → 사람<br>
-      ☐ 지우고 싶은 기억이 없는가 → 캐릭터 → 함께한 추억
+    <div class="sec-chk-head">
+      <h2 style="margin:0;">✅ 보안 8칸 자가 점검표</h2>
+      <span class="sec-chk-prog" id="secChkProg">8개 중 0개 확인 완료</span>
+    </div>
+    <div class="sec-chk-list" id="secChkList">
+      <button type="button" class="sec-chk-item" data-chk="c1" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">1. 권한 설정이 ‘중간 자율성’인가요?</span><span class="sec-chk-p">📍 나의 피클 → 권한 설정</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c2" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">2. ‘피클 개선에 함께하기’가 꺼져 있나요?</span><span class="sec-chk-p">📍 나의 피클 → 내 계정</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c3" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">3. 연결된 앱이 지금 필요한 것만 있나요?</span><span class="sec-chk-p">📍 나의 피클 → (내 비서 이름)에 연결된 앱 및 서비스</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c4" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">4. 접근 유지 기간을 정했나요?</span><span class="sec-chk-p">📍 접근 기록 → 설정</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c5" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">5. 저장한 카드가 맞고, 안 쓰는 카드는 지웠나요?</span><span class="sec-chk-p">📍 나의 피클 → 연결된 결제 수단</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c6" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">6. ‘누구에게도 말하지 않는 것’을 적었나요?</span><span class="sec-chk-p">📍 나의 피클 → 정보 공개 범위 설정</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c7" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">7. 가족·지인 공개 범위와 당부 사항을 정했나요?</span><span class="sec-chk-p">📍 메뉴 → 연락처 → 사람 선택</span></span>
+      </button>
+      <button type="button" class="sec-chk-item" data-chk="c8" onclick="toggleSecChk(this)">
+        <span class="sec-chk-box"></span>
+        <span class="sec-chk-body"><span class="sec-chk-q">8. 지우고 싶은 기억 일기가 없나요?</span><span class="sec-chk-p">📍 채팅 위 캐릭터 → 함께한 추억</span></span>
+      </button>
     </div>
 
     <hr class="divider">
@@ -7362,6 +7418,33 @@ body.m3-zoom-open { overflow: hidden; }
     modal.addEventListener('click', function (e) { if (e.target === modal) closeZoom(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeZoom(); });
   })();
+</script>
+
+<script>
+(function(){
+  var KEY = 'sec_chk_8_v1';
+  function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+  function save(d){ try{ localStorage.setItem(KEY, JSON.stringify(d)); }catch(e){} }
+  function paint(){
+    var d = load(), cnt = 0;
+    var items = document.querySelectorAll('#secChkList .sec-chk-item');
+    items.forEach(function(el){
+      var on = !!d[el.getAttribute('data-chk')];
+      el.classList.toggle('done', on);
+      el.querySelector('.sec-chk-box').textContent = on ? '✓' : '';
+      if (on) cnt++;
+    });
+    var p = document.getElementById('secChkProg');
+    if (p) p.textContent = cnt === 8 ? '🎉 8개 모두 확인 완료!' : ('8개 중 ' + cnt + '개 확인 완료');
+  }
+  window.toggleSecChk = function(el){
+    var d = load(), k = el.getAttribute('data-chk');
+    d[k] = !d[k];
+    save(d);
+    paint();
+  };
+  paint();
+})();
 </script>
 </body>
 </html>
