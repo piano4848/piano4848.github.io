@@ -2931,7 +2931,96 @@
     .order-card summary { padding: 9px 11px; gap: 4px; min-height: 44px; }
     .order-card summary > .fold-pill { margin-top: 2px; min-height: 28px; padding: 4px 10px; }
   }
-  #live2Body[hidden] { display: none; }
+  #live2Body[hidden], #live2Lock[hidden] { display: none; }
+  .live2-sec {
+    margin: 18px 0;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1.5px solid var(--line);
+    box-shadow: 0 4px 14px rgba(20,40,32,0.04);
+  }
+  .live2-sec-head {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .live2-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 4px 11px; border-radius: 999px;
+    background: var(--navy); color: #fff;
+    font-family: var(--font-bithumb); font-size: 0.82rem; font-weight: 900;
+  }
+  .live2-sec-title {
+    margin: 0; font-family: var(--font-bithumb);
+    font-size: 1.12rem; color: var(--navy-d); line-height: 1.35;
+  }
+  .live2-ppt-wrap {
+    margin: 10px 0 12px;
+    border-radius: 14px; overflow: hidden;
+    border: 1.5px solid #D9E0E6; background: #1A1D22;
+  }
+  .live2-ppt-wrap img { display: block; width: 100%; height: auto; }
+  .live2-ppt-cap {
+    margin: 14px 0 6px; font-weight: 900; font-size: 0.94rem; color: var(--navy-d);
+  }
+  .live2-summary {
+    margin: 0 0 8px; padding: 11px 13px; border-radius: 12px;
+    background: #F6F8FA; border: 1px solid #E2E7EC;
+    font-size: 0.88rem; line-height: 1.65; color: var(--text);
+  }
+  .live2-summary b { color: var(--navy-d); }
+  .live2-practice {
+    margin: 18px 0;
+    padding: 20px 16px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, #FFFDF2 0%, #FFF7DC 100%);
+    border: 2.5px solid #E5A918;
+    box-shadow: 0 8px 22px rgba(212,155,10,0.14);
+  }
+  .live2-practice .live2-badge {
+    background: #C96A00; color: #fff;
+  }
+  .live2-practice-box {
+    margin-top: 12px; padding: 13px 14px; border-radius: 14px;
+    background: #fff; border: 1.5px solid #F0D999;
+  }
+  .live2-practice-box h4 {
+    margin: 0 0 8px; font-size: 0.96rem; font-weight: 900; color: #8A4500;
+  }
+  .live2-copy-card {
+    margin-top: 10px; padding: 12px 14px; border-radius: 14px;
+    background: #F4FAF6; border: 1.5px solid #B7DEC8;
+  }
+  .live2-copy-pre {
+    margin: 0; white-space: pre-wrap; word-break: keep-all;
+    font-family: var(--font-main); font-size: 0.9rem; line-height: 1.65;
+    color: var(--ink); font-weight: 700;
+  }
+  .live2-copy-btn {
+    margin-top: 10px; width: 100%; padding: 12px 16px;
+    border-radius: 12px; border: 0; cursor: pointer;
+    background: var(--green); color: #fff;
+    font-family: var(--font-main); font-size: 0.94rem; font-weight: 900;
+  }
+  .live2-copy-btn:hover { filter: brightness(1.06); }
+  .live2-sec-big {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 15px 18px; margin-bottom: 12px;
+    border-radius: 14px; border: 0; cursor: pointer;
+    background: linear-gradient(135deg, #1E5D46 0%, #143F30 100%);
+    color: #fff; font-family: var(--font-bithumb); font-size: 1.02rem; font-weight: 900;
+    box-shadow: 0 6px 16px rgba(20,63,48,0.22);
+  }
+  .live2-sec-big:hover { filter: brightness(1.07); }
+  .live2-insight-grid {
+    display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 10px;
+  }
+  .live2-insight-card {
+    padding: 13px 14px; border-radius: 14px;
+    background: #F4F7F9; border: 1.5px solid #DCE4EB;
+  }
+  .live2-insight-card b { display: block; font-size: 0.96rem; color: var(--navy-d); margin-bottom: 4px; }
+  .live2-insight-card span { font-size: 0.88rem; color: var(--text-sub); line-height: 1.55; }
   .fold-sub {
     margin: 16px 2px 6px;
     font-family: var(--font-bithumb);
@@ -4443,88 +4532,169 @@ body.m3-zoom-open { overflow: hidden; }
 
   <!-- ================= 2차 라이브 ================= -->
   <section class="panel" id="panel-live2" data-panel="live2" role="tabpanel" aria-labelledby="tab-live2">
-    <div class="mhero live-hero searchable" data-keys="2차 라이브 12월 19일 토요일 밤 9시 중간 점검 미니앱 만들기 디자인 대리 전화">
+    <div class="mhero live-hero searchable" data-keys="2차 라이브 12월 19일 토요일 밤 9시 AI 비서 10종 길들이기 크레딧 미니앱 만들기 공유 보안">
       <span class="kicker">🎬 2차 라이브 · 12월 19일(토) 밤 9시 · 줌</span>
-      <h2>중간 점검 · 나만의 미니앱 만들기 &amp; 디자인 · 대리 전화</h2>
-      <p>한 주 동안 막힌 곳을 함께 풀고, 미니앱과 전화까지 이어 갑니다.</p>
+      <h2>AI 비서 길들이기 · 나만의 미니앱 &amp; 보안 실습</h2>
+      <p>오늘 밤 수업 순서대로 핵심 자료와 실습을 한눈에 모아 두었어요.</p>
       <div class="mhero-chips">
-        <span class="mhero-chip">중간 점검 &amp; Q&amp;A</span>
-        <span class="mhero-chip gold">나만의 미니앱 &amp; 디자인</span>
-        <span class="mhero-chip">대리 전화</span>
+        <span class="mhero-chip">① AI 비서 10종</span>
+        <span class="mhero-chip">② 길들이기·크레딧</span>
+        <span class="mhero-chip gold">③ 미니앱 실습·공유</span>
+        <span class="mhero-chip">④ 보안 실습</span>
+        <span class="mhero-chip">⑤ 미션 5·6 &amp; 1월 예고</span>
+        <span class="mhero-chip">⑥ 핵심 3가지 힘</span>
       </div>
     </div>
 
-    <div class="lock-card">
+    <div class="lock-card" id="live2Lock">
       <div class="lk-ic" aria-hidden="true">🔒</div>
-      <div class="lk-t">12월 19일(토) 2차 라이브 전에 열려요</div>
-      <p class="lk-d">1차 라이브와 1~4주차 진행 상황에 맞춰 내용을 다듬은 뒤 열어 드립니다.<br>조금만 기다려 주세요.</p>
+      <div class="lk-t">오늘 밤 9시(2차 라이브 시작)에 자동으로 열려요</div>
+      <p class="lk-d">수업 시작 시간인 <strong>12월 19일(토) 밤 9시</strong>에 맞춰 자료가 공개됩니다.<br>잠시만 기다려 주세요!</p>
     </div>
 
     <div id="live2Body" hidden>
-    <div class="callout">
-      <div class="callout-icon">📝</div>
-      <div><strong>준비 중인 순서입니다</strong> — 12/5 라이브에서 함께 확인한 상황에 따라 순서와 예시는 조금 바뀔 수 있습니다. 확정되면 이 탭에 다시 올려 드립니다.</div>
-    </div>
+      <!-- 1번: AI 비서 10종 -->
+      <div class="live2-sec">
+        <div class="live2-sec-head">
+          <span class="live2-badge">1단계</span>
+          <h3 class="live2-sec-title">2026년 12월 AI 비서 10종 한눈에 보기</h3>
+        </div>
+        <div class="live2-ppt-wrap">
+          <img src="./assets/live2/ppt-ai-agents-10-intro.png" alt="2026년 12월 AI 비서 10종 한눈에 보기">
+        </div>
+      </div>
 
-    <h2>예정 순서</h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num gold">0</div>
-        <div class="step-h"><span class="t">줌 입장</span><span class="m">밤 8시 50분부터</span></div>
-        <div class="step-body">
-          입장 링크는 <strong>당일 밤 8시 50분</strong>(시작 10분 전) 단톡방에 올라옵니다. 미리 링크를 받으셨더라도 밤 8시 50분부터 입장해 마이크와 화면을 확인해 주세요.
-          <div class="step-card">
-            <span class="small-note">링크를 아직 못 받으셨다면 단톡방 공지를 먼저 확인해 주세요. 시작 후에는 채팅창에 “링크 못 받았어요”라고 남겨 주시면 다시 보내 드립니다.</span>
+      <!-- 2번: 길들이기 · 똑똑해지는 · 크레딧 절약 -->
+      <div class="live2-sec">
+        <div class="live2-sec-head">
+          <span class="live2-badge">2단계</span>
+          <h3 class="live2-sec-title">내 피클 길들이기 · 똑똑하게 쓰기 · 크레딧 아끼기</h3>
+        </div>
+        <p class="small-note">아래 핵심 주문서들은 3단계에서 <b>나만의 앱</b>으로 직접 만들어 저장해 두고 써요!</p>
+
+        <p class="live2-ppt-cap">① 내 비서를 잘 길들이는 필수 주문서 4가지</p>
+        <div class="live2-ppt-wrap">
+          <img src="./assets/live2/ppt-taming-4-orders.png" alt="내 비서를 잘 길들이는 필수 주문서 4가지">
+        </div>
+        <div class="live2-summary">
+          <b>핵심 복습</b> · ① 모르면 모른다고 말하게 시키기 · ② 보여 주기 전에 먼저 확인 · ③ 큰 일은 비용 먼저 &amp; 1개 샘플부터 · ④ 돈 쓰기·남에게 보내기 전 꼭 허락받기
+        </div>
+
+        <p class="live2-ppt-cap">② 내 피클이 똑똑해지는 맞춤 주문서 4가지</p>
+        <div class="live2-ppt-wrap">
+          <img src="./assets/live2/ppt-smart-4-orders.png" alt="내 피클이 똑똑해지는 맞춤 주문서 4가지">
+        </div>
+        <div class="live2-summary">
+          <b>핵심 복습</b> · ① 내 기준·말투·호칭 기억시키기 · ② 내 취향·일 스타일 알려 주기 · ③ 틀린 이유 정리해 다음엔 제대로 · ④ 놓친 일·마감일 먼저 챙겨 달라고 하기
+        </div>
+
+        <p class="live2-ppt-cap">③ 피클 크레딧(사용량) 아끼는 4가지 비법</p>
+        <div class="live2-ppt-wrap">
+          <img src="./assets/live2/ppt-credit-saving-4tips-yellow-bw.png" alt="피클 크레딧 아끼는 4가지 비법">
+        </div>
+        <div class="live2-summary">
+          <b>핵심 복습</b> · ① ‘찾아봐’ 대신 [링크+조건] 한 번에 · ② 여러 개 시킬 땐 ‘먼저 1개만’ · ③ 긴 글·그림은 챗GPT, 손발 일은 피클 · ④ 안 쓰는 예약 작업 주기적으로 끄기
+        </div>
+      </div>
+
+      <!-- 3번: 실습 박스 강조 -->
+      <div class="live2-practice">
+        <div class="live2-sec-head">
+          <span class="live2-badge">3단계 · 같이 실습!</span>
+          <h3 class="live2-sec-title">나만의 미니앱 만들기 · 다듬기 · 공유하기</h3>
+        </div>
+        <p style="margin:0;font-size:0.92rem;color:#5C3A00;line-height:1.55;">
+          <b>오늘의 핵심!</b> 만드는 것 자체보다 <b>직접 써 보면서 나에게 맞게 다듬어 가는 것</b>이 진짜 실력이에요.
+        </p>
+
+        <div class="live2-practice-box">
+          <h4>🛠️ 다듬을 때 바로 써먹는 만능 주문서 5가지</h4>
+          <div class="live2-copy-card" style="margin-top:8px;">
+            <pre class="live2-copy-pre" id="live2PolishPrompt">1) 글씨가 작고 답답해요. 어르신도 눈이 편하게 글씨 크고 여백 넉넉하게 고쳐 줘.
+2) 다른 건 그대로 두고, [고칠 부분]만 [바꿀 내용]으로 바꿔 줘.
+3) 버튼을 꾹 누를 때 손맛 나게 색깔과 반응도 넣어 줘.
+4) 내가 직접 문구를 추가하고 지울 수 있게 바꿔 줘.
+5) 지금 화면에서 빠진 거나 어색한 부분 없는지 한 번 점검해 줘.</pre>
+            <button type="button" class="live2-copy-btn" onclick="copyText('live2PolishPrompt', this)">📋 만능 다듬기 주문서 5가지 복사</button>
+          </div>
+        </div>
+
+        <div class="live2-practice-box">
+          <h4>🔗 다 만든 미니앱, 누구에게 어떻게 나눠 줄까요?</h4>
+          <div class="live2-ppt-wrap" style="margin-bottom:6px;">
+            <img src="./assets/live2/ppt-share-3ways.png" alt="미니앱 공유 3가지 완벽 구별법">
+          </div>
+          <div class="live2-summary" style="margin-bottom:0;">
+            <b>한 줄 구별</b> · <b>초대하기</b>(우리 집 냉장고 메모판: 같이 수정) · <b>보기 전용</b>(쇼윈도 구경: 눈으로만) · <b>웹페이지 링크</b>(내 가게 도장판: 각자 폰에 저장)
           </div>
         </div>
       </div>
 
-      <div class="step">
-        <div class="step-num">1</div>
-        <div class="step-h"><span class="t">중간 점검</span><span class="m">미션 1~4 돌아보기</span></div>
-        <div class="step-body">막힌 곳, 안 된 것, 궁금한 것을 모아 함께 풉니다. 미리 단톡방에 남겨 주시면 그 화면으로 바로 보여 드립니다.</div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div class="step-h"><span class="t">대리 전화</span><span class="m">승인 → 통화 → 요약</span></div>
-        <div class="step-body">
-          전화는 <strong>내가 승인해야</strong> 나갑니다. 통화가 끝나면 비서가 무슨 말을 했는지 요약해 줍니다.
-          <div class="step-card">미션 1(12/7)에서 전화 심부름을 해 보셨다면 오늘 한 번 더 다듬습니다. 통화를 받는 분께는 <strong>AI 비서가 거는 전화</strong>임을 먼저 밝힙니다. 예약이 꼭 필요한 곳은 내가 직접 확인하는 편이 안전합니다.</div>
+      <!-- 4번: 보안 실습 -->
+      <div class="live2-sec">
+        <div class="live2-sec-head">
+          <span class="live2-badge">4단계 · 보안 실습</span>
+          <h3 class="live2-sec-title">2차 안심 보안 &amp; 꼭 잠가 둘 5줄</h3>
+        </div>
+
+        <button type="button" class="live2-sec-big" onclick="goTab('guide')">
+          🔒 보안·가이드 탭 바로 열기 →
+        </button>
+
+        <p style="margin:0 0 8px;font-size:0.9rem;color:var(--text-sub);line-height:1.55;">
+          피클 앱 <b>[내 비서 → 개인정보 보호 → 누구에게도 말하지 않는 것]</b> 칸에 아래 5줄을 복사해서 직접 잠가 두세요! (비서는 이 칸을 절대 고칠 수 없어요.)
+        </p>
+
+        <div class="live2-copy-card">
+          <pre class="live2-copy-pre" id="live2Secret5">- 주민등록번호, 여권번호, 운전면허번호는 누구에게도 말하지 않기
+- 계좌번호, 카드번호, 비밀번호, 금융 잔액은 누구에게도 말하지 않기
+- 병원 진료 기록, 건강검진 결과, 복용 중인 약은 가족 외에 말하지 않기
+- 집 정확한 동·호수, 현관 비밀번호, 외출로 집 비는 일정은 말하지 않기
+- 가족의 개인적인 고민, 다툼, 금전 문제 이야기는 말하지 않기</pre>
+          <button type="button" class="live2-copy-btn" onclick="copyText('live2Secret5', this)">📋 '누구에게도 말하지 않는 것' 5줄 복사</button>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div class="step-h"><span class="t">비서끼리 대화</span><span class="m">안부·약속 잡기</span></div>
-        <div class="step-body">가족·친구의 비서와 직접 이야기해 약속을 잡거나 안부를 전합니다. 내가 말한 것만 전달하고, 무엇을 말할지는 내가 정합니다.</div>
+
+      <!-- 5번: 미션 5·6 미리보기 & 1월 예고 (안내만 깔끔히) -->
+      <div class="live2-sec">
+        <div class="live2-sec-head">
+          <span class="live2-badge">5단계</span>
+          <h3 class="live2-sec-title">남은 12월 미션 5·6 &amp; 1월 예고</h3>
+        </div>
+        <div class="live2-summary">
+          <b>📌 미션 5 (12/21 월 오픈)</b> — 나만의 미니앱 만들기 &amp; 디자인 다듬기<br>
+          <b>📌 미션 6 (12/24 목 오픈)</b> — 피클만의 강점으로 200% 활용하기
+        </div>
+        <div class="live2-summary" style="margin-bottom:0;background:#FFFDF5;border-color:#F0DFB4;">
+          <b>🌱 1월 생각나름 예고</b><br>
+          • <b>1단계</b> 내 그림 + 한 줄 명언 『그림 명언집 · 마음 노트』 전자책 출판<br>
+          • <b>2단계</b> 내 책과 그림을 세상에 보여 주는 온라인 전시 홈페이지 만들기<br>
+          • <b>3단계</b> 메타 뮤즈로 홍보 영상 제작 &amp; 인스타·스레드 올리기<br>
+          <span style="color:#666;font-size:0.83rem;">※ 1월 본 강의: <b>1월 9일(토) · 1월 23일(토) 밤 9시</b> (무료 미니강의 일정은 추후 확정 안내)</span>
+        </div>
       </div>
-      <div class="step">
-        <div class="step-num">4</div>
-        <div class="step-h"><span class="t">나만의 미니앱 만들기 &amp; 디자인</span><span class="m">함께 만들기</span></div>
-        <div class="step-body">
-          말 한마디로 내 폰에 붙는 작은 화면(미니앱)을 만들고, 오늘은 <strong>색·글씨까지 한 번 다듬어</strong> 봅니다. 체크리스트, 가계부, 건강 수첩처럼 <strong>매일 누르는 것</strong>이 좋습니다.
-          <div class="step-card">오늘 만든 화면은 미션 5(12/21)에서 내 생활에 맞게 더 다듬고, 내 폰에서 바로 꺼내 쓰는 것까지 해 봅니다.</div>
-          <div class="btn-row">
-            <button class="btn-ghost" onclick="goTab('guide')" type="button">🧩 미니앱 가이드 미리 보기</button>
+
+      <!-- 6번: 마무리 인사이트 -->
+      <div class="live2-sec">
+        <div class="live2-sec-head">
+          <span class="live2-badge">6단계 · 마무리</span>
+          <h3 class="live2-sec-title">도구가 쏟아져도, 결국 이 세 가지가 남습니다</h3>
+        </div>
+        <div class="live2-insight-grid">
+          <div class="live2-insight-card">
+            <b>01 기준을 세우고 고르는 힘</b>
+            <span>AI가 10개를 쏟아내도 내 목적과 눈높이에 맞는 1개를 골라내는 힘</span>
+          </div>
+          <div class="live2-insight-card">
+            <b>02 팩트를 가리고 검수하는 눈</b>
+            <span>그대로 믿지 않고 출처·숫자·실제 화면을 내 눈으로 확인하는 습관</span>
+          </div>
+          <div class="live2-insight-card">
+            <b>03 안전선을 긋는 판단</b>
+            <span>개인정보·결제·삭제·외부 발송은 반드시 내가 마지막으로 허락하는 원칙</span>
           </div>
         </div>
       </div>
-      <div class="step">
-        <div class="step-num">5</div>
-        <div class="step-h"><span class="t">마무리</span><span class="m">미션 5·6 예고</span></div>
-        <div class="step-body">미니앱 디자인(12/21)과 GEO 블로그 글쓰기(12/24)를 예고하고, 한도를 아끼는 방법을 정리합니다.</div>
-      </div>
-    </div>
-
-    <h2>함께 만들 공동 미니앱 시안</h2>
-    <details class="searchable reveal" data-keys="동네 자랑 지도 생각 판결 한평 미술관 산타 피클 시안">
-      <summary>🛠️ 12월 시범 제작 완료! 공동 미니앱 4대 시안</summary>
-      <div class="details-content">
-        1. <strong>🗺️ 전국 방방곡곡 동네 자랑 지도</strong> (3D 소프트 쿠션 스타일) — 7개 권역 색칠 지도 + 동네 맛집·산책길 추천 + 하트 누르기<br>
-        2. <strong>⚖️ 오늘의 생각 판결</strong> (네오 브루탈리즘 매거진 스타일) — AI·생활 고민 A/B 실시간 투표 + 한 줄 변론<br>
-        3. <strong>🖼️ 우리 반 한 평 미술관</strong> (고급 갤러리 도록 스타일) — 작품 전시 + 서로 '한 줄 새 제목' 지어주기<br>
-        4. <strong>🎄 12월 산타 피클 키우기</strong> (크리스마스 동화 스타일) — 간식 주기·쓰다듬기 경험치 성장 + 덕담 방명록
-      </div>
-    </details>
     </div>
 
     <div class="panel-nav">
@@ -7083,6 +7253,35 @@ body.m3-zoom-open { overflow: hidden; }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') closeSkillVaultModal();
   });
+
+  /* 2차 라이브: 2026-12-19 21:00 KST 자동 오픈 + ?preview=live2 강사용 미리보기 */
+  (function initLive2Gate() {
+    var lockEl = document.getElementById('live2Lock');
+    var bodyEl = document.getElementById('live2Body');
+    if (!lockEl || !bodyEl) return;
+
+    function unlockLive2() {
+      lockEl.hidden = true;
+      bodyEl.hidden = false;
+    }
+
+    var params = new URLSearchParams(window.location.search);
+    var isPreview = params.get('preview') === 'live2';
+    var openAtMs = new Date('2026-12-19T21:00:00+09:00').getTime();
+    var nowMs = Date.now();
+
+    if (isPreview || nowMs >= openAtMs) {
+      unlockLive2();
+      if (isPreview && typeof window.goTab === 'function') {
+        setTimeout(function () { window.goTab('live2'); }, 60);
+      }
+    } else {
+      var waitMs = openAtMs - nowMs;
+      if (waitMs > 0 && waitMs < 86400000) {
+        setTimeout(unlockLive2, waitMs + 300);
+      }
+    }
+  })();
 })();
 </script>
 </body>
