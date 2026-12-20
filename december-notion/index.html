@@ -5791,11 +5791,11 @@ body.m3-zoom-open { overflow: hidden; }
   try {
     OWNER_PREVIEW = OWNER_PREVIEW_KEYS.indexOf(new URLSearchParams(location.search).get('preview')) >= 0;
   } catch (e) { OWNER_PREVIEW = /[?&]preview=(minyoung|minyoung1214)(&|$)/.test(location.search || ''); }
-  /* 이 미션만 미리보기로 열립니다 (미션 3·4 두 칸) — 숫자 4, 문자열 'm4' 둘 다 받습니다 */
+  /* 이 미션만 미리보기로 열립니다 (미션 3·4·5) — 숫자 5, 문자열 'm5' 둘 다 받습니다 */
   function isOwnerPreview(m) {
     if (!OWNER_PREVIEW) return false;
     var n = Number(String(m).replace(/[^0-9]/g, ''));
-    if (n !== 3 && n !== 4) return false;
+    if (n !== 3 && n !== 4 && n !== 5) return false;
     return !missionOpenedNow(n);  /* 이미 수강생 주소에 열린 미션은 미리보기로 잠그지 않습니다 */
   }
   /* 임시 보류 — 민영 님 최종 확인 전까지 수강생 화면에서는 잠금 (2026-12-10 00:12)
