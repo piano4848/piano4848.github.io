@@ -5372,7 +5372,7 @@ body.m3-zoom-open { overflow: hidden; }
     <details class="searchable reveal" data-keys="주문서 어디 미션 카드 100선 미션별 열리는 날 한 보따리">
       <summary>🗂️ 주문서는 언제 다 채워지나요?</summary>
       <div class="details-content">
-        미션이 열리는 날마다 <strong>10장씩</strong> 한 보따리가 이 목록에 차곡차곡 쌓입니다. 미션 1은 <strong>12/7(월)</strong>, 미션 6은 <strong>12/24(목)</strong>에 열립니다. 그날 미션 탭에도 같은 주문서가 들어 있어서, 미션을 하면서 바로 복사하면 됩니다. 보너스 40장은 마지막 미션 날(12/24)에 맨 뒤에 함께 붙어 <strong>모두 100장</strong>이 됩니다.
+        미션이 열리는 날마다 <strong>10장씩</strong> 한 보따리가 이 목록에 차곡차곡 쌓입니다. 미션 1은 <strong>12/7(월)</strong>, 미션 6은 <strong>12/24(목)</strong>에 열립니다. 그날 미션 탭에도 같은 주문서가 들어 있어서, 미션을 하면서 바로 복사하면 됩니다. 보너스 40장은 <strong>12/31(목) 오전 10시 시상식 날</strong> 맨 뒤에 함께 붙어 <strong>모두 100장</strong>이 됩니다.
       </div>
     </details>
 
@@ -6310,7 +6310,7 @@ body.m3-zoom-open { overflow: hidden; }
       else if (f !== 'all') { locked = !isMissionOpen(Number(f)); day = MISSION_DATES['m' + f] || ''; }
       c.classList.toggle('locked', locked);
       c.textContent = (locked ? '🔒 ' : '') + c.getAttribute('data-label');
-      if (locked) c.setAttribute('title', (f === '0' ? '보너스 40선' : '미션 ' + f + ' 주문서') + '는 ' + (f === '0' ? missionDay(day) : missionOpenLabel(Number(f))) + '에 열려요');
+      if (locked) c.setAttribute('title', (f === '0' ? '보너스 40선은 ' : '미션 ' + f + ' 주문서는 ') + (f === '0' ? BONUS_OPEN_AT.label : missionOpenLabel(Number(f))) + '에 열려요');
       else c.removeAttribute('title');
     });
 
@@ -6330,7 +6330,7 @@ body.m3-zoom-open { overflow: hidden; }
     } else if (f === '0') {
       countEl.innerHTML = isBonusOpen()
         ? '보너스 생활 주문서 <b>' + shown + '</b>개를 보여 드려요'
-        : '🔒 보너스 40선은 ' + day1 + '부터 미션과 함께 보입니다';
+        : '🔒 보너스 40선은 ' + BONUS_OPEN_AT.label + ' 시상식 날 열려요';
     } else {
       countEl.innerHTML = isMissionOpen(Number(f))
         ? '미션 ' + f + ' 주문서 <b>' + shown + '</b>개를 보여 드려요'
@@ -6462,9 +6462,12 @@ body.m3-zoom-open { overflow: hidden; }
     if (isMissionOpen(m)) return true;
     return (m === 1 && PREVIEW.m1 === 'all');  /* 라이브 시연용 예외 — 미션 1의 1·2·3단계 10장 */
   }
-  /* 보너스 40장은 미션 날짜 잠금과 함께, 100장이 완성되는 마지막 미션 날(12/24)에 열립니다. */
+  /* 보너스 40장은 12/31(목) 오전 10시 열정 소통상 시상식 날 열립니다 (12/24 민영 님 지시). */
+  var BONUS_OPEN_AT = { at: '2026-12-31T10:00:00+09:00', label: '12/31(목) 오전 10시' };
   function isBonusOpen() {
-    return isMissionOpen(6);
+    var t = new Date(BONUS_OPEN_AT.at).getTime();
+    if (isNaN(t)) return false;
+    return Date.now() >= t;
   }
   /* 주문서 100선에 지금 쌓여 있는 것 = 이미 열린 미션의 주문서 (+ 열렸을 때 보너스) */
   function visibleOrders() {
