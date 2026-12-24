@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>12/28 오프닝 실시간 투표 · 생각나름</title>
+<style>
+  :root {
+    --bg-mint: #f3f8f5;
+    --grid-line: rgba(25, 90, 66, 0.065);
+    --ink: #111827;
+    --ink-sub: #3f4a5a;
+    --deep-green: #195a42;
+    --riso-orange: #f05a36;
+    --border: #d3e0d9;
+    --soft: #f8fbf9;
+    --live: #0f6b47;
+    --wait: #b45309;
+    --bad: #b91c1c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { width: 100%; min-height: 100%; }
+  body {
+    font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+    color: var(--ink);
+    background-color: var(--bg-mint);
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 28px 28px;
+    padding: 0 0 calc(12px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+
+  /* ── Top strip ── */
+  .top-strip {
+    width: 100%;
+    background: var(--deep-green);
+    color: #ffffff;
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.1px;
+    border-bottom: 3px solid var(--riso-orange);
+  }
+  .strip-tag {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 1px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+
+  .wrap {
+    max-width: 1280px;
+    margin: 10px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* ── Topbar ── */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .title-text {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--deep-green);
+    letter-spacing: -0.4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .title-text .live-mark {
+    display: inline-block;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--riso-orange);
+    box-shadow: 0 0 0 3px rgba(240, 90, 54, 0.18);
+  }
+  .top-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .total-pill {
+    background: #fff;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-weight: 900;
+    font-size: 14px;
+    padding: 4px 13px;
+    border-radius: 999px;
+    box-shadow: 2px 2px 0 var(--ink);
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .total-pill .pill-demo {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #b45309;
+    background: #fff7e6;
+    border: 1px solid #f2c46d;
+    border-radius: 999px;
+    padding: 1px 7px;
+  }
+  .btn-sm {
+    border: 1.5px solid var(--border);
+    background: rgba(255, 255, 255, 0.94);
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.1s, border-color 0.15s;
+  }
+  .btn-sm:hover { border-color: var(--ink); }
+  .btn-sm:active { transform: scale(0.95); }
+
+  /* ── Tabs ── */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink-sub);
+    font: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    padding: 8px 8px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.16s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    line-height: 1.2;
+    word-break: keep-all;
+  }
+  .tab-btn:hover { border-color: var(--deep-green); color: var(--ink); }
+  .tab-btn.active {
+    background: var(--deep-green);
+    color: #fff;
+    border-color: var(--deep-green);
+    font-weight: 900;
+    box-shadow: 3px 3px 0 var(--ink);
+    transform: translate(-1px, -1px);
+  }
+  .tab-btn .tab-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 20px; height: 20px; border-radius: 50%;
+    background: rgba(25, 90, 66, 0.12); color: var(--deep-green);
+    font-size: 12.5px; font-weight: 900; flex: none;
+  }
+  .tab-btn.active .tab-num { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+  /* ── Main grid ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 292px;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .stage-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    padding: 12px 14px 14px;
+    box-shadow: 5px 5px 0 rgba(17, 24, 39, 0.12);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .q-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .q-badge {
+    flex: none;
+    background: var(--deep-green);
+    color: #fff;
+    font-weight: 900;
+    font-size: 14.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+  .q-title {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -0.7px;
+    line-height: 1.2;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .q-hint {
+    margin-top: 3px;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: var(--deep-green);
+    line-height: 1.3;
+  }
+
+  /* Choice cards above the canvas */
+  .choice-grid { display: grid; gap: 8px; margin-top: 8px; }
+  .choice-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .choice-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .choice-grid.cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .choice-card {
+    background: var(--soft);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 7px 9px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .choice-card.leading {
+    background: #fff4ee;
+    border-color: var(--riso-orange);
+    box-shadow: 3px 3px 0 rgba(240, 90, 54, 0.85);
+  }
+  .choice-head { display: flex; align-items: center; gap: 5px; min-width: 0; }
+  .choice-marble { width: 24px; height: 24px; flex: none; border-radius: 50%; }
+  .choice-num {
+    flex: none; color: #fff; font-weight: 900; font-size: 12px; line-height: 1;
+    width: 18px; height: 18px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .choice-label {
+    font-weight: 900; font-size: 16.5px; line-height: 1.18;
+    letter-spacing: -0.4px; word-break: keep-all; color: var(--ink);
+  }
+  .cols-3 .choice-label { font-size: 19px; }
+  .cols-4 .choice-label { font-size: 17.5px; }
+  .choice-card .crown { display: none; margin-left: auto; font-size: 13px; flex: none; }
+  .choice-card.leading .crown { display: inline; }
+  .choice-stats {
+    display: flex; align-items: baseline; gap: 4px;
+    margin-top: auto; padding-left: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .choice-stats .num { font-size: 22px; font-weight: 900; color: var(--ink); letter-spacing: -0.5px; }
+  .cols-5 .choice-stats .num { font-size: 20px; }
+  .choice-stats .unit { font-size: 12.5px; font-weight: 800; color: var(--ink-sub); }
+  .choice-stats .pct { margin-left: auto; font-size: 15px; font-weight: 900; color: var(--deep-green); }
+
+  .canvas-box {
+    position: relative;
+    width: 100%;
+    height: 292px;
+    margin-top: 8px;
+    border-radius: 16px;
+    background: #fafcfb;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+    flex: none;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+
+  /* QR card */
+  .qr-card {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 5px 5px 0 rgba(17, 24, 39, 0.12);
+    padding: 12px 14px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+    min-width: 0;
+  }
+  .qr-title {
+    font-size: 16.5px; font-weight: 900; color: var(--deep-green);
+    display: inline-flex; align-items: center; gap: 6px; line-height: 1.2;
+  }
+  .qr-frame {
+    width: 100%;
+    max-width: 296px;
+    aspect-ratio: 1 / 1;
+    padding: 7px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 1px auto;
+  }
+  .qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .qr-caption { font-size: 14.5px; font-weight: 900; color: var(--ink); line-height: 1.25; }
+  .qr-meta { font-size: 12.5px; font-weight: 700; color: var(--ink-sub); line-height: 1.2; }
+  .qr-big-btn {
+    margin-top: auto;
+    width: 100%;
+    border: 2px solid var(--ink);
+    background: var(--deep-green);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.08s, background 0.15s;
+  }
+  .qr-big-btn:hover { background: #124936; }
+  .qr-big-btn:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 var(--ink); }
+
+  /* ── Quiet control bar ── */
+  .ctrl-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.86);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 6px 10px;
+  }
+  .ctrl-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ctrl-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .ctrl-btn:hover { border-color: var(--ink); }
+  .ctrl-btn:active { transform: scale(0.96); }
+  .ctrl-btn.danger { color: var(--bad); }
+  .kbd-hint { font-size: 12.5px; color: var(--ink-sub); font-weight: 700; white-space: nowrap; }
+  .kbd-hint kbd {
+    background: var(--bg-mint);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font: inherit;
+    font-weight: 900;
+    color: var(--ink);
+    margin: 0 1px;
+  }
+  .conn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--ink-sub);
+    white-space: nowrap;
+  }
+  .conn-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: #9ca3af;
+    box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.2);
+    flex: none;
+  }
+  .conn-pill.live { color: var(--live); }
+  .conn-pill.live .conn-dot { background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); animation: pulseDot 1.6s ease-in-out infinite; }
+  .conn-pill.wait { color: var(--wait); }
+  .conn-pill.wait .conn-dot { background: #f59e0b; box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22); }
+  .conn-pill.bad { color: var(--bad); }
+  .conn-pill.bad .conn-dot { background: #dc2626; box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2); }
+  @keyframes pulseDot {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.25); opacity: 0.75; }
+  }
+
+  /* ── Modals ── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 22, 16, 0.84);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal-backdrop.hidden { display: none; }
+  .modal-card {
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    box-shadow: 8px 8px 0 rgba(240, 90, 54, 0.85);
+    padding: 18px 20px;
+    max-width: 96vw;
+    max-height: 96vh;
+    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .qr-big-img {
+    width: min(78vw, 60vh, 560px);
+    height: auto;
+    display: block;
+    border-radius: 14px;
+    border: 2px solid var(--border);
+    background: #fff;
+  }
+  .modal-title { font-size: 22px; font-weight: 900; color: var(--ink); letter-spacing: -0.4px; line-height: 1.2; }
+  .modal-sub { font-size: 15px; font-weight: 700; color: var(--ink-sub); }
+  .modal-close {
+    border: 2px solid var(--ink);
+    background: var(--deep-green);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    padding: 8px 26px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .settings-card { width: min(560px, 94vw); align-items: stretch; text-align: left; box-shadow: 8px 8px 0 rgba(25, 90, 66, 0.55); }
+  .settings-card .modal-title { text-align: center; }
+  .cfg-field { display: flex; flex-direction: column; gap: 4px; font-size: 14px; font-weight: 800; color: var(--ink); }
+  .cfg-field input {
+    font: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 11px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg-mint);
+    color: var(--ink);
+  }
+  .cfg-field input:focus { outline: 2px solid var(--deep-green); outline-offset: 1px; background: #fff; }
+  .cfg-help { font-size: 13px; font-weight: 700; color: var(--ink-sub); line-height: 1.5; }
+  .modal-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .modal-actions button {
+    font: inherit; font-size: 14px; font-weight: 800; padding: 8px 14px;
+    border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--ink); cursor: pointer;
+  }
+  .modal-actions button.primary { background: var(--deep-green); border-color: var(--deep-green); color: #fff; }
+  .modal-actions button:active { transform: scale(0.97); }
+
+  /* ── Responsive ── */
+  @media (max-width: 980px) {
+    .main-grid { grid-template-columns: minmax(0, 1fr); }
+    .qr-card { order: 2; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 10px; gap: 8px; }
+    .top-strip { font-size: 11px; padding: 5px 8px; flex-wrap: wrap; gap: 5px; }
+    .title-text { font-size: 15.5px; }
+    .tab-btn { font-size: 12.5px; padding: 7px 4px; gap: 4px; }
+    .tab-btn .tab-num { display: none; }
+    .stage-card { padding: 10px 10px 12px; border-radius: 18px; }
+    .q-title { font-size: 19px; letter-spacing: -0.5px; }
+    .q-hint { font-size: 13px; }
+    .q-badge { font-size: 12.5px; padding: 3px 9px; }
+    .choice-grid.cols-3, .choice-grid.cols-4, .choice-grid.cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .choice-grid.cols-3 .choice-card:last-child:nth-child(odd),
+    .choice-grid.cols-5 .choice-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .cols-3 .choice-label, .cols-4 .choice-label { font-size: 15.5px; }
+    .cols-5 .choice-label, .choice-label { font-size: 15px; }
+    .choice-stats .num { font-size: 19px; }
+    .canvas-box { height: 236px; }
+    .qr-card { padding: 12px 12px 14px; border-radius: 18px; }
+    .qr-frame { max-width: 250px; }
+    .kbd-hint { display: none; }
+    .ctrl-bar { padding: 6px 8px; }
+    .ctrl-btn { font-size: 12px; padding: 5px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-strip">
+  <span class="strip-tag">LIVE POLL</span>
+  <span>12/28 미니강의 오프닝 · QR 실시간 구슬 투표 · 생각나름</span>
+</div>
+
+<div class="wrap">
+  <header class="topbar">
+    <span class="title-text"><span class="live-mark"></span>12/28 오프닝 실시간 투표</span>
+    <div class="top-controls">
+      <span class="total-pill" id="totalPill">응답 0명</span>
+      <button class="btn-sm" id="soundBtn" type="button">🔊 소리 ON</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="질문 탭">
+    <button class="tab-btn active" data-tab="0" role="tab" aria-selected="true" type="button"><span class="tab-num">1</span>1. 인연</button>
+    <button class="tab-btn" data-tab="1" role="tab" aria-selected="false" type="button"><span class="tab-num">2</span>2. 쓰는 AI 비서 (중복)</button>
+    <button class="tab-btn" data-tab="2" role="tab" aria-selected="false" type="button"><span class="tab-num">3</span>3. 제일 궁금한 것</button>
+  </nav>
+
+  <div class="main-grid">
+    <section class="stage-card" aria-live="off">
+      <div class="q-head">
+        <span class="q-badge" id="qBadge">Q1</span>
+        <h1 class="q-title" id="qTitle">생각나름과는 어떤 인연이신가요?</h1>
+      </div>
+      <div class="q-hint" id="qHint">폰으로 QR을 찍고, 번호를 눌러 주세요! (익명)</div>
+      <div class="choice-grid cols-3" id="choiceGrid"></div>
+      <div class="canvas-box" id="canvasBox">
+        <canvas id="stage"></canvas>
+      </div>
+    </section>
+
+    <aside class="qr-card" aria-label="투표 QR 코드">
+      <div class="qr-title">📱 폰 카메라로 QR 찍기</div>
+      <div class="qr-frame">
+        <img id="qrImg" src="qr-form.png" alt="구글 폼 투표 QR 코드">
+      </div>
+      <div class="qr-caption">찍고 → 번호 누르고 → 제출!</div>
+      <div class="qr-meta">익명 · 이름·이메일 안 받아요</div>
+      <button class="qr-big-btn" id="qrBigBtn" type="button">🔍 QR 크게 보기</button>
+    </aside>
+  </div>
+
+  <footer class="ctrl-bar">
+    <div class="ctrl-left">
+      <button class="ctrl-btn" id="refreshBtn" type="button" title="구글 시트를 지금 바로 다시 읽습니다">🔄 새로고침</button>
+      <button class="ctrl-btn" id="demoBtn" type="button" title="연습용 표 1개를 무작위 항목에 넣습니다 (이 화면에만 보임)">🧪 데모 +1</button>
+      <span class="kbd-hint">키보드 <kbd>1</kbd>~<kbd>5</kbd> = 연습 표 1개 · <kbd>Backspace</kbd> 되돌리기</span>
+      <button class="ctrl-btn danger" id="resetBtn" type="button" title="이 화면의 구슬·숫자만 0으로 비웁니다 (폼 응답은 그대로)">🗑️ 화면 초기화</button>
+      <button class="ctrl-btn" id="sheetCfgBtn" type="button" title="읽어올 구글 시트 주소와 응답 탭 이름을 바꿉니다">⚙️ 시트 ID 연결</button>
+    </div>
+    <span class="conn-pill" id="connPill"><span class="conn-dot" id="connDot"></span><span id="connText">시트 확인 중…</span></span>
+  </footer>
+</div>
+
+<!-- QR 크게 보기 -->
+<div class="modal-backdrop hidden" id="qrModal" role="dialog" aria-modal="true" aria-label="QR 크게 보기">
+  <div class="modal-card" id="qrModalCard">
+    <div class="modal-title">📱 폰 카메라로 QR을 찍어 주세요</div>
+    <img class="qr-big-img" src="qr-form.png" alt="구글 폼 투표 QR 코드 크게 보기">
+    <div class="modal-sub">찍으면 바로 투표 화면이 열려요 · 익명</div>
+    <button class="modal-close" id="qrCloseBtn" type="button">닫기 ✕</button>
+  </div>
+</div>
+
+<!-- 시트 연결 설정 -->
+<div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-label="시트 연결 설정">
+  <div class="modal-card settings-card" id="settingsCard">
+    <div class="modal-title">⚙️ 시트 연결 설정</div>
+    <label class="cfg-field" for="cfgSheetId">구글 시트 주소 또는 ID
+      <input id="cfgSheetId" type="text" autocomplete="off" spellcheck="false" placeholder="https://docs.google.com/spreadsheets/d/…">
+    </label>
+    <label class="cfg-field" for="cfgSheetName">응답 탭 이름 (비워 두면 자동으로 찾기)
+      <input id="cfgSheetName" type="text" autocomplete="off" spellcheck="false" placeholder="예: Form Responses 1">
+    </label>
+    <p class="cfg-help">기본 시트가 이미 연결되어 있어요. 보통은 그대로 두시면 됩니다.<br>시트가 <b>'링크가 있는 모든 사용자 · 뷰어'</b>로 공개되어 있어야 화면이 3초마다 응답을 읽을 수 있어요.</p>
+    <div class="modal-actions">
+      <button id="cfgResetBtn" type="button">기본값으로</button>
+      <button id="cfgCloseBtn" type="button">닫기</button>
+      <button id="cfgSaveBtn" class="primary" type="button">저장하고 새로고침</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══════════════ 확정 문항 정의 ══════════════ */
+const TABS = [
+  {
+    id: 'relation',
+    badge: 'Q1',
+    title: '생각나름과는 어떤 인연이신가요?',
+    hint: '폰으로 QR을 찍고, 번호를 눌러 주세요! (익명 · 1개 선택)',
+    multi: false,
+    options: [
+      { n: 1, label: '오늘 처음 만나요!', match: '오늘 처음', img: 'marble_1.png', color: '#0b7a53', bar: 'rgba(11, 122, 83, 0.17)', glow: 'rgba(11, 122, 83, 0.30)' },
+      { n: 2, label: '이전 수업 들어봤어요', match: '이전 수업', img: 'marble_2.png', color: '#c2410c', bar: 'rgba(194, 65, 12, 0.15)', glow: 'rgba(194, 65, 12, 0.28)' },
+      { n: 3, label: '단톡방·SNS에서 봤어요', match: '단톡방', img: 'marble_3.png', color: '#0f766e', bar: 'rgba(15, 118, 110, 0.16)', glow: 'rgba(15, 118, 110, 0.28)' }
+    ]
+  },
+  {
+    id: 'assistant',
+    badge: 'Q2',
+    title: '지금 쓰고 있는 AI 비서는요?',
+    hint: '지금 쓰고 있는 비서를 모두 눌러 주세요! (여러 개 가능 · 익명)',
+    multi: true,
+    options: [
+      { n: 1, label: '피클 (Pickle)', match: '피클', img: 'marble_1.png', color: '#0b7a53', bar: 'rgba(11, 122, 83, 0.17)', glow: 'rgba(11, 122, 83, 0.30)' },
+      { n: 2, label: '뮤즈 (Muse)', match: '뮤즈', img: 'marble_2.png', color: '#c2410c', bar: 'rgba(194, 65, 12, 0.15)', glow: 'rgba(194, 65, 12, 0.28)' },
+      { n: 3, label: '듀엣 (Duet)', match: '듀엣', img: 'marble_3.png', color: '#0f766e', bar: 'rgba(15, 118, 110, 0.16)', glow: 'rgba(15, 118, 110, 0.28)' },
+      { n: 4, label: '버드 (Bird)', match: '버드', img: 'marble_4.png', color: '#9a6a00', bar: 'rgba(154, 106, 0, 0.17)', glow: 'rgba(154, 106, 0, 0.28)' },
+      { n: 5, label: '아직 없음 (처음이에요)', match: '아직 없음', img: 'marble_5.png', color: '#5b3fd4', bar: 'rgba(91, 63, 212, 0.15)', glow: 'rgba(91, 63, 212, 0.28)' }
+    ]
+  },
+  {
+    id: 'curious',
+    badge: 'Q3',
+    title: '오늘 제일 궁금한 한 가지는?',
+    hint: '가장 궁금한 것 하나를 눌러 주세요! (익명 · 1개 선택)',
+    multi: false,
+    options: [
+      { n: 1, label: '피클 vs 뮤즈, 뭐가 달라요?', match: '뭐가 달라요', img: 'marble_1.png', color: '#0b7a53', bar: 'rgba(11, 122, 83, 0.17)', glow: 'rgba(11, 122, 83, 0.30)' },
+      { n: 2, label: '내 폰·일상 심부름에 바로 쓰기', match: '내 폰', img: 'marble_2.png', color: '#c2410c', bar: 'rgba(194, 65, 12, 0.15)', glow: 'rgba(194, 65, 12, 0.28)' },
+      { n: 3, label: '나만의 앱·자료·결과물 만들기', match: '나만의 앱', img: 'marble_3.png', color: '#0f766e', bar: 'rgba(15, 118, 110, 0.16)', glow: 'rgba(15, 118, 110, 0.28)' },
+      { n: 4, label: '2027 AI 흐름 · 무료로 잘 쓰기', match: '2027 AI', img: 'marble_4.png', color: '#9a6a00', bar: 'rgba(154, 106, 0, 0.17)', glow: 'rgba(154, 106, 0, 0.28)' }
+    ]
+  }
+];
+
+/* ══════════════ 구글 시트 연결 설정 ══════════════ */
+const DEFAULT_SHEET_ID = '1lK3qBy5k8tcWtzzIEBskRNDWjN8_FbMHqTspOnimuYo';
+const AUTO_SHEET_NAMES = ['Form Responses 1', '설문지 응답 시트1', '설문지 응답 시트 1', '설문지 응답1', '응답', ''];
+const LS_SHEET_ID = 'op1228_sheetId';
+const LS_SHEET_NAME = 'op1228_sheetName';
+const POLL_MS = 3000;
+
+function getSettings() {
+  let sheetId = DEFAULT_SHEET_ID;
+  let sheetName = '';
+  try {
+    sheetId = localStorage.getItem(LS_SHEET_ID) || DEFAULT_SHEET_ID;
+    sheetName = localStorage.getItem(LS_SHEET_NAME) || '';
+  } catch (e) {}
+  try {
+    const q = new URLSearchParams(location.search);
+    if (q.get('sheet')) sheetId = q.get('sheet');
+    if (q.get('sheetname')) sheetName = q.get('sheetname');
+  } catch (e) {}
+  return { sheetId: sheetId, sheetName: sheetName };
+}
+
+/* ══════════════ 그림·사운드 ══════════════ */
+const images = {};
+['marble_1.png', 'marble_2.png', 'marble_3.png', 'marble_4.png', 'marble_5.png'].forEach(function (src) {
+  const im = new Image();
+  im.src = src;
+  images[src] = im;
+});
+
+let soundOn = true;
+let audioCtx = null;
+function playPop(pitch) {
+  if (!soundOn || typeof AudioContext === 'undefined') return;
+  try {
+    if (!audioCtx) audioCtx = new AudioContext();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    const baseFreq = [523.25, 587.33, 659.25, 783.99, 880.0][(pitch || 0) % 5];
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(baseFreq * 0.88, now);
+    osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.32, now + 0.09);
+    gain.gain.setValueAtTime(0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.19);
+  } catch (e) {}
+}
+
+/* ══════════════ 상태 ══════════════ */
+let currentTab = 0;
+let sheetCounts = TABS.map(function (t) { return new Array(t.options.length).fill(0); });
+let demoCounts = TABS.map(function (t) { return new Array(t.options.length).fill(0); });
+let animCounts = TABS.map(function (t) { return new Array(t.options.length).fill(0); });
+let barAnim = TABS.map(function (t) { return new Array(t.options.length).fill(0); });
+let ballsByTab = TABS.map(function () { return []; });
+let demoHistory = TABS.map(function () { return []; });
+let particles = [];
+let ripples = [];
+
+let sheetRows = 0;
+let sheetFirstApplied = false;
+let activeSheetName = '';
+let polling = false;
+let pollTimer = null;
+let connectionKind = 'connecting';
+let lastDomSig = '';
+
+let numEls = [], pctEls = [], cardEls = [];
+
+/* ══════════════ 캔버스 ══════════════ */
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const canvasBox = document.getElementById('canvasBox');
+let W = 800, H = 292, DPR = 1;
+
+function resizeCanvas() {
+  const rect = canvasBox.getBoundingClientRect();
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = Math.max(100, rect.width);
+  H = Math.max(100, rect.height);
+  canvas.width = Math.floor(W * DPR);
+  canvas.height = Math.floor(H * DPR);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+
+function geomFor(nCols) {
+  const padX = 8;
+  const gap = nCols >= 5 ? 6 : 8;
+  const colW = (W - padX * 2 - gap * (nCols - 1)) / nCols;
+  return { padX: padX, gap: gap, colW: colW };
+}
+function ballRadius(nCols) {
+  const colW = geomFor(nCols).colW;
+  return Math.max(12, Math.min(24, colW * (nCols >= 5 ? 0.104 : 0.085)));
+}
+function capacityPerCol(nCols) {
+  const colW = geomFor(nCols).colW;
+  const r = ballRadius(nCols);
+  const step = 2 * r + 2;
+  const perRow = Math.max(1, Math.floor((colW - 6) / step));
+  const rows = Math.max(1, Math.floor((H - 18) / step));
+  return perRow * rows;
+}
+
+/* ══════════════ 숫자 계산 ══════════════ */
+function demoTotal(ti) {
+  let s = 0;
+  for (let i = 0; i < demoCounts[ti].length; i++) s += demoCounts[ti][i];
+  return s;
+}
+function targetCount(ti, ci) { return sheetCounts[ti][ci] + demoCounts[ti][ci]; }
+function getDisplayDenom(ti) {
+  if (TABS[ti].multi) return sheetRows + demoTotal(ti);
+  let s = 0;
+  for (let i = 0; i < animCounts[ti].length; i++) s += animCounts[ti][i];
+  return s;
+}
+function getTargetDenom(ti) {
+  if (TABS[ti].multi) return sheetRows + demoTotal(ti);
+  let s = 0;
+  for (let i = 0; i < sheetCounts[ti].length; i++) s += targetCount(ti, i);
+  return s;
+}
+
+/* ══════════════ 공·물리 ══════════════ */
+function rebuildBallsForTab(ti) {
+  const tab = TABS[ti];
+  const nCols = tab.options.length;
+  const g = geomFor(nCols);
+  const r = ballRadius(nCols);
+  const cap = capacityPerCol(nCols);
+  const step = 2 * r + 2;
+  const perRow = Math.max(1, Math.floor((g.colW - 6) / step));
+  const floorY = H - 10;
+  const arr = [];
+  for (let ci = 0; ci < nCols; ci++) {
+    const opt = tab.options[ci];
+    const cnt = Math.min(Math.round(targetCount(ti, ci)), cap);
+    const left = g.padX + ci * (g.colW + g.gap);
+    const totalW = perRow * step - 2;
+    const startX = left + (g.colW - totalW) / 2 + r;
+    for (let i = 0; i < cnt; i++) {
+      const row = Math.floor(i / perRow);
+      const colInRow = i % perRow;
+      arr.push({
+        col: ci,
+        x: startX + colInRow * step,
+        y: floorY - r - row * step - 0.5,
+        vx: 0, vy: 0, r: r,
+        angle: 0, va: 0,
+        img: opt.img, color: opt.color, glow: opt.glow,
+        scale: 1
+      });
+    }
+    animCounts[ti][ci] = targetCount(ti, ci);
+  }
+  ballsByTab[ti] = arr;
+}
+
+function countBallsInCol(ti, ci) {
+  let n = 0;
+  const arr = ballsByTab[ti];
+  for (let i = 0; i < arr.length; i++) if (arr[i].col === ci) n++;
+  return n;
+}
+
+function spawnBall(ti, colIdx, withFx) {
+  const tab = TABS[ti];
+  const nCols = tab.options.length;
+  if (colIdx < 0 || colIdx >= nCols) return false;
+  const g = geomFor(nCols);
+  const r = ballRadius(nCols);
+  const cap = capacityPerCol(nCols);
+  if (countBallsInCol(ti, colIdx) >= cap) return false;
+  const left = g.padX + colIdx * (g.colW + g.gap);
+  const span = Math.max(1, g.colW - 2 * r - 8);
+  const x = left + r + 4 + Math.random() * span;
+  const y = -r - 4 - Math.random() * 14;
+  const opt = tab.options[colIdx];
+  ballsByTab[ti].push({
+    col: colIdx,
+    x: x, y: y,
+    vx: (Math.random() - 0.5) * 2.6,
+    vy: 1.6 + Math.random() * 1.6,
+    r: r,
+    angle: (Math.random() - 0.5) * 0.4,
+    va: (Math.random() - 0.5) * 0.06,
+    img: opt.img, color: opt.color, glow: opt.glow,
+    scale: 0.4
+  });
+  if (withFx) {
+    playPop(colIdx);
+    const burstX = left + g.colW / 2;
+    ripples.push({ x: burstX, y: 24, r: 8, alpha: 0.85, color: opt.color });
+    const palette = [opt.color, '#f05a36', '#195a42', '#f59e0b', '#5b3fd4'];
+    for (let i = 0; i < 12; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = 1.8 + Math.random() * 4;
+      particles.push({
+        x: burstX + (Math.random() - 0.5) * 34,
+        y: 24,
+        vx: Math.cos(a) * sp,
+        vy: Math.sin(a) * sp,
+        life: 1,
+        color: palette[i % palette.length],
+        size: 3 + Math.random() * 3.5,
+        star: i % 2 === 0
+      });
+    }
+  }
+  return true;
+}
+
+function scheduleSpawns(ti, nextArr, prevArr) {
+  let order = 0;
+  for (let ci = 0; ci < nextArr.length; ci++) {
+    const delta = nextArr[ci] - prevArr[ci];
+    for (let k = 0; k < delta; k++) {
+      const delay = order * 130;
+      order++;
+      if (order > 24) break;
+      setTimeout(function () {
+        spawnBall(ti, ci, ti === currentTab);
+      }, delay);
+    }
+  }
+}
+
+/* ══════════════ 시트 읽기 ══════════════ */
+function parseGvizText(text) {
+  const m = String(text).match(/setResponse\(([\s\S]*)\)\s*;?\s*$/);
+  const body = m ? m[1] : text;
+  try { return JSON.parse(body); } catch (e) { return null; }
+}
+
+async function fetchGviz(sheetId, sheetName) {
+  const base = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(sheetId) +
+    '/gviz/tq?tqx=out:json&headers=1&t=' + Date.now();
+  const url = sheetName ? base + '&sheet=' + encodeURIComponent(sheetName) : base;
+  const ctrl = new AbortController();
+  const timer = setTimeout(function () { ctrl.abort(); }, 7000);
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal });
+    if (res.status === 401 || res.status === 403 || res.status === 404) return { kind: 'denied', status: res.status };
+    if (!res.ok) return { kind: 'error', status: res.status };
+    const text = await res.text();
+    const data = parseGvizText(text);
+    if (!data || !data.table) return { kind: 'tab' };
+    if (data.status !== 'ok') return { kind: 'tab' };
+    return { kind: 'ok', table: data.table };
+  } catch (e) {
+    return { kind: 'network' };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+function matchAndInc(ti, value, multi, counts) {
+  if (value === null || value === undefined) return;
+  const str = String(value).trim();
+  if (!str) return;
+  const tab = TABS[ti];
+  const tokens = multi ? str.split(/[,;\n]/) : [str];
+  const seen = {};
+  for (let k = 0; k < tokens.length; k++) {
+    const tok = String(tokens[k]).replace(/\s+/g, ' ').trim();
+    if (!tok) continue;
+    for (let ci = 0; ci < tab.options.length; ci++) {
+      if (tok.indexOf(tab.options[ci].match) !== -1) {
+        if (!seen[ci]) { seen[ci] = true; counts[ti][ci]++; }
+        break;
+      }
+    }
+  }
+}
+
+function extractCounts(table) {
+  const cols = table.cols || [];
+  let rows = table.rows || [];
+  let labels = cols.map(function (c) { return String((c && c.label) || '').replace(/\s+/g, ' ').trim(); });
+  let i1 = labels.findIndex(function (l) { return l.indexOf('인연') !== -1; });
+  let i2 = labels.findIndex(function (l) { return l.indexOf('비서') !== -1; });
+  let i3 = labels.findIndex(function (l) { return l.indexOf('궁금') !== -1; });
+
+  if (i1 < 0 || i2 < 0 || i3 < 0) {
+    const firstRow = rows[0] && rows[0].c ? rows[0].c.map(function (c) { return c && c.v != null ? String(c.v) : ''; }).join(' | ') : '';
+    if (firstRow.indexOf('타임스탬프') !== -1 || firstRow.toLowerCase().indexOf('timestamp') !== -1) {
+      rows = rows.slice(1);
+      i1 = 1; i2 = 2; i3 = 3;
+    } else if (labels.length >= 4 && (labels[0].indexOf('타임스탬프') !== -1 || labels[0].toLowerCase().indexOf('timestamp') !== -1)) {
+      i1 = 1; i2 = 2; i3 = 3;
+    } else {
+      return null;
+    }
+  }
+
+  const counts = TABS.map(function (t) { return new Array(t.options.length).fill(0); });
+  let rowCount = 0;
+  for (let r = 0; r < rows.length; r++) {
+    const cells = (rows[r] && rows[r].c) || [];
+    const get = function (idx) {
+      const c = cells[idx];
+      return c && c.v !== null && c.v !== undefined ? String(c.v) : '';
+    };
+    const v1 = get(i1), v2 = get(i2), v3 = get(i3);
+    if (!v1 && !v2 && !v3) continue;
+    rowCount++;
+    matchAndInc(0, v1, false, counts);
+    matchAndInc(1, v2, true, counts);
+    matchAndInc(2, v3, false, counts);
+  }
+  return { counts: counts, rows: rowCount };
+}
+
+async function loadFromSheet(st) {
+  let candidates;
+  if (st.sheetName) {
+    candidates = [st.sheetName];
+  } else {
+    candidates = [];
+    const pushUnique = function (nm) { if (candidates.indexOf(nm) === -1) candidates.push(nm); };
+    if (activeSheetName) pushUnique(activeSheetName);
+    AUTO_SHEET_NAMES.forEach(pushUnique);
+  }
+  let anyTab = false;
+  for (let i = 0; i < candidates.length; i++) {
+    const nm = candidates[i];
+    const res = await fetchGviz(st.sheetId, nm);
+    if (res.kind === 'ok') {
+      const parsed = extractCounts(res.table);
+      if (parsed) return { kind: 'ok', parsed: parsed, sheetName: nm };
+      anyTab = true;
+      continue;
+    }
+    if (res.kind === 'denied') return { kind: 'denied' };
+    if (res.kind === 'network') return { kind: 'network' };
+    if (res.kind === 'tab') { anyTab = true; continue; }
+    anyTab = true;
+  }
+  return anyTab ? { kind: 'tab' } : { kind: 'error' };
+}
+
+function applySheetData(parsed) {
+  const first = !sheetFirstApplied;
+  sheetFirstApplied = true;
+  const prev = sheetCounts.map(function (arr) { return arr.slice(); });
+  sheetRows = parsed.rows;
+  for (let ti = 0; ti < TABS.length; ti++) {
+    const next = parsed.counts[ti];
+    let decreased = false;
+    let increased = false;
+    for (let ci = 0; ci < next.length; ci++) {
+      if (next[ci] < prev[ti][ci]) decreased = true;
+      if (next[ci] > prev[ti][ci]) increased = true;
+    }
+    sheetCounts[ti] = next.slice();
+    if (first || decreased) {
+      rebuildBallsForTab(ti);
+    } else if (increased) {
+      scheduleSpawns(ti, next, prev[ti]);
+    }
+  }
+}
+
+function fmtTime(d) {
+  const p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+}
+
+function setConnection(kind, text) {
+  connectionKind = kind;
+  const pill = document.getElementById('connPill');
+  let cls = 'conn-pill';
+  if (kind === 'live') cls += ' live';
+  else if (kind === 'wait') cls += ' wait';
+  else if (kind === 'bad') cls += ' bad';
+  pill.className = cls;
+  document.getElementById('connText').textContent = text;
+}
+
+async function pollOnce(manual) {
+  if (polling) return;
+  polling = true;
+  clearTimeout(pollTimer);
+  try {
+    const st = getSettings();
+    const outcome = await loadFromSheet(st);
+    if (outcome.kind === 'ok') {
+      activeSheetName = outcome.sheetName;
+      applySheetData(outcome.parsed);
+      setConnection('live', '실시간 연결됨 · ' + fmtTime(new Date()) + ' 갱신');
+      if (manual) flashButton(document.getElementById('refreshBtn'), '✅ 방금 읽음');
+    } else if (outcome.kind === 'denied') {
+      setConnection('wait', '시트 공개 대기 · 공유를 "뷰어"로 열어 주세요');
+    } else if (outcome.kind === 'tab') {
+      setConnection('wait', '응답 탭 대기 · 폼을 시트에 연결하면 자동으로 읽어요');
+    } else if (outcome.kind === 'network') {
+      setConnection('bad', '연결 안 됨 · 인터넷 확인 후 🔄 새로고침');
+    } else {
+      setConnection('bad', '시트를 읽지 못했어요 · ⚙️ 설정 확인');
+    }
+  } finally {
+    polling = false;
+    const waitMs = connectionKind === 'live' ? POLL_MS : 5000;
+    pollTimer = setTimeout(function () { pollOnce(false); }, waitMs);
+  }
+}
+
+function flashButton(btn, text) {
+  if (!btn) return;
+  const orig = btn.getAttribute('data-orig') || btn.textContent;
+  btn.setAttribute('data-orig', orig);
+  btn.textContent = text;
+  setTimeout(function () { btn.textContent = orig; }, 1400);
+}
+
+/* ══════════════ 화면(DOM) ══════════════ */
+function renderTab() {
+  const tab = TABS[currentTab];
+  document.getElementById('qBadge').textContent = tab.badge;
+  document.getElementById('qTitle').textContent = tab.title;
+  document.getElementById('qHint').textContent = tab.hint;
+
+  const grid = document.getElementById('choiceGrid');
+  grid.className = 'choice-grid cols-' + tab.options.length;
+  grid.innerHTML = '';
+  numEls = []; pctEls = []; cardEls = [];
+
+  tab.options.forEach(function (opt, ci) {
+    const card = document.createElement('div');
+    card.className = 'choice-card';
+
+    const head = document.createElement('div');
+    head.className = 'choice-head';
+    const im = document.createElement('img');
+    im.className = 'choice-marble';
+    im.src = opt.img;
+    im.alt = '';
+    const num = document.createElement('span');
+    num.className = 'choice-num';
+    num.style.background = opt.color;
+    num.textContent = String(opt.n);
+    const label = document.createElement('span');
+    label.className = 'choice-label';
+    label.textContent = opt.label;
+    const crown = document.createElement('span');
+    crown.className = 'crown';
+    crown.textContent = '👑';
+    head.appendChild(im);
+    head.appendChild(num);
+    head.appendChild(label);
+    head.appendChild(crown);
+
+    const stats = document.createElement('div');
+    stats.className = 'choice-stats';
+    const numWrap = document.createElement('span');
+    numWrap.className = 'cnt';
+    const numEl = document.createElement('b');
+    numEl.className = 'num';
+    numEl.textContent = '0';
+    const unit = document.createElement('span');
+    unit.className = 'unit';
+    unit.textContent = '명';
+    numWrap.appendChild(numEl);
+    numWrap.appendChild(unit);
+    const pctEl = document.createElement('span');
+    pctEl.className = 'pct';
+    pctEl.textContent = '0%';
+    stats.appendChild(numWrap);
+    stats.appendChild(pctEl);
+
+    card.appendChild(head);
+    card.appendChild(stats);
+    grid.appendChild(card);
+
+    numEls[ci] = numEl;
+    pctEls[ci] = pctEl;
+    cardEls[ci] = card;
+  });
+
+  lastDomSig = '';
+  tickDom();
+}
+
+function tickDom() {
+  const ti = currentTab;
+  const tab = TABS[ti];
+  const denom = getDisplayDenom(ti);
+  let maxCnt = 0;
+  for (let ci = 0; ci < tab.options.length; ci++) {
+    const c = Math.round(animCounts[ti][ci]);
+    if (c > maxCnt) maxCnt = c;
+  }
+  let sig = Math.round(denom) + '|' + demoTotal(ti) + '|';
+  for (let ci = 0; ci < tab.options.length; ci++) {
+    const cnt = Math.round(animCounts[ti][ci]);
+    const pct = denom > 0.5 ? Math.min(100, Math.round(animCounts[ti][ci] / denom * 100)) : 0;
+    const lead = (denom > 0.5 && cnt > 0 && cnt === maxCnt) ? 1 : 0;
+    sig += cnt + ':' + pct + ':' + lead + ',';
+  }
+  if (sig === lastDomSig) return;
+  lastDomSig = sig;
+
+  const pill = document.getElementById('totalPill');
+  const total = Math.round(denom);
+  const demo = demoTotal(ti);
+  pill.innerHTML = '';
+  pill.appendChild(document.createTextNode('응답 '));
+  const b = document.createElement('b');
+  b.textContent = String(total);
+  pill.appendChild(b);
+  pill.appendChild(document.createTextNode('명'));
+  if (demo > 0) {
+    const d = document.createElement('span');
+    d.className = 'pill-demo';
+    d.textContent = '연습 +' + demo;
+    pill.appendChild(d);
+  }
+
+  for (let ci = 0; ci < tab.options.length; ci++) {
+    const cnt = Math.round(animCounts[ti][ci]);
+    const pct = denom > 0.5 ? Math.min(100, Math.round(animCounts[ti][ci] / denom * 100)) : 0;
+    if (numEls[ci]) numEls[ci].textContent = String(cnt);
+    if (pctEls[ci]) pctEls[ci].textContent = pct + '%';
+    if (cardEls[ci]) cardEls[ci].classList.toggle('leading', denom > 0.5 && cnt > 0 && cnt === maxCnt);
+  }
+}
+
+/* ══════════════ 그리기 + 물리 ══════════════ */
+function drawStar(cx, cy, r, color, alpha) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  for (let i = 0; i < 4; i++) {
+    const a = (i * Math.PI) / 2;
+    ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+    ctx.lineTo(cx + Math.cos(a + Math.PI / 4) * (r * 0.35), cy + Math.sin(a + Math.PI / 4) * (r * 0.35));
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
+}
+
+function drawFrame() {
+  const ti = currentTab;
+  const tab = TABS[ti];
+  const nCols = tab.options.length;
+  const g = geomFor(nCols);
+  const balls = ballsByTab[ti];
+  const counts = sheetCounts[ti];
+  const denom = getTargetDenom(ti);
+  let maxCnt = 0;
+  for (let ci = 0; ci < nCols; ci++) if (counts[ci] + demoCounts[ti][ci] > maxCnt) maxCnt = counts[ci] + demoCounts[ti][ci];
+
+  ctx.clearRect(0, 0, W, H);
+
+  const tubeTop = 8;
+  const tubeH = H - 16;
+
+  for (let c = 0; c < nCols; c++) {
+    const left = g.padX + c * (g.colW + g.gap);
+    const opt = tab.options[c];
+    const totalC = counts[c] + demoCounts[ti][c];
+    const isLead = totalC > 0 && totalC === maxCnt;
+    const targetRatio = denom > 0 ? Math.min(1, totalC / denom) : 0;
+    barAnim[ti][c] += (targetRatio - barAnim[ti][c]) * 0.1;
+    const barRatio = barAnim[ti][c];
+
+    ctx.save();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath();
+    ctx.roundRect(left, tubeTop, g.colW, tubeH, 14);
+    ctx.fill();
+    ctx.clip();
+
+    if (barRatio > 0.004) {
+      const fillH = Math.max(8, tubeH * barRatio);
+      const fillY = tubeTop + tubeH - fillH;
+      ctx.fillStyle = opt.bar;
+      ctx.fillRect(left, fillY, g.colW, fillH);
+      ctx.fillStyle = opt.color;
+      ctx.globalAlpha = 0.5;
+      ctx.fillRect(left, fillY, g.colW, 3);
+      ctx.globalAlpha = 1;
+    }
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = isLead ? '#f05a36' : '#d3e0d9';
+    ctx.lineWidth = isLead ? 2.5 : 1.5;
+    ctx.beginPath();
+    ctx.roundRect(left, tubeTop, g.colW, tubeH, 14);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const floorY = H - 10;
+  for (let i = 0; i < balls.length; i++) {
+    const b = balls[i];
+    b.scale = Math.min(1, b.scale + 0.08);
+    b.vy += 0.48;
+    b.vx *= 0.992;
+    b.vy *= 0.995;
+    b.x += b.vx;
+    b.y += b.vy;
+    b.angle += b.va;
+    b.va *= 0.985;
+
+    const left = g.padX + b.col * (g.colW + g.gap);
+    const right = left + g.colW;
+    if (b.x - b.r < left + 3) {
+      b.x = left + 3 + b.r;
+      b.vx = Math.abs(b.vx) * 0.65;
+      b.va = -b.vx * 0.03;
+    } else if (b.x + b.r > right - 3) {
+      b.x = right - 3 - b.r;
+      b.vx = -Math.abs(b.vx) * 0.65;
+      b.va = -b.vx * 0.03;
+    }
+    if (b.y + b.r > floorY) {
+      b.y = floorY - b.r;
+      if (Math.abs(b.vy) > 1.2) b.vy = -b.vy * 0.45;
+      else b.vy = 0;
+      b.vx *= 0.92;
+    }
+  }
+
+  for (let iter = 0; iter < 3; iter++) {
+    for (let i = 0; i < balls.length; i++) {
+      for (let j = i + 1; j < balls.length; j++) {
+        const a = balls[i], b = balls[j];
+        if (a.col !== b.col) continue;
+        const dx = b.x - a.x;
+        const dy = b.y - a.y;
+        const distSq = dx * dx + dy * dy;
+        const minDist = a.r + b.r;
+        if (distSq < minDist * minDist && distSq > 0.0001) {
+          const dist = Math.sqrt(distSq);
+          const overlap = (minDist - dist) * 0.5;
+          const nx = dx / dist;
+          const ny = dy / dist;
+          a.x -= nx * overlap;
+          a.y -= ny * overlap;
+          b.x += nx * overlap;
+          b.y += ny * overlap;
+
+          if (iter === 0) {
+            const rvx = b.vx - a.vx;
+            const rvy = b.vy - a.vy;
+            const velAlongNormal = rvx * nx + rvy * ny;
+            if (velAlongNormal < 0) {
+              const e = 0.46;
+              const jImp = -(1 + e) * velAlongNormal * 0.5;
+              a.vx -= jImp * nx;
+              a.vy -= jImp * ny;
+              b.vx += jImp * nx;
+              b.vy += jImp * ny;
+              a.va += (Math.random() - 0.5) * 0.04;
+              b.va += (Math.random() - 0.5) * 0.04;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  for (let i = 0; i < balls.length; i++) {
+    const b = balls[i];
+    const im = images[b.img];
+    const rr = b.r * b.scale;
+    ctx.save();
+    ctx.translate(b.x, b.y);
+    ctx.rotate(b.angle);
+    ctx.shadowColor = b.glow;
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+    if (im && im.complete && im.naturalWidth > 0) {
+      ctx.drawImage(im, -rr, -rr, rr * 2, rr * 2);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, rr, 0, Math.PI * 2);
+      ctx.fillStyle = b.color;
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  for (let i = ripples.length - 1; i >= 0; i--) {
+    const rp = ripples[i];
+    rp.r += 2.6;
+    rp.alpha -= 0.035;
+    if (rp.alpha <= 0) { ripples.splice(i, 1); continue; }
+    ctx.save();
+    ctx.globalAlpha = rp.alpha;
+    ctx.strokeStyle = rp.color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.09;
+    p.life -= 0.025;
+    if (p.life <= 0) { particles.splice(i, 1); continue; }
+    if (p.star) {
+      drawStar(p.x, p.y, p.size * 1.4, p.color, p.life);
+    } else {
+      ctx.save();
+      ctx.globalAlpha = p.life;
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+}
+
+let lastFrameT = 0;
+function frameLoop(ts) {
+  requestAnimationFrame(frameLoop);
+  for (let ti = 0; ti < TABS.length; ti++) {
+    const n = TABS[ti].options.length;
+    for (let ci = 0; ci < n; ci++) {
+      const target = targetCount(ti, ci);
+      const cur = animCounts[ti][ci];
+      if (Math.abs(target - cur) > 0.002) animCounts[ti][ci] = cur + (target - cur) * 0.16;
+      else animCounts[ti][ci] = target;
+    }
+  }
+  drawFrame();
+  tickDom();
+  lastFrameT = ts;
+}
+
+/* ══════════════ 사용자 동작 ══════════════ */
+function selectTab(i) {
+  if (i < 0 || i >= TABS.length) return;
+  currentTab = i;
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    const on = Number(b.dataset.tab) === i;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  renderTab();
+}
+
+function addDemoVote(ti, colIdx) {
+  const tab = TABS[ti];
+  if (colIdx < 0 || colIdx >= tab.options.length) return;
+  demoCounts[ti][colIdx]++;
+  demoHistory[ti].push(colIdx);
+  if (ti === currentTab) spawnBall(ti, colIdx, true);
+  tickDom();
+}
+
+function undoDemoVote() {
+  const ti = currentTab;
+  if (demoHistory[ti].length === 0) return;
+  const colIdx = demoHistory[ti].pop();
+  if (demoCounts[ti][colIdx] > 0) demoCounts[ti][colIdx]--;
+  const arr = ballsByTab[ti];
+  for (let i = arr.length - 1; i >= 0; i--) {
+    if (arr[i].col === colIdx) { arr.splice(i, 1); break; }
+  }
+  tickDom();
+}
+
+function resetAll() {
+  const ok = window.confirm('이 화면의 구슬과 숫자만 0으로 비웁니다.\n구글 폼 응답은 지워지지 않고, 이미 시트에 들어온 응답은 잠시 뒤 다시 나타납니다.\n계속할까요?');
+  if (!ok) return;
+  for (let ti = 0; ti < TABS.length; ti++) {
+    demoCounts[ti].fill(0);
+    demoHistory[ti] = [];
+    sheetCounts[ti].fill(0);
+    animCounts[ti].fill(0);
+    barAnim[ti].fill(0);
+    ballsByTab[ti] = [];
+  }
+  sheetRows = 0;
+  particles = [];
+  ripples = [];
+  lastDomSig = '';
+  tickDom();
+}
+
+function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+function closeAllModals() {
+  ['qrModal', 'settingsModal'].forEach(function (id) { document.getElementById(id).classList.add('hidden'); });
+}
+
+/* ══════════════ 이벤트 연결 ══════════════ */
+document.querySelectorAll('.tab-btn').forEach(function (btn) {
+  btn.addEventListener('click', function () { selectTab(Number(btn.dataset.tab)); });
+});
+
+document.getElementById('soundBtn').addEventListener('click', function (e) {
+  soundOn = !soundOn;
+  e.currentTarget.textContent = soundOn ? '🔊 소리 ON' : '🔇 소리 OFF';
+});
+
+document.getElementById('refreshBtn').addEventListener('click', function () {
+  activeSheetName = '';
+  pollOnce(true);
+});
+
+document.getElementById('demoBtn').addEventListener('click', function () {
+  const n = TABS[currentTab].options.length;
+  addDemoVote(currentTab, Math.floor(Math.random() * n));
+});
+
+document.getElementById('resetBtn').addEventListener('click', resetAll);
+
+document.getElementById('sheetCfgBtn').addEventListener('click', function () {
+  const st = getSettings();
+  document.getElementById('cfgSheetId').value = st.sheetId;
+  document.getElementById('cfgSheetName').value = st.sheetName;
+  openModal('settingsModal');
+});
+
+document.getElementById('qrBigBtn').addEventListener('click', function () { openModal('qrModal'); });
+document.getElementById('qrCloseBtn').addEventListener('click', function () { closeModal('qrModal'); });
+document.getElementById('qrModal').addEventListener('click', function (e) {
+  if (e.target === e.currentTarget) closeModal('qrModal');
+});
+
+document.getElementById('cfgCloseBtn').addEventListener('click', function () { closeModal('settingsModal'); });
+document.getElementById('settingsModal').addEventListener('click', function (e) {
+  if (e.target === e.currentTarget) closeModal('settingsModal');
+});
+document.getElementById('cfgResetBtn').addEventListener('click', function () {
+  try {
+    localStorage.removeItem(LS_SHEET_ID);
+    localStorage.removeItem(LS_SHEET_NAME);
+  } catch (e) {}
+  document.getElementById('cfgSheetId').value = DEFAULT_SHEET_ID;
+  document.getElementById('cfgSheetName').value = '';
+});
+document.getElementById('cfgSaveBtn').addEventListener('click', function () {
+  let sid = document.getElementById('cfgSheetId').value.trim();
+  const m = sid.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (m) sid = m[1];
+  const sname = document.getElementById('cfgSheetName').value.trim();
+  try {
+    if (sid && sid !== DEFAULT_SHEET_ID) localStorage.setItem(LS_SHEET_ID, sid);
+    else localStorage.removeItem(LS_SHEET_ID);
+    if (sname) localStorage.setItem(LS_SHEET_NAME, sname);
+    else localStorage.removeItem(LS_SHEET_NAME);
+  } catch (e) {}
+  closeModal('settingsModal');
+  activeSheetName = '';
+  sheetFirstApplied = false;
+  pollOnce(true);
+});
+
+window.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') { closeAllModals(); return; }
+  const anyModalOpen = document.querySelector('.modal-backdrop:not(.hidden)');
+  if (anyModalOpen) return;
+  const tag = (document.activeElement && document.activeElement.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.key >= '1' && e.key <= '5') {
+    const ci = Number(e.key) - 1;
+    if (ci < TABS[currentTab].options.length) {
+      e.preventDefault();
+      addDemoVote(currentTab, ci);
+    }
+  } else if (e.key === 'Backspace') {
+    e.preventDefault();
+    undoDemoVote();
+  }
+});
+
+let resizeTimer = null;
+window.addEventListener('resize', function () {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function () {
+    resizeCanvas();
+    for (let ti = 0; ti < TABS.length; ti++) rebuildBallsForTab(ti);
+    lastDomSig = '';
+    tickDom();
+  }, 150);
+});
+
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) pollOnce(false);
+});
+
+/* ══════════════ 시작 ══════════════ */
+resizeCanvas();
+renderTab();
+for (let ti = 0; ti < TABS.length; ti++) rebuildBallsForTab(ti);
+requestAnimationFrame(frameLoop);
+pollOnce(false);
+</script>
+</body>
+</html>
