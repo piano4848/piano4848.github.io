@@ -129,6 +129,13 @@
     border-radius: 999px;
     background: var(--orange);
   }
+  .hero-trio {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: 10px auto 14px;
+  }
   .chips-label {
     margin: 0 0 8px;
     text-align: center;
@@ -492,7 +499,10 @@
   @media (max-width: 380px) {
     .hero { padding: 14px 14px 18px; }
     .card { padding: 16px 14px; }
-    .hero h1 { font-size: 26px; }
+    .hero h1 { font-size: 26px; margin: 2px 0 8px; }
+    .hero-line { margin-bottom: 10px; padding-bottom: 8px; }
+    .hero-line::after { margin-top: 7px; }
+    .hero-trio { margin: 6px auto 8px; }
     .card h2 { font-size: 20px; }
     .check3 h2 { font-size: 22px; }
     .copy-btn { font-size: 19px; }
@@ -528,6 +538,7 @@
     </div>
     <h1>피클 크레딧 아끼는<br />10가지 실전 비법</h1>
     <p class="hero-line">“비서가 찾아 헤매게 하지 말고,<br />두뇌와 손발을 확실하게 나누자!”</p>
+    <img class="hero-trio" src="trio-planner.webp" width="960" height="635" alt="생각나름 민영 님과 AI 비서 피클, 뮤즈 일러스트" decoding="async" />
     <p class="chips-label">번호를 누르면 바로 이동</p>
     <nav class="chips" aria-label="빠른 번호 이동">
       <a class="chip" href="#card1">1</a>
