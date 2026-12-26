@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
-<meta name="theme-color" content="#0F766E" />
+<meta name="theme-color" content="#9F2D49" />
 <title>피클 크레딧 아끼는 10가지 실전 비법 · 생각나름</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
@@ -12,16 +12,21 @@
   :root {
     --bg: #ECEEEF;
     --card: #FFFFFF;
-    --teal: #0F766E;
-    --teal-dark: #115E59;
-    --teal-soft: #E6F4F1;
-    --teal-line: #B9DFD8;
-    --amber: #D97706;
-    --amber-soft: #FEF3C7;
-    --amber-line: #F3D48A;
-    --ink: #1F2937;
-    --ink-soft: #4B5563;
-    --line: #D6DCE0;
+    --brand: #9F2D49;
+    --brand-dark: #7F223A;
+    --brand-soft: #F7EBEF;
+    --brand-line: #E7C3CD;
+    --slate: #3E5C76;
+    --slate-dark: #2E475C;
+    --slate-soft: #EDF2F6;
+    --slate-line: #C7D4E0;
+    --gold: #C9922E;
+    --gold-dark: #7A5610;
+    --gold-soft: #FBF4E4;
+    --gold-line: #E8D3A4;
+    --ink: #1F2428;
+    --ink-soft: #525B63;
+    --line: #DCE0E3;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { -webkit-text-size-adjust: none; text-size-adjust: none; scroll-behavior: smooth; }
@@ -49,7 +54,7 @@
     border: 2px solid var(--line);
     border-radius: 22px;
     padding: 16px 18px 22px;
-    box-shadow: 0 6px 20px rgba(17, 94, 89, 0.07);
+    box-shadow: 0 6px 20px rgba(31, 36, 40, 0.07);
     margin-bottom: 18px;
     scroll-margin-top: 12px;
   }
@@ -67,15 +72,15 @@
     min-height: 44px;
     padding: 8px 16px;
     border-radius: 999px;
-    background: var(--teal-soft);
-    border: 1.5px solid var(--teal-line);
-    color: var(--teal-dark);
+    background: var(--brand);
+    border: 1.5px solid var(--brand);
+    color: #FFFFFF;
     font-size: 17px;
     font-weight: 800;
     text-decoration: none;
     white-space: nowrap;
   }
-  .back-btn:active { background: #D5ECE7; }
+  .back-btn:active { background: var(--brand-dark); }
   .byline {
     font-size: 16px;
     font-weight: 700;
@@ -90,20 +95,20 @@
     line-height: 1.34;
     font-weight: 900;
     letter-spacing: -0.8px;
-    color: var(--teal-dark);
+    color: var(--brand-dark);
   }
   .hero-line {
     margin: 0 auto 18px;
     padding: 14px 16px;
-    background: var(--teal-soft);
-    border: 1.5px solid var(--teal-line);
+    background: var(--brand-soft);
+    border: 1.5px solid var(--brand-line);
     border-radius: 16px;
     text-align: center;
     font-size: 19px;
     font-weight: 800;
     line-height: 1.55;
     letter-spacing: -0.2px;
-    color: var(--teal-dark);
+    color: var(--brand-dark);
   }
   .chips-label {
     margin: 0 0 8px;
@@ -127,19 +132,20 @@
     min-height: 44px;
     padding: 6px 12px;
     border-radius: 12px;
-    background: var(--teal);
+    background: var(--slate);
     color: #FFFFFF;
     font-size: 17px;
     font-weight: 900;
     text-decoration: none;
     line-height: 1;
   }
-  .chip:active { background: var(--teal-dark); }
+  .chip:active { background: var(--slate-dark); }
   .chip.chip-check {
-    background: var(--amber);
+    background: var(--gold);
+    color: var(--ink);
     padding: 6px 14px;
   }
-  .chip.chip-check:active { background: #B45309; }
+  .chip.chip-check:active { background: #B98524; color: var(--ink); }
 
   /* ── 파트 구분 ── */
   .part {
@@ -156,7 +162,7 @@
     min-height: 32px;
     padding: 3px 12px;
     border-radius: 999px;
-    background: var(--teal-dark);
+    background: var(--slate);
     color: #FFFFFF;
     font-size: 15px;
     font-weight: 900;
@@ -166,7 +172,7 @@
     font-size: 21px;
     font-weight: 900;
     letter-spacing: -0.4px;
-    color: var(--teal-dark);
+    color: var(--slate-dark);
   }
 
   /* ── 카드 ── */
@@ -178,7 +184,7 @@
     border-radius: 20px;
     padding: 18px 16px 18px;
     margin-bottom: 16px;
-    box-shadow: 0 4px 14px rgba(31, 41, 55, 0.05);
+    box-shadow: 0 4px 14px rgba(31, 36, 40, 0.05);
     scroll-margin-top: 12px;
   }
   .card-head {
@@ -195,7 +201,7 @@
     height: 38px;
     margin-top: 2px;
     border-radius: 50%;
-    background: var(--teal);
+    background: var(--slate);
     color: #FFFFFF;
     font-size: 19px;
     font-weight: 900;
@@ -207,7 +213,7 @@
     line-height: 1.4;
     font-weight: 900;
     letter-spacing: -0.5px;
-    color: var(--teal-dark);
+    color: var(--brand-dark);
   }
   .desc {
     margin: 12px 0 0;
@@ -215,16 +221,16 @@
     line-height: 1.68;
     color: var(--ink);
   }
-  .desc strong { font-weight: 900; color: var(--teal-dark); }
+  .desc strong { font-weight: 900; color: var(--brand-dark); }
   .desc .note { color: var(--ink-soft); font-size: 17px; }
 
   /* 비유 박스 */
   .analogy {
     margin-top: 14px;
     padding: 12px 14px;
-    background: var(--amber-soft);
-    border: 1.5px solid var(--amber-line);
-    border-left: 5px solid var(--amber);
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold-line);
+    border-left: 5px solid var(--gold);
     border-radius: 12px;
   }
   .analogy .label {
@@ -233,22 +239,22 @@
     font-size: 14px;
     font-weight: 900;
     letter-spacing: 0.4px;
-    color: #92400E;
+    color: var(--gold-dark);
   }
   .analogy p {
     margin: 0;
     font-size: 18px;
     font-weight: 700;
     line-height: 1.58;
-    color: #4A2C06;
+    color: #3B2E12;
   }
 
   /* 복사용 주문서 박스 */
   .order {
     margin-top: 14px;
     padding: 14px;
-    background: var(--teal-soft);
-    border: 1.5px solid var(--teal-line);
+    background: var(--slate-soft);
+    border: 1.5px solid var(--slate-line);
     border-radius: 14px;
   }
   .order .label {
@@ -257,14 +263,14 @@
     font-size: 14px;
     font-weight: 900;
     letter-spacing: 0.4px;
-    color: var(--teal-dark);
+    color: var(--slate-dark);
   }
   .order-text {
     margin: 0;
     font-size: 19px;
     font-weight: 700;
     line-height: 1.6;
-    color: #134E4A;
+    color: #243A4D;
     white-space: pre-wrap;
     word-break: keep-all;
   }
@@ -278,26 +284,26 @@
     padding: 14px 16px;
     border: none;
     border-radius: 16px;
-    background: var(--teal);
+    background: var(--brand);
     color: #FFFFFF;
     font-family: inherit;
     font-size: 20px;
     font-weight: 900;
     line-height: 1.35;
     letter-spacing: -0.3px;
-    box-shadow: 0 5px 0 var(--teal-dark);
+    box-shadow: 0 5px 0 var(--brand-dark);
     cursor: pointer;
     touch-action: manipulation;
   }
-  .copy-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--teal-dark); }
-  .copy-btn.done { background: var(--teal-dark); box-shadow: 0 5px 0 #0A3F3C; }
+  .copy-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--brand-dark); }
+  .copy-btn.done { background: var(--slate); box-shadow: 0 5px 0 var(--slate-dark); }
 
   /* 실천 팁 박스 (8~10번) */
   .tip {
     margin-top: 14px;
     padding: 14px;
-    background: var(--amber-soft);
-    border: 1.5px solid var(--amber-line);
+    background: var(--gold-soft);
+    border: 1.5px solid var(--gold-line);
     border-radius: 14px;
   }
   .tip .label {
@@ -305,8 +311,8 @@
     margin-bottom: 6px;
     padding: 2px 10px;
     border-radius: 999px;
-    background: var(--amber);
-    color: #FFFFFF;
+    background: var(--gold);
+    color: var(--ink);
     font-size: 14px;
     font-weight: 900;
     letter-spacing: 0.3px;
@@ -315,7 +321,7 @@
     margin: 8px 0 0;
     font-size: 19px;
     line-height: 1.66;
-    color: #3F2A05;
+    color: #3B2E12;
   }
   .tip .label + p { margin-top: 2px; }
 
@@ -324,9 +330,9 @@
     margin-top: 26px;
     padding: 20px 16px 18px;
     background: var(--card);
-    border: 3px solid var(--teal);
+    border: 3px solid var(--brand);
     border-radius: 22px;
-    box-shadow: 0 6px 20px rgba(17, 94, 89, 0.1);
+    box-shadow: 0 6px 20px rgba(127, 34, 58, 0.1);
     scroll-margin-top: 12px;
   }
   .check3 h2 {
@@ -336,15 +342,15 @@
     line-height: 1.35;
     font-weight: 900;
     letter-spacing: -0.6px;
-    color: var(--teal-dark);
+    color: var(--brand-dark);
   }
   .check-item {
     display: flex;
     align-items: flex-start;
     gap: 11px;
     padding: 13px 13px;
-    background: var(--teal-soft);
-    border: 1.5px solid var(--teal-line);
+    background: var(--slate-soft);
+    border: 1.5px solid var(--slate-line);
     border-radius: 14px;
   }
   .check-item + .check-item { margin-top: 10px; }
@@ -357,7 +363,7 @@
     height: 30px;
     margin-top: 2px;
     border-radius: 50%;
-    background: var(--teal);
+    background: var(--slate);
     color: #FFFFFF;
     font-size: 17px;
     font-weight: 900;
@@ -369,15 +375,15 @@
     line-height: 1.62;
     color: var(--ink);
   }
-  .check-item p strong { font-weight: 900; color: var(--teal-dark); }
+  .check-item p strong { font-weight: 900; color: var(--slate-dark); }
   .ui {
     display: inline;
     padding: 1px 7px;
     border-radius: 8px;
     background: #FFFFFF;
-    border: 1.5px solid var(--teal-line);
+    border: 1.5px solid var(--slate-line);
     font-weight: 800;
-    color: var(--teal-dark);
+    color: var(--slate-dark);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
@@ -402,13 +408,13 @@
     padding: 10px 22px;
     border-radius: 999px;
     background: #FFFFFF;
-    border: 2px solid var(--teal);
-    color: var(--teal-dark);
+    border: 2px solid var(--brand);
+    color: var(--brand-dark);
     font-size: 18px;
     font-weight: 900;
     text-decoration: none;
   }
-  .top-btn:active { background: var(--teal-soft); }
+  .top-btn:active { background: var(--brand-soft); }
 
   /* 토스트 */
   .toast {
@@ -418,7 +424,7 @@
     transform: translate(-50%, 22px);
     max-width: calc(100vw - 32px);
     width: max-content;
-    background: #0B3B38;
+    background: #26394B;
     color: #FFFFFF;
     font-size: 18px;
     font-weight: 800;
@@ -426,7 +432,7 @@
     padding: 14px 20px;
     border-radius: 16px;
     text-align: center;
-    box-shadow: 0 10px 26px rgba(11, 59, 56, 0.3);
+    box-shadow: 0 10px 26px rgba(31, 36, 40, 0.3);
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.2s ease, transform 0.2s ease;
@@ -654,7 +660,7 @@
     c6: "중간 수정본은 계속 보내지 말고, 다 끝난 최종 파일만 마지막에 한 번 보여줘.",
     c7: "아래 순서대로 진행해줘. 1) [목적] 2) [조건/마감일] 3) [받고 싶은 형태]"
   };
-  var DONE_TEXT = "\u2705 복사했어요!";
+  var DONE_TEXT = "\u2713 복사했어요!";
   var toastTimer = null;
 
   function showToast(msg) {
