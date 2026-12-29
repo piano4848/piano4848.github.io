@@ -451,6 +451,101 @@
     .hc-shops li .lb { display: block; }
   }
 
+  /* ===== 10호 — 원터치 복사 버튼 (2026-12-29) ===== */
+  .copy-lead {
+    margin: 12px 0 0;
+    font-size: 0.84rem;
+    line-height: 1.5;
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .copy-set {
+    display: grid;
+    gap: 9px;
+    margin: 9px 0 0;
+  }
+  .copy-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .copy-phrase {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    padding: 9px 12px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--honey-line);
+    background: var(--honey-soft);
+  }
+  .copy-lab {
+    font-family: var(--font-bithumb);
+    font-size: 0.8rem;
+    line-height: 1.4;
+    color: #8A5A00;
+  }
+  .copy-txt {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    font-weight: 700;
+    color: var(--text);
+    -webkit-user-select: text;
+    user-select: text;
+  }
+  html.big-font .copy-lab { font-size: 0.84rem; }
+  html.big-font .copy-txt { font-size: 0.94rem; line-height: 1.6; }
+  .copy-btn {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    min-height: 46px;
+    padding: 0 13px;
+    border-radius: 12px;
+    border: 1.5px solid var(--navy-d);
+    background: var(--navy-d);
+    color: #FFF8EA;
+    font-family: var(--font-bithumb);
+    font-size: 0.9rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(20,43,99,0.18);
+    transition: background-color 0.18s, border-color 0.18s, color 0.18s, transform 0.12s;
+  }
+  .copy-btn:hover { background: var(--navy); border-color: var(--navy); }
+  .copy-btn:active { transform: translateY(1px); }
+  .copy-btn:focus-visible { outline: 3px solid #E8A317; outline-offset: 2px; }
+  .copy-btn.is-done {
+    background: #E8A317;
+    border-color: #E8A317;
+    color: #3A2A00;
+    box-shadow: 0 5px 12px rgba(232,163,23,0.3);
+  }
+  .copy-btn.is-fail {
+    background: #FDF1ED;
+    border-color: var(--coral);
+    color: #B23A22;
+    box-shadow: none;
+  }
+  .copy-note {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--text-sub);
+    text-align: center;
+  }
+  .copy-note:empty { display: none; }
+  .copy-note.is-fail { color: #B23A22; font-weight: 700; }
+  @media (max-width: 520px) {
+    .copy-row { flex-direction: column; gap: 6px; }
+    .copy-btn { width: 100%; min-height: 48px; }
+  }
+
   /* ===== 이전 · 다음 ===== */
   .pager {
     display: grid;
@@ -623,47 +718,92 @@
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 9개">9</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 10개">10</span>
     </div>
 
     <!-- 번호 목차 칩 — 2칸 그리드, 기본은 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 -->
     <div class="jump-wrap">
       <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
-        <button class="jump-chip" type="button" data-go="0" data-name="보기 전용 링크 찾기" aria-current="true">
+        <button class="jump-chip" type="button" data-go="0" data-name="지나간 답 꺼내기" aria-current="true">
+          <span class="jc-no">10호</span><span class="jc-t">지나간 답 꺼내기</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="1" data-name="보기 전용 링크 찾기" aria-current="false">
           <span class="jc-no">9호</span><span class="jc-t">보기 전용 링크 찾기</span>
         </button>
-        <button class="jump-chip" type="button" data-go="1" data-name="앱 공유 3가지" aria-current="false">
+        <button class="jump-chip" type="button" data-go="2" data-name="앱 공유 3가지" aria-current="false">
           <span class="jc-no">8호</span><span class="jc-t">앱 공유 3가지</span>
         </button>
-        <button class="jump-chip" type="button" data-go="2" data-name="전화 중 말로 수정" aria-current="false">
+        <button class="jump-chip" type="button" data-go="3" data-name="전화 중 말로 수정" aria-current="false">
           <span class="jc-no">7호</span><span class="jc-t">전화 중 말로 수정</span>
         </button>
-        <button class="jump-chip" type="button" data-go="3" data-name="캡처 사진 바로 첨부" aria-current="false">
+        <button class="jump-chip" type="button" data-go="4" data-name="캡처 사진 바로 첨부" aria-current="false" hidden>
           <span class="jc-no">6호</span><span class="jc-t">캡처 사진 바로 첨부</span>
         </button>
-        <button class="jump-chip" type="button" data-go="4" data-name="100% 쓰면 예약도 멈춤" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="5" data-name="100% 쓰면 예약도 멈춤" aria-current="false" hidden>
           <span class="jc-no">5호</span><span class="jc-t">100% 쓰면 예약도 멈춤</span>
         </button>
-        <button class="jump-chip" type="button" data-go="5" data-name="웹 vs 앱" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="6" data-name="웹 vs 앱" aria-current="false" hidden>
           <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
         </button>
-        <button class="jump-chip" type="button" data-go="6" data-name="장보기 범위" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="7" data-name="장보기 범위" aria-current="false" hidden>
           <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
         </button>
-        <button class="jump-chip" type="button" data-go="7" data-name="루틴 심부름 4가지" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="8" data-name="루틴 심부름 4가지" aria-current="false" hidden>
           <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
         </button>
-        <button class="jump-chip" type="button" data-go="8" data-name="통화 중 접기" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="9" data-name="통화 중 접기" aria-current="false" hidden>
           <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
         </button>
       </nav>
-      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 9개 보기 (5개 더) ▾</button>
+      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 10개 보기 (6개 더) ▾</button>
     </div>
 
     <div class="stage" id="stage">
 
+      <!-- 카드 10 — 2026-12-29 (맨 앞 = 가장 최근 꿀팁) -->
+      <article class="hcard view" id="honey-10">
+        <div class="hc-meta">
+          <span class="hc-no">10</span>
+          <span class="tag">대화</span>
+          <time class="hc-date" datetime="2026-12-29">2026.12.29</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/missed-answers-tips.jpg" width="864" height="1152" loading="eager"
+               alt="피클 꿀팁 꿀단지 10호 — 채팅이 길어져 지나간 답 한 줄로 쏙 꺼내 보는 3가지 방법. 1번 놓친 답 찾을 때, 2번 핵심만 다시 볼 때, 3번 처음부터 안 놓치려면 번호표로 나눠 답해 줘 붙이기.">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">채팅이 길어져 지나간 답, 한 줄로 쏙 꺼내 보세요!</h3>
+          <p class="hc-desc">여러 가지를 한꺼번에 묻다 보면 정작 중요한 답이나 주소를 위로 지나쳐 버릴 때가 있어요. 새 앱을 따로 만들지 않아도, <strong>말 한마디면</strong> 지나간 답을 다시 책상 위로 모아 줍니다.</p>
+          <p class="copy-lead">👉 복사 버튼을 누르고, 채팅창에 붙여 넣어 보세요.</p>
+          <div class="copy-set">
+            <div class="copy-row">
+              <div class="copy-phrase">
+                <span class="copy-lab">1️⃣ 놓친 답 찾을 때</span>
+                <span class="copy-txt">오늘 대화 중 내가 놓쳤거나 아직 답 안 한 것만 번호표로 모아 줘</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="오늘 대화 중 내가 놓쳤거나 아직 답 안 한 것만 번호표로 모아 줘" aria-label="1️⃣ 놓친 답 찾을 때 문구 복사">복사</button>
+            </div>
+            <div class="copy-row">
+              <div class="copy-phrase">
+                <span class="copy-lab">2️⃣ 핵심만 다시 볼 때</span>
+                <span class="copy-txt">아까 답 중 꼭 기억할 핵심만 한 줄씩 정리해 줘 (주소 있으면 같이)</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="아까 답 중 꼭 기억할 핵심만 한 줄씩 정리해 줘 (주소 있으면 같이)" aria-label="2️⃣ 핵심만 다시 볼 때 문구 복사">복사</button>
+            </div>
+            <div class="copy-row">
+              <div class="copy-phrase">
+                <span class="copy-lab">3️⃣ 처음부터 안 놓치려면 (질문 끝에 붙이기)</span>
+                <span class="copy-txt">번호표로 나눠 답해 줘</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="번호표로 나눠 답해 줘" aria-label="3️⃣ 처음부터 안 놓치려면 문구 복사">복사</button>
+            </div>
+          </div>
+          <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+
       <!-- 카드 09 — 2026-12-18 (맨 앞 = 가장 최근 꿀팁) -->
-      <article class="hcard view" id="honey-9">
+      <article class="hcard view" id="honey-9" hidden>
         <div class="hc-meta">
           <span class="hc-no">09</span>
           <span class="tag">공유</span>
@@ -839,10 +979,10 @@
       </article>
 
       <!--
-        다음 꿀팁을 담을 때 (2026-12-17 — 최신이 맨 앞):
+        다음 꿀팁을 담을 때 (2026-12-29 — 최신이 맨 앞):
         1) 포스터를 img 폴더에 넣고
-        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-10" hidden>을
-           '맨 위(카드 09 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
+        2) 위 카드와 같은 모양으로 <article class="hcard view" id="honey-11" hidden>을
+           '맨 위(카드 10호 위)'에 붙이고 — 새 꿀팁이 가장 먼저 보입니다
         3) 맨 위 목차 칩(.jump-chip)도 맨 앞에 하나 더 넣으면
         번호·총 개수·이전/다음이 저절로 맞춰집니다.
         목차는 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 접히며, 그 글자와 개수도 자동입니다.
@@ -853,7 +993,7 @@
     <!-- 이전 · 다음 -->
     <div class="pager">
       <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
-      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">9</span></span>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">10</span></span>
       <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
     </div>
     <p class="sr-only" id="live" aria-live="polite"></p>
@@ -985,6 +1125,85 @@
     countEl.textContent = String(views.length);
     countEl.setAttribute('aria-label', '꿀팁 ' + views.length + '개');
   }
+
+  /* ===== 원터치 복사 (10호) — 클립보드 API 우선, 안 되면 textarea 대체, 그래도 안 되면 직접 선택 안내 ===== */
+  var copyNote = document.getElementById('copyNote');
+  function setCopyNote(msg, fail) {
+    if (!copyNote) return;
+    copyNote.textContent = msg || '';
+    copyNote.classList.toggle('is-fail', !!fail);
+  }
+  function resetCopyBtn(btn) {
+    btn.classList.remove('is-done', 'is-fail');
+    btn.textContent = '복사';
+    if (btn._copyAria) btn.setAttribute('aria-label', btn._copyAria);
+  }
+  function markCopied(btn, ok) {
+    if (!btn._copyAria) btn._copyAria = btn.getAttribute('aria-label') || '문구 복사';
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn.classList.remove('is-done', 'is-fail');
+    btn.classList.add(ok ? 'is-done' : 'is-fail');
+    btn.textContent = ok ? '복사 완료!' : '복사 실패';
+    btn.setAttribute('aria-label', ok ? '복사 완료!' : '복사가 안 됐어요. 문구를 직접 선택해 주세요');
+    btn._copyTimer = setTimeout(function () { resetCopyBtn(btn); }, 1800);
+  }
+  function selectPhrase(btn) {
+    var row = btn.parentNode;
+    var t = row ? row.querySelector('.copy-txt') : null;
+    if (!t) return;
+    try {
+      var r = document.createRange();
+      r.selectNodeContents(t);
+      var s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    } catch (e) {}
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = document.execCommand('copy');
+    } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return !!ok;
+  }
+  function finishCopy(btn, ok) {
+    markCopied(btn, ok);
+    if (ok) {
+      setCopyNote('복사했어요! 채팅창에 길게 눌러 붙여 넣으세요.', false);
+    } else {
+      selectPhrase(btn);
+      setCopyNote('자동 복사가 안 되면, 위 문구를 길게 눌러 직접 복사해 주세요.', true);
+    }
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.copy-btn')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          navigator.clipboard.writeText(text).then(
+            function () { finishCopy(btn, true); },
+            function () { finishCopy(btn, legacyCopy(text)); }
+          );
+        } catch (e) {
+          finishCopy(btn, legacyCopy(text));
+        }
+      } else {
+        finishCopy(btn, legacyCopy(text));
+      }
+    });
+  });
 </script>
 </body>
 </html>
