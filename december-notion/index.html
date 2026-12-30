@@ -2328,6 +2328,24 @@
   .omini .copybox { font-size: 0.84rem; padding: 10px 11px; }
   /* 미션 1 주문서 — 한 줄에 한 문장 (문장마다 줄바꿈, 단어 중간은 끊지 않음) */
   .copybox.copybox-lines { white-space: pre-line; word-break: keep-all; overflow-wrap: break-word; }
+  /* ===== 12/30 — 주문서 100선: 미션·단계 구분선 + 주의 배지 ===== */
+  #orderBook [hidden] { display: none !important; }
+  .ob-grp + .ob-grp { margin-top: 22px; }
+  .ob-mhead { margin: 0 0 9px; }
+  .ob-mhead.bonus { border-left-color: #B4690E; background: #FFF8EA; }
+  #orderBook .ob-shead { margin: 16px 0 0; }
+  #orderBook .ob-mhead + .ob-sgrp .ob-shead { margin-top: 12px; }
+  #orderBook .ob-sdesc { margin: 8px 4px 10px; }
+  #orderBook[data-filter="all"] .ob-shead,
+  #orderBook[data-filter="all"] .ob-sdesc { display: none; }
+  .omini-wtag {
+    display: inline-block; vertical-align: 1px; margin-left: 5px;
+    padding: 0 7px 1px;
+    font-family: var(--font-main); font-size: 0.66rem; font-weight: 800;
+    color: #8A5A00; background: #FFF2D6; border: 1px solid #F3D69A;
+    border-radius: 999px; line-height: 1.55; white-space: nowrap;
+  }
+  .omini .oc-warn { font-size: 0.84rem; padding: 10px 11px; margin: 0 0 10px; }
 
   @media (max-width: 640px) {
     .name-card { padding: 10px 12px 9px; }
@@ -6276,27 +6294,87 @@ body.m3-zoom-open { overflow: hidden; }
     });
   }
 
+  /* 12/30 — 주문서 100선 탭: 미션·단계 구분선 제목 (미션 탭 제목 그대로) */
+  var ORDER_MISSION_TITLE = {
+    0: '보너스 40선 · 생활 주문서',
+    1: '귀찮은 생활 심부름 맡기기',
+    2: '나만의 루틴 심부름',
+    3: '숨은 혜택 · 돈 찾기',
+    4: '디지털 생활 대청소',
+    5: '나만의 미니앱 만들기',
+    6: '피클 200% 활용 10선'
+  };
+  var ORDER_MISSION_EM = { 0: '🎁', 1: '🏃', 2: '⏰', 3: '💰', 4: '🧹', 5: '📱', 6: '🚀' };
+
+  function orderMissionHeadHtml(m, n) {
+    var name = m === 0 ? ORDER_MISSION_TITLE[0] : '미션 ' + m + ' · ' + ORDER_MISSION_TITLE[m];
+    return '<div class="stage-head ob-mhead' + (m === 0 ? ' bonus' : '') + '">' +
+      '<span class="st-e" aria-hidden="true">' + ORDER_MISSION_EM[m] + '</span>' +
+      '<span class="st-t">' + escHtml(name) + '</span>' +
+      '<span class="st-n">' + n + '개</span></div>';
+  }
+
+  function orderStageHeadHtml(m, st, n) {
+    var title = (STAGE_TITLE[m] && STAGE_TITLE[m][st]) || (st + '단계');
+    var desc = STAGE_DESC[m] && STAGE_DESC[m][st];
+    return '<div class="stage-head lv' + st + ' ob-shead">' +
+      '<span class="st-e" aria-hidden="true">' + (STAGE_EM[st] || '') + '</span>' +
+      '<span class="st-t">' + escHtml(title) + '</span>' +
+      '<span class="st-n">' + n + '개</span></div>' +
+      (desc ? '<p class="stage-desc ob-sdesc">' + escHtml(desc) + '</p>' : '');
+  }
+
+  function orderBookCardHtml(d) {
+    var badge = d.m === 0 ? '<span class="omini-b bonus">보너스</span>' : '<span class="omini-b">미션 ' + d.m + '</span>';
+    var tips = (d.tips || []).map(function (t) { return '<li>' + escHtml(t) + '</li>'; }).join('');
+    var warnTag = d.warn ? '<span class="omini-wtag" title="펼치면 알아둘 주의사항이 있어요">⚠️ 주의</span>' : '';
+    var warnBox = d.warn ? '<div class="oc-warn oc-warn-top"><b>🛡️ 알아둘 주의사항</b><br>' + escHtml(d.warn) + '</div>' : '';
+    return '<div class="omini" data-m="' + d.m + '" data-stage="' + (d.stage || 1) + '">' +
+      '<div class="omini-h">' + badge +
+      '<span class="omini-t">' + escHtml(d.title) + warnTag + '<small class="omini-meta">' + escHtml(d.meta) + '</small></span>' +
+      '<button class="omini-copy" type="button" onclick="copyData(\'' + d.id + '\', this)">📋 복사</button>' +
+      '</div>' +
+      '<details><summary>주문서 전문 · 고쳐 시키기 예시</summary>' +
+      '<div class="details-content">' + warnBox +
+      '<div class="' + (d.m === 1 ? 'copybox copybox-lines' : 'copybox') + '">' +
+      escHtml(d.m === 1 ? sentenceLines(d.text).join('\n') : d.text) + '</div>' +
+      '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요<span class="tx-sub">고쳐 시키는 예시예요</span></div><ul>' + tips + '</ul></div>' +
+      examplesHtml(d) +
+      '</div></details></div>';
+  }
+
   function renderOrderBook() {
     var host = document.getElementById('orderBook');
     if (!host) return;
     var list = visibleOrders();
     var html = '';
+
+    /* 12/30 — 미션별로 묶고(전체 보기 구분선), 그 안을 단계별로 묶습니다(미션 하나 보기 구분선).
+       단계가 뒤섞인 주문서(미션 3의 m3o7 등)도 미션 탭처럼 단계 순서대로 서도록 정렬합니다. */
+    var groups = [];
     list.forEach(function (d) {
-      var badge = d.m === 0 ? '<span class="omini-b bonus">보너스</span>' : '<span class="omini-b">미션 ' + d.m + '</span>';
-      var tips = (d.tips || []).map(function (t) { return '<li>' + escHtml(t) + '</li>'; }).join('');
-      html += '<div class="omini" data-m="' + d.m + '">' +
-        '<div class="omini-h">' + badge +
-        '<span class="omini-t">' + escHtml(d.title) + '<small class="omini-meta">' + escHtml(d.meta) + '</small></span>' +
-        '<button class="omini-copy" type="button" onclick="copyData(\'' + d.id + '\', this)">📋 복사</button>' +
-        '</div>' +
-        '<details><summary>주문서 전문 · 고쳐 시키기 예시</summary>' +
-        '<div class="details-content"><div class="' + (d.m === 1 ? 'copybox copybox-lines' : 'copybox') + '">' +
-        escHtml(d.m === 1 ? sentenceLines(d.text).join('\n') : d.text) + '</div>' +
-        '<div class="talk-ex"><div class="tx-t">💬 이렇게 말 걸어 보세요<span class="tx-sub">고쳐 시키는 예시예요</span></div><ul>' + tips + '</ul></div>' +
-        examplesHtml(d) +
-        '</div></details></div>';
+      var g = groups.length ? groups[groups.length - 1] : null;
+      if (!g || g.m !== d.m) { g = { m: d.m, items: [] }; groups.push(g); }
+      g.items.push(d);
+    });
+    groups.forEach(function (g) {
+      var m = g.m;
+      var stages = [];
+      g.items.forEach(function (d) { var st = d.stage || 1; if (stages.indexOf(st) === -1) stages.push(st); });
+      stages.sort(function (a, b) { return a - b; });
+      html += '<section class="ob-grp" data-m="' + m + '">' + orderMissionHeadHtml(m, g.items.length);
+      stages.forEach(function (st) {
+        var stItems = g.items.filter(function (d) { return (d.stage || 1) === st; });
+        html += '<div class="ob-sgrp" data-stage="' + st + '">';
+        /* 단계가 하나뿐인 보너스 40선(지금은 모두 1단계)에는 쓸모없는 구분선을 그리지 않습니다 */
+        if (stages.length > 1) html += orderStageHeadHtml(m, st, stItems.length);
+        stItems.forEach(function (d) { html += orderBookCardHtml(d); });
+        html += '</div>';
+      });
+      html += '</section>';
     });
     host.innerHTML = html;
+    host.setAttribute('data-filter', 'all');
 
     var box = document.getElementById('orderLockBox');
     if (box) box.innerHTML = list.length ? '' : lockBoxHtml();
@@ -6341,12 +6419,15 @@ body.m3-zoom-open { overflow: hidden; }
   function filterOrderBook(f, btn) {
     Array.prototype.forEach.call(document.querySelectorAll('#orderFilter .of-chip'), function (c) { c.classList.remove('active'); });
     if (btn) btn.classList.add('active');
+    var host = document.getElementById('orderBook');
     var shown = 0;
-    Array.prototype.forEach.call(document.querySelectorAll('#orderBook .omini'), function (el) {
-      var ok = (f === 'all') || (el.getAttribute('data-m') === String(f));
-      el.hidden = !ok;
-      if (ok) shown++;
+    Array.prototype.forEach.call(document.querySelectorAll('#orderBook .ob-grp'), function (g) {
+      var ok = (f === 'all') || (g.getAttribute('data-m') === String(f));
+      g.hidden = !ok;
+      if (ok) shown += g.querySelectorAll('.omini').length;
     });
+    /* 전체 보기에서는 미션 구분선만, 미션 하나 보기에서는 단계 구분선까지 (CSS에서 전환) */
+    if (host) host.setAttribute('data-filter', f);
     updateOrderCount(f, shown);
   }
 
