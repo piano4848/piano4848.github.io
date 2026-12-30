@@ -653,6 +653,38 @@
     .pg-now { min-width: 46px; }
   }
 
+  /* ===== PC (901px 이상) — 헤더와 같은 900px 폭 · 카드 2단(그림 왼쪽 / 글·복사 오른쪽) (2026-12-30) =====
+     900px 이하는 '글씨 크게'가 기본인 구간이라 기존 한 줄 배치를 그대로 둡니다. */
+  @media (min-width: 901px) {
+    .jar-head, .jump-wrap, .stage, .pager { max-width: var(--page-max); }
+
+    .hcard {
+      display: grid;
+      grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      align-items: start;
+    }
+    .hc-meta { grid-column: 2; grid-row: 1; }
+    .hc-shot {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      border-top: 0;
+      border-right: 1px solid var(--line);
+    }
+    .hc-shot img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      max-height: calc(100vh - 32px);
+    }
+    .hc-body { grid-column: 2; grid-row: 2; min-width: 0; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .hero-stars i { animation: none; opacity: 0.4; }
     .hero-badge-honey .dot { animation: none; }
