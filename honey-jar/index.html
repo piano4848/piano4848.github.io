@@ -718,50 +718,95 @@
   <section aria-labelledby="jarTitle">
     <div class="jar-head">
       <h2 id="jarTitle">담긴 꿀팁</h2>
-      <span class="jar-count" id="jarCount" aria-label="꿀팁 10개">10</span>
+      <span class="jar-count" id="jarCount" aria-label="꿀팁 11개">11</span>
     </div>
 
     <!-- 번호 목차 칩 — 2칸 그리드, 기본은 최신 4개(2줄)만 보이고 나머지는 '전체 보기'로 -->
     <div class="jump-wrap">
       <nav class="jump" id="jump" aria-label="꿀팁 번호 목차">
-        <button class="jump-chip" type="button" data-go="0" data-name="반복 알림 막기" aria-current="true">
+        <button class="jump-chip" type="button" data-go="0" data-name="지나간 답 꺼내기" aria-current="true">
+          <span class="jc-no">11호</span><span class="jc-t">지나간 답 꺼내기</span>
+        </button>
+        <button class="jump-chip" type="button" data-go="1" data-name="반복 알림 막기" aria-current="false">
           <span class="jc-no">10호</span><span class="jc-t">반복 알림 막기</span>
         </button>
-        <button class="jump-chip" type="button" data-go="1" data-name="보기 전용 링크 찾기" aria-current="false">
+        <button class="jump-chip" type="button" data-go="2" data-name="보기 전용 링크 찾기" aria-current="false">
           <span class="jc-no">9호</span><span class="jc-t">보기 전용 링크 찾기</span>
         </button>
-        <button class="jump-chip" type="button" data-go="2" data-name="앱 공유 3가지" aria-current="false">
+        <button class="jump-chip" type="button" data-go="3" data-name="앱 공유 3가지" aria-current="false">
           <span class="jc-no">8호</span><span class="jc-t">앱 공유 3가지</span>
         </button>
-        <button class="jump-chip" type="button" data-go="3" data-name="전화 중 말로 수정" aria-current="false">
+        <button class="jump-chip" type="button" data-go="4" data-name="전화 중 말로 수정" aria-current="false" hidden>
           <span class="jc-no">7호</span><span class="jc-t">전화 중 말로 수정</span>
         </button>
-        <button class="jump-chip" type="button" data-go="4" data-name="캡처 사진 바로 첨부" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="5" data-name="캡처 사진 바로 첨부" aria-current="false" hidden>
           <span class="jc-no">6호</span><span class="jc-t">캡처 사진 바로 첨부</span>
         </button>
-        <button class="jump-chip" type="button" data-go="5" data-name="100% 쓰면 예약도 멈춤" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="6" data-name="100% 쓰면 예약도 멈춤" aria-current="false" hidden>
           <span class="jc-no">5호</span><span class="jc-t">100% 쓰면 예약도 멈춤</span>
         </button>
-        <button class="jump-chip" type="button" data-go="6" data-name="웹 vs 앱" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="7" data-name="웹 vs 앱" aria-current="false" hidden>
           <span class="jc-no">4호</span><span class="jc-t">웹 vs 앱</span>
         </button>
-        <button class="jump-chip" type="button" data-go="7" data-name="장보기 범위" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="8" data-name="장보기 범위" aria-current="false" hidden>
           <span class="jc-no">3호</span><span class="jc-t">장보기 범위</span>
         </button>
-        <button class="jump-chip" type="button" data-go="8" data-name="루틴 심부름 4가지" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="9" data-name="루틴 심부름 4가지" aria-current="false" hidden>
           <span class="jc-no">2호</span><span class="jc-t">루틴 심부름 4가지</span>
         </button>
-        <button class="jump-chip" type="button" data-go="9" data-name="통화 중 접기" aria-current="false" hidden>
+        <button class="jump-chip" type="button" data-go="10" data-name="통화 중 접기" aria-current="false" hidden>
           <span class="jc-no">1호</span><span class="jc-t">통화 중 접기</span>
         </button>
       </nav>
-      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 10개 보기 (6개 더) ▾</button>
+      <button class="jump-toggle" type="button" id="jumpToggle" aria-expanded="false" aria-controls="jump">전체 11개 보기 (7개 더) ▾</button>
     </div>
 
     <div class="stage" id="stage">
 
-      <!-- 카드 10 — 2026-12-29 (맨 앞 = 가장 최근 꿀팁 · 반복 알림 막기) -->
-      <article class="hcard view" id="honey-10">
+      <!-- 카드 11 — 2026-12-30 (맨 앞 = 가장 최근 꿀팁 · 지나간 답 꺼내기) -->
+      <article class="hcard view" id="honey-11">
+        <div class="hc-meta">
+          <span class="hc-no">11</span>
+          <span class="tag">대화</span>
+          <time class="hc-date" datetime="2026-12-30">2026.12.30</time>
+        </div>
+        <div class="hc-shot">
+          <img src="img/missed-answers-tips.jpg" width="864" height="1152" loading="eager"
+               alt="피클 꿀팁 꿀단지 11호 — 채팅이 길어져 지나간 답을 말 한마디로 쏙 꺼내 보는 3가지. 1번 놓친 답 찾을 때, 2번 핵심만 다시 볼 때, 3번 처음부터 안 놓치려면 여러 개 시킬 때 끝에 ‘번호표로 나눠 답해 줘’ 한 줄 붙이기.">
+        </div>
+        <div class="hc-body">
+          <h3 class="hc-title">채팅이 길어져 지나간 답, 말 한마디로 쏙 꺼내 보세요!</h3>
+          <p class="hc-desc">한 채팅방에서 이것저것 다 시키다 보면 아까 받은 답이 위로 쑥 밀려 버려요. <strong>검색 · 보관함 · 함께한 추억</strong>에서 찾아도 되지만, 말로 바로 꺼낼 땐 이 세 마디를 기억해 두세요.</p>
+          <p class="copy-lead">👉 복사 버튼을 누르고, 채팅창에 붙여 넣어 보세요.</p>
+          <div class="copy-set">
+            <div class="copy-row">
+              <div class="copy-phrase">
+                <span class="copy-lab">1️⃣ 이미 놓쳤을 때 · 놓친 답 찾을 때</span>
+                <span class="copy-txt">오늘 대화 중 내가 놓쳤거나 아직 답 안 한 것만 번호표로 모아 줘</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="오늘 대화 중 내가 놓쳤거나 아직 답 안 한 것만 번호표로 모아 줘" aria-label="1️⃣ 이미 놓쳤을 때 · 놓친 답 찾을 때 문구 복사">복사</button>
+            </div>
+            <div class="copy-row">
+              <div class="copy-phrase">
+                <span class="copy-lab">2️⃣ 이미 놓쳤을 때 · 핵심만 다시 볼 때</span>
+                <span class="copy-txt">아까 답 중 꼭 기억할 핵심만 한 줄씩 정리해 줘</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="아까 답 중 꼭 기억할 핵심만 한 줄씩 정리해 줘" aria-label="2️⃣ 이미 놓쳤을 때 · 핵심만 다시 볼 때 문구 복사">복사</button>
+            </div>
+            <div class="copy-row">
+              <div class="copy-phrase">
+                <span class="copy-lab">3️⃣ 처음부터 안 놓치려면 · 여러 개 시킬 때 끝에 “번호표로 나눠 답해 줘” 붙이기</span>
+                <span class="copy-txt">번호표로 나눠 답해 줘</span>
+              </div>
+              <button class="copy-btn" type="button" data-copy="번호표로 나눠 답해 줘" aria-label="3️⃣ 처음부터 안 놓치려면 문구 복사">복사</button>
+            </div>
+          </div>
+          <p class="copy-note" id="copyNote11" role="status" aria-live="polite"></p>
+        </div>
+      </article>
+
+      <!-- 카드 10 — 2026-12-29 (반복 알림 막기) -->
+      <article class="hcard view" id="honey-10" hidden>
         <div class="hc-meta">
           <span class="hc-no">10</span>
           <span class="tag">알림</span>
@@ -993,7 +1038,7 @@
     <!-- 이전 · 다음 -->
     <div class="pager">
       <button class="pg-btn" type="button" id="prevBtn" aria-label="이전 꿀팁 보기">◀ 이전</button>
-      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">10</span></span>
+      <span class="pg-now" aria-hidden="true"><b id="nowNo">1</b> / <span id="totNo">11</span></span>
       <button class="pg-btn" type="button" id="nextBtn" aria-label="다음 꿀팁 보기">다음 ▶</button>
     </div>
     <p class="sr-only" id="live" aria-live="polite"></p>
